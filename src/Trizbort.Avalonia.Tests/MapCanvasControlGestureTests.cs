@@ -182,7 +182,7 @@ public class MapCanvasControlGestureTests
             var room = new Room(Project.Current) { Name = "Kitchen", Position = new Vector(150, 150), Size = new Vector(96, 64) };
             Project.Current.Elements.Add(room);
             service.Session.Select(room, false, false);
-            var p = new Point(200, 180);
+            var p = canvas.CanvasToClient(new Vector(198, 182));
             window.MouseDown(p, MouseButton.Left, RawInputModifiers.Control);
             window.MouseUp(p, MouseButton.Left, RawInputModifiers.Control);
 
@@ -210,7 +210,7 @@ public class MapCanvasControlGestureTests
             var room = new Room(Project.Current) { Name = "Kitchen", Position = new Vector(150, 150), Size = new Vector(96, 64) };
             Project.Current.Elements.Add(room);
             service.Session.Select(room, false, false);
-            var p = new Point(200, 180);
+            var p = canvas.CanvasToClient(new Vector(198, 182));
             window.MouseDown(p, MouseButton.Left, RawInputModifiers.Control);
             window.MouseUp(p, MouseButton.Left, RawInputModifiers.Control);
 
