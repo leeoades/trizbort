@@ -127,8 +127,9 @@ sample map; **Apply Theme** puts it on your map, as one undo step.
 
 - **A theme** sets the map's look. It never changes your rooms, joins, names or layout. Regions are matched by name.
   Rooms with the map's usual shape take the theme's.
-- **If some rooms or lines have their own colours or shapes**, Apply asks whether to change them to the theme's too
-  or keep them.
+- **If some rooms, lines or labels have their own colours or shapes**, Apply asks whether to change them to the
+  theme's too or keep them. Once changed, it doesn't ask again. Labels keep their label style, so a label on a
+  coloured style isn't asked about.
 - **Duplicate** copies the chosen theme into My themes, ready to change and rename. It's how you change a built-in
   theme. **Delete** takes one of your themes out of the list.
 - **Import Theme...** adds a `.trizbort-theme` file to My themes, for every map. **Export Theme...** saves the chosen
