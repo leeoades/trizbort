@@ -331,7 +331,7 @@ public class DialogService(IServiceScopeFactory serviceScopeFactory, ICommandSer
         if (result)
         {
             // a region made with Add New Region... is kept in the same undo step
-            _commandService.Session.Apply("Edit room properties", room, () =>
+            _commandService.Session.Apply(new UiText("undo.editRoomProperties"), room, () =>
             {
                 viewModel.Regions.Keep();
                 viewModel.ApplyTo(room);
@@ -360,7 +360,7 @@ public class DialogService(IServiceScopeFactory serviceScopeFactory, ICommandSer
         var result = owner != null ? await dialog.ShowDialog<bool>(owner) : false;
         if (result)
         {
-            _commandService.Session.Apply("Edit connection properties", connection, () => viewModel.ApplyTo(connection));
+            _commandService.Session.Apply(new UiText("undo.editConnectionProperties"), connection, () => viewModel.ApplyTo(connection));
         }
         return result;
     }
@@ -432,7 +432,7 @@ public class DialogService(IServiceScopeFactory serviceScopeFactory, ICommandSer
         // the label taken off the map while its dialog was open: nothing to change
         if (result && Project.Current.Elements.Contains(label))
         {
-            _commandService.Session.Apply("Edit label properties", label, () =>
+            _commandService.Session.Apply(new UiText("undo.editLabelProperties"), label, () =>
             {
                 viewModel.ApplyTo(label);
                 // new text fits as typed; a new look alone keeps the label's width, and its lines
@@ -453,7 +453,7 @@ public class DialogService(IServiceScopeFactory serviceScopeFactory, ICommandSer
         if (result)
         {
             var edit = viewModel.ToEdit();
-            _commandService.Session.Execute("Edit room properties", () =>
+            _commandService.Session.Execute(new UiText("undo.editRoomProperties"), () =>
             {
                 viewModel.Regions.Keep();
                 edit.ApplyTo(rooms);
@@ -473,7 +473,7 @@ public class DialogService(IServiceScopeFactory serviceScopeFactory, ICommandSer
         var result = owner != null && await dialog.ShowDialog<bool>(owner);
         if (result)
         {
-            _commandService.Session.Apply("Edit background properties", background, () => viewModel.ApplyTo(background));
+            _commandService.Session.Apply(new UiText("undo.editBackgroundProperties"), background, () => viewModel.ApplyTo(background));
         }
         return result;
     }
@@ -500,7 +500,7 @@ public class DialogService(IServiceScopeFactory serviceScopeFactory, ICommandSer
         var result = owner != null ? await dialog.ShowDialog<bool>(owner) : false;
         if (result)
         {
-            _commandService.Session.Execute("Edit map settings", viewModel.ApplyToSettings);
+            _commandService.Session.Execute(new UiText("undo.editMapSettings"), viewModel.ApplyToSettings);
         }
         return result;
     }
@@ -520,7 +520,7 @@ public class DialogService(IServiceScopeFactory serviceScopeFactory, ICommandSer
         var dialog = new MapSettingsDialog { DataContext = viewModel };
         if (!await dialog.ShowDialog<bool>(owner)) return null;
         var selected = viewModel.LabelStyles.SelectedId;
-        _commandService.Session.Execute("Edit map settings", viewModel.ApplyToSettings);
+        _commandService.Session.Execute(new UiText("undo.editMapSettings"), viewModel.ApplyToSettings);
         _commandService.InvalidateCanvas();
         return selected ?? styleId;
     }

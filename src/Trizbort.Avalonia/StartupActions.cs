@@ -1,3 +1,4 @@
+using Trizbort.Avalonia.Localisation;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
@@ -114,11 +115,11 @@ public static class StartupActions
                 if (problem == null)
                 {
                     vm.CommandService?.Session.MarkSaved();
-                    output.WriteLine($"Saved map to {Project.Current.FileName}");
+                    output.WriteLine(Strings.Format(new UiText("cli.saved", Project.Current.FileName)));
                 }
                 else
                 {
-                    Fail(error, $"Could not quick save to {options.QuickSave}: {problem}");
+                    Fail(error, Strings.Format(new UiText("cli.couldntQuickSave", options.QuickSave, problem)));
                 }
 
                 return Task.CompletedTask;
@@ -153,8 +154,8 @@ public static class StartupActions
         vm.CommandService?.Session.MarkSaved();
         vm.UpdateState();
         vm.CommandService?.InvalidateCanvas();
-        if (result.Succeeded) output.WriteLine($"Automapped {transcript}");
-        else Fail(error, $"Could not automap {transcript}: {result.Error}");
+        if (result.Succeeded) output.WriteLine(Strings.Format(new UiText("cli.automapped", transcript)));
+        else Fail(error, Strings.Format(new UiText("cli.couldntAutomap", transcript, result.Error)));
     }
 
     private static async Task RunSmartSaveAsync(ApplicationSettings settings, TextWriter output, TextWriter error)
@@ -163,8 +164,8 @@ public static class StartupActions
         if (!plan.CanRun)
         {
             // nothing enabled is a settings choice, not a failure; an unsaved map cannot be smart saved silently
-            if (plan.NeedsSave) Fail(error, "Could not smart save: the map has not been saved. " + plan.Reason);
-            else output.WriteLine(plan.Reason);
+            if (plan.NeedsSave) Fail(error, Strings.Format(new UiText("cli.couldntSmartSaveUnsaved", plan.Reason)));
+            else output.WriteLine(Strings.Format(plan.Reason));
             return;
         }
 
@@ -172,8 +173,8 @@ public static class StartupActions
             Project.Current, plan, WebAndSmartSaveCommands.ImageWriter, WebAndSmartSaveCommands.PdfWriter);
         foreach (var file in result.Files)
         {
-            if (file.Succeeded) output.WriteLine($"Smart saved {file.Path}");
-            else Fail(error, $"Could not smart save {file.Path}: {file.Error}");
+            if (file.Succeeded) output.WriteLine(Strings.Format(new UiText("cli.smartSaved", file.Path)));
+            else Fail(error, Strings.Format(new UiText("cli.couldntSmartSave", file.Path, file.Error)));
         }
     }
 
@@ -185,7 +186,7 @@ public static class StartupActions
         }
         catch (Exception ex)
         {
-            Fail(error, $"Command line step '{step}' failed: {ex.Message}");
+            Fail(error, Strings.Format(new UiText("cli.stepFailed", step, UiTextException.Of(ex))));
         }
     }
 
@@ -215,11 +216,11 @@ public static class StartupActions
         {
             if (result.Error == null)
             {
-                output.WriteLine($"Exported {result.Flag} to {result.File}");
+                output.WriteLine(Strings.Format(new UiText("cli.exported", result.Flag, result.File)));
             }
             else
             {
-                error.WriteLine($"Could not export {result.Flag} to {result.File}: {result.Error}");
+                error.WriteLine(Strings.Format(new UiText("cli.couldntExport", result.Flag, result.File, result.Error)));
                 App.ExitCode = 1;
             }
         }

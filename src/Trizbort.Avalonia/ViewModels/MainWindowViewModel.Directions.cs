@@ -194,7 +194,7 @@ public partial class MainWindowViewModel
         var join = step.Step?.Join;
         if (session == null || join == null) return;
         var on = !join.Unreliable;
-        session.Execute(on ? "Mark join unreliable" : "Mark join reliable", () => join.Unreliable = on);
+        session.Execute(on ? new UiText("undo.markJoinUnreliable") : new UiText("undo.markJoinReliable"), () => join.Unreliable = on);
         if (session.Directions.HasRoute) session.Directions.Go();
     }
 

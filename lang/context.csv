@@ -67,6 +67,96 @@ appSettings.tooltips,Tooltips,App Settings,TabItem heading
 appSettings.updates,Updates,App Settings > General tab,HeaderedContentControl heading
 appSettings.vertical,_Vertical:,App Settings > General tab > App defaults group,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
 appSettings.whereYouAre,Where you are,App Settings > Map tab,HeaderedContentControl heading
+area.bringTitle,Bring '{0}' to '{1}',Window title: choosing which rooms come with a room brought across a split join,{0} and {1} are rooms' names
+area.moveRoomTitle,Move '{0}' to a New Area,Window title: choosing which rooms go with a room moved to a new area,{0} is a room's name
+area.moveRoomsTitle,Move {0} rooms to a New Area,Window title: choosing which rooms go with rooms moved to a new area,{0} is how many
+automap.arrival.anotherCalled," Another room on the map is also called {0}, so it may be that one.","Automap panel: what automap guessed when you arrived, above the buttons to correct it",Added to the end of a sentence (keep the space before it); {0} is a room's name
+automap.arrival.command,"""{0}""","Automap panel: what automap guessed when you arrived, above the buttons to correct it","The way you went: the game command, in quotes; {0} is the command (in the game's language)"
+automap.arrival.followed,"{0} from {1} leads to {2} on the map, so automap took you there.{3}","Automap panel: what automap guessed when you arrived, above the buttons to correct it","{0} is the way, {1} where from, {2} the room; {3} is automap.arrival.anotherCalled or othersCalled, or nothing"
+automap.arrival.followedBack,"{0} from {1} leads back to itself on the map, so automap kept you there.{2}","Automap panel: what automap guessed when you arrived, above the buttons to correct it","{0} is the way, {1} the room; {2} is automap.arrival.anotherCalled or othersCalled, or nothing"
+automap.arrival.newAnother,"{0} from {1} led somewhere new to the map, so automap added {2}. Another room on the map has its name: it may be that one, described differently.","Automap panel: what automap guessed when you arrived, above the buttons to correct it","{0} is the way, {1} where from, {2} the new room"
+automap.arrival.newOthers,"{0} from {1} led somewhere new to the map, so automap added {2}. {3} other rooms on the map have its name: it may be one of them, described differently.","Automap panel: what automap guessed when you arrived, above the buttons to correct it","{0} is the way, {1} where from, {2} the new room, {3} how many others"
+automap.arrival.othersCalled," {0} other rooms on the map are also called {1}, so it may be one of them.","Automap panel: what automap guessed when you arrived, above the buttons to correct it","Added to the end of a sentence (keep the space before it); {0} is how many (number.start), {1} a room's name"
+automap.arrival.roomBefore,the room before,"Automap panel: what automap guessed when you arrived, above the buttons to correct it","Where you came from, when it isn't known"
+automap.arrival.thatWay,That way,"Automap panel: what automap guessed when you arrived, above the buttons to correct it","The way you went, when it isn't a direction, starting a sentence"
+automap.arrival.unexplored,"{0} from {1} was unexplored. Automap took you to be in {2}, already on the map, as it has the same name and description.{3}","Automap panel: what automap guessed when you arrived, above the buttons to correct it","{0} is the way, {1} where from, {2} the room; {3} is automap.arrival.anotherCalled or othersCalled, or nothing"
+automap.arrival.unexploredLoop,"{0} from {1} was unexplored, and led somewhere with the same name and description, so it looks like it loops back: automap kept you there.{2}","Automap panel: what automap guessed when you arrived, above the buttons to correct it","{0} is the way, {1} the room; {2} is automap.arrival.anotherCalled or othersCalled, or nothing"
+automap.arrival.way.down,Down,"Automap panel: what automap guessed when you arrived, above the buttons to correct it","The way you went, starting a sentence (the {0} in automap.arrival's sentences)"
+automap.arrival.way.east,East,"Automap panel: what automap guessed when you arrived, above the buttons to correct it","The way you went, starting a sentence (the {0} in automap.arrival's sentences)"
+automap.arrival.way.in,In,"Automap panel: what automap guessed when you arrived, above the buttons to correct it","The way you went, starting a sentence (the {0} in automap.arrival's sentences)"
+automap.arrival.way.north,North,"Automap panel: what automap guessed when you arrived, above the buttons to correct it","The way you went, starting a sentence (the {0} in automap.arrival's sentences)"
+automap.arrival.way.northeast,Northeast,"Automap panel: what automap guessed when you arrived, above the buttons to correct it","The way you went, starting a sentence (the {0} in automap.arrival's sentences)"
+automap.arrival.way.northwest,Northwest,"Automap panel: what automap guessed when you arrived, above the buttons to correct it","The way you went, starting a sentence (the {0} in automap.arrival's sentences)"
+automap.arrival.way.out,Out,"Automap panel: what automap guessed when you arrived, above the buttons to correct it","The way you went, starting a sentence (the {0} in automap.arrival's sentences)"
+automap.arrival.way.south,South,"Automap panel: what automap guessed when you arrived, above the buttons to correct it","The way you went, starting a sentence (the {0} in automap.arrival's sentences)"
+automap.arrival.way.southeast,Southeast,"Automap panel: what automap guessed when you arrived, above the buttons to correct it","The way you went, starting a sentence (the {0} in automap.arrival's sentences)"
+automap.arrival.way.southwest,Southwest,"Automap panel: what automap guessed when you arrived, above the buttons to correct it","The way you went, starting a sentence (the {0} in automap.arrival's sentences)"
+automap.arrival.way.up,Up,"Automap panel: what automap guessed when you arrived, above the buttons to correct it","The way you went, starting a sentence (the {0} in automap.arrival's sentences)"
+automap.arrival.way.west,West,"Automap panel: what automap guessed when you arrived, above the buttons to correct it","The way you went, starting a sentence (the {0} in automap.arrival's sentences)"
+automap.error.access,"Could not gain access to the transcript file. Your interpreter may be restricting access to it. Try again in a few minutes or with scripting off in your interpreter.
+
+Automapping halted.",Automap: messages when it stops on an error,
+automap.error.accessTitle,Access Error,Automap: messages when it stops on an error,The message's title
+automap.error.file,"Error opening transcript file:
+{0}
+
+Automapping halted.",Automap: messages when it stops on an error,{0} is the system's error
+automap.error.fileTitle,File Error,Automap: messages when it stops on an error,The message's title
+automap.error.title,Automap Error,Automap: messages when it stops on an error,The message's title
+automap.error.unexpected,"Automap hit a problem it couldn't handle and has stopped. Your map is fine up to this point.
+
+The details are saved in:
+{0}
+
+Please send that file (and your transcript if you can) to {1} so it can be fixed.",Automap: messages when it stops on an error,"{0} is the log file's path, {1} the web address for reporting it"
+automap.error.unexpectedNoLog,"Automap hit a problem it couldn't handle and has stopped. Your map is fine up to this point.
+
+The details could not be saved.",Automap: messages when it stops on an error,
+automap.playToEnd,"There are {0} moves left in the transcript. Play them all without pausing?
+
+Automap maps each move as it goes, then keeps following the game. Pause stops it at any point.","Asked by Project > Automap > Play to the End, moving a move at a time",{0} is how many moves; asked with Yes and No
+automap.playToEndTitle,Play to the End,Asked by Project > Automap > Play to the End,The question's title
+automap.status.completed,Automapping has completed.,Automap: the status line (main window's status bar and the automap panel),
+automap.status.dark,Somewhere dark: the room will be mapped when it can be seen.,Automap: the status line (main window's status bar and the automap panel),
+automap.status.gameWentOn,The game has gone on: paused before {0},Automap: the status line (main window's status bar and the automap panel),{0} is the game's next command
+automap.status.gameWentOnNext,The game has gone on: paused before its next move.,Automap: the status line (main window's status bar and the automap panel),
+automap.status.halted,Automapping halted.,Automap: the status line (main window's status bar and the automap panel),
+automap.status.mapAgain,Automap will map again from the next room.,Automap: the status line (main window's status bar and the automap panel),
+automap.status.notMappingIn,Not mapping in {0}: waiting for you to leave.,Automap: the status line (main window's status bar and the automap panel),{0} is a room's name
+automap.status.notRunning,Automap is not running.,Automap: the status line (main window's status bar and the automap panel),
+automap.status.paused,Paused before the next move.,Automap: the status line (main window's status bar and the automap panel),
+automap.status.pausedBefore,Paused before the next move: {0},Automap: the status line (main window's status bar and the automap panel),{0} is the game's next command
+automap.status.processing,Automapping is processing the transcript.,Automap: the status line (main window's status bar and the automap panel),
+automap.status.started,Automapping has started.,Automap: the status line (main window's status bar and the automap panel),
+automap.status.stepping,Automapping is waiting for you to step through it (with F11.),Automap: the status line (main window's status bar and the automap panel),
+automap.status.suspended,Automap is suspended.,Automap: the status line (main window's status bar and the automap panel),
+automap.status.suspendedIn,Automap is suspended (in {0}).,Automap: the status line (main window's status bar and the automap panel),{0} is a room's name
+automap.status.suspendedSomewhereNew,Automap is suspended (somewhere new).,Automap: the status line (main window's status bar and the automap panel),
+automap.status.waitingForText,Automapping is waiting for more text.,Automap: the status line (main window's status bar and the automap panel),
+automap.status.youreIn,Automap: you're in {0}.,Automap: the status line (main window's status bar and the automap panel),{0} is a room's name
+automap.status.youreInNot,"Automap: you're in {0}, not {1}.",Automap: the status line (main window's status bar and the automap panel),{0} and {1} are rooms' names
+automap.status.youreInNotTaken,"Automap: you're in {0}, not the room automap took it for.",Automap: the status line (main window's status bar and the automap panel),{0} is a room's name
+backup.failed,Backup failed,Message after File > Backup,The message's title when it fails (the system's error follows)
+backup.notSaved,"The project has not been saved yet, so there is nothing to back up.",Message after File > Backup,
+backup.saved,"A backup of the project was saved to:
+{0}",Message after File > Backup,{0} is the backup file's path
+backup.title,Backup,Message after File > Backup,The message's title
+cli.automapped,Automapped {0},Command line (written to the console),{0} is the transcript's path
+cli.couldntAutomap,Could not automap {0}: {1},Command line (written to the console),"{0} is the transcript's path, {1} why"
+cli.couldntExport,Could not export {0} to {1}: {2},Command line (written to the console),"{0} is the export, {1} the file's path, {2} why"
+cli.couldntQuickSave,Could not quick save to {0}: {1},Command line (written to the console),"{0} is the file's path, {1} why"
+cli.couldntSmartSave,Could not smart save {0}: {1},Command line (written to the console),"{0} is a file's path, {1} why"
+cli.couldntSmartSaveUnsaved,Could not smart save: the map has not been saved. {0},Command line (written to the console),{0} is smartSave.saveFirst
+cli.exported,Exported {0} to {1},Command line (written to the console),"{0} is the export (inform7, tads...), {1} the file's path"
+cli.folderNotFound,Folder not found: {0},Command line (written to the console),{0} is a folder's path
+cli.noFileName,No file name was given.,Command line (written to the console),
+cli.noMap,No map is loaded.,Command line (written to the console),
+cli.noTranscript,No transcript file was given.,Command line (written to the console),
+cli.saveFailed,Failed to save the map to {0},Command line (written to the console),{0} is a file's path
+cli.saved,Saved map to {0},Command line (written to the console),{0} is the file's path
+cli.smartSaved,Smart saved {0},Command line (written to the console),{0} is a file's path
+cli.stepFailed,Command line step '{0}' failed: {1},Command line (written to the console),"{0} is the step (as typed), {1} the system's error"
+cli.transcriptNotFound,Transcript file not found: {0},Command line (written to the console),{0} is a file's path
 command.automap.back,P_revious Move,Menu: Project > Automap,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 command.automap.currentRoom,_Center on Current Room,Menu: Project > Automap,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; moves the map so the room is in the middle"
 command.automap.imHere,_I'm Here,Menu: Project > Automap,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
@@ -274,6 +364,8 @@ command.view.zoomOut,Zoom _Out,Menu: View,"Menu item; _ marks the access key (Al
 command.view.zoomOut.key,Zoom Out (key),"Not on a menu: a key's name, shown in tooltips and lists of keys",Menu item
 common.cancel,Cancel,Shared: buttons,Button label
 common.ok,OK,Shared: buttons,Button label
+common.twoLines,"{0}
+{1}",Messages,"Two messages, one under the other: usually left as it is"
 contextMenu.add,A_dd,Right-click menu,"A submenu's name; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 contextMenu.arrange,Arra_nge,Right-click menu,"A submenu's name; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 contextMenu.automap,_Automap,Right-click menu,"A submenu's name; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
@@ -283,6 +375,17 @@ contextMenu.room,Roo_m,Right-click menu,"A submenu's name; _ marks the access ke
 contextMenu.rooms,Room_s,Right-click menu,"A submenu's name; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 contextMenu.shape,S_hape,Right-click menu,"A submenu's name; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 contextMenu.swap,S_wap,Right-click menu,"A submenu's name; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+help.cantOpen,"Unable to open the link:
+
+{0}",Message when Help > Online Help can't open the guide,{0} is the web address
+help.title,Online Help,Message when Help > Online Help can't open the guide,The message's title
+loadFromWeb.cantOpen,Could not open {0}: {1},File > Load from Web,"{0} is the web address, {1} why (one of loadFromWeb's reasons, or the system's error)"
+loadFromWeb.empty,Please enter an address.,File > Load from Web,
+loadFromWeb.invalid,Please enter a valid http or https address.,File > Load from Web,
+loadFromWeb.notAMap,the file is not a valid Trizbort map.,File > Load from Web,"A reason, after ""Could not open ...:"""
+loadFromWeb.serverAnswered,the server answered {0} {1},File > Load from Web,"A reason, after ""Could not open ...:""; {0} is the web server's code and {1} its words (in English)"
+loadFromWeb.title,Load from Web,File > Load from Web,Window and message title
+loadFromWeb.url,URL:,File > Load from Web,Beside the box for the web address
 macMenu.about,About Trizbort Recast,Mac menu bar > Trizbort Recast menu,Menu item (Mac only)
 macMenu.minimize,Minimize,Mac menu bar > Window menu,Menu item (Mac only); the word macOS uses
 macMenu.settings,Settings...,Mac menu bar > Trizbort Recast menu,Menu item (Mac only); opens App Settings
@@ -294,6 +397,10 @@ mainWindow.download,Download,Main window > the update bar under the toolbar,Butt
 mainWindow.releasesPage,Releases Page,Main window > the update bar under the toolbar,Button label
 mainWindow.tryAgain,Try Again,Main window > the update bar under the toolbar,Button label; also beside a language pack that failed to download (App Settings)
 mainWindow.whatsNew,What's New,Main window > the update bar under the toolbar,Button label
+mapSettings.restoreDefaults,"Restore default settings?
+
+This will revert any changes to settings in this project.",Asked by Edit > Restore Default Map Settings,Asked with Yes and No
+mapSettings.restoreDefaultsTitle,Restore Default Settings,Asked by Edit > Restore Default Map Settings,The question's title
 menu.developer,Developer,"Menu bar (Mac, with --debug, for developers)",A menu's name
 menu.edit,Edit,Menu bar,A menu's name; its access key is its first letter unless you mark one with _
 menu.edit.arrange,Arrange,Menu: Edit,A submenu's name
@@ -313,5 +420,185 @@ menu.project.automap,Automap,Menu: Project,A submenu's name
 menu.project.directions,Directions,Menu: Project,A submenu's name
 menu.view,View,Menu bar,A menu's name; its access key is its first letter unless you mark one with _
 menu.view.debug,Debug,Menu: View,A submenu's name
+number.start.2,Two,In sentences,"The number, starting a sentence"
+number.start.3,Three,In sentences,"The number, starting a sentence"
+number.start.4,Four,In sentences,"The number, starting a sentence"
+number.start.5,Five,In sentences,"The number, starting a sentence"
+number.start.6,Six,In sentences,"The number, starting a sentence"
+number.start.7,Seven,In sentences,"The number, starting a sentence"
+number.start.8,Eight,In sentences,"The number, starting a sentence"
+number.start.9,Nine,In sentences,"The number, starting a sentence"
 region.addNew,Add New Region...,Menu: Edit > Rooms > Region (the list of regions),Menu item: makes a new region for the selected rooms
 region.none,No Region,Menu: Edit > Rooms > Region (the list of regions),"The default region, for rooms in no region"
+smartSave.imageFailed,"There was an error saving the Image file during the SmartSave.  Please make sure the Image is not already opened.
+{0}",Message after File > Smart Save,{0} is the error (from the system)
+smartSave.imageNotAvailable,The Image file could not be saved during the SmartSave: Image export is not available yet.,Message after File > Smart Save,
+smartSave.imageNotSupported,Image export is not supported.,Message after File > Smart Save,
+smartSave.imageSaved,Image file has been saved to {0},Message after File > Smart Save,{0} is the file's path
+smartSave.nothingSaved,No files have been saved during the SmartSave.,Message after File > Smart Save,
+smartSave.nothingToSave,Your settings are set to not save anything. Please check your App Settings if this is not what you want.,Message after File > Smart Save,
+smartSave.pdfFailed,"There was an error saving the PDF file during the SmartSave.  Please make sure the PDF is not already opened.
+{0}",Message after File > Smart Save,{0} is the error (from the system)
+smartSave.pdfNotAvailable,The PDF file could not be saved during the SmartSave: PDF export is not available yet.,Message after File > Smart Save,
+smartSave.pdfNotSupported,PDF export is not supported.,Message after File > Smart Save,
+smartSave.pdfSaved,PDF file has been saved to {0},Message after File > Smart Save,{0} is the file's path
+smartSave.saveFirst,Your project needs to be saved before we can do a SmartSave.  Would you like to save the project now?,Message after File > Smart Save,Asked with Yes and No
+smartSave.saveFirstTitle,Save Project?,Message after File > Smart Save,The question's title
+smartSave.title,Smart Save,Message after File > Smart Save,The message's title
+stats.bent,"{0} bent connections, {1} with no text","Project > Map Statistics (the report, also saved as a log file)",
+stats.bentOne,"{0} bent connection, {1} with no text","Project > Map Statistics (the report, also saved as a log file)",When there's one
+stats.cantWrite,"Unable to write the log file:
+
+{0}
+
+{1}","Project > Map Statistics (the report, also saved as a log file)","{0} is the file's path, {1} the error (from the system)"
+stats.connections,"# of Connections: {0} total, {1} unlabeled, {2} one-way, {3} dashed/dotted, {4} up/down, {5} in/out.","Project > Map Statistics (the report, also saved as a log file)",
+stats.custom,{0} custom connections,"Project > Map Statistics (the report, also saved as a log file)",
+stats.customOne,{0} custom connection,"Project > Map Statistics (the report, also saved as a log file)",When there's one
+stats.danglingConnections,# of Dangling Connections: {0},"Project > Map Statistics (the report, also saved as a log file)",
+stats.darkRooms,# of Dark Rooms: {0},"Project > Map Statistics (the report, also saved as a log file)",
+stats.deadEnds,# of Dead Ends: {0},"Project > Map Statistics (the report, also saved as a log file)",
+stats.descriptions,Total # of Rooms with descriptions: {0},"Project > Map Statistics (the report, also saved as a log file)",
+stats.diagonal1,{0} diagonal connections (1-way),"Project > Map Statistics (the report, also saved as a log file)",
+stats.diagonal1One,{0} diagonal connection (1-way),"Project > Map Statistics (the report, also saved as a log file)",When there's one
+stats.diagonal2,{0} diagonal connections (2-way),"Project > Map Statistics (the report, also saved as a log file)",
+stats.diagonal2One,{0} diagonal connection (2-way),"Project > Map Statistics (the report, also saved as a log file)",When there's one
+stats.doors,"{0} doors, {1} locked, {2} lockable, {3} open, {4} openable","Project > Map Statistics (the report, also saved as a log file)",
+stats.doorsOne,"{0} door, {1} locked, {2} lockable, {3} open, {4} openable","Project > Map Statistics (the report, also saved as a log file)",When there's one door
+stats.duplicateExits,Rooms with duplicate {0} exits: {1}.,"Project > Map Statistics (the report, also saved as a log file)","{0} is in, out, up or down; {1} a list of rooms"
+stats.duplicateRooms,Duplicate rooms: {0}.,"Project > Map Statistics (the report, also saved as a log file)","{0} is a list of names, each with how many (Hall(2))"
+stats.endRoom,End room = {0},"Project > Map Statistics (the report, also saved as a log file)",{0} is a room's name
+stats.endRooms,End rooms = ({0}),"Project > Map Statistics (the report, also saved as a log file)",{0} is a list of rooms' names
+stats.exportTitle,Map Statistic Export,"Project > Map Statistics (the report, also saved as a log file)",Title of the window to save the report
+stats.inOut,{0} in-out connections,"Project > Map Statistics (the report, also saved as a log file)",
+stats.inOutOne,{0} in-out connection,"Project > Map Statistics (the report, also saved as a log file)",When there's one
+stats.loopingConnections,# of Self Looping Connections: {0},"Project > Map Statistics (the report, also saved as a log file)",
+stats.manyStartRooms,More than one start room.,"Project > Map Statistics (the report, also saved as a log file)",
+stats.middleText,{0} connections with middle text,"Project > Map Statistics (the report, also saved as a log file)",
+stats.middleTextOne,{0} connection with middle text,"Project > Map Statistics (the report, also saved as a log file)",When there's one
+stats.noDuplicateExits,No rooms with duplicate {0} exits.,"Project > Map Statistics (the report, also saved as a log file)","{0} is in, out, up or down (as the map's join labels)"
+stats.noDuplicateRooms,Duplicate rooms: None.,"Project > Map Statistics (the report, also saved as a log file)",
+stats.noEndRoom,No end room.,"Project > Map Statistics (the report, also saved as a log file)",
+stats.noRooms,No rooms to take stats of.,"Project > Map Statistics (the report, also saved as a log file)",
+stats.noStartRoom,No start room.,"Project > Map Statistics (the report, also saved as a log file)",
+stats.objects,Total # Objects in All Rooms: {0},"Project > Map Statistics (the report, also saved as a log file)",
+stats.oddStuff,==============================Odd stuff below here,"Project > Map Statistics (the report, also saved as a log file)",A heading: the rest is less usual
+stats.regionEmpty,{0} has no rooms.,"Project > Map Statistics (the report, also saved as a log file)",{0} is a region's name
+stats.regionOnlyRoom,Only room in {0}: {1},"Project > Map Statistics (the report, also saved as a log file)","{0} is a region's name, {1} a room's"
+stats.regionRoomList,List of rooms in {0}: {1},"Project > Map Statistics (the report, also saved as a log file)","{0} is a region's name, {1} a list of rooms"
+stats.regionRooms,{0} ({1} rooms),"Project > Map Statistics (the report, also saved as a log file)","{0} is a region's name, {1} how many rooms"
+stats.regionRoomsOne,{0} (1 room),"Project > Map Statistics (the report, also saved as a log file)",{0} is a region's name
+stats.regions,# of Regions: {0},"Project > Map Statistics (the report, also saved as a log file)",
+stats.regionsHeading,Regions:,"Project > Map Statistics (the report, also saved as a log file)",
+stats.rooms,# of Rooms: {0},"Project > Map Statistics (the report, also saved as a log file)","# means ""number"""
+stats.roomsWithObjects,"Total # Rooms with Objects: {0}, {1} with 1, {2} with 2, {3} with 3+","Project > Map Statistics (the report, also saved as a log file)",
+stats.roomsWithoutRegion,# of Rooms without a region: {0},"Project > Map Statistics (the report, also saved as a log file)",
+stats.shapes,"Room shapes: {0} rectangular, {1} elliptical, {2} round cornered, {3} octagonal.","Project > Map Statistics (the report, also saved as a log file)",
+stats.startRoom,Start room = {0},"Project > Map Statistics (the report, also saved as a log file)",{0} is a room's name
+stats.subtitles,Total # of Rooms with subtitles: {0},"Project > Map Statistics (the report, also saved as a log file)",
+stats.title,Map Statistics,"Project > Map Statistics (the report, also saved as a log file)",Window title
+stats.unconnectedRooms,# of Unconnected Rooms: {0},"Project > Map Statistics (the report, also saved as a log file)",
+stats.upDown,{0} up-down connections,"Project > Map Statistics (the report, also saved as a log file)",
+stats.upDownOne,{0} up-down connection,"Project > Map Statistics (the report, also saved as a log file)",When there's one
+stats.withMargins,"Dimensions with margins: height {0}, width {1}","Project > Map Statistics (the report, also saved as a log file)",{0} and {1} are sizes
+stats.withoutMargins,"Dimensions without margins: height {0}, width {1}","Project > Map Statistics (the report, also saved as a log file)",{0} and {1} are sizes
+stats.written,Wrote log to {0},"Project > Map Statistics (the report, also saved as a log file)",{0} is the file's path
+stats.writtenTitle,Log file written,"Project > Map Statistics (the report, also saved as a log file)","Message title, after saving the report"
+status.addedBackground,Added background,"Status bar, at the bottom of the main window",
+status.addedLabel,Added label,"Status bar, at the bottom of the main window",
+status.addedRoom,Added room,"Status bar, at the bottom of the main window",
+status.backupSaved,Backup saved to {0},"Status bar, at the bottom of the main window",{0} is the backup file's path
+status.copied,Copied {0} element(s),"Status bar, at the bottom of the main window",{0} is how many
+status.copiedColours,Copied colours,"Status bar, at the bottom of the main window",
+status.cut,Cut {0} element(s),"Status bar, at the bottom of the main window",{0} is how many
+status.deleted,Deleted {0} element(s),"Status bar, at the bottom of the main window","{0} is how many (rooms, labels, joins...)"
+status.duplicated,Duplicated {0} element(s),"Status bar, at the bottom of the main window",{0} is how many
+status.noRoomsMatch,No rooms match '{0}',"Status bar, at the bottom of the main window",After Quick Find; {0} is what was typed
+status.nothingToSelect,No elements to select,"Status bar, at the bottom of the main window",
+status.pasted,Pasted {0} element(s),"Status bar, at the bottom of the main window",{0} is how many
+status.pastedColours,Pasted colours,"Status bar, at the bottom of the main window","After Paste, when colours were copied"
+status.portDetail16,Port adjust detail: 16 ports,"Status bar, at the bottom of the main window",
+status.portDetail4,Port adjust detail: 4 ports,"Status bar, at the bottom of the main window",
+status.portDetail8,Port adjust detail: 8 ports,"Status bar, at the bottom of the main window",
+status.selectedAll,Selected all {0} elements,"Status bar, at the bottom of the main window",{0} is how many
+tidy.progress,Tidying the map...,Shown while Tidy Map works (with a Cancel button),
+undo.addAnotherStopFor,Add another stop for {0},Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo; {0} is a room's name"
+undo.addBackground,Add background,Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo"
+undo.addConnection,Add connection,Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo"
+undo.addLabel,Add label,Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo"
+undo.addRegion,Add region,Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo"
+undo.addRoom,Add room,Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo"
+undo.addUnexploredConnection,Add unexplored connection,Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo"
+undo.adjustPorts,Adjust ports,Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo"
+undo.applyTheme,Apply theme,Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo"
+undo.automap,Automap,Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo: automap's step"
+undo.automapADifferent,Automap: a different {0},Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo; Automap's step: another room with the same name; {0} is the name"
+undo.automapAdd,Automap: add {0},Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo; Automap's step; {0} is a room's name"
+undo.automapMoves,Automap: {0} moves,Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo; Automap's step: a room found to move (a vehicle); {0} is its name"
+undo.automapRoom,Automap: {0},Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo; Automap's step, mapping a room; {0} is the room's name"
+undo.automapYoureIn,Automap: you're in {0},Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo; Automap's step: you said where you are; {0} is a room's name"
+undo.bringTo,Bring {0} to {1},Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo; {0} and {1} are rooms' names"
+undo.bringToFront,Bring to front,Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo"
+undo.change,Change,Edit menu: Undo / Redo,An undo step with no name of its own
+undo.connectRooms,Connect rooms,Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo"
+undo.copy,Copy,Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo"
+undo.cut,Cut,Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo"
+undo.delete,Delete,Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo"
+undo.deleteAllConnections,Delete all connections,Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo"
+undo.deleteWaypoint,Delete waypoint,Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo"
+undo.disableAutomapOn,Disable automap on {0},Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo; {0} is a room's name"
+undo.duplicate,Duplicate,Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo"
+undo.editBackgroundProperties,Edit background properties,Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo"
+undo.editConnectionProperties,Edit connection properties,Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo"
+undo.editLabelProperties,Edit label properties,Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo"
+undo.editMapSettings,Edit map settings,Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo"
+undo.editRoomProperties,Edit room properties,Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo"
+undo.enableAutomapOn,Enable automap on {0},Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo; {0} is a room's name"
+undo.forceDarkness,Force darkness,Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo"
+undo.forceLighted,Force lighted,Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo"
+undo.hideGrid,Hide grid,Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo"
+undo.inferDefaultRoomStyle,Infer default room style,Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo"
+undo.joinRooms,Join rooms,Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo"
+undo.joinUpSplitJoin,Join up split join,Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo"
+undo.lineDirection,Line direction,Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo"
+undo.lineLabel,Line label,Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo"
+undo.lineStyle,Line style,Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo"
+undo.makeARoomOfItsOwn,Make {0} a room of its own,Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo; {0} is a room's name"
+undo.markJoinReliable,Mark join reliable,Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo"
+undo.markJoinUnreliable,Mark join unreliable,Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo"
+undo.mergeRoomsInto,Merge rooms into {0},Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo; {0} is a room's name"
+undo.move,Move,Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo"
+undo.moveConnectionEnd,Move connection end,Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo"
+undo.moveJoinsTo,Move joins to {0},Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo; {0} is a room's name"
+undo.moveLabel,Move label,Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo"
+undo.moveObjectList,Move object list,Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo"
+undo.moveRoomToANewArea,Move '{0}' to a new area,Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo; {0} is a room's name"
+undo.moveRoomsToANewArea,Move {0} rooms to a new area,Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo; {0} is how many"
+undo.moveWaypoint,Move waypoint,Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo"
+undo.paste,Paste,Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo"
+undo.plainLine,Plain line,Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo"
+undo.properties,Properties,Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo"
+undo.resetObjectListPosition,Reset object list position,Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo"
+undo.resize,Resize,Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo"
+undo.restoreDefaultMapSettings,Restore default map settings,Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo"
+undo.reverseLine,Reverse line,Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo"
+undo.roomProperties,Room properties,Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo"
+undo.roomShape,Room shape,Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo"
+undo.rotateConnector,Rotate connector,Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo"
+undo.sendToBack,Send to back,Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo"
+undo.setEndRoom,Set end room,Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo"
+undo.setRegion,Set region,Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo"
+undo.setStartRoom,Set start room,Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo"
+undo.showGrid,Show grid,Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo"
+undo.split,Split {0},Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo; {0} is a room's name"
+undo.splitJoin,Split join,Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo"
+undo.swapFormats,Swap formats,Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo"
+undo.swapNames,Swap names,Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo"
+undo.swapObjects,Swap objects,Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo"
+undo.swapRegions,Swap regions,Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo"
+undo.thisRoomDoesntMove,This room doesn't move,Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo"
+undo.thisRoomMoves,This room moves,Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo"
+undo.tidyMap,Tidy map,Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo"
+undo.tidySelectedRooms,Tidy selected rooms,Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo"
+undo.tidyTheMap,Tidy the map,Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo"
+undo.toggleDarkness,Toggle darkness,Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo"

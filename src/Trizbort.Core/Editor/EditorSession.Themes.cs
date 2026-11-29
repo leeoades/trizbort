@@ -9,7 +9,7 @@ public sealed partial class EditorSession
   public void ApplyTheme(MapTheme theme, bool replaceIndividualStyles)
   {
     if (theme == null) throw new ArgumentNullException(nameof(theme));
-    Execute("Apply theme", () => theme.Apply(replaceIndividualStyles));
+    Execute(new UiText("undo.applyTheme"), () => theme.Apply(replaceIndividualStyles));
     RaiseChanged(EditorChange.Model);
   }
 
@@ -18,7 +18,7 @@ public sealed partial class EditorSession
   {
     if (inference == null) throw new ArgumentNullException(nameof(inference));
     if (!inference.HasChanges) return;
-    Execute("Infer default room style", inference.Apply);
+    Execute(new UiText("undo.inferDefaultRoomStyle"), inference.Apply);
     RaiseChanged(EditorChange.Model);
   }
 }

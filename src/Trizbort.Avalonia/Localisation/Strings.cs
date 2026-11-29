@@ -54,6 +54,13 @@ public static class Strings
     return fallback ?? key;
   }
 
+  /// <summary>Core's own documents (a log file, the command line) are worded in the app's language.</summary>
+  [System.Runtime.CompilerServices.ModuleInitializer]
+  internal static void WordCore()
+  {
+    UiText.Words = text => Format(text);
+  }
+
   /// <summary>There's text for <paramref name="key" /> (in the chosen pack or the built-in English).</summary>
   public static bool Has(string key)
   {

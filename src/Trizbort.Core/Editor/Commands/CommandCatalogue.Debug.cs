@@ -155,10 +155,7 @@ public sealed partial class CommandCatalogue
     {
       var moves = automap.MovesAhead();
       if (moves >= ConfirmPlayToEndMoves &&
-          !await session.Prompts.ConfirmAsync(
-            $"There are {moves} moves left in the transcript. Play them all without pausing?\n\n" +
-            "Automap maps each move as it goes, then keeps following the game. Pause stops it at any point.",
-            "Play to the End"))
+          !await session.Prompts.ConfirmAsync(new UiText("automap.playToEnd", moves), new UiText("automap.playToEndTitle")))
         return;
     }
 

@@ -44,7 +44,7 @@ public sealed partial class CommandCatalogue
       {
         var rooms = s.Selection.Rooms.ToList();
         var on = !(s.PrimaryRoom ?? rooms[0]).AutomapPause;
-        s.Execute(on ? "Disable automap on " + (s.PrimaryRoom ?? rooms[0]).Name : "Enable automap on " + (s.PrimaryRoom ?? rooms[0]).Name, () =>
+        s.Execute(new UiText(on ? "undo.disableAutomapOn" : "undo.enableAutomapOn", (s.PrimaryRoom ?? rooms[0]).Name), () =>
         {
           foreach (var room in rooms) room.AutomapPause = on;
         });
@@ -68,7 +68,7 @@ public sealed partial class CommandCatalogue
           .Where(room => room != null && !room.IsReference).Distinct().ToList();
         if (rooms.Count == 0) return;
         var on = !rooms[0].Moves;
-        s.Execute(on ? "This room moves" : "This room doesn't move", () =>
+        s.Execute(on ? new UiText("undo.thisRoomMoves") : new UiText("undo.thisRoomDoesntMove"), () =>
         {
           foreach (var room in rooms) room.Moves = on;
         });
@@ -86,7 +86,7 @@ public sealed partial class CommandCatalogue
       {
         var room = s.SelectedRooms[0];
         Room stop = null;
-        s.Execute("Add another stop for " + room.Name, () => stop = RoomCopies.AddStop(s.Project.Elements, room));
+        s.Execute(new UiText("undo.addAnotherStopFor", room.Name), () => stop = RoomCopies.AddStop(s.Project.Elements, room));
         // selected, ready to drag to where the room goes
         if (stop != null) s.Selection.Set(new Element[] { stop });
       })
@@ -114,7 +114,7 @@ public sealed partial class CommandCatalogue
       {
         var copy = s.SelectedRooms[0];
         var room = copy.ReferenceRoom;
-        s.Execute("Move joins to " + room.Name, () => RoomCopies.MoveJoinsToRoom(s.Project.Elements, copy));
+        s.Execute(new UiText("undo.moveJoinsTo", room.Name), () => RoomCopies.MoveJoinsToRoom(s.Project.Elements, copy));
         s.Selection.Set(new List<Element> { room });
       })
     });
@@ -129,7 +129,7 @@ public sealed partial class CommandCatalogue
       ExecuteAsyncFunc = s => Run(() =>
       {
         var copy = s.SelectedRooms[0];
-        s.Execute("Make " + copy.ReferenceRoom.Name + " a room of its own", () => RoomCopies.MakeRoomOfItsOwn(copy));
+        s.Execute(new UiText("undo.makeARoomOfItsOwn", copy.ReferenceRoom.Name), () => RoomCopies.MakeRoomOfItsOwn(copy));
       })
     });
     catalogue.Register(new EditorCommand
@@ -155,7 +155,7 @@ public sealed partial class CommandCatalogue
         // the room selected last is kept
         var rooms = s.Selection.Rooms.ToList();
         var keep = s.PrimaryRoom ?? rooms[^1];
-        s.Execute("Merge rooms into " + keep.Name, () => RoomMerge.Merge(s.Project.Elements, keep, rooms));
+        s.Execute(new UiText("undo.mergeRoomsInto", keep.Name), () => RoomMerge.Merge(s.Project.Elements, keep, rooms));
         s.Selection.Set(new List<Element> { keep });
       })
     });
@@ -267,8 +267,8 @@ public sealed partial class CommandCatalogue
       ? session.SelectedRooms.ToList()
       : elements.OfType<Room>().ToList();
     var plan = LayoutTidy.PlanTidy(elements, rooms, choice.Value.Method);
-    var title = choice.Value.SelectedOnly && selected > 1 ? "Tidy selected rooms" : "Tidy map";
-    var moves = await session.Prompts.RunWithProgressAsync(title, "Tidying the map...", plan.ExpectedMs, plan.Run);
+    var title = new UiText(choice.Value.SelectedOnly && selected > 1 ? "undo.tidySelectedRooms" : "undo.tidyMap");
+    var moves = await session.Prompts.RunWithProgressAsync(title, new UiText("tidy.progress"), plan.ExpectedMs, plan.Run);
     if (moves == null || moves.Count == 0) return;
 
     var before = RoomGlide.Positions(session.Project.Elements);
@@ -339,7 +339,7 @@ public sealed partial class CommandCatalogue
       ExecuteAsyncFunc = s => Run(() =>
       {
         var rooms = s.SelectedRooms.Where(room => room.ObjectsPlaced).ToList();
-        s.Execute("Reset object list position", () =>
+        s.Execute(new UiText("undo.resetObjectListPosition"), () =>
         {
           foreach (var room in rooms) room.ResetObjectListPosition();
         });
@@ -355,15 +355,18 @@ public sealed partial class CommandCatalogue
   {
     var rooms = s.SelectedRooms.ToList();
     if (!NewArea.CanMove(rooms)) return;
-    var names = rooms.Count == 1 ? "'" + rooms[0].Name + "'" : rooms.Count + " rooms";
     var branches = NewArea.Branches(s.Project, rooms);
     var chosen = branches.Count == 0
       ? branches
-      : await s.Prompts.ChooseAreaBranchesAsync("Move " + names + " to a New Area", rooms, branches);
+      : await s.Prompts.ChooseAreaBranchesAsync(rooms.Count == 1
+        ? new UiText("area.moveRoomTitle", rooms[0].Name)
+        : new UiText("area.moveRoomsTitle", rooms.Count), rooms, branches);
     if (chosen == null) return;
 
     var moving = rooms.Concat(chosen.SelectMany(branch => branch.Rooms)).Distinct().ToList();
-    s.Execute("Move " + names + " to a new area", () => NewArea.Start(s.Project, moving));
+    s.Execute(rooms.Count == 1
+      ? new UiText("undo.moveRoomToANewArea", rooms[0].Name)
+      : new UiText("undo.moveRoomsToANewArea", rooms.Count), () => NewArea.Start(s.Project, moving));
     s.Selection.Set(moving.Where(s.Project.Elements.Contains).Cast<Element>().ToList());
     s.EnsureVisible(rooms[0]);
   }
@@ -381,12 +384,12 @@ public sealed partial class CommandCatalogue
     var branches = NewArea.Branches(s.Project, new[] { room }, to);
     var chosen = branches.Count == 0
       ? branches
-      : await s.Prompts.ChooseAreaBranchesAsync("Bring '" + room.Name + "' to '" + to.Name + "'", new[] { room },
+      : await s.Prompts.ChooseAreaBranchesAsync(new UiText("area.bringTitle", room.Name, to.Name), new[] { room },
         branches);
     if (chosen == null) return;
 
     var with = chosen.SelectMany(branch => branch.Rooms).Distinct().ToList();
-    s.Execute("Bring " + room.Name + " to " + to.Name, () => NewArea.Bring(join, room, with));
+    s.Execute(new UiText("undo.bringTo", room.Name, to.Name), () => NewArea.Bring(join, room, with));
     s.Selection.Set(new List<Element> { room });
     s.EnsureVisible(room);
   }
@@ -405,7 +408,7 @@ public sealed partial class CommandCatalogue
     if (choice == null) return;
 
     Room second = null;
-    s.Execute("Split " + room.Name, () => second = choice.Exits != null
+    s.Execute(new UiText("undo.split", room.Name), () => second = choice.Exits != null
       ? RoomSplit.Split(s.Project, room, choice.Exits)
       : RoomSplit.Split(s.Project, room, choice.Moving));
     if (second == null) return;

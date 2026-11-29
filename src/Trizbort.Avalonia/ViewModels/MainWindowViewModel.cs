@@ -1,3 +1,4 @@
+using Trizbort.Avalonia.Localisation;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
@@ -238,7 +239,7 @@ public partial class MainWindowViewModel : ViewModelBase
             OnPropertyChanged(nameof(CanAddAutomapRoom));
             AddAutomapRoomCommand.NotifyCanExecuteChanged();
         }
-        AutomapAssumption = engine.ArrivalAssumption ?? string.Empty;
+        AutomapAssumption = engine.ArrivalAssumption is { } assumption ? Strings.Format(assumption) : string.Empty;
         // directions from where you are follow you as you play
         FollowDirections(room);
         IsAutomapMoveByMove = engine.MoveByMove;
@@ -370,7 +371,7 @@ public partial class MainWindowViewModel : ViewModelBase
 
         if (_commandService.Session != null)
         {
-            _commandService.Session.StatusMessagePosted += message => StatusText = message;
+            _commandService.Session.StatusMessagePosted += message => StatusText = Strings.Format(message);
             // status text and failures come from the engine's events, not from polling it
             _commandService.Session.AutomapStatusChanged += OnAutomapStatusChanged;
             _commandService.Session.AutomapFailed += OnAutomapFailed;
@@ -796,7 +797,7 @@ public partial class MainWindowViewModel : ViewModelBase
         AutomapEngine.Instance.Stop();
         AutomapEngine.Instance.ScreenChanged -= OnAutomapScreenChanged;
         IsAutomapActive = false;
-        AutomapStatusText = "Automap is not running.";
+        AutomapStatusText = Strings.Get("automap.status.notRunning");
         StopAutomapPanelUpdates();
     }
 
@@ -964,7 +965,7 @@ public partial class MainWindowViewModel : ViewModelBase
         IsAutomapMoveByMove = settings.MoveByMove;
         IsAutomapAutoTidy = settings.AutoTidy;
         IsAutomapBestGuess = settings.BestGuessWhichRoom;
-        AutomapStatusText = "Automapping has started.";
+        AutomapStatusText = Strings.Get("automap.status.started");
         ResetAutomapScreen();
         AutomapEngine.Instance.ScreenChanged += OnAutomapScreenChanged;
         StartAutomapPanelUpdates();
@@ -988,7 +989,7 @@ public partial class MainWindowViewModel : ViewModelBase
             if (ReferenceEquals(_currentRunToken, runToken))
             {
                 AutomapEngine.Instance.ScreenChanged -= OnAutomapScreenChanged;
-                AutomapStatusText = AutomapEngine.Instance.Status;
+                AutomapStatusText = Strings.Format(AutomapEngine.Instance.Status);
                 IsAutomapActive = false;
                 StopAutomapPanelUpdates();
                 UpdateState();
@@ -1009,11 +1010,11 @@ public partial class MainWindowViewModel : ViewModelBase
         }
     }
 
-    private void OnAutomapStatusChanged(string status)
+    private void OnAutomapStatusChanged(UiText status)
     {
         RunOnUiThread(() =>
         {
-            AutomapStatusText = status;
+            AutomapStatusText = Strings.Format(status);
             if (IsAutomapActive)
             {
                 RefreshAutomapPanel();
@@ -1036,7 +1037,7 @@ public partial class MainWindowViewModel : ViewModelBase
                 return;
             }
 
-            AutomapStatusText = AutomapEngine.Instance.Status;
+            AutomapStatusText = Strings.Format(AutomapEngine.Instance.Status);
             IsAutomapActive = false;
             UpdateState();
             _commandService.InvalidateCanvas();

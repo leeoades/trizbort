@@ -7,6 +7,15 @@ namespace Trizbort;
 /// </summary>
 public sealed record UiText(string Key, params object[] Args)
 {
+  /// <summary>
+  ///   Words the text in the app's language: set by the app at start-up. For what Core writes itself (a log file, the
+  ///   command line); without the app, the key and its values.
+  /// </summary>
+  public static System.Func<UiText, string> Words { get; set; } = text => text.ToString();
+
+  /// <summary>This text in the app's language (<see cref="Words" />).</summary>
+  public string InWords() => Words(this);
+
   /// <summary>The user's own words (a room's or region's name), shown as they are.</summary>
   public static UiText Plain(string text) => new(null, text);
 

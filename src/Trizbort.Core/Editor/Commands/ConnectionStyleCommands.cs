@@ -121,7 +121,7 @@ public static class ConnectionStyleCommands
         var joins = s.Selection.Connections.Where(CanSplit).ToList();
         if (joins.Count == 0) return;
         var on = !joins[0].Split;
-        s.Execute(on ? "Split join" : "Join up split join", () =>
+        s.Execute(on ? new UiText("undo.splitJoin") : new UiText("undo.joinUpSplitJoin"), () =>
         {
           foreach (var join in joins) join.Split = on;
         });
@@ -145,7 +145,7 @@ public static class ConnectionStyleCommands
         var joins = s.Selection.Connections.ToList();
         if (joins.Count == 0) return;
         var on = !joins[0].Unreliable;
-        s.Execute(on ? "Mark join unreliable" : "Mark join reliable", () =>
+        s.Execute(on ? new UiText("undo.markJoinUnreliable") : new UiText("undo.markJoinReliable"), () =>
         {
           foreach (var join in joins) join.Unreliable = on;
         });
