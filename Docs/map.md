@@ -86,8 +86,8 @@ There's no rule for what a border means, so give your map its own: a dotted bord
 seen, say, or a dashed one for where the game starts. **None** leaves out the fill too. For an example,
 [this quick map of Clue](maps/clue.trizbort) uses them.
 
-Select several rooms and choose **Properties...** to set their darkness, shape, lines, region and colours all at
-once. It has the same tabs as one room's properties, without what only one room can have (its name, description and
+Select several rooms and choose **Properties...** to set their darkness and other room properties, shape, lines,
+region and colours all at once. It has the same tabs as one room's properties, without what only one room can have (its name, description and
 objects). Anything they differ on shows as **Mixed**, and stays as each room has it unless you change it.
 
 ![Three rooms' properties together: one of them is dark, so Dark is half-ticked.](images/rooms-properties.png)

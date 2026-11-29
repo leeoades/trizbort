@@ -21,7 +21,7 @@ Recast version numbers start again at 0.9 and follow [semantic versioning](https
   side or corner, or inside. Undo and Redo work as you go.
 - **Duplicate** a theme in Map Theme to make your own copy to change and rename; it's how you change a built-in theme.
 - **Room properties**: as well as Dark, a room can be **Underwater**, a **Light source** or **Dangerous**, or have
-  properties you add yourself. Tick them in Room Properties. Each has a mark drawn over its rooms (a corner, a band
+  properties you add yourself. Tick them in Room Properties, for one room or several. Each has a mark drawn over its rooms (a corner, a band
   along an edge, a pattern or a badge), set on Map Theme's Room properties page and carried by themes.
 
 ### Changed
