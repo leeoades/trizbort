@@ -284,6 +284,7 @@ public class MapThemeTests
     project.Elements.Add(room);
     MapTheme.BuiltInThemes()[2].Apply(true);
     var before = JsonConvert.SerializeObject(MapTheme.Capture("Dark"));
+    var shape = room.Shape;
     var fileName = Path.GetTempFileName();
     var loaded = new Project();
     try
@@ -296,7 +297,7 @@ public class MapThemeTests
       var loadedRoom = loaded.Elements.OfType<Room>().Single();
       loadedRoom.Name.ShouldBe("Library");
       loadedRoom.Position.ShouldBe(room.Position);
-      loadedRoom.Shape.ShouldBe(room.Shape);
+      loadedRoom.Shape.ShouldBe(shape);
       loadedRoom.RoomFillColor.ShouldBe(Color.Transparent);
     }
     finally
