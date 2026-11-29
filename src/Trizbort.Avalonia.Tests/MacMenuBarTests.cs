@@ -7,6 +7,7 @@ using Trizbort.Avalonia.Controls;
 using Trizbort.Avalonia.Services;
 using Trizbort.Domain.Application;
 using Trizbort.Editor.Commands;
+using KeyGesture = Avalonia.Input.KeyGesture;
 
 namespace Trizbort.Avalonia.Tests;
 
