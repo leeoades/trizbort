@@ -63,10 +63,11 @@ New text in the app goes through the packs:
 - In XAML: `Content="{l:T appSettings.ok}"`, with `xmlns:l="using:Trizbort.Avalonia.Localisation"`.
   `scripts/localise-xaml.py <file.axaml> <prefix> "<Screen name>"` moves a file's text over: it changes the XAML and
   adds the text to `en-GB.json` and `context.csv` (check the keys and notes after).
-- In code: `Strings.Get("key", "English text")`. The English is kept in the code too, and a test checks it matches
-  `en-GB.json`.
-- Commands' titles are translated for you: `command.<id>`, `command.<id>.context` for a right-click title,
-  `contextMenu.<name>` for a right-click submenu and `menu.<path>` for a menu.
+- In the app's code: `Strings.Get("key", "English text")`. A test checks the English matches `en-GB.json`.
+- Core (`Trizbort.Core`) has no text a user sees: it says what to show by key. A command's title is
+  `command.<id>`, a right-click title `command.<id>.context`, a right-click submenu `contextMenu.<id>` and a menu
+  `menu.<path>` (its `MenuPath`, as `edit/rooms`). Add the English for a new one to `en-GB.json` by hand; the tests
+  say what's missing. Anything else Core shows is a `UiText`: a key and the values for its `{0}` blanks.
 
 After changing text, run the tests with `TRIZBORT_WRITE_LANG=1` set: they add the new English to `en-GB.json`, a row to
 `context.csv` and the American spelling to `en-US.json` (check it), and take out text nothing uses. Without it, the
