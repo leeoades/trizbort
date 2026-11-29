@@ -76,9 +76,9 @@ public sealed class RoomsEdit
       if (IsDark is { } dark) room.IsDark = dark;
       if (AutomapPause is { } pause) room.AutomapPause = pause;
       if (Moves is { } moves) room.Moves = moves;
-      foreach (var (name, on) in Properties)
+      foreach (var (property, on) in Properties)
         if (on is { } has)
-          room.SetProperty(name, has);
+          room.SetProperty(property, has);
       if (ResetObjectLists) room.ResetObjectListPosition();
       if (Shape is { } shape) room.Shape = shape;
       if (BorderStyle is { } border) room.BorderStyle = border;
