@@ -242,6 +242,7 @@ public class LanguagePackTests
     {
         AmericanSpelling.Of("Map _Colours").ShouldBe("Map _Colors");
         AmericanSpelling.Of("Co_lour").ShouldBe("Co_lor");
+        AmericanSpelling.Of("Colou_r:").ShouldBe("Colo_r:");
         AmericanSpelling.Of("Centre the map; it's centred").ShouldBe("Center the map; it's centered");
         AmericanSpelling.Of("Grey, customised, initialise").ShouldBe("Gray, customized, initialize");
         AmericanSpelling.Of("Cancelled, labelled, cancellation").ShouldBe("Canceled, labeled, cancellation");
@@ -469,7 +470,22 @@ internal static class AmericanSpelling
             plain = pattern.Replace(plain, match => KeepCase(match.Value, match.Result(replacement)));
         }
         if (mnemonic < 0) return plain;
-        return plain.Insert(Math.Min(mnemonic, plain.Length), "_");
+        // the access key stays on its letter ("Colou_r" is "Colo_r"), else as near as there is one
+        var letter = text.Length > mnemonic + 1 ? char.ToLowerInvariant(text[mnemonic + 1]) : '\0';
+        var at = Math.Min(mnemonic, plain.Length);
+        if (at >= plain.Length || char.ToLowerInvariant(plain[at]) != letter)
+        {
+            var back = plain.LastIndexOf(c => char.ToLowerInvariant(c) == letter, at);
+            if (back >= 0) at = back;
+        }
+        return plain.Insert(at, "_");
+    }
+
+    private static int LastIndexOf(this string text, Func<char, bool> match, int before)
+    {
+        for (var i = Math.Min(before, text.Length - 1); i >= 0; i--)
+            if (match(text[i])) return i;
+        return -1;
     }
 
     /// <summary>"Centre" becomes "Center", "CENTRE" "CENTER".</summary>

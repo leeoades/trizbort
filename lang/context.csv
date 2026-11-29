@@ -1090,8 +1090,6 @@ splitRoom.new,New,Split Room,
 splitRoom.newYouAreHere,New: you are here,Split Room,
 splitRoom.originalTheOneOnThe,Original: the one on the map,Split Room,
 splitRoom.splitRoom,Split Room,Split Room,Window window title
-splitRoom.theNewOne,the new one,Split Room: the diagram,
-splitRoom.theOriginal,the original,Split Room: the diagram,
 splitRoomDiagram.clickToKeepItOn,: click to keep it on the original,Split Room: the diagram,
 splitRoomDiagram.clickToMoveItTo,: click to move it to the new room,Split Room: the diagram,
 splitRoomDiagram.theNewOne,the new one,Split Room: the diagram,

@@ -62,7 +62,7 @@ public static class Strings
   }
 
   /// <summary>
-  ///   Text the app's code gives, with blanks filled in: <c>Strings.Text("storage.cantOpen", "Can't open {0}", name)</c>.
+  ///   Text the app's code gives, with blanks filled in: Text(key, the English, the values for its {0} blanks).
   ///   The English is the built-in text's (a test keeps them the same); the chosen pack's replaces it.
   /// </summary>
   public static string Text(string key, string english, params object[] values)
