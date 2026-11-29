@@ -28,7 +28,7 @@ public sealed class AvaloniaEditorPrompts(Func<Window?> getOwner, IDialogService
     /// </summary>
     public Task<AutomapSameDirectionResult> ChooseSameWayAsync(
         Room from,
-        string way,
+        UiText way,
         Room existing,
         string newRoomName,
         CancellationToken token = default)
@@ -41,7 +41,7 @@ public sealed class AvaloniaEditorPrompts(Func<Window?> getOwner, IDialogService
         return Dispatcher.UIThread.InvokeAsync(() => ShowSameWayAsync(from, way, existing, newRoomName));
     }
 
-    private async Task<AutomapSameDirectionResult> ShowSameWayAsync(Room? from, string way, Room? existing,
+    private async Task<AutomapSameDirectionResult> ShowSameWayAsync(Room? from, UiText way, Room? existing,
         string newRoomName)
     {
         var owner = _getOwner();
@@ -50,7 +50,7 @@ public sealed class AvaloniaEditorPrompts(Func<Window?> getOwner, IDialogService
             return AutomapSameDirectionResult.SamePlace;
         }
 
-        var viewModel = new AutomapSameWayViewModel(from?.Name, way, existing?.Name, newRoomName);
+        var viewModel = new AutomapSameWayViewModel(from?.Name, Strings.Format(way), existing?.Name, newRoomName);
         var dialog = new AutomapSameWayDialog { DataContext = viewModel };
         await dialog.ShowDialog(owner);
         return viewModel.Result;
@@ -632,7 +632,7 @@ public sealed class AvaloniaEditorPrompts(Func<Window?> getOwner, IDialogService
     {
         // shown as people know them ("No Region"); chosen by the name in the file
         var names = regions.ToList();
-        var shown = names.Select(Region.DisplayName).ToList();
+        var shown = names.Select(name => Strings.Format(Region.DisplayName(name))).ToList();
         var at = names.FindIndex(n => string.Equals(n, string.IsNullOrEmpty(current) ? Region.DefaultRegion : current,
             StringComparison.OrdinalIgnoreCase));
         var list = new ListBox { ItemsSource = shown, SelectedIndex = at, MinHeight = 160 };

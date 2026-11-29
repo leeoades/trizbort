@@ -48,7 +48,7 @@ public interface IEditorPrompts
   /// </summary>
   Task<AutomapSameDirectionResult> ChooseSameWayAsync(
     Room from,
-    string way,
+    UiText way,
     Room existing,
     string newRoomName,
     CancellationToken token = default)

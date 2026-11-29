@@ -1,3 +1,4 @@
+using Trizbort.Avalonia.Localisation;
 using System.Globalization;
 using Avalonia.Data.Converters;
 using Avalonia.Media;
@@ -74,7 +75,7 @@ public class RegionDisplayNameConverter : IValueConverter
     public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture) =>
         value as string == Trizbort.Editor.NewRegionChoice.Chosen
             ? Trizbort.Avalonia.ViewModels.RegionChoices.AddNewText
-            : Trizbort.Domain.Misc.Region.DisplayName(value as string ?? string.Empty);
+            : Strings.Format(Trizbort.Domain.Misc.Region.DisplayName(value as string ?? string.Empty));
 
     public object? ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)
     {

@@ -76,7 +76,7 @@ public static class ExportCommands
   ///   clipboard export commands. <paramref name="status" /> is told when a clipboard export has finished or failed.
   /// </summary>
   public static void Register(
-    CommandCatalogue catalogue, Func<ExportLanguage, Task> fileExport, bool isMacOS, Action<string> status = null,
+    CommandCatalogue catalogue, Func<ExportLanguage, Task> fileExport, bool isMacOS, Action<UiText> status = null,
     bool isLinux = false)
   {
     var primary = ModifierKeys.Primary;
@@ -135,7 +135,7 @@ public static class ExportCommands
   }
 
   private static void RegisterClipboard(
-    CommandCatalogue catalogue, ExportLanguage language, Action<string> status,
+    CommandCatalogue catalogue, ExportLanguage language, Action<UiText> status,
     KeyGesture[] gestures = null)
   {
     catalogue.Register(new EditorCommand
@@ -149,16 +149,16 @@ public static class ExportCommands
     });
   }
 
-  private static async Task RunClipboardAsync(EditorSession session, ExportLanguage language, Action<string> status)
+  private static async Task RunClipboardAsync(EditorSession session, ExportLanguage language, Action<UiText> status)
   {
     try
     {
       if (await ExportToClipboardAsync(session, language))
-        status?.Invoke($"Copied {CodeExportService.DisplayName(language)} source code to the clipboard");
+        status?.Invoke(new UiText("status.copiedSource", CodeExportService.DisplayName(language)));
     }
     catch (Exception ex)
     {
-      status?.Invoke($"Could not copy {CodeExportService.DisplayName(language)} source code: {ex.Message}");
+      status?.Invoke(new UiText("status.couldntCopySource", CodeExportService.DisplayName(language), UiTextException.Of(ex)));
     }
   }
 }

@@ -1,3 +1,4 @@
+using Trizbort.Avalonia.Localisation;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Trizbort.Domain.Elements;
@@ -15,7 +16,7 @@ public sealed partial class AreaBranchItem : ObservableObject
 
     public AreaBranch Branch { get; }
 
-    public string Description => Branch.Description + " (off " + Branch.Via.Name + ")";
+    public string Description => Strings.Format(new UiText("area.branchVia", Branch.Description, Branch.Via.Name));
 
     /// <summary>The rooms in the branch, for the tooltip.</summary>
     public string RoomNames => string.Join(", ", Branch.Rooms.Select(room => room.Name).Distinct().OrderBy(name => name));

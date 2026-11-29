@@ -19,6 +19,10 @@ public sealed record UiText(string Key, params object[] Args)
   /// <summary>The user's own words (a room's or region's name), shown as they are.</summary>
   public static UiText Plain(string text) => new(null, text);
 
+  /// <summary>Nothing to show: null, or the user's words when they're empty.</summary>
+  public static bool IsEmpty(UiText text) =>
+    text == null || (text.IsPlain && string.IsNullOrEmpty(text.Args is { Length: > 0 } ? text.Args[0] as string : null));
+
   /// <summary>Shown as it is, not looked up.</summary>
   public bool IsPlain => Key == null;
 

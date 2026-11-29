@@ -2412,7 +2412,7 @@ public sealed class Automap : IAutomapController
         : string.IsNullOrWhiteSpace(_arrival.Journey)
           ? new UiText("automap.arrival.thatWay")
           : new UiText("automap.arrival.command", _arrival.Journey.Trim());
-      var fromName = from == null ? new UiText("automap.arrival.roomBefore") : UiText.Plain(Trizbort.Editor.RoomSplit.Called(project, from));
+      var fromName = from == null ? new UiText("automap.arrival.roomBefore") : Trizbort.Editor.RoomSplit.Called(project, from);
       var alike = Named(CurrentRoom.Name).Count;
       // Lee, 24 Nov 2026: not "Rooms called Kitchen look alike": say only what's so, that others share the name
       var lookAlike = alike switch
@@ -2992,8 +2992,10 @@ public sealed class Automap : IAutomapController
     return Prompts.ChooseSameWayAsync(_lastKnownRoom, WayWord(), existing, roomName, token);
   }
 
-  private string WayWord() =>
-    _lastMoveDirection?.ToString().ToLowerInvariant() ?? _lastJourneyCommand ?? "that way";
+  private UiText WayWord() =>
+    _lastMoveDirection is { } direction ? new UiText("direction." + direction.ToString().ToLowerInvariant())
+    : _lastJourneyCommand != null ? UiText.Plain(_lastJourneyCommand)
+    : new UiText("automap.thatWay");
 
   #endregion
 

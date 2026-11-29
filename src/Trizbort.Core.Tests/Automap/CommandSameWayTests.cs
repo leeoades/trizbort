@@ -35,7 +35,7 @@ public class CommandSameWayTests : IsolatedProjectTests
     public AutomapSameDirectionResult Answer { get; init; } = AutomapSameDirectionResult.SamePlace;
     public List<(string From, string Way, string Before, string Now)> Questions { get; } = new();
 
-    public Task<AutomapSameDirectionResult> ChooseSameWayAsync(Room from, string way, Room existing,
+    public Task<AutomapSameDirectionResult> ChooseSameWayAsync(Room from, UiText way, Room existing,
       string newRoomName, CancellationToken token = default)
     {
       Questions.Add((from?.Name, way, existing?.Name, newRoomName));

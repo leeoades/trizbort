@@ -76,16 +76,16 @@ public static class SelectCommands
       ExecuteAsyncFunc = s => Run(() => s.ClearSelection())
     });
 
-    RegisterSpecial(catalogue, "select.special.rooms", "All _Rooms", SelectSpecialKind.Rooms);
-    RegisterSpecial(catalogue, "select.special.unconnectedRooms", "_Unconnected Rooms", SelectSpecialKind.UnconnectedRooms);
-    RegisterSpecial(catalogue, "select.special.roomsWithObjects", "Rooms with _Objects", SelectSpecialKind.RoomsWithObjects);
-    RegisterSpecial(catalogue, "select.special.roomsWithoutObjects", "Rooms _without Objects", SelectSpecialKind.RoomsWithoutObjects);
-    RegisterSpecial(catalogue, "select.special.connections", "All _Connections", SelectSpecialKind.Connections);
-    RegisterSpecial(catalogue, "select.special.danglingConnections", "_Dangling Connections", SelectSpecialKind.DanglingConnections);
-    RegisterSpecial(catalogue, "select.special.selfLoopingConnections", "_Self Looping Connections", SelectSpecialKind.SelfLoopingConnections);
+    RegisterSpecial(catalogue, "select.special.rooms", SelectSpecialKind.Rooms);
+    RegisterSpecial(catalogue, "select.special.unconnectedRooms", SelectSpecialKind.UnconnectedRooms);
+    RegisterSpecial(catalogue, "select.special.roomsWithObjects", SelectSpecialKind.RoomsWithObjects);
+    RegisterSpecial(catalogue, "select.special.roomsWithoutObjects", SelectSpecialKind.RoomsWithoutObjects);
+    RegisterSpecial(catalogue, "select.special.connections", SelectSpecialKind.Connections);
+    RegisterSpecial(catalogue, "select.special.danglingConnections", SelectSpecialKind.DanglingConnections);
+    RegisterSpecial(catalogue, "select.special.selfLoopingConnections", SelectSpecialKind.SelfLoopingConnections);
   }
 
-  private static void RegisterSpecial(CommandCatalogue catalogue, string id, string title, SelectSpecialKind kind)
+  private static void RegisterSpecial(CommandCatalogue catalogue, string id, SelectSpecialKind kind)
   {
     catalogue.Register(new EditorCommand
     {

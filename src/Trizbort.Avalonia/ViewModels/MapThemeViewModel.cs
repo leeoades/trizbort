@@ -1,3 +1,4 @@
+using Trizbort.Avalonia.Localisation;
 using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using Trizbort.Domain.Application;
@@ -56,7 +57,7 @@ public partial class MapThemeViewModel : ViewModelBase
     public static string InferenceSummary(RoomStyleInference inference)
     {
         var changes = inference.Changes.Count > 0
-            ? "  - " + string.Join("\n  - ", inference.Changes)
+            ? "  - " + string.Join("\n  - ", inference.Changes.Select(change => Strings.Format(change)))
             : "  (map defaults already match)";
         return $"Styling shared by at least {RoomStyleInference.DefaultThreshold:P0} of rooms will become the map default:\n\n{changes}\n\n" +
                $"{inference.RedundantOverrides} individual colour override(s) on {inference.RoomsSimplified} room(s) will be removed " +

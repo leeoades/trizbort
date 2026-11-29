@@ -67,6 +67,9 @@ appSettings.tooltips,Tooltips,App Settings,TabItem heading
 appSettings.updates,Updates,App Settings > General tab,HeaderedContentControl heading
 appSettings.vertical,_Vertical:,App Settings > General tab > App defaults group,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
 appSettings.whereYouAre,Where you are,App Settings > Map tab,HeaderedContentControl heading
+area.branch,{0} and 1 more room,Window: choosing which rooms go with rooms moved to a new area,{0} is a room's name
+area.branchMore,{0} and {1} more rooms,Window: choosing which rooms go with rooms moved to a new area,"{0} is a room's name, {1} how many more"
+area.branchVia,{0} (off {1}),Window: choosing which rooms go with rooms moved to a new area,"A branch of rooms; {0} is area.branch (or a room's name), {1} the room it leads off"
 area.bringTitle,Bring '{0}' to '{1}',Window title: choosing which rooms come with a room brought across a split join,{0} and {1} are rooms' names
 area.moveRoomTitle,Move '{0}' to a New Area,Window title: choosing which rooms go with a room moved to a new area,{0} is a room's name
 area.moveRoomsTitle,Move {0} rooms to a New Area,Window title: choosing which rooms go with rooms moved to a new area,{0} is how many
@@ -136,11 +139,18 @@ automap.status.waitingForText,Automapping is waiting for more text.,Automap: the
 automap.status.youreIn,Automap: you're in {0}.,Automap: the status line (main window's status bar and the automap panel),{0} is a room's name
 automap.status.youreInNot,"Automap: you're in {0}, not {1}.",Automap: the status line (main window's status bar and the automap panel),{0} and {1} are rooms' names
 automap.status.youreInNotTaken,"Automap: you're in {0}, not the room automap took it for.",Automap: the status line (main window's status bar and the automap panel),{0} is a room's name
+automap.thatWay,that way,Automap: asking about a way that now leads somewhere else,"The way you went, when it isn't a direction or command"
 backup.failed,Backup failed,Message after File > Backup,The message's title when it fails (the system's error follows)
 backup.notSaved,"The project has not been saved yet, so there is nothing to back up.",Message after File > Backup,
 backup.saved,"A backup of the project was saved to:
 {0}",Message after File > Backup,{0} is the backup file's path
 backup.title,Backup,Message after File > Backup,The message's title
+badge.automapOff,Don't automap from here,"Map: the tooltip on a room's sign (start room, moving room, automap off)",The tooltip's title
+badge.automapOffText,"Automap maps nothing while you're in this room (a maze, a lift...), and carries on where you come out. Change it in the room's menu or properties.","Map: the tooltip on a room's sign (start room, moving room, automap off)",
+badge.movingRoom,Moving room,"Map: the tooltip on a room's sign (start room, moving room, automap off)",The tooltip's title
+badge.movingRoomText,"This room moves, taking you with it (a lift, a car, a train). Each room with this sign and the same name is it at another stop. Ctrl-click a stop to go to the room itself.","Map: the tooltip on a room's sign (start room, moving room, automap off)",
+badge.startRoom,Start room,"Map: the tooltip on a room's sign (start room, moving room, automap off)",The tooltip's title
+badge.startRoomText,The game starts here. Change it with Start Room in the room's menu or properties.,"Map: the tooltip on a room's sign (start room, moving room, automap off)",
 cli.automapped,Automapped {0},Command line (written to the console),{0} is the transcript's path
 cli.couldntAutomap,Could not automap {0}: {1},Command line (written to the console),"{0} is the transcript's path, {1} why"
 cli.couldntExport,Could not export {0} to {1}: {2},Command line (written to the console),"{0} is the export, {1} the file's path, {2} why"
@@ -149,6 +159,23 @@ cli.couldntSmartSave,Could not smart save {0}: {1},Command line (written to the 
 cli.couldntSmartSaveUnsaved,Could not smart save: the map has not been saved. {0},Command line (written to the console),{0} is smartSave.saveFirst
 cli.exported,Exported {0} to {1},Command line (written to the console),"{0} is the export (inform7, tads...), {1} the file's path"
 cli.folderNotFound,Folder not found: {0},Command line (written to the console),{0} is a folder's path
+cli.help.adventuron,Export to Adventuron.,Command line: the help (--help),Describes an option
+cli.help.alan,Export to Alan.,Command line: the help (--help),Describes an option
+cli.help.configDir,Use this folder for per-user settings.,Command line: the help (--help),Describes an option
+cli.help.debug,Enable debug features.,Command line: the help (--help),Describes an option
+cli.help.exit,Exit Trizbort.,Command line: the help (--help),Describes an option
+cli.help.hugo,Export to Hugo.,Command line: the help (--help),Describes an option
+cli.help.i6,Export to I6.,Command line: the help (--help),Describes an option
+cli.help.i7,Export to I7.,Command line: the help (--help),Describes an option
+cli.help.loadLastProject,Load the last opened project.,Command line: the help (--help),Describes an option
+cli.help.name,Name the current map.,Command line: the help (--help),Describes an option
+cli.help.quest,Export to Quest.,Command line: the help (--help),Describes an option
+cli.help.questRooms,"Export to Quest section (rooms only, no header).",Command line: the help (--help),Describes an option
+cli.help.quickSave,Quick save the map to the current Trizbort file.,Command line: the help (--help),Describes an option
+cli.help.smartSave,SmartSave the loaded file,Command line: the help (--help),Describes an option
+cli.help.tads,Export to Tads.,Command line: the help (--help),Describes an option
+cli.help.transcript,Start automap with given transcript.,Command line: the help (--help),Describes an option
+cli.help.zil,Export to Zil.,Command line: the help (--help),Describes an option
 cli.noFileName,No file name was given.,Command line (written to the console),
 cli.noMap,No map is loaded.,Command line (written to the console),
 cli.noTranscript,No transcript file was given.,Command line (written to the console),
@@ -364,6 +391,7 @@ command.view.zoomOut,Zoom _Out,Menu: View,"Menu item; _ marks the access key (Al
 command.view.zoomOut.key,Zoom Out (key),"Not on a menu: a key's name, shown in tooltips and lists of keys",Menu item
 common.cancel,Cancel,Shared: buttons,Button label
 common.ok,OK,Shared: buttons,Button label
+common.or,{0} / {1},Edit > Rooms > Split Room: the ways in and out of the room,"Two ways, either: usually left as it is"
 common.sentences,{0} {1},Directions panel (Project > Directions): the line above the steps,"Two sentences, one after the other"
 common.twoLines,"{0}
 {1}",Messages,"Two messages, one under the other: usually left as it is"
@@ -376,6 +404,18 @@ contextMenu.room,Roo_m,Right-click menu,"A submenu's name; _ marks the access ke
 contextMenu.rooms,Room_s,Right-click menu,"A submenu's name; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 contextMenu.shape,S_hape,Right-click menu,"A submenu's name; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 contextMenu.swap,S_wap,Right-click menu,"A submenu's name; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+direction.down,down,"Directions, as words in sentences","A direction, in lower case as within a sentence"
+direction.east,east,"Directions, as words in sentences","A direction, in lower case as within a sentence"
+direction.in,in,"Directions, as words in sentences","A direction, in lower case as within a sentence"
+direction.north,north,"Directions, as words in sentences","A direction, in lower case as within a sentence"
+direction.northeast,northeast,"Directions, as words in sentences","A direction, in lower case as within a sentence"
+direction.northwest,northwest,"Directions, as words in sentences","A direction, in lower case as within a sentence"
+direction.out,out,"Directions, as words in sentences","A direction, in lower case as within a sentence"
+direction.south,south,"Directions, as words in sentences","A direction, in lower case as within a sentence"
+direction.southeast,southeast,"Directions, as words in sentences","A direction, in lower case as within a sentence"
+direction.southwest,southwest,"Directions, as words in sentences","A direction, in lower case as within a sentence"
+direction.up,up,"Directions, as words in sentences","A direction, in lower case as within a sentence"
+direction.west,west,"Directions, as words in sentences","A direction, in lower case as within a sentence"
 directions.arrived,You've arrived at {0}.,Directions panel (Project > Directions): the line above the steps,{0} is a room's name
 directions.assumed, {0} ways are only assumed: nobody has gone them yet.,Directions panel (Project > Directions): the line above the steps,Keep the space before it; {0} is how many
 directions.avoiding,Avoiding {0} from {1}.,Directions panel (Project > Directions): the line above the steps,"{0} is the way avoided (a direction or command, as in the game), {1} a room's name"
@@ -395,10 +435,67 @@ directions.summary,{0} to {1}.{2}{3},Directions panel (Project > Directions): th
 directions.whereFrom,Where from? Right-click a room and choose Navigate from Here.,Directions panel (Project > Directions): the line above the steps,
 directions.whereTo,Where to? Right-click a room and choose Navigate to Here.,Directions panel (Project > Directions): the line above the steps,
 directions.youreAt,You're at {0}.,Directions panel (Project > Directions): the line above the steps,{0} is a room's name
+export.files.adventuronSourceFiles,Adventuron Source Files,File > Export: the file types in the save window,
+export.files.alanSourceFiles,Alan Source Files,File > Export: the file types in the save window,
+export.files.hugoSourceFiles,Hugo Source Files,File > Export: the file types in the save window,
+export.files.inform6SourceFiles,Inform 6 Source Files,File > Export: the file types in the save window,
+export.files.inform7Projects,Inform 7 Projects,File > Export: the file types in the save window,
+export.files.inform7SourceFiles,Inform 7 Source Files,File > Export: the file types in the save window,
+export.files.questSourceFiles,Quest Source Files,File > Export: the file types in the save window,
+export.files.tadsSourceFiles,TADS Source Files,File > Export: the file types in the save window,
+export.files.textFiles,Text Files,File > Export: the file types in the save window,
+export.files.zilSourceFile,ZIL Source File,File > Export: the file types in the save window,
+export.language.questRooms,Quest (rooms only),"File > Export, and messages about it","A language to export to: Quest, the rooms alone"
+export.title.adventuronSourceCodeRoomsOnly,Adventuron Source Code (rooms only),File > Export: the save window's title,
+export.title.exportAlanSourceCode,Export Alan Source Code,File > Export: the save window's title,
+export.title.exportHugoSourceCode,Export Hugo Source Code,File > Export: the save window's title,
+export.title.exportInform6SourceCode,Export Inform 6 Source Code,File > Export: the save window's title,
+export.title.exportInform7SourceCode,Export Inform 7 Source Code,File > Export: the save window's title,
+export.title.exportQuestSourceCode,Export Quest Source Code,File > Export: the save window's title,
+export.title.exportQuestSourceCodeRoomsOnly,Export Quest Source Code (rooms only),File > Export: the save window's title,
+export.title.exportTadsSourceCode,Export TADS Source Code,File > Export: the save window's title,
+export.title.exportZilSourceCode,Export ZIL Source Code,File > Export: the save window's title,
+exportImage.emptySelection,"Nothing is selected, so the whole map was exported.",Message after File > Export > Image of the selection,
 help.cantOpen,"Unable to open the link:
 
 {0}",Message when Help > Online Help can't open the guide,{0} is the web address
 help.title,Online Help,Message when Help > Online Help can't open the guide,The message's title
+infer.border,Room border colour,Map Theme > Infer default room style: the list of what it would change,
+infer.change,{0}: {1} -> {2},Map Theme > Infer default room style: the list of what it would change,"{0} is what changes, {1} and {2} colours (#RRGGBB)"
+infer.fill,Fill colour for {0},Map Theme > Infer default room style: the list of what it would change,{0} is infer.noRegion or infer.region
+infer.nameText,Name text colour for {0},Map Theme > Infer default room style: the list of what it would change,{0} is infer.noRegion or infer.region
+infer.noRegion,rooms with no region,Map Theme > Infer default room style: the list of what it would change,
+infer.objectText,Room object text colour,Map Theme > Infer default room style: the list of what it would change,
+infer.region,region '{0}',Map Theme > Infer default room style: the list of what it would change,{0} is a region's name
+infer.shape,Default room shape: {0} -> {1},Map Theme > Infer default room style: the list of what it would change,{0} and {1} are shapes (shape.*)
+infer.subtitle,Room subtitle colour,Map Theme > Infer default room style: the list of what it would change,
+key.alt,Alt,"Key names, in tooltips that say a button's shortcut",As written on the key
+key.back,Backspace,"Key names, in tooltips that say a button's shortcut",As written on the key
+key.ctrl,Ctrl,"Key names, in tooltips that say a button's shortcut",As written on the key
+key.delete,Delete,"Key names, in tooltips that say a button's shortcut",As written on the key
+key.down,Down,"Key names, in tooltips that say a button's shortcut",As written on the key
+key.end,End,"Key names, in tooltips that say a button's shortcut",As written on the key
+key.enter,Enter,"Key names, in tooltips that say a button's shortcut",As written on the key
+key.escape,Esc,"Key names, in tooltips that say a button's shortcut",As written on the key
+key.home,Home,"Key names, in tooltips that say a button's shortcut",As written on the key
+key.left,Left,"Key names, in tooltips that say a button's shortcut",As written on the key
+key.numPad0,NumPad0,"Key names, in tooltips that say a button's shortcut",As written on the key
+key.numPad1,NumPad1,"Key names, in tooltips that say a button's shortcut",As written on the key
+key.numPad2,NumPad2,"Key names, in tooltips that say a button's shortcut",As written on the key
+key.numPad3,NumPad3,"Key names, in tooltips that say a button's shortcut",As written on the key
+key.numPad4,NumPad4,"Key names, in tooltips that say a button's shortcut",As written on the key
+key.numPad5,NumPad5,"Key names, in tooltips that say a button's shortcut",As written on the key
+key.numPad6,NumPad6,"Key names, in tooltips that say a button's shortcut",As written on the key
+key.numPad7,NumPad7,"Key names, in tooltips that say a button's shortcut",As written on the key
+key.numPad8,NumPad8,"Key names, in tooltips that say a button's shortcut",As written on the key
+key.numPad9,NumPad9,"Key names, in tooltips that say a button's shortcut",As written on the key
+key.pageDown,PageDown,"Key names, in tooltips that say a button's shortcut",As written on the key
+key.pageUp,PageUp,"Key names, in tooltips that say a button's shortcut",As written on the key
+key.right,Right,"Key names, in tooltips that say a button's shortcut",As written on the key
+key.shift,Shift,"Key names, in tooltips that say a button's shortcut",As written on the key
+key.space,Space,"Key names, in tooltips that say a button's shortcut",As written on the key
+key.tab,Tab,"Key names, in tooltips that say a button's shortcut",As written on the key
+key.up,Up,"Key names, in tooltips that say a button's shortcut",As written on the key
 loadFromWeb.cantOpen,Could not open {0}: {1},File > Load from Web,"{0} is the web address, {1} why (one of loadFromWeb's reasons, or the system's error)"
 loadFromWeb.empty,Please enter an address.,File > Load from Web,
 loadFromWeb.invalid,Please enter a valid http or https address.,File > Load from Web,
@@ -417,10 +514,18 @@ mainWindow.download,Download,Main window > the update bar under the toolbar,Butt
 mainWindow.releasesPage,Releases Page,Main window > the update bar under the toolbar,Button label
 mainWindow.tryAgain,Try Again,Main window > the update bar under the toolbar,Button label; also beside a language pack that failed to download (App Settings)
 mainWindow.whatsNew,What's New,Main window > the update bar under the toolbar,Button label
+map.notAMap,Not a Trizbort map file.,Message when a map can't be opened,
+map.unknownFile,'{0}' is not a known Trizbort file.,Message when a map can't be opened,{0} is the file's path
+map.untitled,Untitled,"The window's title, and elsewhere",A map that hasn't been saved yet
 mapSettings.restoreDefaults,"Restore default settings?
 
 This will revert any changes to settings in this project.",Asked by Edit > Restore Default Map Settings,Asked with Yes and No
 mapSettings.restoreDefaultsTitle,Restore Default Settings,Asked by Edit > Restore Default Map Settings,The question's title
+markdown.sampleTable,"| Item | Where |
+|---|---|
+| Brass lantern | Inside Building |
+| Gold nugget | Nugget of Gold Room |
+| Bird cage | Cobble Crawl |",Label properties (Markdown): the table the Table button adds,"A table to start from, in Markdown: keep the | and --- that draw it"
 menu.developer,Developer,"Menu bar (Mac, with --debug, for developers)",A menu's name
 menu.edit,Edit,Menu bar,A menu's name; its access key is its first letter unless you mark one with _
 menu.edit.arrange,Arrange,Menu: Edit,A submenu's name
@@ -449,11 +554,20 @@ number.start.7,Seven,In sentences,"The number, starting a sentence"
 number.start.8,Eight,In sentences,"The number, starting a sentence"
 number.start.9,Nine,In sentences,"The number, starting a sentence"
 region.addNew,Add New Region...,Menu: Edit > Rooms > Region (the list of regions),Menu item: makes a new region for the selected rooms
+region.badCharacter,Region names can't contain '_' or ':'.,"Map Settings > Regions, and new regions","_ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+region.emptyName,You can't have an empty region name.,"Map Settings > Regions, and new regions",
+region.exists,A region already exists with the name '{0}'.,"Map Settings > Regions, and new regions",{0} is a region's name
 region.none,No Region,Menu: Edit > Rooms > Region (the list of regions),"The default region, for rooms in no region"
+room.withObjects,{0} ({1}),Edit > Rooms > Split Room: the ways in and out of the room,"A room told apart from others with its name: {0} is its name, {1} its objects"
 roomProperties.changeStartRoom,The room '{0}' is set as the starting room.  Do you want to change it to this room?,Room Properties,Asked when you make a room the start room; {0} is the other room's name
 roomProperties.changeStartRoomTitle,Change Starting Room,Room Properties,The question's title
 roomProperties.unlock,"This room was automapped. Automap recognises it again by its name and description, so changing them could stop it knowing the room when you come back. Unlock them for editing?",Room Properties,Asked when you edit an automapped room's name
 roomProperties.unlockTitle,Unlock automapped room,Room Properties,The question's title
+shape.ellipse,Ellipse,"Room shapes, by name",
+shape.notARoom,Not a room,"Room shapes, by name",
+shape.octagonal,Octagonal,"Room shapes, by name",
+shape.roundedCorners,Rounded corners,"Room shapes, by name",
+shape.squareCorners,Square corners,"Room shapes, by name",
 smartSave.imageFailed,"There was an error saving the Image file during the SmartSave.  Please make sure the Image is not already opened.
 {0}",Message after File > Smart Save,{0} is the error (from the system)
 smartSave.imageNotAvailable,The Image file could not be saved during the SmartSave: Image export is not available yet.,Message after File > Smart Save,
@@ -469,6 +583,24 @@ smartSave.pdfSaved,PDF file has been saved to {0},Message after File > Smart Sav
 smartSave.saveFirst,Your project needs to be saved before we can do a SmartSave.  Would you like to save the project now?,Message after File > Smart Save,Asked with Yes and No
 smartSave.saveFirstTitle,Save Project?,Message after File > Smart Save,The question's title
 smartSave.title,Smart Save,Message after File > Smart Save,The message's title
+split.aWayArrowBackHere,a way → back here,Edit > Rooms > Split Room: the ways in and out of the room,A way that loops back into the room
+split.aWayBackHere,"a way, back here",Edit > Rooms > Split Room: the ways in and out of the room,A way that loops back into the room
+split.arrowBackHere,{0} → back here,Edit > Rooms > Split Room: the ways in and out of the room,"{0} is the way, which loops back into the room"
+split.arrowTo,{0} → {1},Edit > Rooms > Split Room: the ways in and out of the room,"{0} is the way out, {1} the room"
+split.arrowToOnly,→ {0},Edit > Rooms > Split Room: the ways in and out of the room,{0} is the room (no way written)
+split.backHere,back here,Edit > Rooms > Split Room: the ways in and out of the room,Where a loop leads: drawn beside it
+split.from,from {0},Edit > Rooms > Split Room: the ways in and out of the room,{0} is a room
+split.fromGoing,"from {0}, going {1}",Edit > Rooms > Split Room: the ways in and out of the room,"{0} is a room, {1} its way in"
+split.fromOnly,from {0},Edit > Rooms > Split Room: the ways in and out of the room,{0} is a room (no way written)
+split.inFrom,in from {0},Edit > Rooms > Split Room: the ways in and out of the room,"{0} is a room: one way, into this room"
+split.inFromIts,in from {0} (its {1}),Edit > Rooms > Split Room: the ways in and out of the room,"{0} is a room, {1} its way into this one"
+split.itself,{0} itself,Edit > Rooms > Split Room: the ways in and out of the room,{0} is a room's name: a way that leads back into the same room
+split.nowhere,nowhere,Edit > Rooms > Split Room: the ways in and out of the room,Where a join leads when there's no room at its end
+split.oneWay,"{0}, one way",Edit > Rooms > Split Room: the ways in and out of the room,{0} is a way to a room
+split.to,to {0},Edit > Rooms > Split Room: the ways in and out of the room,{0} is a room
+split.wayBackHere,"{0}, back here",Edit > Rooms > Split Room: the ways in and out of the room,"{0} is the way, which loops back into the room"
+split.wayTo,{0} to {1},Edit > Rooms > Split Room: the ways in and out of the room,"{0} is the way (a direction or command), {1} a room"
+split.withBack,{0} ({1} back),Edit > Rooms > Split Room: the ways in and out of the room,"{0} is a way to a room, {1} the way back"
 stats.bent,"{0} bent connections, {1} with no text","Project > Map Statistics (the report, also saved as a log file)",
 stats.bentOne,"{0} bent connection, {1} with no text","Project > Map Statistics (the report, also saved as a log file)",When there's one
 stats.cantWrite,"Unable to write the log file:
@@ -534,6 +666,8 @@ status.addedRoom,Added room,"Status bar, at the bottom of the main window",
 status.backupSaved,Backup saved to {0},"Status bar, at the bottom of the main window",{0} is the backup file's path
 status.copied,Copied {0} element(s),"Status bar, at the bottom of the main window",{0} is how many
 status.copiedColours,Copied colours,"Status bar, at the bottom of the main window",
+status.copiedSource,Copied {0} source code to the clipboard,Status bar,"{0} is the language (Inform 7, TADS...)"
+status.couldntCopySource,Could not copy {0} source code: {1},Status bar,"{0} is the language, {1} the system's error"
 status.cut,Cut {0} element(s),"Status bar, at the bottom of the main window",{0} is how many
 status.deleted,Deleted {0} element(s),"Status bar, at the bottom of the main window","{0} is how many (rooms, labels, joins...)"
 status.duplicated,Duplicated {0} element(s),"Status bar, at the bottom of the main window",{0} is how many
@@ -545,7 +679,43 @@ status.portDetail16,Port adjust detail: 16 ports,"Status bar, at the bottom of t
 status.portDetail4,Port adjust detail: 4 ports,"Status bar, at the bottom of the main window",
 status.portDetail8,Port adjust detail: 8 ports,"Status bar, at the bottom of the main window",
 status.selectedAll,Selected all {0} elements,"Status bar, at the bottom of the main window",{0} is how many
+tells.here,here,Automap: telling apart rooms with the same name (when it asks which room you mean),Where a way leads when it comes back into the room
+tells.noDescription,no description,Automap: telling apart rooms with the same name (when it asks which room you mean),
+tells.noObjects,no objects,Automap: telling apart rooms with the same name (when it asks which room you mean),
+tells.noWays,no ways out,Automap: telling apart rooms with the same name (when it asks which room you mean),
+tells.nowhere,nowhere,Automap: telling apart rooms with the same name (when it asks which room you mean),Where a way leads when there's no room at its end
+tells.objects,objects: {0},Automap: telling apart rooms with the same name (when it asks which room you mean),{0} is the room's objects
+tells.wayTo,{0} to {1},Automap: telling apart rooms with the same name (when it asks which room you mean),"{0} is a way out (a direction or command), {1} the room it leads to"
+tells.ways,ways: {0},Automap: telling apart rooms with the same name (when it asks which room you mean),"{0} is the ways out (tells.wayTo, separated by commas)"
+theme.error.emptyThemeColour,Empty theme colour.,Map Theme: why a theme file can't be imported,
+theme.error.emptyThemeFontName,Empty theme font name.,Map Theme: why a theme file can't be imported,
+theme.error.invalidColour,Invalid theme colour: {0}.,Map Theme: why a theme file can't be imported,{0} is the colour as written in the file
+theme.error.invalidDefaultRoomShape,Invalid default room shape.,Map Theme: why a theme file can't be imported,
+theme.error.invalidThemeFontStyle,Invalid theme font style.,Map Theme: why a theme file can't be imported,
+theme.error.missingColour,Missing theme colour: {0}.,Map Theme: why a theme file can't be imported,{0} is the colour's name in the file
+theme.error.range,Theme {0} must be between {1} and {2}.,Map Theme: why a theme file can't be imported,"{0} is what's wrong (theme.field), {1} and {2} numbers"
+theme.error.theFileDoesNotContainATheme,The file does not contain a theme.,Map Theme: why a theme file can't be imported,
+theme.error.theThemeMustIncludeAllFourFonts,The theme must include all four fonts.,Map Theme: why a theme file can't be imported,
+theme.error.theThemeMustIncludeAllMapColours,The theme must include all map colours.,Map Theme: why a theme file can't be imported,
+theme.error.theThemeNeedsAName,The theme needs a name.,Map Theme: why a theme file can't be imported,
+theme.error.theThemeNeedsUniquelyNamedRegionsIncludingNoregion,"The theme needs uniquely named regions, including NoRegion.",Map Theme: why a theme file can't be imported,
+theme.error.thisIsNotASupportedTrizbortThemeExpected,This is not a supported Trizbort theme (expected version 1).,Map Theme: why a theme file can't be imported,
+theme.error.unknownColour,Unknown theme colour: {0}.,Map Theme: why a theme file can't be imported,{0} is the colour's name in the file
+theme.field.arrowSize,arrow size,Map Theme: why a theme file can't be imported,"What's out of range, inside theme.error.range"
+theme.field.connectionStalkLength,connection stalk length,Map Theme: why a theme file can't be imported,"What's out of range, inside theme.error.range"
+theme.field.darknessStripeSize,darkness stripe size,Map Theme: why a theme file can't be imported,"What's out of range, inside theme.error.range"
+theme.field.fontSize,font size,Map Theme: why a theme file can't be imported,"What's out of range, inside theme.error.range"
+theme.field.gridSize,grid size,Map Theme: why a theme file can't be imported,"What's out of range, inside theme.error.range"
+theme.field.horizontalMargin,horizontal margin,Map Theme: why a theme file can't be imported,"What's out of range, inside theme.error.range"
+theme.field.lineWidth,line width,Map Theme: why a theme file can't be imported,"What's out of range, inside theme.error.range"
+theme.field.objectListOffset,object list offset,Map Theme: why a theme file can't be imported,"What's out of range, inside theme.error.range"
+theme.field.textOffset,text offset,Map Theme: why a theme file can't be imported,"What's out of range, inside theme.error.range"
+theme.field.verticalMargin,vertical margin,Map Theme: why a theme file can't be imported,"What's out of range, inside theme.error.range"
 tidy.progress,Tidying the map...,Shown while Tidy Map works (with a Cancel button),
+tooltip.joinDoor,{0} (Door),Map: the tooltip when the pointer rests on a room or join,{0} is the join's name
+tooltip.roomDark,{0} (Dark),Map: the tooltip when the pointer rests on a room or join,{0} is the room's name
+tooltip.roomProblems,{0} - Room validation issues:,Map: a room's tooltip when Edit > Validation finds a problem with it,"{0} is the room's name, or tooltip.roomDark"
+tooltip.splitJoin,Split join between {0} and {1}: Ctrl-click a stub to go to the room at its other end.,Map: the tooltip when the pointer rests on a room or join,{0} and {1} are rooms' names
 undo.addAnotherStopFor,Add another stop for {0},Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo; {0} is a room's name"
 undo.addBackground,Add background,Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo"
 undo.addConnection,Add connection,Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo"
@@ -629,3 +799,9 @@ undo.toggleDarkness,Toggle darkness,Edit menu: Undo / Redo (named after what the
 updates.couldntCheck,Couldn't check for updates: {0},"The update bar, under the toolbar",{0} is the system's error
 updates.couldntDownload,Couldn't download Recast {0}: {1},"The update bar, under the toolbar","{0} is the version, {1} the system's error"
 updates.couldntFindRelease,Couldn't look for the last full release: {0},"The update bar, under the toolbar",{0} is the system's error
+validation.danglingConnectors,Room has dangling connectors.,Map: a room's tooltip when Edit > Validation finds a problem with it,
+validation.nameNotUnique,The room name is not unique.,Map: a room's tooltip when Edit > Validation finds a problem with it,
+validation.noDescription,There is no description for this room.,Map: a room's tooltip when Edit > Validation finds a problem with it,
+validation.noSubtitle,Room must have a subtitle.,Map: a room's tooltip when Edit > Validation finds a problem with it,
+window.title,{0}{1} - {2},The window's title bar,"{0} is the map's name, {1} * when it has unsaved changes, {2} the app's name"
+window.titleVersion,{0}{1} - {2} - {3},The window's title bar,"{0} is the map's name, {1} * when it has unsaved changes, {2} the app's name, {3} its version"

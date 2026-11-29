@@ -116,10 +116,10 @@ public sealed partial class CommandCatalogue
     });
 
     // Validation toggles (036).
-    RegisterValidation(catalogue, "project.validate.uniqueNames", "Rooms must have a _unique name", ValidationFlag.UniqueNames);
-    RegisterValidation(catalogue, "project.validate.description", "Rooms must have a _description", ValidationFlag.Description);
-    RegisterValidation(catalogue, "project.validate.subtitle", "Rooms must have a _subtitle", ValidationFlag.Subtitle);
-    RegisterValidation(catalogue, "project.validate.noDangling", "Rooms must not have _dangling connections", ValidationFlag.NoDangling);
+    RegisterValidation(catalogue, "project.validate.uniqueNames", ValidationFlag.UniqueNames);
+    RegisterValidation(catalogue, "project.validate.description", ValidationFlag.Description);
+    RegisterValidation(catalogue, "project.validate.subtitle", ValidationFlag.Subtitle);
+    RegisterValidation(catalogue, "project.validate.noDangling", ValidationFlag.NoDangling);
 
     // Toggle Text (054).
     catalogue.Register(new EditorCommand
@@ -133,7 +133,7 @@ public sealed partial class CommandCatalogue
     });
   }
 
-  private static void RegisterValidation(CommandCatalogue catalogue, string id, string title, ValidationFlag flag)
+  private static void RegisterValidation(CommandCatalogue catalogue, string id, ValidationFlag flag)
   {
     catalogue.Register(new EditorCommand
     {

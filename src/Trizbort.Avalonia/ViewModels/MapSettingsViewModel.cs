@@ -1,3 +1,4 @@
+using Trizbort.Avalonia.Localisation;
 using System.Collections.ObjectModel;
 using System.Drawing;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -20,7 +21,7 @@ public partial class RegionItemViewModel : ViewModelBase
     private string _name = string.Empty;
 
     /// <summary>As shown: "No Region" for the default region.</summary>
-    public string DisplayName => IsDefaultRegion ? Region.NoRegionDisplayName : Name;
+    public string DisplayName => IsDefaultRegion ? Strings.Get("region.none") : Name;
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(FillBrush))]

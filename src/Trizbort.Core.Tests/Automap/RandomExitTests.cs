@@ -27,7 +27,7 @@ public class RandomExitTests : IsolatedProjectTests
   {
     public int SameWay { get; private set; }
 
-    public Task<AutomapSameDirectionResult> ChooseSameWayAsync(Room from, string way, Room existing, string newRoomName,
+    public Task<AutomapSameDirectionResult> ChooseSameWayAsync(Room from, UiText way, Room existing, string newRoomName,
       CancellationToken token = default)
     {
       SameWay++;

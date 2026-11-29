@@ -92,7 +92,7 @@ public class LegacyMapFileEngine : MapFileEngine
     var root = new XmlElementReader(doc.DocumentElement);
 
     if (!root.HasName("trizbort"))
-      throw new InvalidDataException("Not a Trizbort map file.");
+      throw new UiTextException(new UiText("map.notAMap"));
 
     //reset checks: we may make this into a function if we ever wish to verify a Trizbort file first.
     Settings.StartRoomLoaded = false;

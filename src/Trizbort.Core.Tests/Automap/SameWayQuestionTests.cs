@@ -75,7 +75,7 @@ public class SameWayQuestionTests : IsolatedProjectTests
 
     public List<(string From, string Way, string Before, string Now)> Questions { get; } = new();
 
-    public Task<AutomapSameDirectionResult> ChooseSameWayAsync(Room from, string way, Room existing,
+    public Task<AutomapSameDirectionResult> ChooseSameWayAsync(Room from, UiText way, Room existing,
       string newRoomName, CancellationToken token = default)
     {
       lock (Questions) Questions.Add((from?.Name, way, existing?.Name, newRoomName));

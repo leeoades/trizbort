@@ -535,7 +535,7 @@ public class Room : Element, ISizeable
     {
       state = new RoomValidationState
       {
-        Message = "There is no description for this room.",
+        Message = new UiText("validation.noDescription"),
         Status = RoomValidationStatus.Invalid,
         Type = ValidationType.RoomDescription
       };
@@ -548,7 +548,7 @@ public class Room : Element, ISizeable
       {
         state = new RoomValidationState
         {
-          Message = "The room name is not unique.",
+          Message = new UiText("validation.nameNotUnique"),
           Status = RoomValidationStatus.Invalid,
           Type = ValidationType.RoomUniqueName
         };
@@ -562,7 +562,7 @@ public class Room : Element, ISizeable
       {
         state = new RoomValidationState
         {
-          Message = "Room has dangling connectors.",
+          Message = new UiText("validation.danglingConnectors"),
           Status = RoomValidationStatus.Invalid,
           Type = ValidationType.RoomDanglingConnection
         };
@@ -574,7 +574,7 @@ public class Room : Element, ISizeable
     {
       state = new RoomValidationState
       {
-        Message = "Room must have a subtitle.",
+        Message = new UiText("validation.noSubtitle"),
         Status = RoomValidationStatus.Invalid,
         Type = ValidationType.RoomSubTitle
       };
@@ -909,10 +909,10 @@ public class Room : Element, ISizeable
     return !Valid() ? Color.Red : Color.LightBlue;
   }
 
-  public override string GetToolTipFooter()
+  public override UiText GetToolTipFooter()
   {
     // Legacy Room.GetToolTipHeader shows the region only when !IsDefaultRegion() (Room.cs:1134, 1563-1566).
-    return IsDefaultRegion() ? string.Empty : Region;
+    return IsDefaultRegion() ? null : UiText.Plain(Region);
   }
 
   private bool IsDefaultRegion()
@@ -920,25 +920,21 @@ public class Room : Element, ISizeable
     return string.IsNullOrEmpty(Region) || Region == Misc.Region.DefaultRegion;
   }
 
-  public override string GetToolTipHeader()
+  public override UiText GetToolTipHeader()
   {
-    var text = $"{Name}{(IsDark ? " (Dark)" : string.Empty)}";
-    if (!Valid())
-    {
-      if (text.Length > 0) text += " - ";
-      text += "Room validation issues:";
-    }
-
-    return text;
+    var text = IsDark ? new UiText("tooltip.roomDark", Name) : UiText.Plain(Name);
+    return Valid() ? text : new UiText("tooltip.roomProblems", text);
   }
 
-  public override string GetToolTipText()
+  public override UiText GetToolTipText()
   {
     if (!Valid())
     {
-      return ValidationState.Aggregate(
-        string.Empty,
-        (current, roomValidationState) => current + roomValidationState.Message + Environment.NewLine);
+      // a problem a line
+      UiText problems = null;
+      foreach (var state in ValidationState)
+        problems = problems == null ? state.Message : new UiText("common.twoLines", problems, state.Message);
+      return problems;
     }
 
     var desc = string.Empty;
@@ -957,12 +953,13 @@ public class Room : Element, ISizeable
 
     if (ApplicationSettingsController.AppSettings.ShowObjectsInTooltips) objects = $"{Objects}";
 
+    // the room's own words
     if (desc != string.Empty && objects != string.Empty)
-      return $"{desc}\r\n-----\r\n{objects}";
+      return UiText.Plain($"{desc}\r\n-----\r\n{objects}");
     if (desc != string.Empty)
-      return $"{desc}";
-    if (objects != string.Empty) return $"{objects}";
-    return string.Empty;
+      return UiText.Plain(desc);
+    if (objects != string.Empty) return UiText.Plain(objects);
+    return null;
   }
 
 

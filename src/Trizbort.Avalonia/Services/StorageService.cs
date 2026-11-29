@@ -1,3 +1,4 @@
+using Trizbort.Avalonia.Localisation;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
@@ -241,7 +242,7 @@ public class StorageService(IDialogService dialogService, ICommandService? comma
         foreach (var filter in scopedExporter.FileDialogFilters)
         {
             var ext = filter.Value.StartsWith('.') ? $"*{filter.Value}" : $"*.{filter.Value}";
-            var fileType = new FilePickerFileType(filter.Key)
+            var fileType = new FilePickerFileType(Strings.Format(filter.Key))
             {
                 Patterns = [ext]
             };
