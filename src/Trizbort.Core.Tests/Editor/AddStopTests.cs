@@ -106,6 +106,6 @@ public class AddStopTests : IsolatedProjectTests
     addStop.ExecuteAsync(session).Wait();
     var stop = session.Selection.Items.ShouldHaveSingleItem().ShouldBeOfType<Room>();
     stop.ReferenceRoom.ShouldBe(closet);
-    session.Undo.UndoTitle.ShouldBe("Add another stop for Closet");
+    session.Undo.UndoTitle.InWords().ShouldBe("Add another stop for Closet");
   }
 }

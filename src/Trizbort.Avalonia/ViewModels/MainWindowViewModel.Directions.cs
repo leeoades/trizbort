@@ -1,3 +1,4 @@
+using Trizbort.Avalonia.Localisation;
 using System;
 using System.Collections.ObjectModel;
 using System.Linq;
@@ -111,7 +112,7 @@ public partial class MainWindowViewModel
             : directions.FromWhereYouAre ? $"Where you are: {directions.From.Name}"
             : directions.From.Name;
         DirectionsTo = directions.To?.Name ?? "(not chosen)";
-        DirectionsStatus = directions.Status;
+        DirectionsStatus = Strings.Format(directions.Status);
         DirectionsSteps.Clear();
         var number = 1;
         foreach (var step in directions.Steps)

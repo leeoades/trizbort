@@ -195,7 +195,7 @@ public class UndoStackTests
 
     _session.Undo.CanRedo.ShouldBeFalse();
     _session.Undo.RedoTitle.ShouldBeNull();
-    _session.Undo.UndoTitle.ShouldBe("Third");
+    _session.Undo.UndoTitle.InWords().ShouldBe("Third");
   }
 
   [Test]
@@ -230,7 +230,7 @@ public class UndoStackTests
     }
 
     RoomCount().ShouldBe(2);
-    _session.Undo.UndoTitle.ShouldBe("Outer");
+    _session.Undo.UndoTitle.InWords().ShouldBe("Outer");
 
     _session.PerformUndo();
 
@@ -249,7 +249,7 @@ public class UndoStackTests
     {
     }
 
-    _session.Undo.UndoTitle.ShouldBe(title);
+    _session.Undo.UndoTitle.InWords().ShouldBe(title);
     _session.PerformUndo();
     _session.Undo.CanUndo.ShouldBeFalse();
   }
@@ -266,7 +266,7 @@ public class UndoStackTests
     transaction.Dispose();
 
     RoomCount().ShouldBe(1);
-    _session.Undo.UndoTitle.ShouldBe("Add room");
+    _session.Undo.UndoTitle.InWords().ShouldBe("Add room");
     _session.Undo.CanRedo.ShouldBeFalse();
     _session.PerformUndo();
     _session.Undo.CanUndo.ShouldBeFalse();
@@ -281,7 +281,7 @@ public class UndoStackTests
 
     ex.Message.ShouldBe("boom");
     RoomCount().ShouldBe(1);
-    _session.Undo.UndoTitle.ShouldBe("Add room");
+    _session.Undo.UndoTitle.InWords().ShouldBe("Add room");
     _session.Undo.CanRedo.ShouldBeFalse();
   }
 
@@ -403,7 +403,7 @@ public class UndoStackTests
       Project.Current.Elements.OfType<Room>().First().Position = new Vector(20, 20);
     }
 
-    _session.Undo.UndoTitle.ShouldBe("Hint with null item");
+    _session.Undo.UndoTitle.InWords().ShouldBe("Hint with null item");
     _session.PerformUndo();
     Project.Current.Elements.OfType<Room>().First().Position.ShouldBe(new Vector(10, 10));
     _session.PerformUndo();
@@ -416,16 +416,16 @@ public class UndoStackTests
     _session.Undo.UndoTitle.ShouldBeNull();
     AddRoomStep("Step A", 0);
     AddRoomStep("Step B", 300);
-    _session.Undo.UndoTitle.ShouldBe("Step B");
+    _session.Undo.UndoTitle.InWords().ShouldBe("Step B");
 
     _session.PerformUndo();
 
-    _session.Undo.UndoTitle.ShouldBe("Step A");
-    _session.Undo.RedoTitle.ShouldBe("Step B");
+    _session.Undo.UndoTitle.InWords().ShouldBe("Step A");
+    _session.Undo.RedoTitle.InWords().ShouldBe("Step B");
 
     _session.PerformRedo();
 
-    _session.Undo.UndoTitle.ShouldBe("Step B");
+    _session.Undo.UndoTitle.InWords().ShouldBe("Step B");
     _session.Undo.RedoTitle.ShouldBeNull();
   }
 

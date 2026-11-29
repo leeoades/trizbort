@@ -48,7 +48,7 @@ public class EditorSessionThemeTests
 
     _session.ApplyTheme(theme, true);
 
-    _session.Undo.UndoTitle.ShouldBe("Apply theme");
+    _session.Undo.UndoTitle.InWords().ShouldBe("Apply theme");
     _session.PerformUndo();
     _session.Undo.CanUndo.ShouldBe(before);
   }
@@ -68,7 +68,7 @@ public class EditorSessionThemeTests
 
     _session.ApplyRoomStyleInference(inference);
 
-    _session.Undo.UndoTitle.ShouldBe("Infer default room style");
+    _session.Undo.UndoTitle.InWords().ShouldBe("Infer default room style");
     _session.Project.Elements.OfType<Room>().All(r => r.RoomFillColor == Color.Transparent).ShouldBeTrue();
 
     _session.PerformUndo();

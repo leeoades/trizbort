@@ -150,7 +150,7 @@ public class MoreCommandTests
     var stepBefore = _session.Undo.UndoTitle;
     await Run("room.changeRegion");
 
-    _session.Undo.UndoTitle.ShouldBe(stepBefore);
+    _session.Undo.UndoTitle.InWords().ShouldBe(stepBefore);
     a.Region.ShouldBe(regionBefore);
   }
 
@@ -204,7 +204,7 @@ public class MoreCommandTests
     await _session.AddRegionForSelectedRoomsAsync();
 
     a.Region.ShouldBe(before);
-    _session.Undo.UndoTitle.ShouldBe(lastStep);
+    _session.Undo.UndoTitle.InWords().ShouldBe(lastStep);
     _session.SelectedRooms.ShouldBe(new[] { a, b }, ignoreOrder: true);
   }
 
@@ -254,11 +254,11 @@ public class MoreCommandTests
 
     _session.CyclePortDetail();
     ApplicationSettingsController.AppSettings.PortAdjustDetail.ShouldBe(2);
-    _session.StatusMessage.ShouldBe("Port adjust detail: 16 ports");
+    _session.StatusMessage.InWords().ShouldBe("Port adjust detail: 16 ports");
 
     _session.CyclePortDetail();
     ApplicationSettingsController.AppSettings.PortAdjustDetail.ShouldBe(0);
-    _session.StatusMessage.ShouldBe("Port adjust detail: 4 ports");
+    _session.StatusMessage.InWords().ShouldBe("Port adjust detail: 4 ports");
   }
 
   [Test]

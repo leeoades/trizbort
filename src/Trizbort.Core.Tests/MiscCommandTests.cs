@@ -49,7 +49,7 @@ public class MiscCommandTests
       return NonInteractiveEditorPrompts.Instance.DisambiguateRoomAsync(transcriptLine, roomDescription, candidates, token);
     }
 
-    public Task ShowMessageAsync(string title, string message, CancellationToken token = default)
+    public Task ShowMessageAsync(UiText title, UiText message, CancellationToken token = default)
     {
       Messages.Add(message);
       return Task.CompletedTask;
@@ -139,7 +139,7 @@ public class MiscCommandTests
 
     var undoTitle = _session.Undo.UndoTitle;
     _ = command.ExecuteAsync(_session);
-    _session.Undo.UndoTitle.ShouldBe(undoTitle);
+    _session.Undo.UndoTitle.InWords().ShouldBe(undoTitle);
   }
 
   // ---- 042 ----

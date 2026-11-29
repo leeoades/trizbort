@@ -47,13 +47,13 @@ public class OpenFromUrlTests
       return NonInteractiveEditorPrompts.Instance.DisambiguateRoomAsync(transcriptLine, roomDescription, candidates, token);
     }
 
-    public Task<string> PromptUrlAsync(string title, string label, CancellationToken token = default)
+    public Task<string> PromptUrlAsync(UiText title, UiText label, CancellationToken token = default)
     {
       UrlAsked++;
       return Task.FromResult(UrlAnswer);
     }
 
-    public Task ShowMessageAsync(string title, string message, CancellationToken token = default)
+    public Task ShowMessageAsync(UiText title, UiText message, CancellationToken token = default)
     {
       Messages.Add(message);
       return Task.CompletedTask;

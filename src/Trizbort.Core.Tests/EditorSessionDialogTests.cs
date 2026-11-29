@@ -68,7 +68,7 @@ public class EditorSessionDialogTests
       label.BackgroundColor = Color.Yellow;
     });
 
-    _session.Undo.UndoTitle.ShouldBe(LabelEditTitle);
+    _session.Undo.UndoTitle.InWords().ShouldBe(LabelEditTitle);
 
     _session.PerformUndo();
 
@@ -84,7 +84,7 @@ public class EditorSessionDialogTests
 
     // The single step is gone: nothing further to undo, and redo brings back the whole edit.
     _session.Undo.UndoTitle.ShouldNotBe(LabelEditTitle);
-    _session.Undo.RedoTitle.ShouldBe(LabelEditTitle);
+    _session.Undo.RedoTitle.InWords().ShouldBe(LabelEditTitle);
   }
 
   [Test]
@@ -96,6 +96,6 @@ public class EditorSessionDialogTests
 
     _session.Apply(LabelEditTitle, label, () => { });
 
-    _session.Undo.UndoTitle.ShouldBe(undoBefore);
+    _session.Undo.UndoTitle.InWords().ShouldBe(undoBefore);
   }
 }

@@ -41,7 +41,7 @@ public class AutomapStatusEventTests : IsolatedProjectTests
       "Automapping is processing the transcript.",
       "Automapping has completed."
     });
-    parser.Status.ShouldBe(statuses[statuses.Count - 1]);
+    parser.Status.InWords().ShouldBe(statuses[statuses.Count - 1]);
   }
 
   [Test]

@@ -364,6 +364,7 @@ command.view.zoomOut,Zoom _Out,Menu: View,"Menu item; _ marks the access key (Al
 command.view.zoomOut.key,Zoom Out (key),"Not on a menu: a key's name, shown in tooltips and lists of keys",Menu item
 common.cancel,Cancel,Shared: buttons,Button label
 common.ok,OK,Shared: buttons,Button label
+common.sentences,{0} {1},Directions panel (Project > Directions): the line above the steps,"Two sentences, one after the other"
 common.twoLines,"{0}
 {1}",Messages,"Two messages, one under the other: usually left as it is"
 contextMenu.add,A_dd,Right-click menu,"A submenu's name; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
@@ -375,6 +376,25 @@ contextMenu.room,Roo_m,Right-click menu,"A submenu's name; _ marks the access ke
 contextMenu.rooms,Room_s,Right-click menu,"A submenu's name; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 contextMenu.shape,S_hape,Right-click menu,"A submenu's name; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 contextMenu.swap,S_wap,Right-click menu,"A submenu's name; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+directions.arrived,You've arrived at {0}.,Directions panel (Project > Directions): the line above the steps,{0} is a room's name
+directions.assumed, {0} ways are only assumed: nobody has gone them yet.,Directions panel (Project > Directions): the line above the steps,Keep the space before it; {0} is how many
+directions.avoiding,Avoiding {0} from {1}.,Directions panel (Project > Directions): the line above the steps,"{0} is the way avoided (a direction or command, as in the game), {1} a room's name"
+directions.avoidingMany, Avoiding {0} ways.,Directions panel (Project > Directions): the line above the steps,Keep the space before it; {0} is how many
+directions.avoidingOne, Avoiding 1 way.,Directions panel (Project > Directions): the line above the steps,Keep the space before it
+directions.fromGone,{0} isn't on the map any more.,Directions panel (Project > Directions): the line above the steps,{0} is a room's name
+directions.howTo,Right-click a room and choose Navigate to Here (or Navigate from Here) to get directions.,Directions panel (Project > Directions): the line above the steps,Navigate to Here is command.directions.to.context
+directions.lost,Automap has lost track of where you are: the directions carry on when it finds you.,Directions panel (Project > Directions): the line above the steps,
+directions.moves,{0} moves,Directions panel (Project > Directions): the line above the steps,{0} is how many
+directions.noWay,The map doesn't show a way from {0} to {1}.,Directions panel (Project > Directions): the line above the steps,{0} and {1} are rooms' names
+directions.noWayAvoiding,The map doesn't show a way from {0} to {1} without the ways avoided.,Directions panel (Project > Directions): the line above the steps,{0} and {1} are rooms' names
+directions.oneAssumed, One way is only assumed: nobody has gone it yet.,Directions panel (Project > Directions): the line above the steps,Keep the space before it
+directions.oneMove,1 move,Directions panel (Project > Directions): the line above the steps,
+directions.pressGo,Press Go for directions.,Directions panel (Project > Directions): the line above the steps,Go is the panel's button
+directions.rerouting,Rerouting from {0}.,Directions panel (Project > Directions): the line above the steps,{0} is a room's name
+directions.summary,{0} to {1}.{2}{3},Directions panel (Project > Directions): the line above the steps,"{0} is directions.oneMove or moves, {1} a room's name, {2} and {3} the notes after (each starts with a space, or is empty)"
+directions.whereFrom,Where from? Right-click a room and choose Navigate from Here.,Directions panel (Project > Directions): the line above the steps,
+directions.whereTo,Where to? Right-click a room and choose Navigate to Here.,Directions panel (Project > Directions): the line above the steps,
+directions.youreAt,You're at {0}.,Directions panel (Project > Directions): the line above the steps,{0} is a room's name
 help.cantOpen,"Unable to open the link:
 
 {0}",Message when Help > Online Help can't open the guide,{0} is the web address
@@ -430,6 +450,10 @@ number.start.8,Eight,In sentences,"The number, starting a sentence"
 number.start.9,Nine,In sentences,"The number, starting a sentence"
 region.addNew,Add New Region...,Menu: Edit > Rooms > Region (the list of regions),Menu item: makes a new region for the selected rooms
 region.none,No Region,Menu: Edit > Rooms > Region (the list of regions),"The default region, for rooms in no region"
+roomProperties.changeStartRoom,The room '{0}' is set as the starting room.  Do you want to change it to this room?,Room Properties,Asked when you make a room the start room; {0} is the other room's name
+roomProperties.changeStartRoomTitle,Change Starting Room,Room Properties,The question's title
+roomProperties.unlock,"This room was automapped. Automap recognises it again by its name and description, so changing them could stop it knowing the room when you come back. Unlock them for editing?",Room Properties,Asked when you edit an automapped room's name
+roomProperties.unlockTitle,Unlock automapped room,Room Properties,The question's title
 smartSave.imageFailed,"There was an error saving the Image file during the SmartSave.  Please make sure the Image is not already opened.
 {0}",Message after File > Smart Save,{0} is the error (from the system)
 smartSave.imageNotAvailable,The Image file could not be saved during the SmartSave: Image export is not available yet.,Message after File > Smart Save,

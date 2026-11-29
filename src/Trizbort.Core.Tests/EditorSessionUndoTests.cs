@@ -84,7 +84,7 @@ public class EditorSessionUndoTests
   {
     _session.AddRoom(new Vector(0, 0));
 
-    _session.Undo.UndoTitle.ShouldBe("Add room");
+    _session.Undo.UndoTitle.InWords().ShouldBe("Add room");
     RoomCount().ShouldBe(1);
 
     _session.PerformUndo();
@@ -105,7 +105,7 @@ public class EditorSessionUndoTests
 
     _session.Select(a, false, false);
     _session.DeleteSelected();
-    _session.Undo.UndoTitle.ShouldBe("Delete");
+    _session.Undo.UndoTitle.InWords().ShouldBe("Delete");
     RoomCount().ShouldBe(1);
     Project.Current.Elements.OfType<Connection>().ShouldBeEmpty();
 
@@ -128,12 +128,12 @@ public class EditorSessionUndoTests
     _session.Paste(json, new Vector(1000, 1000));
 
     Project.Current.Elements.Count.ShouldBeGreaterThan(countBefore);
-    _session.Undo.UndoTitle.ShouldBe("Paste");
+    _session.Undo.UndoTitle.InWords().ShouldBe("Paste");
 
     _session.PerformUndo();
 
     Project.Current.Elements.Count.ShouldBe(countBefore);
-    _session.Undo.UndoTitle.ShouldBe("Connect");
+    _session.Undo.UndoTitle.InWords().ShouldBe("Connect");
   }
 
   [Test]
@@ -144,7 +144,7 @@ public class EditorSessionUndoTests
 
     _session.CutSelected();
 
-    _session.Undo.UndoTitle.ShouldBe("Cut");
+    _session.Undo.UndoTitle.InWords().ShouldBe("Cut");
     RoomCount().ShouldBe(0);
     _session.PerformUndo();
     RoomCount().ShouldBe(1);
@@ -159,7 +159,7 @@ public class EditorSessionUndoTests
 
     _session.NudgeSelected(new Vector(10, 20));
 
-    _session.Undo.UndoTitle.ShouldBe("Move");
+    _session.Undo.UndoTitle.InWords().ShouldBe("Move");
     room.Position.ShouldBe(start + new Vector(10, 20));
 
     _session.PerformUndo();
@@ -177,7 +177,7 @@ public class EditorSessionUndoTests
     _session.Undo.Clear();
 
     _session.ResizeSelected(new Vector(grid, 0));
-    _session.Undo.UndoTitle.ShouldBe("Resize");
+    _session.Undo.UndoTitle.InWords().ShouldBe("Resize");
     room.Width.ShouldBe(grid * 5, 0.01f);
 
     // Shrinking below one grid cell leaves the size alone and records nothing.
@@ -200,10 +200,10 @@ public class EditorSessionUndoTests
       room.Position = new Vector(64, 64);
     });
 
-    _session.Undo.UndoTitle.ShouldBe("Edit room");
+    _session.Undo.UndoTitle.InWords().ShouldBe("Edit room");
     _session.PerformUndo();
     Project.Current.Elements.OfType<Room>().Single().Name.ShouldNotBe("Kitchen");
-    _session.Undo.UndoTitle.ShouldBe("Add room");
+    _session.Undo.UndoTitle.InWords().ShouldBe("Add room");
   }
 
   [Test]

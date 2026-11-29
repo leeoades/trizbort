@@ -86,7 +86,7 @@ public class SameWayQuestionTests : IsolatedProjectTests
       IReadOnlyList<Room> candidates, CancellationToken token = default) =>
       NonInteractiveEditorPrompts.Instance.DisambiguateRoomAsync(transcriptLine, roomDescription, candidates, token);
 
-    public Task<bool> ConfirmAsync(string message, string title, CancellationToken token = default) =>
+    public Task<bool> ConfirmAsync(UiText message, UiText title, CancellationToken token = default) =>
       NonInteractiveEditorPrompts.Instance.ConfirmAsync(message, title, token);
   }
 

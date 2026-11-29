@@ -20,7 +20,7 @@ public class AutomapStartStopUxTests
     {
         public bool IsRunning { get; set; }
         public bool SingleStep { get; set; }
-        public string Status { get; set; } = "Automap is not running.";
+        public UiText Status { get; set; } = new("automap.status.notRunning");
         public int Steps { get; private set; }
 
         public event Action<string>? StatusChanged;

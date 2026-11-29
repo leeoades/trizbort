@@ -841,7 +841,7 @@ public class DialogViewModelTests
             vm.Regions.Single(r => r.Name == "Forest").Name = "Woods";
             session.Execute("Edit map settings", vm.ApplyToSettings);
 
-            session.Undo.UndoTitle.ShouldBe("Edit map settings");
+            session.Undo.UndoTitle.InWords().ShouldBe("Edit map settings");
             Project.Current.Elements.OfType<Room>().Single().Region.ShouldBe("Woods");
 
             session.PerformUndo();
