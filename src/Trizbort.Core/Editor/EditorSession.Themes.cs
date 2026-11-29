@@ -18,7 +18,7 @@ public sealed partial class EditorSession
   {
     if (inference == null) throw new ArgumentNullException(nameof(inference));
     if (!inference.HasChanges) return;
-    Execute("Infer default room style", inference.Apply);
+    Execute("Infer default room style", () => inference.Apply());
     RaiseChanged(EditorChange.Model);
   }
 }
