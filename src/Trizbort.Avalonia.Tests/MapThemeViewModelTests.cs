@@ -1,5 +1,6 @@
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Headless;
 using Avalonia.Headless.NUnit;
 using Avalonia.Threading;
 using Trizbort.Avalonia.Controls;
@@ -207,7 +208,11 @@ public class MapThemeViewModelTests
                 {
                     Dispatcher.UIThread.RunJobs();
                     dialog.UpdateLayout();
+                    // drawn, so the parts' places are known
+                    dialog.CaptureRenderedFrame()?.Dispose();
                 }
+
+                sample.PartsOf(part).ShouldNotBeEmpty($"{part} is drawn");
 
                 var origin = sample.TranslatePoint(new Point(0, 0), overlay) ?? default;
                 var at = new Rect(Canvas.GetLeft(toolbar), Canvas.GetTop(toolbar), toolbar.Bounds.Width, toolbar.Bounds.Height);
@@ -241,6 +246,7 @@ public class MapThemeViewModelTests
             {
                 Dispatcher.UIThread.RunJobs();
                 dialog.UpdateLayout();
+                dialog.CaptureRenderedFrame()?.Dispose();
             }
 
             var sample = dialog.FindControl<MapThemePreview>("Sample")!;
