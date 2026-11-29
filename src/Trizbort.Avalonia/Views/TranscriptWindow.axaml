@@ -25,7 +25,7 @@
                             IsVisible="{Binding IsAutomapActive}">
                     <Button Content="Current Room"
                             Command="{Binding GoToAutomapRoomCommand}"
-                            ToolTip.Tip="Select the room automap thinks you're in, and centre the map on it"
+                            ToolTip.Tip="Select the room automap thinks you're in, and center the map on it"
                             Padding="12,4" FontSize="12" />
                     <Button Content="Previous Move"
                             Command="{Binding GoBackAutomapCommand}"

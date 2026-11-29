@@ -20,6 +20,11 @@ Recast version numbers start again at 0.9 and follow [semantic versioning](https
   and the rest of Recast follows. Translators: everything to translate is in `lang/`, with a sheet saying what each
   piece of text is and where it's shown.
 
+### Changed
+
+- Wording: **Center on Current Room**, **Select Room Nearest Center** and the label alignment **Center** (the middle,
+  as in English everywhere), and **Glow around the room** in Application Settings.
+
 ### Fixed
 
 - **Reset View** (Home) goes to the middle of the whole map, at 100%, as in the original Trizbort, and **Reset Zoom**

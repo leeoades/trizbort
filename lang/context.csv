@@ -21,7 +21,7 @@ appSettings.fileSmartSaveSavesThe,"File > Smart Save saves the map, then the PDF
 appSettings.general,General,App Settings,TabItem heading
 appSettings.getItFromTheReleases,Get it from the Releases page,App Settings > General tab > Updates group,HyperlinkButton label
 appSettings.getTestVersionsBetasBefore,Get test versions (_betas) before they're released,App Settings > General tab > Updates group,"AccessText text; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
-appSettings.glowRoundTheRoom,_Glow round the room,App Settings > Map tab > Where you are group,"CheckBox label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+appSettings.glowAroundTheRoom,_Glow around the room,App Settings > Map tab > Where you are group,"CheckBox label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 appSettings.horizontal,_Horizontal:,App Settings > General tab > App defaults group,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
 appSettings.ifThisIsCheckedNew,"If this is checked, new rooms adopt the style of the last selected room",App Settings > Map tab > Preferences group,CheckBox tooltip
 appSettings.ifThisIsCheckedTrizbort,"If this is checked, Trizbort will load the last project on startup",App Settings > General tab > Preferences group,CheckBox tooltip
@@ -68,7 +68,7 @@ appSettings.updates,Updates,App Settings > General tab,HeaderedContentControl he
 appSettings.vertical,_Vertical:,App Settings > General tab > App defaults group,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
 appSettings.whereYouAre,Where you are,App Settings > Map tab,HeaderedContentControl heading
 command.automap.back,P_revious Move,Menu: Project > Automap,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
-command.automap.currentRoom,_Centre on Current Room,Menu: Project > Automap,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.automap.currentRoom,_Center on Current Room,Menu: Project > Automap,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; moves the map so the room is in the middle"
 command.automap.imHere,_I'm Here,Menu: Project > Automap,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 command.automap.nextMove,_Next Move,Menu: Project > Automap,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 command.automap.pause,P_ause,Menu: Project > Automap,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
@@ -234,7 +234,7 @@ command.room.toggleAutomapPause.enable,_Enable Automap on This Room,Menu: Edit >
 command.room.toggleDark,Toggle _Darkness,Menu: Edit > Rooms,"Menu item (ticked when on); _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 command.room.toggleMoves,This Room M_oves,Menu: Edit > Rooms,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 command.room.toggleMoves.stop,This Room Doesn't M_ove,Menu: Edit > Rooms; right-click menu > Room,"Menu item, instead of command.room.toggleMoves when the room already moves (it stops it); _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
-command.select.nearestToCentre,Select Room Nearest _Centre,"Not on a menu: a key's name, shown in tooltips and lists of keys","Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.select.nearestToCentre,Select Room Nearest _Center,"Not on a menu: a key's name, shown in tooltips and lists of keys","Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; the room nearest the middle of the window"
 command.select.regions,Select Rooms in _Regions,Menu: Edit > Select Special,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 command.select.special.connections,All _Connections,Menu: Edit > Select Special,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 command.select.special.danglingConnections,_Dangling Connections,Menu: Edit > Select Special,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"

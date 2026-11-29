@@ -38,8 +38,8 @@ public static class EnumDisplay
 
     public static string For(LabelAlign align) => align switch
     {
-        LabelAlign.Usual => "Usual (centred; Markdown on the left)",
-        LabelAlign.Centre => "Centre",
+        LabelAlign.Usual => "Usual (centered; Markdown on the left)",
+        LabelAlign.Centre => "Center",
         _ => align.ToString()
     };
 

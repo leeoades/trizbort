@@ -250,7 +250,7 @@
                                            TextTrimming="CharacterEllipsis" MaxWidth="260" Classes="hint" />
                             </StackPanel>
                             <StackPanel Orientation="Horizontal" Spacing="8">
-                                <CheckBox Content="{l:T appSettings.glowRoundTheRoom}" IsChecked="{Binding HereGlow}" VerticalAlignment="Center" />
+                                <CheckBox Content="{l:T appSettings.glowAroundTheRoom}" IsChecked="{Binding HereGlow}" VerticalAlignment="Center" />
                                 <controls:ColorPickerButton SelectedColor="{Binding HereGlowColor}" IsEnabled="{Binding HereGlow}" VerticalAlignment="Center" />
                             </StackPanel>
                         </StackPanel>

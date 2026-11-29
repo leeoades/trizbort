@@ -25,7 +25,7 @@
     "appSettings.general": "General",
     "appSettings.getItFromTheReleases": "Get it from the Releases page",
     "appSettings.getTestVersionsBetasBefore": "Get test versions (_betas) before they're released",
-    "appSettings.glowRoundTheRoom": "_Glow round the room",
+    "appSettings.glowAroundTheRoom": "_Glow around the room",
     "appSettings.horizontal": "_Horizontal:",
     "appSettings.ifThisIsCheckedNew": "If this is checked, new rooms adopt the style of the last selected room",
     "appSettings.ifThisIsCheckedTrizbort": "If this is checked, Trizbort will load the last project on startup",

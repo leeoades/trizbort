@@ -42,7 +42,7 @@ many letters of a description).
 - **Apply style to new rooms** makes each new room copy the look of the last room you selected.
 - **Where you are**: the token that marks where you are while automapping: a wooden disc, a brass coin, a pawn, a
   "you are here" sign, painted or pewter figures, or **your own** (a PNG with a transparent background, or an SVG).
-  Untick **Token on the room** to hide it. **Glow round the room** sets the colour of the glow.
+  Untick **Token on the room** to hide it. **Glow around the room** sets the colour of the glow.
 
 ### Languages
 

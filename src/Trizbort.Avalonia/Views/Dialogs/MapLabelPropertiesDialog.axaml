@@ -273,7 +273,7 @@
                             <ColumnDefinition Width="*" />
                         </Grid.ColumnDefinitions>
                         <Label Grid.Column="0" Classes="field-label" Content="Text _Align:" Target="{Binding #AlignButtons}" VerticalAlignment="Top"
-                               ToolTip.Tip="None lit: where labels usually have it, centred (or top left for Markdown)" />
+                               ToolTip.Tip="None lit: where labels usually have it, centered (or top left for Markdown)" />
                         <StackPanel Grid.Column="2" Spacing="4">
                             <controls:LabelAlignButtons x:Name="AlignButtons" Value="{Binding Align}" />
                             <controls:LabelVerticalAlignButtons x:Name="VerticalAlignButtons" Value="{Binding VerticalAlign}" />
