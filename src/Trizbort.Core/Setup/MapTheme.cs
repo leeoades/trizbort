@@ -7,6 +7,7 @@ using Newtonsoft.Json;
 using Trizbort.Domain.Application;
 using Trizbort.Domain.Elements;
 using Trizbort.Domain.Enums;
+using CompassPoint = Trizbort.Domain.Misc.CompassPoint;
 using Region = Trizbort.Domain.Misc.Region;
 
 namespace Trizbort.Setup;
@@ -41,6 +42,13 @@ public sealed class MapTheme
   // Optional so that themes exported before hand-drawn became a map setting still load.
   [JsonProperty(Required = Required.Default)]
   public bool HandDrawn { get; set; }
+
+  /// <summary>Where object lists go beside a room (a compass point such as "South"), unless inside. Optional.</summary>
+  [JsonProperty(Required = Required.Default)]
+  public string ObjectsPosition { get; set; }
+
+  [JsonProperty(Required = Required.Default)]
+  public bool ObjectsInside { get; set; }
 
   /// <summary>
   ///   How each room property is marked, by name. Optional: older themes have none and leave the map's marks alone.
@@ -84,6 +92,8 @@ public sealed class MapTheme
       VerticalMargin = Settings.DocVerticalMargin,
       WrapTextAtDashes = Settings.WrapTextAtDashes,
       HandDrawn = Settings.HandDrawn,
+      ObjectsPosition = Settings.DefaultObjectsPosition.ToString(),
+      ObjectsInside = Settings.DefaultObjectsInside,
       RoomProperties = Settings.RoomProperties.Select(p => p.Clone()).ToList()
     };
   }
@@ -269,7 +279,26 @@ public sealed class MapTheme
     Settings.DarknessStripeSize = DarknessStripeSize;
     Settings.ObjectListOffsetFromRoom = ObjectListOffset;
     Settings.ConnectionStalkLength = ConnectionStalkLength;
+    // rooms that had the map's default shape (and its usual corners) follow the new default; rooms shaped on their own
+    // keep theirs unless asked to change (Lee, 29 Nov 2026)
+    var oldShape = Settings.DefaultRoomShape;
+    if (!replaceIndividualStyles && oldShape != DefaultRoomShape)
+    {
+      var usual = new CornerRadii();
+      foreach (var room in Project.Current.Elements.OfType<Room>().Where(room => room.Shape == oldShape && room.AllCornersEqual &&
+                 room.Corners.TopLeft == usual.TopLeft))
+      {
+        room.Shape = DefaultRoomShape;
+        room.StraightEdges = DefaultRoomShape == RoomShape.SquareCorners;
+      }
+    }
+
     Settings.DefaultRoomShape = DefaultRoomShape;
+    if (Enum.TryParse<CompassPoint>(ObjectsPosition, true, out var objectsAt))
+    {
+      Settings.DefaultObjectsPosition = objectsAt;
+      Settings.DefaultObjectsInside = ObjectsInside;
+    }
     Settings.GridSize = GridSize;
     Settings.IsGridVisible = GridVisible;
     Settings.ShowOrigin = ShowOrigin;
@@ -476,6 +505,7 @@ public sealed class MapTheme
       LineWidth = 2, ArrowSize = 12, TextOffset = 4, DarknessStripeSize = 24,
       ObjectListOffset = 4, ConnectionStalkLength = 32, DefaultRoomShape = shape,
       GridSize = 32, GridVisible = true, ShowOrigin = true, WrapTextAtDashes = true, HandDrawn = handDrawn,
+      ObjectsPosition = nameof(CompassPoint.South),
       RoomProperties = Setup.RoomProperties.Defaults()
     };
   }

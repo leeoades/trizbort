@@ -22,7 +22,13 @@ namespace Trizbort.Avalonia.Drawing;
 public static class RoomDrawingAdapter
 {
     /// <summary>The yellow halo behind a selected room, and a selected label.</summary>
-    internal static readonly IBrush _selHaloBrush = new SolidColorBrush(AvaloniaColor.FromArgb(120, 255, 255, 0));
+
+    /// <summary>The selection halo: the theme's selected colour, see-through (it was always yellow). Lee, 29 Nov 2026.</summary>
+    internal static IBrush SelectionHalo()
+    {
+        var c = Settings.Color[CoreColors.SelectedLine];
+        return new SolidColorBrush(AvaloniaColor.FromArgb(120, c.R, c.G, c.B));
+    }
 
     private record struct GeometryKey(CoreRect Bounds, RoomShape Shape, double Tl, double Tr, double Br, double Bl, bool HandDrawn);
 
@@ -163,7 +169,7 @@ public static class RoomDrawingAdapter
                 cache.CachedSelHaloGeometry = CreateShapeGeometry(selBounds, look.Shape, corners, handDrawn, seed);
             }
 
-            context.DrawGeometry(_selHaloBrush, null, cache.CachedSelHaloGeometry);
+            context.DrawGeometry(SelectionHalo(), null, cache.CachedSelHaloGeometry);
         }
 
         // 3. Build Base Geometry for Room Shape (Cached)

@@ -522,4 +522,23 @@ public class MapThemeTests
       if (Directory.Exists(folder)) Directory.Delete(folder, true);
     }
   }
+
+  [Test]
+  public void Apply_RoomsWithTheDefaultShape_FollowTheNewDefault_OthersKeepTheirs()
+  {
+    Settings.DefaultRoomShape = RoomShape.SquareCorners;
+    var plain = new Room(Project.Current) { Shape = RoomShape.SquareCorners };
+    var oval = new Room(Project.Current) { Shape = RoomShape.Ellipse };
+    Project.Current.Elements.Add(plain);
+    Project.Current.Elements.Add(oval);
+    var theme = MapTheme.Capture("Round");
+    theme.DefaultRoomShape = RoomShape.RoundedCorners;
+    theme.ObjectsPosition = "NorthEast";
+
+    theme.Apply(false);
+
+    plain.Shape.ShouldBe(RoomShape.RoundedCorners);
+    oval.Shape.ShouldBe(RoomShape.Ellipse);
+    Settings.DefaultObjectsPosition.ShouldBe(CompassPoint.NorthEast);
+  }
 }

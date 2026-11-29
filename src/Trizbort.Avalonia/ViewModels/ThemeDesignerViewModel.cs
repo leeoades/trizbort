@@ -33,7 +33,8 @@ public partial class ThemeDesignerViewModel : ViewModelBase
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(IsText), nameof(IsRoom), nameof(IsJoin), nameof(IsObjects), nameof(IsDarkCorner),
-        nameof(IsCanvas), nameof(IsJoinLabel), nameof(SelectedTitle), nameof(FontName), nameof(FontSize), nameof(IsBold), nameof(IsItalic),
+        nameof(IsCanvas), nameof(IsJoinLabel), nameof(IsEndRoom), nameof(IsSelectedRoom), nameof(IsHoverRoom),
+        nameof(ShowToolbar), nameof(SelectedTitle), nameof(FontName), nameof(FontSize), nameof(IsBold), nameof(IsItalic),
         nameof(TextColor))]
     private ThemeSampleElement _selected = ThemeSampleElement.RoomName;
 
@@ -46,6 +47,17 @@ public partial class ThemeDesignerViewModel : ViewModelBase
     public bool IsDarkCorner => Selected == ThemeSampleElement.DarkCorner;
     public bool IsCanvas => Selected == ThemeSampleElement.Canvas;
     public bool IsJoinLabel => Selected == ThemeSampleElement.JoinLabel;
+    public bool IsEndRoom => Selected == ThemeSampleElement.EndRoom;
+    public bool IsSelectedRoom => Selected == ThemeSampleElement.SelectedRoom;
+    public bool IsHoverRoom => Selected == ThemeSampleElement.HoverRoom;
+
+    /// <summary>Whether this look can be changed: your themes and the map's own (Custom); built-in ones can't.</summary>
+    public bool IsEditable { get; set; } = true;
+
+    public bool IsReadOnly => !IsEditable;
+
+    /// <summary>The toolbar shows for an editable look, or to say a built-in one needs copying first.</summary>
+    public bool ShowToolbar => Selected != ThemeSampleElement.None;
 
     public string SelectedTitle => Selected switch
     {
@@ -57,6 +69,9 @@ public partial class ThemeDesignerViewModel : ViewModelBase
         ThemeSampleElement.Join => "Join",
         ThemeSampleElement.DarkCorner => "Dark room",
         ThemeSampleElement.Canvas => "Map",
+        ThemeSampleElement.EndRoom => "End room",
+        ThemeSampleElement.SelectedRoom => "Selected",
+        ThemeSampleElement.HoverRoom => "Under the mouse",
         _ => string.Empty
     };
 
@@ -69,10 +84,22 @@ public partial class ThemeDesignerViewModel : ViewModelBase
     /// <summary>Fonts to choose from: the ones installed, plus any the theme names that aren't.</summary>
     public IReadOnlyList<string> FontNames { get; private set; } = Array.Empty<string>();
 
-    public void Initialize(MapTheme? start = null)
+    public void Initialize(MapTheme? start = null, IReadOnlyList<RoomProperty>? mapProperties = null)
     {
         Working = (start ?? MapTheme.Capture("This map")).Clone();
         Working.RoomProperties ??= RoomProperties.Defaults();
+        if (mapProperties != null)
+        {
+            // the map's properties (they belong to the map), each marked as this theme marks it, or as the map does
+            var marks = Working.RoomProperties;
+            Working.RoomProperties = mapProperties.Select(property =>
+            {
+                var mark = (marks.FirstOrDefault(m => string.Equals(m.Name, property.Name, StringComparison.OrdinalIgnoreCase)) ?? property).Clone();
+                mark.Name = property.Name;
+                return mark;
+            }).ToList();
+        }
+
         // remember which each property was, so renames and deletions reach the rooms on Save
         foreach (var property in Working.RoomProperties) property.Key = property.Name;
         SelectedPropertyIndex = 0;
@@ -114,6 +141,7 @@ public partial class ThemeDesignerViewModel : ViewModelBase
     /// <summary>Marks the start of a drag: the whole drag is one undo step.</summary>
     public void BeginDrag()
     {
+        if (!IsEditable) return;
         _undo.Push(Working.ToJson());
         _redo.Clear();
         Refresh();
@@ -122,6 +150,7 @@ public partial class ThemeDesignerViewModel : ViewModelBase
     /// <summary>Changes the look as one undo step; a change that alters nothing isn't recorded.</summary>
     public void Change(Action<MapTheme> change)
     {
+        if (!IsEditable) return;
         var before = Working.ToJson();
         change(Working);
         if (Working.ToJson() == before) return;
@@ -133,6 +162,7 @@ public partial class ThemeDesignerViewModel : ViewModelBase
     /// <summary>Changes the look during a drag, already recorded by <see cref="BeginDrag" />.</summary>
     public void ChangeWhileDragging(Action<MapTheme> change)
     {
+        if (!IsEditable) return;
         change(Working);
         Refresh();
     }
@@ -223,6 +253,20 @@ public partial class ThemeDesignerViewModel : ViewModelBase
 
     // ---- objects
 
+    /// <summary>Puts the object list beside the room at a spot (or inside it), with its gap: while dragging it.</summary>
+    public void PlaceObjects(Trizbort.Domain.Misc.CompassPoint side, bool inside, float gap)
+    {
+        ChangeWhileDragging(t =>
+        {
+            t.ObjectsInside = inside;
+            if (!inside)
+            {
+                t.ObjectsPosition = side.ToString();
+                t.ObjectListOffset = gap;
+            }
+        });
+    }
+
     public string ObjectOffset => $"{Working.ObjectListOffset:0}";
     public void ObjectsFurther() => Change(t => t.ObjectListOffset = Math.Min(60, t.ObjectListOffset + 2));
     public void ObjectsCloser() => Change(t => t.ObjectListOffset = Math.Max(0, t.ObjectListOffset - 2));
@@ -286,7 +330,6 @@ public partial class ThemeDesignerViewModel : ViewModelBase
     public CoreColor GridColor { get => Named("grid"); set => Change(t => t.SetColor("grid", value)); }
     public CoreColor SelectedLineColor { get => Named("selectedLine"); set => Change(t => t.SetColor("selectedLine", value)); }
     public CoreColor HoverLineColor { get => Named("hoverLine"); set => Change(t => t.SetColor("hoverLine", value)); }
-    public CoreColor StartRoomColor { get => Named("startRoom"); set => Change(t => t.SetColor("startRoom", value)); }
     public CoreColor EndRoomColor { get => Named("endRoom"); set => Change(t => t.SetColor("endRoom", value)); }
 
     public bool HandDrawn
@@ -357,6 +400,13 @@ public partial class ThemeDesignerViewModel : ViewModelBase
     public bool ShowsCorner => Mark is PropertyMark.Corner or PropertyMark.Badge;
 
     private MarkCorner CornerOf => SelectedProperty?.Corner ?? MarkCorner.TopRight;
+
+    /// <summary>The chosen property's corner, for the corner picker.</summary>
+    public MarkCorner ChosenCorner
+    {
+        get => CornerOf;
+        set => ChangeProperty(p => p.Corner = value);
+    }
     public bool IsTopLeft { get => CornerOf == MarkCorner.TopLeft; set { if (value) ChangeProperty(p => p.Corner = MarkCorner.TopLeft); } }
     public bool IsTopRight { get => CornerOf == MarkCorner.TopRight; set { if (value) ChangeProperty(p => p.Corner = MarkCorner.TopRight); } }
     public bool IsBottomLeft { get => CornerOf == MarkCorner.BottomLeft; set { if (value) ChangeProperty(p => p.Corner = MarkCorner.BottomLeft); } }

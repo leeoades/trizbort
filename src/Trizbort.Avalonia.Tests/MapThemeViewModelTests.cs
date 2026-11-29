@@ -1,3 +1,4 @@
+using Avalonia.Headless.NUnit;
 using NUnit.Framework;
 using Shouldly;
 using Trizbort.Avalonia.ViewModels;
@@ -43,8 +44,8 @@ public class MapThemeViewModelTests
 
     private static string Classic => MapTheme.BuiltInThemes()[0].Name;
 
-    [Test]
-    public void Initialize_SelectsTheThemeTheMapMatches_WithNoRowForTheMap()
+    [AvaloniaTest]
+    public void Initialize_SelectsTheThemeTheMapMatches_WithNoCustomRow()
     {
         MapTheme.BuiltInThemes()[0].Apply(false);
 
@@ -52,27 +53,73 @@ public class MapThemeViewModelTests
 
         vm.Themes.ShouldAllBe(entry => entry.Group == ThemeGroup.BuiltIn);
         vm.SelectedEntry!.Name.ShouldBe(Classic);
-        vm.CanApply.ShouldBeTrue();
-        vm.Themes.Count(entry => entry.StartsGroup).ShouldBe(1);
+        vm.IsReadOnly.ShouldBeTrue();
+        vm.Designer!.IsEditable.ShouldBeFalse();
+        vm.Themes.Count(entry => entry.ShowsHeading).ShouldBe(1);
     }
 
-    [Test]
-    public void Initialize_ListsTheMapFirst_WhenItsLookHasChanged()
+    [AvaloniaTest]
+    public void AChangedMap_IsListedFirstAsCustom_AndStaysListed()
     {
         MapTheme.BuiltInThemes()[0].Apply(false);
         Settings.LineWidth = 7;
 
         var vm = NewViewModel();
 
-        vm.Themes[0].Group.ShouldBe(ThemeGroup.ThisMap);
-        vm.SelectedEntry.ShouldBeSameAs(vm.Themes[0]);
-        vm.CanApply.ShouldBeFalse();
-        vm.Themes.Count.ShouldBe(MapTheme.BuiltInThemes().Count + 1);
-        vm.SelectedNote.ShouldContain("Export Theme");
-        vm.SuggestedExportName.ShouldBe("My theme");
+        var custom = vm.Themes[0];
+        custom.Group.ShouldBe(ThemeGroup.Custom);
+        custom.Name.ShouldBe(MapThemeViewModel.CustomName);
+        custom.ShowsHeading.ShouldBeFalse();
+        vm.SelectedEntry.ShouldBeSameAs(custom);
+        vm.Designer!.IsEditable.ShouldBeTrue();
+
+        vm.SelectedEntry = vm.Themes.First(e => e.Name == "Parchment");
+        vm.SelectedEntry = custom;
+        vm.Themes.ShouldContain(custom);
+        vm.SelectedTheme!.LineWidth.ShouldBe(7);
     }
 
-    [Test]
+    [AvaloniaTest]
+    public void BuiltInThemes_CantBeChanged_ButADuplicateCan()
+    {
+        var vm = NewViewModel();
+        var parchment = vm.Themes.First(e => e.Name == "Parchment");
+        vm.SelectedEntry = parchment;
+        var width = parchment.Theme.LineWidth;
+
+        vm.Designer!.Thicker();
+        parchment.Theme.LineWidth.ShouldBe(width);
+        parchment.IsChanged.ShouldBeFalse();
+
+        var copy = vm.Duplicate(parchment);
+        copy.Name.ShouldBe("Parchment copy");
+        copy.IsMine.ShouldBeTrue();
+        vm.SelectedEntry.ShouldBeSameAs(copy);
+        vm.Designer!.IsEditable.ShouldBeTrue();
+        vm.Designer.Thicker();
+        copy.Theme.LineWidth.ShouldBe(width + 0.5f);
+        copy.IsChanged.ShouldBeTrue();
+        vm.HasChanges.ShouldBeTrue();
+    }
+
+    [AvaloniaTest]
+    public void ChangesToMyThemes_AreSavedOnlyWhenKept()
+    {
+        var vm = NewViewModel();
+        var copy = vm.Duplicate(vm.Themes.First(e => e.Name == "Parchment"));
+        copy.Name = "Coast";
+        vm.Designer!.Thicker();
+
+        NewViewModel().Themes.Single(e => e.IsMine).Name.ShouldBe("Parchment copy");
+
+        vm.SaveChangedThemes();
+        var reopened = NewViewModel().Themes.Single(e => e.IsMine);
+        reopened.Name.ShouldBe("Coast");
+        reopened.Theme.LineWidth.ShouldBe(copy.Theme.LineWidth);
+        reopened.Theme.RoomProperties.ShouldAllBe(p => p.Key == null);
+    }
+
+    [AvaloniaTest]
     public void SameLook_IgnoresNameAndRestoresIt()
     {
         var a = MapTheme.Capture("one");
@@ -83,10 +130,10 @@ public class MapThemeViewModelTests
         b.Name.ShouldBe("two");
     }
 
-    [Test]
+    [AvaloniaTest]
     public void ImportTheme_StaysInMyThemes_OnTheNextOpening()
     {
-        var file = Path.Combine(_folder, "..", Path.GetFileName(_folder) + "-shared.trizbort-theme");
+        var file = Path.Combine(Path.GetTempPath(), "trizbort-" + Guid.NewGuid().ToString("N") + ".trizbort-theme");
         try
         {
             MapTheme.BuiltInThemes()[1].Save(file);
@@ -96,7 +143,7 @@ public class MapThemeViewModelTests
 
             entry.IsMine.ShouldBeTrue();
             vm.SelectedEntry.ShouldBeSameAs(entry);
-            entry.StartsGroup.ShouldBeTrue();
+            entry.ShowsHeading.ShouldBeTrue();
             File.Delete(file);
             NewViewModel().Themes.Single(e => e.IsMine).Name.ShouldBe(MapTheme.BuiltInThemes()[1].Name);
         }
@@ -106,49 +153,20 @@ public class MapThemeViewModelTests
         }
     }
 
-    [Test]
-    public void ExportCurrentLook_WritesAFile_AddsItToMyThemes_AndTheMapNowMatchesIt()
+    [AvaloniaTest]
+    public void ExportAndDelete()
     {
-        MapTheme.BuiltInThemes()[0].Apply(false);
-        Settings.LineWidth = 7;
         var vm = NewViewModel();
-        var path = Path.Combine(Path.GetTempPath(), "trizbort-" + Guid.NewGuid().ToString("N"), "Lighthouse.trizbort-theme");
-        Directory.CreateDirectory(Path.GetDirectoryName(path)!);
-        try
-        {
-            var entry = vm.ExportCurrentLook(path);
-
-            MapTheme.Load(path).Name.ShouldBe("Lighthouse");
-            MapTheme.SameLook(MapTheme.Load(path), MapTheme.Capture("x")).ShouldBeTrue();
-            entry.IsMine.ShouldBeTrue();
-            vm.SelectedEntry.ShouldBeSameAs(entry);
-            vm.Themes.ShouldNotContain(e => e.Group == ThemeGroup.ThisMap);
-            NewViewModel().SelectedEntry!.Name.ShouldBe("Lighthouse");
-        }
-        finally
-        {
-            Directory.Delete(Path.GetDirectoryName(path)!, true);
-        }
-    }
-
-    [Test]
-    public void MyThemes_CanBeRenamedAndDeleted()
-    {
-        MapTheme.BuiltInThemes()[0].Apply(false);
-        Settings.LineWidth = 7;
-        var vm = NewViewModel();
+        var copy = vm.Duplicate(vm.Themes.First(e => e.Name == "Dark"));
+        vm.Designer!.Thicker();
         var path = Path.Combine(Path.GetTempPath(), "trizbort-" + Guid.NewGuid().ToString("N") + ".trizbort-theme");
         try
         {
-            var entry = vm.ExportCurrentLook(path);
+            MapThemeViewModel.ExportTheme(copy, path);
+            MapTheme.Load(path).LineWidth.ShouldBe(copy.Theme.LineWidth);
 
-            entry.Name = "Coast";
-            NewViewModel().Themes.Single(e => e.IsMine).Name.ShouldBe("Coast");
-
-            vm.DeleteTheme(entry);
-            vm.Themes.ShouldNotContain(entry);
-            vm.Themes[0].Group.ShouldBe(ThemeGroup.ThisMap);
-            vm.SelectedEntry.ShouldNotBeNull();
+            vm.DeleteTheme(copy);
+            vm.Themes.ShouldNotContain(copy);
             NewViewModel().Themes.ShouldNotContain(e => e.IsMine);
         }
         finally

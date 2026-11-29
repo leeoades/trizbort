@@ -566,24 +566,14 @@ public class DialogService(IServiceScopeFactory serviceScopeFactory, ICommandSer
 
         var dialog = new MapThemeDialog { DataContext = viewModel };
         var result = owner != null ? await dialog.ShowDialog<bool>(owner) : false;
-        if (result && viewModel.SelectedTheme != null)
+        if (result && viewModel.SelectedEntry is { } entry)
         {
-            _commandService.Session.ApplyTheme(viewModel.SelectedTheme, viewModel.ReplaceIndividualStyles);
+            // keep changes to your themes, then put the chosen look (with the map's room properties) on the map
+            viewModel.SaveChangedThemes();
+            var designer = entry.EnsureDesigner(Settings.RoomProperties);
+            _commandService.Session.ApplyDesign(designer.Working, viewModel.ReplaceIndividualStyles);
         }
         return result;
-    }
-
-    public async Task<bool> ShowThemeDesignerAsync(Window? owner)
-    {
-        using var scope = _serviceScopeFactory.CreateScope();
-        var viewModel = scope.ServiceProvider.GetRequiredService<ThemeDesignerViewModel>();
-        viewModel.Initialize();
-
-        var dialog = new ThemeDesignerDialog { DataContext = viewModel };
-        var result = owner != null && await dialog.ShowDialog<bool>(owner);
-        if (!result || !viewModel.HasChanges) return false;
-        _commandService.Session.ApplyDesign(viewModel.Working);
-        return true;
     }
 
     public async Task<bool> ShowAppSettingsAsync(Window? owner)

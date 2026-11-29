@@ -176,14 +176,7 @@ public static class AppCommands
             ContextOrder = 91, ContextGroup = "9-settings",
             ExecuteAsyncFunc = Run(() => vm!.ShowMapThemeAsync())
         });
-        c.Register(new EditorCommand
-        {
-            Id = "edit.themeDesigner",
-            Title = "Theme _Designer...",
-            MenuPath = "Edit",
-            Group = "4-settings",
-            ExecuteAsyncFunc = Run(() => vm!.ShowThemeDesignerAsync())
-        });
+
         c.Register(new EditorCommand
         {
             Id = "edit.appSettings",

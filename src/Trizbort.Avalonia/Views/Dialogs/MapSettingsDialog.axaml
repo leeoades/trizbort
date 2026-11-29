@@ -58,7 +58,7 @@
                             <Label Grid.Row="0" Grid.Column="0" Classes="field-label" Content="_Preferred Distance Between Rooms:" Target="{Binding #PreferredDistanceBox}" />
                             <NumericUpDown Grid.Row="0" Grid.Column="2" x:Name="PreferredDistanceBox" Value="{Binding PreferredDistanceBetweenRooms}" Minimum="16" Maximum="512" FormatString="0" Increment="1" HorizontalAlignment="Left" Width="120" />
                             <TextBlock Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3" Classes="hint" TextWrapping="Wrap"
-                                       Text="Line thickness, arrows, colours, fonts and the hand-drawn style are in Edit &gt; Theme Designer." />
+                                       Text="Line thickness, arrows, colours, fonts and the hand-drawn style are in Edit &gt; Map Theme." />
                         </Grid>
                         </HeaderedContentControl>
                         <HeaderedContentControl Classes="group" Header="Join labels">
@@ -123,18 +123,8 @@
                             <Label Grid.Row="0" Grid.Column="0" Classes="field-label" Content="Default Room _Text:" Target="{Binding #DefaultRoomNameBox}" />
                             <TextBox Grid.Row="0" Grid.Column="2" x:Name="DefaultRoomNameBox" Text="{Binding DefaultRoomName}" />
                             <TextBlock Grid.Row="1" Grid.Column="2" Classes="error" Text="{Binding DefaultRoomNameError}" IsVisible="{Binding HasDefaultRoomNameError}" />
-                            <!-- drag the sample object list to where object lists go unless placed by hand -->
-                            <Label Grid.Row="2" Grid.Column="0" Classes="field-label" Content="Object _List Position:" Target="{Binding #ObjectSpotPicker}" VerticalAlignment="Top" />
-                            <StackPanel Grid.Row="2" Grid.Column="2" Spacing="4">
-                                <controls:ObjectSpotPicker x:Name="ObjectSpotPicker" HorizontalAlignment="Left"
-                                                           Side="{Binding DefaultObjectsPosition}"
-                                                           Inside="{Binding DefaultObjectsInside}"
-                                                           ToolTip.Tip="Drag the object list to where it goes for rooms that haven't had theirs placed by hand" />
-                                <TextBlock Classes="hint" TextWrapping="Wrap"
-                                           Text="Drag the object list to one of the nine spots. A room's list moves elsewhere if that spot is in the way of a join or another room, unless you've dragged it on the map." />
-                            </StackPanel>
-                            <TextBlock Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="3" Classes="hint" TextWrapping="Wrap"
-                                       Text="The room shape, the dark-room corner and the object list's gap are in Edit &gt; Theme Designer." />
+                            <TextBlock Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3" Classes="hint" TextWrapping="Wrap"
+                                       Text="The room shape, the dark-room corner and where object lists go are in Edit &gt; Map Theme." />
                         </Grid>
                         </HeaderedContentControl>
                         <HeaderedContentControl Classes="group" Header="Advanced">

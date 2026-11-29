@@ -5,10 +5,11 @@ using Avalonia.Media;
 using Trizbort.Avalonia.Drawing;
 using Trizbort.Domain.Elements;
 using Trizbort.Domain.Enums;
-using Region = Trizbort.Domain.Misc.Region;
 using Trizbort.Setup;
+using CompassPoint = Trizbort.Domain.Misc.CompassPoint;
 using CoreColor = System.Drawing.Color;
 using CoreRect = Trizbort.Domain.Misc.Rect;
+using Region = Trizbort.Domain.Misc.Region;
 
 namespace Trizbort.Avalonia.Controls;
 
@@ -23,14 +24,17 @@ public enum ThemeSampleElement
     Objects,
     Join,
     JoinLabel,
-    DarkCorner
+    DarkCorner,
+    EndRoom,
+    SelectedRoom,
+    HoverRoom
 }
 
 /// <summary>
-///   A small sample map drawn in a theme's look (canvas, grid, room shape, fills, borders, fonts, lines and arrows),
-///   without applying the theme. <see cref="Compact" /> draws a thumbnail with no text. The theme designer uses it
-///   large, clicks on its parts (<see cref="HitTest" />) and outlines the one chosen (<see cref="Selected" />).
-///   Lee, 29 Nov 2026.
+///   A sample map drawn in a theme's look, without applying the theme: rooms with a subtitle and objects, a join with
+///   its stalks, arrow and label, a dark room, and an end room, a selected room and one under the mouse, each labelled.
+///   <see cref="Compact" /> draws a thumbnail. The Map Theme dialog clicks on its parts (<see cref="HitTest" />) to
+///   change them and outlines the one chosen (<see cref="Selected" />). Lee, 29 Nov 2026.
 /// </summary>
 public class MapThemePreview : Control
 {
@@ -44,10 +48,20 @@ public class MapThemePreview : Control
         AvaloniaProperty.Register<MapThemePreview, ThemeSampleElement>(nameof(Selected));
 
     // the sample, in map units; scaled to fit
-    private const double SampleWidth = 340;
-    private const double SampleHeight = 190;
+    private const double SampleWidth = 470;
+    private const double SampleHeight = 290;
+    private const double CompactWidth = 440;
+    private const double CompactHeight = 150;
+
+    private static readonly CoreRect Lighthouse = new(40, 50, 130, 70);
+    private static readonly CoreRect Cellar = new(300, 100, 130, 70);
+    private static readonly CoreRect Beach = new(40, 205, 110, 50);
+    private static readonly CoreRect Pier = new(185, 205, 110, 50);
+    private static readonly CoreRect Jetty = new(330, 205, 110, 50);
 
     private readonly Dictionary<ThemeSampleElement, Rect> _bounds = new();
+    private readonly List<Rect> _rooms = new();
+    private Vector _offset;
 
     static MapThemePreview()
     {
@@ -76,7 +90,7 @@ public class MapThemePreview : Control
     /// <summary>Raised after each drawing, when <see cref="BoundsOf" /> is up to date.</summary>
     public event EventHandler? Drawn;
 
-    /// <summary>The map units shown per screen pixel's worth of the sample: how far a drag of one pixel moves things.</summary>
+    /// <summary>Screen pixels per map unit, as last drawn.</summary>
     public double Scale { get; private set; } = 1;
 
     /// <summary>Where a part was drawn, in this control's coordinates, as of the last render.</summary>
@@ -85,31 +99,65 @@ public class MapThemePreview : Control
         return _bounds.TryGetValue(element, out var rect) ? rect : default;
     }
 
+    /// <summary>Every sample room (with its caption), in this control's coordinates: where a toolbar shouldn't go.</summary>
+    public IReadOnlyList<Rect> RoomBounds => _rooms;
+
     /// <summary>The part under a point: text first, then the dark corner, the join, a room, else the canvas.</summary>
     public ThemeSampleElement HitTest(Point point)
     {
         foreach (var element in new[]
                  {
                      ThemeSampleElement.RoomName, ThemeSampleElement.Subtitle, ThemeSampleElement.JoinLabel,
-                     ThemeSampleElement.Objects, ThemeSampleElement.DarkCorner, ThemeSampleElement.Join, ThemeSampleElement.Room
+                     ThemeSampleElement.Objects, ThemeSampleElement.DarkCorner, ThemeSampleElement.Join,
+                     ThemeSampleElement.EndRoom, ThemeSampleElement.SelectedRoom, ThemeSampleElement.HoverRoom,
+                     ThemeSampleElement.Room
                  })
             if (_bounds.TryGetValue(element, out var rect) && rect.Contains(point))
                 return element;
         return new Rect(Bounds.Size).Contains(point) ? ThemeSampleElement.Canvas : ThemeSampleElement.None;
     }
 
+    /// <summary>
+    ///   Where an object list dropped at <paramref name="point" /> (control coordinates) would go: inside the room, or
+    ///   beside it at the nearest of eight points, with its gap from the room in map units.
+    /// </summary>
+    public (CompassPoint Side, bool Inside, float Gap) ObjectSpotAt(Point point)
+    {
+        var p = new Point((point.X - _offset.X) / Scale, (point.Y - _offset.Y) / Scale);
+        var room = new Rect(Lighthouse.X, Lighthouse.Y, Lighthouse.Width, Lighthouse.Height);
+        if (room.Contains(p)) return (CompassPoint.South, true, 0);
+        var dx = p.X < room.X ? p.X - room.X : p.X > room.Right ? p.X - room.Right : 0;
+        var dy = p.Y < room.Y ? p.Y - room.Y : p.Y > room.Bottom ? p.Y - room.Bottom : 0;
+        var side = (Math.Sign(dx), Math.Sign(dy)) switch
+        {
+            (0, -1) => CompassPoint.North,
+            (1, -1) => CompassPoint.NorthEast,
+            (1, 0) => CompassPoint.East,
+            (1, 1) => CompassPoint.SouthEast,
+            (0, 1) => CompassPoint.South,
+            (-1, 1) => CompassPoint.SouthWest,
+            (-1, 0) => CompassPoint.West,
+            _ => CompassPoint.NorthWest
+        };
+        var gap = (float)Math.Clamp(Math.Round(Math.Max(Math.Abs(dx), Math.Abs(dy))) - 6, 0, 40);
+        return (side, false, gap);
+    }
+
     public override void Render(DrawingContext context)
     {
         _bounds.Clear();
+        _rooms.Clear();
         if (Look is not { } theme || Bounds.Width < 2 || Bounds.Height < 2) return;
         CoreColor Named(string name, CoreColor fallback) => SafeColor(() => theme.ColorOf(name, fallback), fallback);
 
-        var canvas = Named("canvas", CoreColor.White);
-        context.DrawRectangle(canvas.ToBrush(), null, new Rect(Bounds.Size));
+        context.DrawRectangle(Named("canvas", CoreColor.White).ToBrush(), null, new Rect(Bounds.Size));
 
-        var scale = Math.Min(Bounds.Width / SampleWidth, Bounds.Height / SampleHeight);
+        var (width, height) = Compact ? (CompactWidth, CompactHeight) : (SampleWidth, SampleHeight);
+        var scale = Math.Min(Bounds.Width / width, Bounds.Height / height);
         Scale = scale;
-        var offset = new Vector((Bounds.Width - SampleWidth * scale) / 2, (Bounds.Height - SampleHeight * scale) / 2);
+        // thumbnails show only the top of the sample: the two rooms and their join
+        var offset = new Vector((Bounds.Width - width * scale) / 2, (Bounds.Height - height * scale) / 2 - (Compact ? 30 * scale : 0));
+        _offset = offset;
         Rect ToControl(Rect r) => new(r.X * scale + offset.X, r.Y * scale + offset.Y, r.Width * scale, r.Height * scale);
 
         if (theme.GridVisible && theme.GridSize > 0)
@@ -132,44 +180,90 @@ public class MapThemePreview : Control
             var (fill, roomText) = SafeRegion(theme);
             var lineWidth = Math.Clamp(theme.LineWidth, 0.5, 8) * (Compact ? 1.6 : 1);
 
-            var left = new CoreRect(20, 40, 120, 68);
-            var right = new CoreRect(200, 40, 120, 68);
-
-            // a join with its arrow and direction label
-            var linePen = new Pen(line.ToBrush(), lineWidth);
+            // a join from the lighthouse to the cellar: straight out of each room for the stalk, then across
+            var stalk = Math.Clamp(theme.ConnectionStalkLength, 0, 60);
             var arrow = Math.Clamp(theme.ArrowSize, 4, 30);
-            var y = left.Y + left.Height / 2;
-            var tip = new Point(right.X, y);
-            context.DrawLine(linePen, new Point(left.Right, y), new Point(tip.X - arrow * 0.8, y));
+            var from = new Point(Lighthouse.Right, Lighthouse.Y + Lighthouse.Height / 2);
+            var to = new Point(Cellar.X, Cellar.Y + Cellar.Height / 2);
+            var path = new StreamGeometry();
+            using (var g = path.Open())
+            {
+                g.BeginFigure(from, false);
+                g.LineTo(from + new Vector(stalk, 0));
+                g.LineTo(to - new Vector(Math.Max(stalk, arrow), 0));
+                g.LineTo(to - new Vector(arrow * 0.8, 0));
+                g.EndFigure(false);
+            }
+
+            context.DrawGeometry(null, new Pen(line.ToBrush(), lineWidth, lineJoin: PenLineJoin.Round), path);
             var head = new StreamGeometry();
             using (var g = head.Open())
             {
-                g.BeginFigure(tip, true);
-                g.LineTo(new Point(tip.X - arrow, y - arrow / 2));
-                g.LineTo(new Point(tip.X - arrow, y + arrow / 2));
+                g.BeginFigure(to, true);
+                g.LineTo(new Point(to.X - arrow, to.Y - arrow / 2));
+                g.LineTo(new Point(to.X - arrow, to.Y + arrow / 2));
                 g.EndFigure(true);
             }
 
             context.DrawGeometry(line.ToBrush(), null, head);
-            _bounds[ThemeSampleElement.Join] = ToControl(new Rect(left.Right, y - Math.Max(arrow, 8) / 2, right.X - left.Right, Math.Max(arrow, 8)));
+            _bounds[ThemeSampleElement.Join] = ToControl(new Rect(from, to).Inflate(new Thickness(0, 6)));
 
-            DrawRoom(context, theme, left, fill, border, lineWidth, false, 3);
-            var corner = DrawRoom(context, theme, right, fill, border, lineWidth, true, 5);
-            _bounds[ThemeSampleElement.Room] = ToControl(new Rect(left.X, left.Y, left.Width, left.Height));
-            _bounds[ThemeSampleElement.DarkCorner] = ToControl(corner);
+            var lighthouse = DrawRoom(context, theme, Lighthouse, fill, border, lineWidth, false, 3);
+            DrawRoom(context, theme, Cellar, fill, border, lineWidth, true, 5);
+            _bounds[ThemeSampleElement.Room] = ToControl(lighthouse);
+            _bounds[ThemeSampleElement.DarkCorner] = ToControl(new Rect(Cellar.Right - 26, Cellar.Y, 26, 26));
+            _rooms.Add(ToControl(lighthouse));
+            _rooms.Add(ToControl(new Rect(Cellar.X, Cellar.Y, Cellar.Width, Cellar.Height)));
+
+            // the start room's sign
+            RoomDrawingAdapter.DrawBadge(context, new RoomBadge(RoomBadgeKind.StartRoom,
+                new Domain.Misc.Vector(Lighthouse.X + 9, Lighthouse.Y + 9), 6));
 
             if (!Compact)
             {
-                _bounds[ThemeSampleElement.RoomName] = ToControl(DrawText(context, "Lighthouse", theme.RoomFont, roomText, left, 0.38));
+                _bounds[ThemeSampleElement.RoomName] = ToControl(DrawText(context, "Lighthouse", theme.RoomFont, roomText, Lighthouse, 0.35));
                 _bounds[ThemeSampleElement.Subtitle] =
-                    ToControl(DrawText(context, "top of the stairs", theme.SubtitleFont, Named("subTitle", roomText), left, 0.72));
-                DrawText(context, "Cellar", theme.RoomFont, roomText, right, 0.5);
-                _bounds[ThemeSampleElement.JoinLabel] = ToControl(DrawText(context, "east", theme.LineFont, Named("lineText", line),
-                    new CoreRect(left.Right, (float)(y - theme.TextOffset - theme.LineFont.Size * 1.6), right.X - left.Right, 14), 0.5));
+                    ToControl(DrawText(context, "top of the stairs", theme.SubtitleFont, Named("subTitle", roomText), Lighthouse, 0.75));
+                DrawText(context, "Cellar", theme.RoomFont, roomText, Cellar, 0.5);
+                var mid = new Point((from.X + to.X) / 2, (from.Y + to.Y) / 2);
+                var label = Format("east", theme.LineFont, Named("lineText", line));
+                var labelAt = new Point(mid.X - label.Width / 2 + 8, mid.Y - theme.TextOffset - label.Height - 2);
+                context.DrawText(label, labelAt);
+                _bounds[ThemeSampleElement.JoinLabel] = ToControl(new Rect(labelAt, new Size(label.Width, label.Height)));
+
                 var objects = Format("lamp\nbrass key", theme.ObjectFont, Named("smallText", border));
-                var at = new Point(left.X + 2, left.Bottom + Math.Clamp(theme.ObjectListOffset, 0, 60) + 2);
-                context.DrawText(objects, at);
-                _bounds[ThemeSampleElement.Objects] = ToControl(new Rect(at, new Size(objects.Width, objects.Height)));
+                var objectsAt = ObjectsAt(theme, new Size(objects.Width, objects.Height));
+                context.DrawText(objects, objectsAt);
+                _bounds[ThemeSampleElement.Objects] = ToControl(new Rect(objectsAt, new Size(objects.Width, objects.Height)));
+
+                // an end room, a selected room and one under the mouse, each in its colour and labelled
+                var endColor = Named("endRoom", CoreColor.Red);
+                context.DrawGeometry(endColor.ToBrush(), null, Shape(theme, Inflate(Beach, 5), 7));
+                DrawRoom(context, theme, Beach, fill, border, lineWidth, false, 7);
+                DrawText(context, "Beach", theme.RoomFont, roomText, Beach, 0.5);
+                Caption(context, "end room", Beach);
+
+                var selected = Named("selectedLine", CoreColor.Gold);
+                context.DrawGeometry(CoreColor.FromArgb(120, selected.R, selected.G, selected.B).ToBrush(), null,
+                    Shape(theme, Inflate(Pier, 10), 8));
+                DrawRoom(context, theme, Pier, fill, border, lineWidth, false, 8);
+                DrawText(context, "Pier", theme.RoomFont, roomText, Pier, 0.5);
+                Caption(context, "selected", Pier);
+
+                DrawRoom(context, theme, Jetty, fill, border, lineWidth, false, 9);
+                context.DrawGeometry(null, new Pen(Named("hoverLine", CoreColor.DarkOrange).ToBrush(), lineWidth + 1), Shape(theme, Jetty, 9));
+                DrawText(context, "Jetty", theme.RoomFont, roomText, Jetty, 0.5);
+                Caption(context, "under the mouse", Jetty);
+
+                foreach (var (element, room) in new[]
+                         {
+                             (ThemeSampleElement.EndRoom, Beach), (ThemeSampleElement.SelectedRoom, Pier), (ThemeSampleElement.HoverRoom, Jetty)
+                         })
+                {
+                    var r = ToControl(new Rect(room.X - 8, room.Y - 8, room.Width + 16, room.Height + 30));
+                    _bounds[element] = r;
+                    _rooms.Add(r);
+                }
             }
         }
 
@@ -182,18 +276,44 @@ public class MapThemePreview : Control
         Drawn?.Invoke(this, EventArgs.Empty);
     }
 
-    private static Rect DrawRoom(DrawingContext context, MapTheme theme, CoreRect bounds, CoreColor fill, CoreColor border,
-        double lineWidth, bool dark, int seed)
+    /// <summary>Where the sample object list goes for the theme's spot and gap.</summary>
+    private static Point ObjectsAt(MapTheme theme, Size text)
     {
-        var geometry = theme.DefaultRoomShape switch
+        var r = new Rect(Lighthouse.X, Lighthouse.Y, Lighthouse.Width, Lighthouse.Height);
+        var gap = Math.Clamp(theme.ObjectListOffset, 0, 40) + 2;
+        if (theme.ObjectsInside) return new Point(r.Right - text.Width - 6, r.Bottom - text.Height - 2);
+        var side = Enum.TryParse<CompassPoint>(theme.ObjectsPosition, true, out var at) ? at : CompassPoint.South;
+        return side switch
+        {
+            CompassPoint.North => new Point(r.X, r.Y - gap - text.Height),
+            CompassPoint.NorthEast => new Point(r.Right + gap, r.Y - gap - text.Height),
+            CompassPoint.East => new Point(r.Right + gap, r.Y),
+            CompassPoint.SouthEast => new Point(r.Right + gap, r.Bottom + gap),
+            CompassPoint.SouthWest => new Point(r.X - gap - text.Width, r.Bottom + gap),
+            CompassPoint.West => new Point(r.X - gap - text.Width, r.Y),
+            CompassPoint.NorthWest => new Point(r.X - gap - text.Width, r.Y - gap - text.Height),
+            _ => new Point(r.X, r.Bottom + gap)
+        };
+    }
+
+    private static CoreRect Inflate(CoreRect r, float by) => new(r.X - by, r.Y - by, r.Width + by * 2, r.Height + by * 2);
+
+    private static Geometry Shape(MapTheme theme, CoreRect bounds, int seed)
+    {
+        return theme.DefaultRoomShape switch
         {
             RoomShape.RoundedCorners => DrawingAdapters.CreateRoundedRectangleGeometry(bounds, new CornerRadii(), theme.HandDrawn, seed),
             RoomShape.Ellipse => DrawingAdapters.CreateEllipseGeometry(bounds, theme.HandDrawn, seed),
             RoomShape.Octagonal => DrawingAdapters.CreateOctagonalGeometry(bounds, new CornerRadii(), theme.HandDrawn, seed),
             _ => DrawingAdapters.CreateSquareGeometry(bounds, theme.HandDrawn, seed)
         };
+    }
+
+    private static Rect DrawRoom(DrawingContext context, MapTheme theme, CoreRect bounds, CoreColor fill, CoreColor border,
+        double lineWidth, bool dark, int seed)
+    {
+        var geometry = Shape(theme, bounds, seed);
         context.DrawGeometry(fill.ToBrush(), null, geometry);
-        var size = Math.Clamp(theme.DarknessStripeSize, 6, bounds.Height / 2);
         if (dark)
         {
             // a dark room's mark, as the theme draws it (a shaded corner unless changed)
@@ -202,7 +322,14 @@ public class MapThemePreview : Control
         }
 
         context.DrawGeometry(null, new Pen(border.ToBrush(), lineWidth), geometry);
-        return new Rect(bounds.Right - size, bounds.Y, size, size);
+        return new Rect(bounds.X, bounds.Y, bounds.Width, bounds.Height);
+    }
+
+    private static void Caption(DrawingContext context, string text, CoreRect room)
+    {
+        var caption = new FormattedText(text, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, Typeface.Default, 10,
+            new SolidColorBrush(Color.FromRgb(0x6b, 0x72, 0x80)));
+        context.DrawText(caption, new Point(room.X + room.Width / 2 - caption.Width / 2, room.Bottom + 8));
     }
 
     private static Rect DrawText(DrawingContext context, string text, ThemeFont font, CoreColor color, CoreRect bounds, double down)

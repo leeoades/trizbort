@@ -170,15 +170,12 @@ public class DialogCaptureTests
             var themeVm = sp.GetRequiredService<MapThemeViewModel>();
             themeVm.Library = new ThemeLibrary(themeFolder);
             themeVm.Initialize();
-            themeVm.SelectedEntry = themeVm.Themes.First(entry => entry.Name == "Parchment");
+            // one of the user's themes, with its room name chosen (its toolbar showing) and Underwater on the second page
+            themeVm.SelectedEntry = themeVm.Themes.First(entry => entry.Name == "Zork maps");
+            themeVm.Designer!.Selected = Trizbort.Avalonia.Controls.ThemeSampleElement.RoomName;
+            themeVm.Designer.SelectedPropertyIndex = 1;
             CaptureDialog(output, files, "MapTheme", new MapThemeDialog { DataContext = themeVm });
             Directory.Delete(themeFolder, true);
-
-            var designerVm = sp.GetRequiredService<ThemeDesignerViewModel>();
-            designerVm.Initialize(MapTheme.BuiltInThemes()[1]);
-            designerVm.Selected = Trizbort.Avalonia.Controls.ThemeSampleElement.RoomName;
-            designerVm.SelectedPropertyIndex = 1; // Underwater: an edge band of waves
-            CaptureDialog(output, files, "ThemeDesigner", new ThemeDesignerDialog { DataContext = designerVm });
 
             var appSettingsVm = sp.GetRequiredService<AppSettingsViewModel>();
             appSettingsVm.Initialize();

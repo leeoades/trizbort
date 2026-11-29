@@ -198,14 +198,6 @@ public partial class MapSettingsViewModel : ViewModelBase
     [ObservableProperty]
     private string _defaultRoomName = "Cave";
 
-    /// <summary>Where object lists go unless placed by hand: the side or corner (see <see cref="DefaultObjectsInside" />).</summary>
-    [ObservableProperty]
-    private CompassPoint _defaultObjectsPosition = CompassPoint.South;
-
-    /// <summary>Object lists go inside rooms unless placed by hand.</summary>
-    [ObservableProperty]
-    private bool _defaultObjectsInside;
-
     [ObservableProperty]
     private float _preferredDistanceBetweenRooms = 64.0f;
 
@@ -281,8 +273,6 @@ public partial class MapSettingsViewModel : ViewModelBase
         ShowOrigin = Settings.ShowOrigin;
 
         DefaultRoomName = Settings.DefaultRoomName ?? "Cave";
-        DefaultObjectsPosition = Settings.DefaultObjectsPosition;
-        DefaultObjectsInside = Settings.DefaultObjectsInside;
 
         PreferredDistanceBetweenRooms = Settings.PreferredDistanceBetweenRooms;
 
@@ -321,8 +311,6 @@ public partial class MapSettingsViewModel : ViewModelBase
         Settings.ShowOrigin = ShowOrigin;
 
         Settings.DefaultRoomName = DefaultRoomName;
-        Settings.DefaultObjectsPosition = DefaultObjectsPosition;
-        Settings.DefaultObjectsInside = DefaultObjectsInside;
 
         Settings.PreferredDistanceBetweenRooms = PreferredDistanceBetweenRooms;
 

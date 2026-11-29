@@ -1080,18 +1080,6 @@ public partial class MainWindowViewModel : ViewModelBase
     }
 
     [RelayCommand]
-    public async Task ShowThemeDesignerAsync()
-    {
-        var changed = await _dialogService.ShowThemeDesignerAsync(GetActiveWindow());
-        if (changed)
-        {
-            UpdateState();
-            _commandService.InvalidateCanvas();
-            StatusText = "Changed the map's look";
-        }
-    }
-
-    [RelayCommand]
     public async Task ShowAppSettingsAsync()
     {
         var changed = await _dialogService.ShowAppSettingsAsync(GetActiveWindow());

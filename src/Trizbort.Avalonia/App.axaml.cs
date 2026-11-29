@@ -182,7 +182,6 @@ public partial class App : Application
         services.AddTransient<BackgroundPropertiesViewModel>();
         services.AddTransient<MapSettingsViewModel>();
         services.AddTransient<MapThemeViewModel>();
-        services.AddTransient<ThemeDesignerViewModel>();
         services.AddTransient<AppSettingsViewModel>();
         services.AddTransient<AutomapSettingsViewModel>();
 
