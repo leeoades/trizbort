@@ -1,4 +1,9 @@
+using Avalonia;
+using Avalonia.Controls;
 using Avalonia.Headless.NUnit;
+using Avalonia.Threading;
+using Trizbort.Avalonia.Controls;
+using Trizbort.Avalonia.Views.Dialogs;
 using NUnit.Framework;
 using Shouldly;
 using Trizbort.Avalonia.ViewModels;
@@ -172,6 +177,48 @@ public class MapThemeViewModelTests
         finally
         {
             if (File.Exists(path)) File.Delete(path);
+        }
+    }
+
+    /// <summary>
+    ///   Lee, 29 Nov 2026: the objects' toolbar sat on top of the objects, so he couldn't see them change. Whatever part
+    ///   of the sample is chosen, its toolbar is put where it doesn't cover it.
+    /// </summary>
+    [AvaloniaTest]
+    public void TheToolbar_DoesntCoverThePartItEdits()
+    {
+        var vm = NewViewModel();
+        vm.SelectedEntry = vm.Duplicate(vm.Themes.First(entry => entry.Name == Classic));
+        var dialog = new MapThemeDialog { DataContext = vm };
+        dialog.Show();
+        try
+        {
+            var sample = dialog.FindControl<MapThemePreview>("Sample")!;
+            var toolbar = dialog.FindControl<Border>("Toolbar")!;
+            var overlay = dialog.FindControl<Canvas>("Overlay")!;
+            foreach (var part in new[]
+                     {
+                         ThemeSampleElement.Objects, ThemeSampleElement.RoomName, ThemeSampleElement.Subtitle,
+                         ThemeSampleElement.Room, ThemeSampleElement.Join, ThemeSampleElement.DarkCorner
+                     })
+            {
+                vm.Designer!.Selected = part;
+                for (var i = 0; i < 3; i++)
+                {
+                    Dispatcher.UIThread.RunJobs();
+                    dialog.UpdateLayout();
+                }
+
+                var origin = sample.TranslatePoint(new Point(0, 0), overlay) ?? default;
+                var bounds = sample.BoundsOf(part).Translate(new Vector(origin.X, origin.Y));
+                if (bounds == default) continue;
+                var at = new Rect(Canvas.GetLeft(toolbar), Canvas.GetTop(toolbar), toolbar.Bounds.Width, toolbar.Bounds.Height);
+                at.Intersects(bounds).ShouldBeFalse($"{part}: the toolbar at {at} covers it at {bounds}");
+            }
+        }
+        finally
+        {
+            dialog.Close();
         }
     }
 }

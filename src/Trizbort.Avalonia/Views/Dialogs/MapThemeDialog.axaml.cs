@@ -111,6 +111,8 @@ public partial class MapThemeDialog : Window
         var join = Sample.BoundsOf(ThemeSampleElement.Join).Translate(shift);
         // around the part, and around the room it's in, so text in a room puts the toolbar off the room
         var around = rooms.Where(r => r.Intersects(part)).Aggregate(part, (u, r) => u.Union(r));
+        // its size now: when it has just appeared it hasn't been measured yet
+        Toolbar.Measure(Size.Infinity);
         var size = Toolbar.DesiredSize;
         var area = new Rect(Overlay.Bounds.Size).Deflate(4);
         const double gap = 10;
@@ -126,12 +128,20 @@ public partial class MapThemeDialog : Window
             spots.Add(new Point(r.Right - size.Width, r.Bottom + gap));
         }
 
+        // and anywhere else in the sample (Lee, 29 Nov 2026: the objects' toolbar sat on the objects, as every spot
+        // beside them was off the edge): a grid of spots, so one clear of the part is found if there is one
+        const double step = 12;
+        for (var y = area.Y; y <= area.Bottom - size.Height; y += step)
+        for (var x = area.X; x <= area.Right - size.Width; x += step)
+            spots.Add(new Point(x, y));
+
         var candidates = spots.Select(p => new Rect(
             Math.Clamp(p.X, area.X, Math.Max(area.X, area.Right - size.Width)),
             Math.Clamp(p.Y, area.Y, Math.Max(area.Y, area.Bottom - size.Height)), size.Width, size.Height)).ToList();
         static double Overlap(Rect a, Rect b) => a.Intersect(b) is var i && i.Width > 0 && i.Height > 0 ? i.Width * i.Height : 0;
-        double Covered(Rect r) => rooms.Sum(room => Overlap(r, room)) + Overlap(r, join) * 0.5 + Overlap(r, part) * 4;
-        // least covered; among equals, the nearest to the part
+        // never over the part being edited if it can be helped, then as little room and join as can be, then near it
+        var keepClear = part.Inflate(gap / 2);
+        double Covered(Rect r) => Overlap(r, keepClear) * 1000 + rooms.Sum(room => Overlap(r, room)) + Overlap(r, join) * 0.5;
         var best = candidates.OrderBy(Covered).ThenBy(r => Point.Distance(r.Center, part.Center)).First();
 
         // unset at first (NaN), so compare with care
