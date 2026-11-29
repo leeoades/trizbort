@@ -25,11 +25,11 @@ public class AreaBranchesViewModelTests
 
         vm.Branches.ShouldAllBe(item => item.IsChecked);
         vm.Branches[0].Description.ShouldBe("Living Room and 1 more room (off Foyer)");
-        vm.Summary.InWords().ShouldStartWith("4 rooms will move");
+        vm.Summary.ShouldStartWith("4 rooms will move");
 
         vm.Branches[1].IsChecked = false;
         previewed.ShouldBe(new[] { foyer, living, dining });
-        vm.Summary.InWords().ShouldStartWith("3 rooms will move");
+        vm.Summary.ShouldStartWith("3 rooms will move");
         vm.OkCommand.Execute(null);
         vm.Result.ShouldBe(new[] { house });
 

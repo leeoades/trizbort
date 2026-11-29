@@ -40,7 +40,7 @@ public class FileExportAutomapSmokeTests
     private bool _previousLoadLast;
     private string? _previousLastProject;
     private bool _previousSaveAt100;
-    private Action<string, string>? _previousErrorReporter;
+    private Action<UiText, UiText>? _previousErrorReporter;
     private IEditorPrompts? _previousPrompts;
     private MainWindowViewModel? _lastVm;
     private string _tempDir = string.Empty;
