@@ -27,7 +27,6 @@ public class MacMenuBarTests
     [SetUp]
     public void SetUp()
     {
-        AvaloniaKeyMapper.TestIsMacOS = true;
         _previousProject = Project.Current;
         Project.Current = new Project();
         _service = new CommandService();
@@ -37,19 +36,30 @@ public class MacMenuBarTests
     [TearDown]
     public void TearDown()
     {
-        AvaloniaKeyMapper.TestIsMacOS = null;
         var created = Project.Current;
         Project.Current = _previousProject!;
         created.Dispose();
     }
 
-    private IReadOnlyList<MenuItem> Menus() => CatalogueMenuBuilder.BuildMainMenu(_catalogue!, _service!.Session);
+    /// <summary>The window's menus as a Mac builds them (Cmd for Primary): acting as a Mac only while they're built.</summary>
+    private IReadOnlyList<MenuItem> Menus()
+    {
+        AvaloniaKeyMapper.TestIsMacOS = true;
+        try
+        {
+            return CatalogueMenuBuilder.BuildMainMenu(_catalogue!, _service!.Session);
+        }
+        finally
+        {
+            AvaloniaKeyMapper.TestIsMacOS = null;
+        }
+    }
 
     private static NativeMenuItem Item(NativeMenu menu, string header) =>
         menu.Items.OfType<NativeMenuItem>().Single(i => i.Header == header);
 
     private static IEnumerable<string> Headers(NativeMenu menu) =>
-        menu.Items.OfType<NativeMenuItem>().Select(i => i.Header ?? string.Empty);
+        menu.Items.OfType<NativeMenuItem>().Where(i => i is not NativeMenuItemSeparator).Select(i => i.Header ?? string.Empty);
 
     [AvaloniaTest]
     public void TheMenuBar_HasTheWindowsMenus_AndAWindowMenuBeforeHelp()
