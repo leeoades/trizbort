@@ -289,6 +289,23 @@ Settings and Quit go to the app menu; a Window menu is added. Only Cmd/Control a
 since a native key equivalent is taken before a text box sees it. See `agent-docs/plans/avalonia-parity/shortcut-map.md`
 section 7.
 
+## Languages (`lang/`, `Trizbort.Localisation`)
+
+The app's text is keyed (`command.file.save`, `appSettings.general`). `Core/Localisation/Strings.cs` looks a key up in
+the chosen pack, then the built-in English (`lang/en-GB.json`, embedded with `lang/languages.json`), then the code's own
+fallback. `LanguagePacks` keeps downloaded packs in `<config>/Languages/<code>.json` and fetches them from the release
+of the running version (`lang-<code>.json`, uploaded by `release.yml`), else the repository's master. The language is
+fixed at start-up (`App.UseChosenLanguage`, before any window or menu); a pack for another version is re-fetched in the
+background. App Settings > General > Language picks it (`AppSettingsViewModel.Language.cs`).
+
+- XAML: `{l:T key}` (`Avalonia/Localisation/T.cs`); `scripts/localise-xaml.py` converts a file's literal text.
+- Commands: `CommandCatalogue.Register` (and the right-click `Arrange`) run `Localise`: `command.<id>` (or
+  `EditorCommand.TextKey` for a per-platform title), `.context`, `contextMenu.<slug>`. Menus: `menu.<path>` in
+  `CatalogueMenuBuilder`. `DynamicTitle`s and most dialogs' and code strings aren't keyed yet.
+- `lang/context.csv` (key, English, where, notes) is for translators, kept out of the packs. `LanguagePackTests` check
+  the packs and the sheet against the code and XAML; `TRIZBORT_WRITE_LANG=1` writes them instead (and en-US's American
+  spelling). `lang/README.md` is the translators' guide.
+
 ## Minimap
 
 `Controls/MinimapControl.cs` draws scaled rooms/connections and the viewport rectangle. All

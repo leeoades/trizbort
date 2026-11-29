@@ -4,6 +4,12 @@
 
 The highlights of each release, newest first. Every change is listed in the [changelog](../changelog.md).
 
+## Coming next
+
+- **Languages.** Choose the language Recast is in, in [App settings](settings.md#languages). English (UK) is built
+  in; English (US) is the first to download, and more can follow: each is a small download, so Recast doesn't carry
+  them all.
+
 ## 0.16 (26 November 2026)
 
 0.16.1 (27 November) adds updates for Macs, and 0.16.2 a disk image (`.dmg`) to install them from: open it and

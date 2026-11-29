@@ -180,7 +180,9 @@ command.nav.selectConnection.southWest,Select Connection or Room southWest,"Not 
 command.nav.selectConnection.west,Select Connection or Room west,"Not on a menu: a key's name, shown in tooltips and lists of keys",Menu item
 command.project.addBackground,Add _Background,Menu: Project,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 command.project.addLabel,Add _Map Label,Menu: Project,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.project.addLabel.context,_Map Label,Right-click menu,"The same as command.project.addLabel, on the right-click menu, where it needs to say more; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 command.project.addRoom,Add _Room,Menu: Project,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.project.addRoom.context,_Room,Right-click menu,"The same as command.project.addRoom, on the right-click menu, where it needs to say more; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 command.project.restoreDefaultSettings,_Restore Default Map Settings,Menu: Edit,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 command.project.startAutomap,_Start Automap...,Menu: Project > Automap,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 command.project.stopAutomap,Sto_p Automap,Menu: Project > Automap,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
@@ -266,6 +268,15 @@ command.view.zoomOut,Zoom _Out,Menu: View,"Menu item; _ marks the access key (Al
 command.view.zoomOut.key,Zoom Out (key),"Not on a menu: a key's name, shown in tooltips and lists of keys",Menu item
 common.cancel,Cancel,Shared: buttons,Button label
 common.ok,OK,Shared: buttons,Button label
+contextMenu.add,A_dd,Right-click menu,"A submenu's name; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+contextMenu.arrange,Arra_nge,Right-click menu,"A submenu's name; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+contextMenu.automap,_Automap,Right-click menu,"A submenu's name; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+contextMenu.label,La_bel,Right-click menu,"A submenu's name; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+contextMenu.line,_Line,Right-click menu,"A submenu's name; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+contextMenu.room,Roo_m,Right-click menu,"A submenu's name; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+contextMenu.rooms,Room_s,Right-click menu,"A submenu's name; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+contextMenu.shape,S_hape,Right-click menu,"A submenu's name; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+contextMenu.swap,S_wap,Right-click menu,"A submenu's name; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 macMenu.about,About Trizbort Recast,Mac menu bar > Trizbort Recast menu,Menu item (Mac only)
 macMenu.minimize,Minimize,Mac menu bar > Window menu,Menu item (Mac only); the word macOS uses
 macMenu.settings,Settings...,Mac menu bar > Trizbort Recast menu,Menu item (Mac only); opens App Settings

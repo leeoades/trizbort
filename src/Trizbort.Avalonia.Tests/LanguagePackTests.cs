@@ -325,6 +325,15 @@ public class LanguagePackTests
             // at the next start
             LanguagePacks.UseChosen("en-US", "0.0.0", out var used).ShouldBeTrue("a pack for another version is fetched again");
             used!.Strings["common.ok"].ShouldBe("OK");
+
+            // a translator's own pack, put in the Languages folder by hand: listed, and left as it is
+            var own = new LanguagePack { Language = "xx", Name = "Mine", EnglishName = "Mine" };
+            own.Strings["common.ok"] = "Yes";
+            File.WriteAllText(LanguagePacks.PathOf("xx"), own.ToJson());
+            LanguagePacks.Choices().ShouldContain(l => l.Code == "xx" && l.Name == "Mine");
+            LanguagePacks.UseChosen("xx", "9.9.9", out var mine).ShouldBeFalse("it isn't replaced by a download");
+            Strings.Get("common.ok").ShouldBe("Yes");
+            mine!.Language.ShouldBe("xx");
         }
         finally
         {

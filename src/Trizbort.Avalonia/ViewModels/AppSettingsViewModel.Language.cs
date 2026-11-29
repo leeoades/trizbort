@@ -22,8 +22,8 @@ public partial class AppSettingsViewModel
     private bool _loadingLanguage;
     private int _download;
 
-    /// <summary>The languages there are packs for.</summary>
-    public IReadOnlyList<LanguageInfo> Languages { get; } = Strings.Available;
+    /// <summary>The languages there are packs for, and any put in the Languages folder by hand.</summary>
+    public IReadOnlyList<LanguageInfo> Languages { get; } = LanguagePacks.Choices();
 
     [ObservableProperty]
     private LanguageInfo? _selectedLanguage;
@@ -88,7 +88,9 @@ public partial class AppSettingsViewModel
         var attempt = ++_download;
         CanRetryLanguage = false;
         var installed = LanguagePacks.Installed(language.Code);
-        var current = language.Code == Strings.SourceLanguage || installed?.AppVersion == AppVersion;
+        // (a pack with no version was put there by hand, by a translator: it's used as it is)
+        var current = language.Code == Strings.SourceLanguage || installed is { AppVersion: null } ||
+                      installed?.AppVersion == AppVersion;
         if (installed == null || !current)
         {
             LanguageStatus = string.Format(Strings.Get("appSettings.languageDownloading", "Downloading {0}…"), language.Display);

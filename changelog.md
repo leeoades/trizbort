@@ -12,6 +12,14 @@ Recast version numbers start again at 0.9 and follow [semantic versioning](https
 
 ## [Unreleased]
 
+### Added
+
+- **Languages.** Choose the language Recast is in under **Application Settings > General > Language**. English (UK)
+  is built in; other languages are downloaded when you choose them (so Recast doesn't carry every language) and used
+  from the next start. English (US) is the first: the menus, right-click menus and Application Settings are translated,
+  and the rest of Recast follows. Translators: everything to translate is in `lang/`, with a sheet saying what each
+  piece of text is and where it's shown.
+
 ### Fixed
 
 - **Reset View** (Home) goes to the middle of the whole map, at 100%, as in the original Trizbort, and **Reset Zoom**

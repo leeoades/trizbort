@@ -24,6 +24,30 @@ public static class LanguagePacks
 
   public static string PathOf(string code) => Path.Combine(Folder, code + ".json");
 
+  /// <summary>
+  ///   The languages to choose from: those there are packs for (<see cref="Strings.Available" />), then any pack put
+  ///   in the Languages folder by hand (a translator trying theirs).
+  /// </summary>
+  public static IReadOnlyList<LanguageInfo> Choices()
+  {
+    var list = new List<LanguageInfo>(Strings.Available);
+    try
+    {
+      if (!Directory.Exists(Folder)) return list;
+      foreach (var file in Directory.EnumerateFiles(Folder, "*.json"))
+      {
+        var code = Path.GetFileNameWithoutExtension(file);
+        if (list.Exists(l => l.Code == code) || Installed(code) is not { } pack) continue;
+        list.Add(new LanguageInfo(code, pack.Name, pack.EnglishName));
+      }
+    }
+    catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+    {
+      // the listed ones, then
+    }
+    return list;
+  }
+
   /// <summary>The downloaded pack for <paramref name="code" />, or null if there isn't one (or it can't be read).</summary>
   public static LanguagePack Installed(string code)
   {
@@ -106,6 +130,7 @@ public static class LanguagePacks
     pack = Installed(code);
     Strings.Use(pack);
     if (string.IsNullOrEmpty(code) || code == Strings.SourceLanguage) return false;
-    return pack == null || pack.AppVersion != (appVersion ?? string.Empty).Split('+')[0];
+    // a pack with no version was put there by hand (a translator's): it's left as it is
+    return pack == null || (pack.AppVersion != null && pack.AppVersion != (appVersion ?? string.Empty).Split('+')[0]);
   }
 }
