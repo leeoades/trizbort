@@ -65,13 +65,14 @@ public sealed partial class CommandCatalogue
     bool plainTitle = false)
   {
     if (!_byId.TryGetValue(id, out var command)) return;
-    var arranged = command with
+    // in the app's language, as Register does (the submenus and right-click titles are only given here)
+    var arranged = Localise(command with
     {
       ContextSubmenu = submenu,
       ContextOrder = order,
       ContextGroup = group,
       ContextTitle = plainTitle ? null : contextTitle ?? command.ContextTitle
-    };
+    });
     _byId[id] = arranged;
     _commands[_commands.IndexOf(command)] = arranged;
   }

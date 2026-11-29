@@ -67,6 +67,203 @@ appSettings.tooltips,Tooltips,App Settings,TabItem heading
 appSettings.updates,Updates,App Settings > General tab,HeaderedContentControl heading
 appSettings.vertical,_Vertical:,App Settings > General tab > App defaults group,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
 appSettings.whereYouAre,Where you are,App Settings > Map tab,HeaderedContentControl heading
+command.automap.back,P_revious Move,Menu: Project > Automap,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.automap.currentRoom,_Centre on Current Room,Menu: Project > Automap,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.automap.imHere,_I'm Here,Menu: Project > Automap,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.automap.nextMove,_Next Move,Menu: Project > Automap,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.automap.pause,P_ause,Menu: Project > Automap,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.automap.run,_Play to the End,Menu: Project > Automap,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.automap.step,Single _Step (debug),Menu: Project > Automap,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.automap.suspend,_Tracking Only,Menu: Project > Automap,"Menu item (ticked when on); _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.connection.bringEnd,_Bring the Far Room Here,Menu: Edit > Joins,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.connection.bringStart,Bring the _Near Room Here,Menu: Edit > Joins,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.connection.label.down,_Down,Menu: Edit > Joins > Line Styles,"Menu item (ticked when on); _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.connection.label.in,_In,Menu: Edit > Joins > Line Styles,"Menu item (ticked when on); _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.connection.label.out,_Out,Menu: Edit > Joins > Line Styles,"Menu item (ticked when on); _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.connection.label.up,_Up,Menu: Edit > Joins > Line Styles,"Menu item (ticked when on); _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.connection.plain,_Plain Lines,Menu: Edit > Joins,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.connection.reverse,_Reverse Line,Menu: Edit > Joins,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.connection.rotate.ccw,Rotate Connector Anticlockwise,"Not on a menu: a key's name, shown in tooltips and lists of keys",Menu item
+command.connection.rotate.ctrlCcw,Rotate Other Connector Anticlockwise,"Not on a menu: a key's name, shown in tooltips and lists of keys",Menu item
+command.connection.rotate.ctrlCw,Rotate Other Connector Clockwise,"Not on a menu: a key's name, shown in tooltips and lists of keys",Menu item
+command.connection.rotate.cw,Rotate Connector Clockwise,"Not on a menu: a key's name, shown in tooltips and lists of keys",Menu item
+command.connection.toggleDotted,_Dotted Lines,Menu: Edit > Joins,"Menu item (ticked when on); _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.connection.toggleOneWay,_One Way Arrow,Menu: Edit > Joins,"Menu item (ticked when on); _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.connection.toggleSplit,_Split Join,Menu: Edit > Joins,"Menu item (ticked when on); _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.connection.toggleUnreliable,Unreliable Join,Menu: Edit > Joins,Menu item (ticked when on)
+command.debug.elementRendering,Draw _Elements,Menu: View > Debug,"Menu item (ticked when on); only with --debug (for developers); _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.debug.fps,Show _FPS,Menu: View > Debug,"Menu item (ticked when on); only with --debug (for developers); _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.debug.gridPolyline,Draw Grid _Polyline,Menu: View > Debug,"Menu item (ticked when on); only with --debug (for developers); _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.debug.lineRendering,Draw _Lines,Menu: View > Debug,"Menu item (ticked when on); only with --debug (for developers); _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.debug.mouseCoords,Show _Mouse Coordinates,Menu: View > Debug,"Menu item (ticked when on); only with --debug (for developers); _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.directions.from,Navigate _from Selected Room...,Menu: Project > Directions,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.directions.from.context,Navigate _from Here...,Right-click menu,"The same as command.directions.from, on the right-click menu, where it needs to say more; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.directions.show,Show _Directions,Menu: Project > Directions,"Menu item (ticked when on); _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.directions.to,Navigate _to Selected Room,Menu: Project > Directions,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.directions.to.context,Navigate _to Here,Right-click menu,"The same as command.directions.to, on the right-click menu, where it needs to say more; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.edit.appSettings,_Application Settings...,Menu: Edit,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.edit.copy,_Copy,Menu: Edit,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.edit.copyColor,Copy Co_lour,Menu: Edit,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.edit.copyRoomLink,Copy Room Link,Menu: Edit,Menu item
+command.edit.cut,Cu_t,Menu: Edit,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.edit.delete,_Delete,Menu: Edit,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.edit.deleteBackspace,Delete (Backspace),"Not on a menu: a key's name, shown in tooltips and lists of keys",Menu item
+command.edit.duplicate,D_uplicate,Menu: Edit,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.edit.enter,Enter,"Not on a menu: a key's name, shown in tooltips and lists of keys",Menu item
+command.edit.mapSettings,_Map Settings...,Menu: Edit,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.edit.mapTheme,Map _Theme...,Menu: Edit,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.edit.paste,_Paste,Menu: Edit,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.edit.properties,_Properties...,Menu: Edit,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.edit.quickFind,_Quick Find...,Menu: Edit,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.edit.redo,_Redo,Menu: Edit,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.edit.selectAll,Select _All,Menu: Edit,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.edit.selectNone,Select _None,Menu: Edit,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.edit.undo,_Undo,Menu: Edit,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.element.bringToFront,Bring to _Front,Menu: Edit > Arrange,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.element.sendToBack,Send to _Back,Menu: Edit > Arrange,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.export.clipboard.adventuron,A_dventuron,Menu: File > Export > To _Clipboard,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.export.clipboard.alan,_Alan,Menu: File > Export > To _Clipboard,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.export.clipboard.hugo,_Hugo,Menu: File > Export > To _Clipboard,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.export.clipboard.inform6,Inform _6,Menu: File > Export > To _Clipboard,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.export.clipboard.inform7,Inform _7,Menu: File > Export > To _Clipboard,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.export.clipboard.quest,_Quest (with header),Menu: File > Export > To _Clipboard,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.export.clipboard.questRooms,Q_uest (no header),Menu: File > Export > To _Clipboard,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.export.clipboard.tads,_TADS,Menu: File > Export > To _Clipboard,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.export.clipboard.zil,_ZIL,Menu: File > Export > To _Clipboard,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.file.backup,_Backup,Menu: File,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.file.close,_Close Map,Menu: File,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.file.exit,E_xit,Menu: File,"Menu item; Windows (Mac and Linux have command.file.exit.quit); _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.file.exit.quit,_Quit,Menu: File,"Menu item; Mac and Linux (Windows has command.file.exit); _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.file.export.adventuron,A_dventuron Source...,Menu: File > Export,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.file.export.alan,_Alan Source...,Menu: File > Export,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.file.export.hugo,_Hugo Source...,Menu: File > Export,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.file.export.inform6,Inform _6 Source...,Menu: File > Export,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.file.export.inform7,Inform _7 Source...,Menu: File > Export,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.file.export.pdf,_PDF...,Menu: File > Export,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.file.export.png,_Image...,Menu: File > Export,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.file.export.quest,_Quest Source...,Menu: File > Export,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.file.export.tads,_TADS Source...,Menu: File > Export,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.file.export.zil,_ZIL Source...,Menu: File > Export,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.file.new,_New Map,Menu: File,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.file.open,_Open Map...,Menu: File,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.file.openWeb,Open Map from _Web...,Menu: File,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.file.save,_Save Map,Menu: File,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.file.saveAs,Save Map _As...,Menu: File,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.file.smartSave,Sma_rt Save,Menu: File,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.help.about,_About Trizbort...,Menu: Help,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.help.checkUpdates,Check for _Updates...,Menu: Help,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.help.online,Online _Help (User Guide),Menu: Help,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.map.tidy,_Tidy Map...,Menu: Edit > Rooms,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.nav.addOrConnect.east,Select or Add Room east,"Not on a menu: a key's name, shown in tooltips and lists of keys",Menu item
+command.nav.addOrConnect.north,Select or Add Room north,"Not on a menu: a key's name, shown in tooltips and lists of keys",Menu item
+command.nav.addOrConnect.northEast,Select or Add Room northEast,"Not on a menu: a key's name, shown in tooltips and lists of keys",Menu item
+command.nav.addOrConnect.northWest,Select or Add Room northWest,"Not on a menu: a key's name, shown in tooltips and lists of keys",Menu item
+command.nav.addOrConnect.south,Select or Add Room south,"Not on a menu: a key's name, shown in tooltips and lists of keys",Menu item
+command.nav.addOrConnect.southEast,Select or Add Room southEast,"Not on a menu: a key's name, shown in tooltips and lists of keys",Menu item
+command.nav.addOrConnect.southWest,Select or Add Room southWest,"Not on a menu: a key's name, shown in tooltips and lists of keys",Menu item
+command.nav.addOrConnect.west,Select or Add Room west,"Not on a menu: a key's name, shown in tooltips and lists of keys",Menu item
+command.nav.select.east,Select Room east,"Not on a menu: a key's name, shown in tooltips and lists of keys",Menu item
+command.nav.select.north,Select Room north,"Not on a menu: a key's name, shown in tooltips and lists of keys",Menu item
+command.nav.select.northEast,Select Room northEast,"Not on a menu: a key's name, shown in tooltips and lists of keys",Menu item
+command.nav.select.northWest,Select Room northWest,"Not on a menu: a key's name, shown in tooltips and lists of keys",Menu item
+command.nav.select.south,Select Room south,"Not on a menu: a key's name, shown in tooltips and lists of keys",Menu item
+command.nav.select.southEast,Select Room southEast,"Not on a menu: a key's name, shown in tooltips and lists of keys",Menu item
+command.nav.select.southWest,Select Room southWest,"Not on a menu: a key's name, shown in tooltips and lists of keys",Menu item
+command.nav.select.west,Select Room west,"Not on a menu: a key's name, shown in tooltips and lists of keys",Menu item
+command.nav.selectConnection.east,Select Connection or Room east,"Not on a menu: a key's name, shown in tooltips and lists of keys",Menu item
+command.nav.selectConnection.north,Select Connection or Room north,"Not on a menu: a key's name, shown in tooltips and lists of keys",Menu item
+command.nav.selectConnection.northEast,Select Connection or Room northEast,"Not on a menu: a key's name, shown in tooltips and lists of keys",Menu item
+command.nav.selectConnection.northWest,Select Connection or Room northWest,"Not on a menu: a key's name, shown in tooltips and lists of keys",Menu item
+command.nav.selectConnection.south,Select Connection or Room south,"Not on a menu: a key's name, shown in tooltips and lists of keys",Menu item
+command.nav.selectConnection.southEast,Select Connection or Room southEast,"Not on a menu: a key's name, shown in tooltips and lists of keys",Menu item
+command.nav.selectConnection.southWest,Select Connection or Room southWest,"Not on a menu: a key's name, shown in tooltips and lists of keys",Menu item
+command.nav.selectConnection.west,Select Connection or Room west,"Not on a menu: a key's name, shown in tooltips and lists of keys",Menu item
+command.project.addBackground,Add _Background,Menu: Project,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.project.addLabel,Add _Map Label,Menu: Project,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.project.addRoom,Add _Room,Menu: Project,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.project.restoreDefaultSettings,_Restore Default Map Settings,Menu: Edit,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.project.startAutomap,_Start Automap...,Menu: Project > Automap,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.project.stopAutomap,Sto_p Automap,Menu: Project > Automap,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.project.validate.description,Rooms must have a _description,Menu: Edit > Validation,"Menu item (ticked when on); _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.project.validate.noDangling,Rooms must not have _dangling connections,Menu: Edit > Validation,"Menu item (ticked when on); _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.project.validate.subtitle,Rooms must have a _subtitle,Menu: Edit > Validation,"Menu item (ticked when on); _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.project.validate.uniqueNames,Rooms must have a _unique name,Menu: Edit > Validation,"Menu item (ticked when on); _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.room.addStop,Add Another _Stop,Menu: Edit > Rooms,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.room.addUnexplored.east,Add Unexplored Connection east,"Not on a menu: a key's name, shown in tooltips and lists of keys",Menu item
+command.room.addUnexplored.north,Add Unexplored Connection north,"Not on a menu: a key's name, shown in tooltips and lists of keys",Menu item
+command.room.addUnexplored.northEast,Add Unexplored Connection northEast,"Not on a menu: a key's name, shown in tooltips and lists of keys",Menu item
+command.room.addUnexplored.northWest,Add Unexplored Connection northWest,"Not on a menu: a key's name, shown in tooltips and lists of keys",Menu item
+command.room.addUnexplored.south,Add Unexplored Connection south,"Not on a menu: a key's name, shown in tooltips and lists of keys",Menu item
+command.room.addUnexplored.southEast,Add Unexplored Connection southEast,"Not on a menu: a key's name, shown in tooltips and lists of keys",Menu item
+command.room.addUnexplored.southWest,Add Unexplored Connection southWest,"Not on a menu: a key's name, shown in tooltips and lists of keys",Menu item
+command.room.addUnexplored.west,Add Unexplored Connection west,"Not on a menu: a key's name, shown in tooltips and lists of keys",Menu item
+command.room.adjustPorts,Adjust _Ports,Menu: Edit > Rooms,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.room.changeRegion,Change _Region...,Menu: Edit > Rooms,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.room.copy.goTo,_Go to the Room It Stands For,Menu: Edit > Rooms,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.room.copy.moveJoins,Move _Joins to the Room It Stands For,Menu: Edit > Rooms,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.room.copy.ownRoom,Make It a Room of Its _Own,Menu: Edit > Rooms,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.room.cyclePortDetail,Cycle Port Adjust _Detail,Menu: Edit > Rooms,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.room.deleteAllConnections,Delete All Co_nnections,Menu: Edit > Rooms,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.room.forceDark,_Force Darkness,Menu: Edit > Rooms,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.room.forceLit,Force _Lighted,Menu: Edit > Rooms,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.room.join,_Join Rooms,Menu: Edit > Rooms,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.room.merge,_Merge Rooms,Menu: Edit > Rooms,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.room.newArea,Move to a New _Area...,Menu: Edit > Rooms,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.room.rename,_Rename,Menu: Edit,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.room.resetObjectList,Reset Object List _Position,Menu: Edit > Rooms,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.room.setEnd,_End Room,Menu: Edit > Rooms,"Menu item (ticked when on); _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.room.setRegion,Set _Region,Right-click menu,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.room.setStart,_Start Room,Menu: Edit > Rooms,"Menu item (ticked when on); _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.room.shape.ellipse,_Ellipse,Menu: Edit > Rooms > Room Shape,"Menu item (ticked when on); _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.room.shape.octagonal,_Octagonal Edges,Menu: Edit > Rooms > Room Shape,"Menu item (ticked when on); _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.room.shape.rounded,_Rounded Edges,Menu: Edit > Rooms > Room Shape,"Menu item (ticked when on); _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.room.shape.square,S_quare Corners,Menu: Edit > Rooms > Room Shape,"Menu item (ticked when on); _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.room.split,S_plit Room...,Menu: Edit > Rooms,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.room.swap.formats,Swap _Formats,Menu: Edit > Rooms > Swap,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.room.swap.names,Swap _Names,Menu: Edit > Rooms > Swap,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.room.swap.objects,Swap _Objects,Menu: Edit > Rooms > Swap,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.room.swap.regions,Swap _Regions,Menu: Edit > Rooms > Swap,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.room.toggleAutomapPause,_Disable Automap on This Room,Menu: Edit > Rooms,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.room.toggleDark,Toggle _Darkness,Menu: Edit > Rooms,"Menu item (ticked when on); _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.room.toggleMoves,This Room M_oves,Menu: Edit > Rooms,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.select.nearestToCentre,Select Room Nearest _Centre,"Not on a menu: a key's name, shown in tooltips and lists of keys","Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.select.regions,Select Rooms in _Regions,Menu: Edit > Select Special,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.select.special.connections,All _Connections,Menu: Edit > Select Special,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.select.special.danglingConnections,_Dangling Connections,Menu: Edit > Select Special,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.select.special.rooms,All _Rooms,Menu: Edit > Select Special,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.select.special.roomsWithObjects,Rooms with _Objects,Menu: Edit > Select Special,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.select.special.roomsWithoutObjects,Rooms _without Objects,Menu: Edit > Select Special,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.select.special.selfLoopingConnections,_Self Looping Connections,Menu: Edit > Select Special,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.select.special.unconnectedRooms,_Unconnected Rooms,Menu: Edit > Select Special,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.select.startRoom,Select _Start Room,Menu: Edit > Select Special,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.selection.move.down,Move or Pan down,"Not on a menu: a key's name, shown in tooltips and lists of keys",Menu item
+command.selection.move.left,Move or Pan left,"Not on a menu: a key's name, shown in tooltips and lists of keys",Menu item
+command.selection.move.right,Move or Pan right,"Not on a menu: a key's name, shown in tooltips and lists of keys",Menu item
+command.selection.move.up,Move or Pan up,"Not on a menu: a key's name, shown in tooltips and lists of keys",Menu item
+command.selection.nextActive,Make Next Selected Element Active,"Not on a menu: a key's name, shown in tooltips and lists of keys",Menu item
+command.selection.previousActive,Make Previous Selected Element Active,"Not on a menu: a key's name, shown in tooltips and lists of keys",Menu item
+command.selection.resize.down,Resize down,"Not on a menu: a key's name, shown in tooltips and lists of keys",Menu item
+command.selection.resize.left,Resize left,"Not on a menu: a key's name, shown in tooltips and lists of keys",Menu item
+command.selection.resize.right,Resize right,"Not on a menu: a key's name, shown in tooltips and lists of keys",Menu item
+command.selection.resize.up,Resize up,"Not on a menu: a key's name, shown in tooltips and lists of keys",Menu item
+command.tools.mapStatistics,Map _Statistics...,Menu: Project,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.tools.mapStatisticsExport,_Export Map Statistics...,Menu: Project,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.view.fitToMap,Zoom to _Entire Map,Menu: View,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.view.fullScreen,_Full Screen,Menu: View,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.view.resetOrigin,Reset _View,Menu: View,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.view.resetZoom,_Reset Zoom,Menu: View,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.view.toggleGameMonitor,Automap Game Mo_nitor,Menu: View,"Menu item (ticked when on); _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.view.toggleGrid,Show _Grid,Menu: View,"Menu item (ticked when on); _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.view.toggleMiniMap,_Mini Map,Menu: View,"Menu item (ticked when on); _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.view.toggleText,Toggle _Text,Menu: View,"Menu item (ticked when on); _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.view.zoom200,Zoom _200%,Menu: View,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.view.zoom50,Zoom _50%,Menu: View,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.view.zoomIn,Zoom _In,Menu: View,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.view.zoomIn.key,Zoom In (key),"Not on a menu: a key's name, shown in tooltips and lists of keys",Menu item
+command.view.zoomMicroIn,Zoom In 1%,Menu: View,Menu item
+command.view.zoomMicroOut,Zoom Out 1%,Menu: View,Menu item
+command.view.zoomOut,Zoom _Out,Menu: View,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.view.zoomOut.key,Zoom Out (key),"Not on a menu: a key's name, shown in tooltips and lists of keys",Menu item
 common.cancel,Cancel,Shared: buttons,Button label
 common.ok,OK,Shared: buttons,Button label
 macMenu.about,About Trizbort Recast,Mac menu bar > Trizbort Recast menu,Menu item (Mac only)
@@ -80,3 +277,22 @@ mainWindow.download,Download,Main window > the update bar under the toolbar,Butt
 mainWindow.releasesPage,Releases Page,Main window > the update bar under the toolbar,Button label
 mainWindow.tryAgain,Try Again,Main window > the update bar under the toolbar,Button label; also beside a language pack that failed to download (App Settings)
 mainWindow.whatsNew,What's New,Main window > the update bar under the toolbar,Button label
+menu.developer,Developer,"Menu bar (Mac, with --debug, for developers)",A menu's name
+menu.edit,Edit,Menu bar,A menu's name; its access key is its first letter unless you mark one with _
+menu.edit.arrange,Arrange,Menu: Edit,A submenu's name
+menu.edit.joins,Joins,Menu: Edit,A submenu's name
+menu.edit.joins.lineStyles,Line Styles,Menu: Edit > Joins,A submenu's name
+menu.edit.rooms,Rooms,Menu: Edit,A submenu's name
+menu.edit.rooms.roomShape,Room Shape,Menu: Edit > Rooms,A submenu's name
+menu.edit.rooms.swap,Swap,Menu: Edit > Rooms,A submenu's name
+menu.edit.selectSpecial,Select Special,Menu: Edit,A submenu's name
+menu.edit.validation,Validation,Menu: Edit,A submenu's name
+menu.file,File,Menu bar,A menu's name; its access key is its first letter unless you mark one with _
+menu.file.export,Export,Menu: File,A submenu's name
+menu.file.export.toClipboard,To _Clipboard,Menu: File > Export,A submenu's name
+menu.help,Help,Menu bar,A menu's name; its access key is its first letter unless you mark one with _
+menu.project,Project,Menu bar,A menu's name; its access key is its first letter unless you mark one with _
+menu.project.automap,Automap,Menu: Project,A submenu's name
+menu.project.directions,Directions,Menu: Project,A submenu's name
+menu.view,View,Menu bar,A menu's name; its access key is its first letter unless you mark one with _
+menu.view.debug,Debug,Menu: View,A submenu's name
