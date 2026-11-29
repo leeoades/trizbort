@@ -379,10 +379,10 @@ public partial class MapSettingsViewModel : ViewModelBase
     }
 
     /// <summary>The Regions tab.</summary>
-    public const int RegionsTab = 5;
+    public const int RegionsTab = 3;
 
     /// <summary>The Styles tab, the last (Lee, 24 Nov 2026).</summary>
-    public const int StylesTab = 6;
+    public const int StylesTab = 4;
 
     /// <summary>The label styles, on the Styles tab.</summary>
     public LabelStylesEditorViewModel LabelStyles { get; } = new();
