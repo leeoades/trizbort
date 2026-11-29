@@ -158,10 +158,10 @@ public static class SmartSaveService
     UiText summary = null;
     foreach (var file in files)
     {
-      var name = file.Kind == SmartSaveKind.Pdf ? "pdf" : "image";
+      var pdf = file.Kind == SmartSaveKind.Pdf;
       var line = file.Succeeded
-        ? new UiText($"smartSave.{name}Saved", file.Path)
-        : new UiText($"smartSave.{name}Failed", file.Error);
+        ? new UiText(pdf ? "smartSave.pdfSaved" : "smartSave.imageSaved", file.Path)
+        : new UiText(pdf ? "smartSave.pdfFailed" : "smartSave.imageFailed", file.Error);
       summary = summary == null ? line : new UiText("common.twoLines", summary, line);
     }
 

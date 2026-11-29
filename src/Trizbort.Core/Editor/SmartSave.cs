@@ -74,11 +74,11 @@ public static class SmartSave
 
     foreach (var kind in wanted)
     {
-      var name = kind == SmartSaveKind.Pdf ? "pdf" : "image";
+      var pdf = kind == SmartSaveKind.Pdf;
       var exporter = exporters == null ? null : exporters.FirstOrDefault(e => e.Kind == kind);
       if (exporter == null)
       {
-        await prompts.ShowMessageAsync(Title, new UiText($"smartSave.{name}NotAvailable"));
+        await prompts.ShowMessageAsync(Title, new UiText(pdf ? "smartSave.pdfNotAvailable" : "smartSave.imageNotAvailable"));
         failed = true;
         continue;
       }
@@ -86,12 +86,12 @@ public static class SmartSave
       try
       {
         var path = await exporter.ExportAsync(session, project.FileName, token);
-        var line = new UiText($"smartSave.{name}Saved", path);
+        var line = new UiText(pdf ? "smartSave.pdfSaved" : "smartSave.imageSaved", path);
         said = said == null ? line : new UiText("common.twoLines", said, line);
       }
       catch (Exception ex)
       {
-        await prompts.ShowMessageAsync(Title, new UiText($"smartSave.{name}Failed", UiTextException.Of(ex)));
+        await prompts.ShowMessageAsync(Title, new UiText(pdf ? "smartSave.pdfFailed" : "smartSave.imageFailed", UiTextException.Of(ex)));
         failed = true;
       }
     }

@@ -189,7 +189,10 @@ public class LanguagePackTests
             .SelectMany(file => Regex.Matches(File.ReadAllText(file), "\"([a-z][\\w]*\\.[\\w.]+)\"").Select(m => m.Groups[1].Value))
             .ToHashSet();
         var known = CommandKeys().Keys.ToHashSet();
-        var unused = pack.Strings.Keys.Where(key => !xaml.Contains(key) && !code.Contains(key) && !known.Contains(key)).ToList();
+        // a key made in code from a prefix ("automap.arrival.way." + the direction)
+        var prefixes = code.Where(key => key.EndsWith('.')).ToList();
+        var unused = pack.Strings.Keys.Where(key => !xaml.Contains(key) && !code.Contains(key) && !known.Contains(key) &&
+                                                    !prefixes.Any(key.StartsWith)).ToList();
         if (Writing && unused.Count > 0)
         {
             foreach (var key in unused) pack.Strings.Remove(key);

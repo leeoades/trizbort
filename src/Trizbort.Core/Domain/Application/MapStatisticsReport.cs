@@ -29,8 +29,8 @@ public static class MapStatisticsReport
 
     void Line(string key = null, params object[] values) => lines.Add(key == null ? null : new UiText(key, values));
     // "1 door", "2 doors"
-    void Count(string key, int count, params object[] more) =>
-      Line(count == 1 ? key + "One" : key, new object[] { count }.Concat(more).ToArray());
+    void Count(string key, string one, int count, params object[] more) =>
+      Line(count == 1 ? one : key, new object[] { count }.Concat(more).ToArray());
 
     Line("stats.rooms", MapStatistics.NumberOfRooms);
     Line("stats.darkRooms", MapStatistics.NumberOfDarkRooms);
@@ -58,7 +58,7 @@ public static class MapStatisticsReport
     Line("stats.deadEnds", MapStatistics.NumberOfDeadEnds);
 
     Line();
-    Count("stats.doors", MapStatistics.NumberOfDoors, MapStatistics.NumberOfLockedDoors, MapStatistics.NumberOfLockableDoors,
+    Count("stats.doors", "stats.doorsOne", MapStatistics.NumberOfDoors, MapStatistics.NumberOfLockedDoors, MapStatistics.NumberOfLockableDoors,
       MapStatistics.NumberOfOpenDoors, MapStatistics.NumberOfOpenableDoors);
 
     var regions = Settings.Regions.OrderBy(p => p.RegionName)
@@ -116,13 +116,13 @@ public static class MapStatisticsReport
     }
 
     var bent = MapStatistics.BentConnections(true);
-    Count("stats.upDown", MapStatistics.UpDown);
-    Count("stats.inOut", MapStatistics.InOut);
-    Count("stats.custom", MapStatistics.CustomConnections);
-    Count("stats.diagonal2", MapStatistics.DiagonalConnections(2));
-    Count("stats.diagonal1", MapStatistics.DiagonalConnections(1));
-    Count("stats.middleText", MapStatistics.HasMiddleText);
-    Count("stats.bent", bent, MapStatistics.BentConnections(false));
+    Count("stats.upDown", "stats.upDownOne", MapStatistics.UpDown);
+    Count("stats.inOut", "stats.inOutOne", MapStatistics.InOut);
+    Count("stats.custom", "stats.customOne", MapStatistics.CustomConnections);
+    Count("stats.diagonal2", "stats.diagonal2One", MapStatistics.DiagonalConnections(2));
+    Count("stats.diagonal1", "stats.diagonal1One", MapStatistics.DiagonalConnections(1));
+    Count("stats.middleText", "stats.middleTextOne", MapStatistics.HasMiddleText);
+    Count("stats.bent", "stats.bentOne", bent, MapStatistics.BentConnections(false));
     Line();
 
     foreach (var exit in new[] { "in", "out", "up", "down" }) lines.Add(MapStatistics.DupConnectionList(exit));
