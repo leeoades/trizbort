@@ -162,9 +162,17 @@ public class DialogCaptureTests
             mapSettingsVm.LabelStyles.Initialize(subtitle.Id);
             CaptureDialog(output, files, "MapSettings", new MapSettingsDialog { DataContext = mapSettingsVm });
 
+            // a library of its own with one theme of the user's, so the picture shows My themes too
+            var themeFolder = Path.Combine(Path.GetTempPath(), "trizbort-capture-themes-" + Guid.NewGuid().ToString("N"));
+            var mine = MapTheme.BuiltInThemes()[2];
+            mine.Name = "Zork maps";
+            new ThemeLibrary(themeFolder).Add(mine);
             var themeVm = sp.GetRequiredService<MapThemeViewModel>();
+            themeVm.Library = new ThemeLibrary(themeFolder);
             themeVm.Initialize();
+            themeVm.SelectedEntry = themeVm.Themes.First(entry => entry.Name == "Parchment");
             CaptureDialog(output, files, "MapTheme", new MapThemeDialog { DataContext = themeVm });
+            Directory.Delete(themeFolder, true);
 
             var appSettingsVm = sp.GetRequiredService<AppSettingsViewModel>();
             appSettingsVm.Initialize();

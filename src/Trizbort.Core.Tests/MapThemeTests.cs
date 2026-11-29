@@ -463,4 +463,63 @@ public class MapThemeTests
     project.Elements.OfType<Room>().Count(room => room.RoomFillColor == Color.Red).ShouldBe(2);
     project.IsDirty.ShouldBeFalse();
   }
+
+  [Test]
+  public void OpeningAMap_MakesStylingMostRoomsShareTheDefault_WithoutMarkingItChanged()
+  {
+    var cave = ColorTranslator.FromHtml("#400000");
+    var saved = new Project();
+    var styled = Enumerable.Range(0, 4).Select(_ => AddRoom(saved, fill: cave)).ToList();
+    var odd = AddRoom(saved, fill: Color.Green);
+    var path = Path.Combine(Path.GetTempPath(), "trizbort-infer-" + System.Guid.NewGuid().ToString("N") + ".trizbort");
+    try
+    {
+      new LegacyMapFileEngine(saved).Save(path).ShouldBeTrue();
+      Settings.Reset();
+
+      var opened = new Project();
+      new LegacyMapFileEngine(opened).Load(path).ShouldBeTrue();
+
+      Settings.Regions.Single(region => region.RegionName == Region.DefaultRegion).RColor.ToArgb().ShouldBe(cave.ToArgb());
+      var rooms = opened.Elements.OfType<Room>().ToList();
+      rooms.Count(room => room.RoomFillColor == Color.Transparent).ShouldBe(4);
+      rooms.Single(room => room.RoomFillColor != Color.Transparent).RoomFillColor.ToArgb().ShouldBe(Color.Green.ToArgb());
+      opened.IsDirty.ShouldBeFalse();
+      opened.Dispose();
+    }
+    finally
+    {
+      saved.Dispose();
+      if (File.Exists(path)) File.Delete(path);
+    }
+  }
+
+  [Test]
+  public void ThemeLibrary_KeepsThemesInItsFolder_UntilDeleted()
+  {
+    var folder = Path.Combine(Path.GetTempPath(), "trizbort-themes-" + System.Guid.NewGuid().ToString("N"));
+    try
+    {
+      var library = new ThemeLibrary(folder);
+      library.LoadAll().ShouldBeEmpty();
+
+      var first = library.Add(MapTheme.Capture("Blue/print"));
+      var second = library.Add(MapTheme.Capture("Blue/print"));
+      Path.GetFileName(first.FilePath).ShouldBe("Blue_print.trizbort-theme");
+      second.FilePath.ShouldNotBe(first.FilePath);
+
+      first.Theme.Name = "Zork";
+      ThemeLibrary.Update(first);
+      File.WriteAllText(Path.Combine(folder, "broken.trizbort-theme"), "not a theme");
+
+      new ThemeLibrary(folder).LoadAll().Select(t => t.Theme.Name).ShouldBe(new[] { "Blue/print", "Zork" });
+
+      ThemeLibrary.Delete(second);
+      new ThemeLibrary(folder).LoadAll().Select(t => t.Theme.Name).ShouldBe(new[] { "Zork" });
+    }
+    finally
+    {
+      if (Directory.Exists(folder)) Directory.Delete(folder, true);
+    }
+  }
 }

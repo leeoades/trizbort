@@ -18,8 +18,8 @@ namespace Trizbort.Avalonia.Controls;
 /// </summary>
 public sealed class MapThemePreview : Control
 {
-    public static readonly StyledProperty<MapTheme?> ThemeProperty =
-        AvaloniaProperty.Register<MapThemePreview, MapTheme?>(nameof(Theme));
+    public static readonly StyledProperty<MapTheme?> LookProperty =
+        AvaloniaProperty.Register<MapThemePreview, MapTheme?>(nameof(Look));
 
     public static readonly StyledProperty<bool> CompactProperty =
         AvaloniaProperty.Register<MapThemePreview, bool>(nameof(Compact));
@@ -30,13 +30,13 @@ public sealed class MapThemePreview : Control
 
     static MapThemePreview()
     {
-        AffectsRender<MapThemePreview>(ThemeProperty, CompactProperty);
+        AffectsRender<MapThemePreview>(LookProperty, CompactProperty);
     }
 
-    public MapTheme? Theme
+    public MapTheme? Look
     {
-        get => GetValue(ThemeProperty);
-        set => SetValue(ThemeProperty, value);
+        get => GetValue(LookProperty);
+        set => SetValue(LookProperty, value);
     }
 
     public bool Compact
@@ -47,7 +47,7 @@ public sealed class MapThemePreview : Control
 
     public override void Render(DrawingContext context)
     {
-        if (Theme is not { } theme || Bounds.Width < 2 || Bounds.Height < 2) return;
+        if (Look is not { } theme || Bounds.Width < 2 || Bounds.Height < 2) return;
         CoreColor Named(string name, CoreColor fallback) => SafeColor(() => theme.ColorOf(name, fallback), fallback);
 
         var canvas = Named("canvas", CoreColor.White);
@@ -64,8 +64,8 @@ public sealed class MapThemePreview : Control
                 var gridPen = new Pen(Named("grid", CoreColor.LightGray).ToBrush(), 1);
                 for (var x = offset.X % step; x < Bounds.Width; x += step)
                     context.DrawLine(gridPen, new Point(Math.Round(x) + 0.5, 0), new Point(Math.Round(x) + 0.5, Bounds.Height));
-                for (var y = offset.Y % step; y < Bounds.Height; y += step)
-                    context.DrawLine(gridPen, new Point(0, Math.Round(y) + 0.5), new Point(Bounds.Width, Math.Round(y) + 0.5));
+                for (var gy = offset.Y % step; gy < Bounds.Height; gy += step)
+                    context.DrawLine(gridPen, new Point(0, Math.Round(gy) + 0.5), new Point(Bounds.Width, Math.Round(gy) + 0.5));
             }
         }
 
