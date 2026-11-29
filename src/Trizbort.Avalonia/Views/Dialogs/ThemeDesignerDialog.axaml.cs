@@ -33,6 +33,8 @@ public partial class ThemeDesignerDialog : Window
             _dragging = false;
         };
         Sample.LayoutUpdated += (_, _) => PlaceToolbar();
+        Sample.Drawn += (_, _) => Dispatcher.UIThread.Post(PlaceToolbar, DispatcherPriority.Background);
+        Toolbar.SizeChanged += (_, _) => PlaceToolbar();
         KeyDown += OnKeyDown;
         DataContextChanged += (_, _) =>
         {

@@ -73,6 +73,9 @@ public class MapThemePreview : Control
         set => SetValue(SelectedProperty, value);
     }
 
+    /// <summary>Raised after each drawing, when <see cref="BoundsOf" /> is up to date.</summary>
+    public event EventHandler? Drawn;
+
     /// <summary>The map units shown per screen pixel's worth of the sample: how far a drag of one pixel moves things.</summary>
     public double Scale { get; private set; } = 1;
 
@@ -175,6 +178,8 @@ public class MapThemePreview : Control
             var ring = new Pen(new SolidColorBrush(Color.FromRgb(0x2f, 0x5b, 0xd3)), 2, new DashStyle(new double[] { 3, 2 }, 0));
             context.DrawRectangle(null, ring, chosen.Inflate(5));
         }
+
+        Drawn?.Invoke(this, EventArgs.Empty);
     }
 
     private static Rect DrawRoom(DrawingContext context, MapTheme theme, CoreRect bounds, CoreColor fill, CoreColor border,

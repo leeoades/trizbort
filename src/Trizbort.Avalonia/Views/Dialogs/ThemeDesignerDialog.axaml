@@ -47,27 +47,27 @@
         <WrapPanel DockPanel.Dock="Bottom" Margin="12,8,12,12" ItemSpacing="14" LineSpacing="6">
             <StackPanel Orientation="Horizontal" Spacing="6">
                 <TextBlock Classes="caption" Text="Canvas" />
-                <controls:ColorPickerButton x:Name="CanvasColorButton" SelectedColor="{Binding CanvasColor}" />
+                <controls:ColorPickerButton AllowNoColor="False" x:Name="CanvasColorButton" SelectedColor="{Binding CanvasColor}" />
             </StackPanel>
             <StackPanel Orientation="Horizontal" Spacing="6">
                 <TextBlock Classes="caption" Text="Grid" />
-                <controls:ColorPickerButton SelectedColor="{Binding GridColor}" />
+                <controls:ColorPickerButton AllowNoColor="False" SelectedColor="{Binding GridColor}" />
             </StackPanel>
             <StackPanel Orientation="Horizontal" Spacing="6">
                 <TextBlock Classes="caption" Text="Selected" />
-                <controls:ColorPickerButton SelectedColor="{Binding SelectedLineColor}" />
+                <controls:ColorPickerButton AllowNoColor="False" SelectedColor="{Binding SelectedLineColor}" />
             </StackPanel>
             <StackPanel Orientation="Horizontal" Spacing="6">
                 <TextBlock Classes="caption" Text="Hover" />
-                <controls:ColorPickerButton SelectedColor="{Binding HoverLineColor}" />
+                <controls:ColorPickerButton AllowNoColor="False" SelectedColor="{Binding HoverLineColor}" />
             </StackPanel>
             <StackPanel Orientation="Horizontal" Spacing="6">
                 <TextBlock Classes="caption" Text="Start room" />
-                <controls:ColorPickerButton SelectedColor="{Binding StartRoomColor}" />
+                <controls:ColorPickerButton AllowNoColor="False" SelectedColor="{Binding StartRoomColor}" />
             </StackPanel>
             <StackPanel Orientation="Horizontal" Spacing="6">
                 <TextBlock Classes="caption" Text="End room" />
-                <controls:ColorPickerButton SelectedColor="{Binding EndRoomColor}" />
+                <controls:ColorPickerButton AllowNoColor="False" SelectedColor="{Binding EndRoomColor}" />
             </StackPanel>
             <CheckBox Content="_Hand-drawn" IsChecked="{Binding HandDrawn}" VerticalAlignment="Center" />
         </WrapPanel>
@@ -93,7 +93,7 @@
                                 <Button Classes="step" Content="+" Tag="larger" Click="OnStepClick" ToolTip.Tip="Larger" />
                                 <ToggleButton Content="B" FontWeight="Bold" IsChecked="{Binding IsBold}" ToolTip.Tip="Bold" />
                                 <ToggleButton Content="I" FontStyle="Italic" IsChecked="{Binding IsItalic}" ToolTip.Tip="Italic" />
-                                <controls:ColorPickerButton SelectedColor="{Binding TextColor}" />
+                                <controls:ColorPickerButton AllowNoColor="False" SelectedColor="{Binding TextColor}" />
                             </StackPanel>
                             <StackPanel Orientation="Horizontal" Spacing="4" IsVisible="{Binding IsObjects}">
                                 <TextBlock Classes="caption" Text="Gap below the room (or drag the list)" />
@@ -117,9 +117,9 @@
                             </StackPanel>
                             <StackPanel Orientation="Horizontal" Spacing="6" IsVisible="{Binding IsRoom}">
                                 <TextBlock Classes="caption" Text="Fill" />
-                                <controls:ColorPickerButton SelectedColor="{Binding RoomFill}" />
+                                <controls:ColorPickerButton AllowNoColor="False" SelectedColor="{Binding RoomFill}" />
                                 <TextBlock Classes="caption" Text="Border" />
-                                <controls:ColorPickerButton SelectedColor="{Binding BorderColor}" />
+                                <controls:ColorPickerButton AllowNoColor="False" SelectedColor="{Binding BorderColor}" />
                             </StackPanel>
 
                             <!-- dark rooms' corner -->
@@ -146,15 +146,15 @@
                                 <TextBlock Grid.Row="2" Grid.Column="2" Classes="value" Text="{Binding StalkLength}" />
                                 <Button Grid.Row="2" Grid.Column="3" Classes="step" Content="+" Tag="longerStalk" Click="OnStepClick" />
                                 <TextBlock Grid.Row="3" Grid.Column="0" Classes="caption" Text="Colour" />
-                                <controls:ColorPickerButton Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="3" SelectedColor="{Binding LineColor}" />
+                                <controls:ColorPickerButton AllowNoColor="False" Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="3" SelectedColor="{Binding LineColor}" />
                             </Grid>
 
                             <!-- the map itself -->
                             <StackPanel Orientation="Horizontal" Spacing="6" IsVisible="{Binding IsCanvas}">
                                 <TextBlock Classes="caption" Text="Canvas" />
-                                <controls:ColorPickerButton SelectedColor="{Binding CanvasColor}" />
+                                <controls:ColorPickerButton AllowNoColor="False" SelectedColor="{Binding CanvasColor}" />
                                 <TextBlock Classes="caption" Text="Grid" />
-                                <controls:ColorPickerButton SelectedColor="{Binding GridColor}" />
+                                <controls:ColorPickerButton AllowNoColor="False" SelectedColor="{Binding GridColor}" />
                             </StackPanel>
                         </StackPanel>
                     </Border>
