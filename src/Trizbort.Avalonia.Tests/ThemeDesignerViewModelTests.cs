@@ -2,6 +2,7 @@ using NUnit.Framework;
 using Shouldly;
 using Trizbort.Avalonia.Controls;
 using Trizbort.Avalonia.ViewModels;
+using Trizbort.Domain.Elements;
 using Trizbort.Domain.Enums;
 using Trizbort.Setup;
 using CoreColor = System.Drawing.Color;

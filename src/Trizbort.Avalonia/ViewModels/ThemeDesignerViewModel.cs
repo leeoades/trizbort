@@ -1,6 +1,7 @@
 using Avalonia.Media;
 using CommunityToolkit.Mvvm.ComponentModel;
 using Trizbort.Avalonia.Controls;
+using Trizbort.Domain.Elements;
 using Trizbort.Domain.Enums;
 using Trizbort.Setup;
 using CoreColor = System.Drawing.Color;
