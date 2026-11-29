@@ -1,3 +1,4 @@
+using Avalonia.Headless.NUnit;
 using NUnit.Framework;
 using Shouldly;
 using Trizbort.Avalonia.Controls;
@@ -21,7 +22,7 @@ public class ThemeDesignerViewModelTests
         return vm;
     }
 
-    [Test]
+    [AvaloniaTest]
     public void Opening_ChangesNothing_AndHasNothingToUndo()
     {
         var vm = NewDesigner();
@@ -32,7 +33,7 @@ public class ThemeDesignerViewModelTests
         vm.Selected.ShouldBe(ThemeSampleElement.RoomName);
     }
 
-    [Test]
+    [AvaloniaTest]
     public void Larger_GrowsTheChosenText_AndUndoRedoStepThroughIt()
     {
         var vm = NewDesigner();
@@ -54,7 +55,7 @@ public class ThemeDesignerViewModelTests
         vm.Working.RoomFont.Size.ShouldBe(size + 1);
     }
 
-    [Test]
+    [AvaloniaTest]
     public void EachTextPart_HasItsOwnFontAndColour()
     {
         var vm = NewDesigner();
@@ -72,7 +73,7 @@ public class ThemeDesignerViewModelTests
         vm.IsItalic.ShouldBe(vm.Working.RoomFont.Style.HasFlag(System.Drawing.FontStyle.Italic));
     }
 
-    [Test]
+    [AvaloniaTest]
     public void RoomJoinAndCornerSettings_ChangeTheLook()
     {
         var vm = NewDesigner();
@@ -90,7 +91,7 @@ public class ThemeDesignerViewModelTests
         vm.IsSquare.ShouldBeFalse();
     }
 
-    [Test]
+    [AvaloniaTest]
     public void ADrag_IsOneUndoStep()
     {
         var vm = NewDesigner();
@@ -105,7 +106,7 @@ public class ThemeDesignerViewModelTests
         vm.Working.ObjectListOffset.ShouldBe(offset);
     }
 
-    [Test]
+    [AvaloniaTest]
     public void AChangeThatChangesNothing_IsNotRecorded()
     {
         var vm = NewDesigner();
@@ -115,7 +116,7 @@ public class ThemeDesignerViewModelTests
         vm.CanUndo.ShouldBeFalse();
     }
 
-    [Test]
+    [AvaloniaTest]
     public void RoomProperties_CanBeAddedRenamedChangedAndDeleted_AndUndone()
     {
         var vm = NewDesigner();
@@ -147,7 +148,7 @@ public class ThemeDesignerViewModelTests
         vm.Working.RoomProperties.Count.ShouldBe(count + 1);
     }
 
-    [Test]
+    [AvaloniaTest]
     public void Dark_KeepsItsName_AndItsCornerUsesTheMapsDarkCornerSize()
     {
         var vm = NewDesigner();
