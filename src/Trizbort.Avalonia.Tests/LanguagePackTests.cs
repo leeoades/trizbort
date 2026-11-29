@@ -50,7 +50,7 @@ public class LanguagePackTests
             var key = command.TextKey ?? "command." + command.Id;
             var where = command.MenuPath != null
                 ? "Menu: " + string.Join(" > ", command.MenuPath.Split('/'))
-                : command.ContextTargets != Domain.Enums.ContextTargets.None
+                : command.ContextTargets != ContextTargets.None
                     ? "Right-click menu"
                     : "Not on a menu: a key's name, shown in tooltips and lists of keys";
             var notes = "Menu item" + (command.IsCheckedFunc != null ? " (ticked when on)" : string.Empty);
