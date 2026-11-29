@@ -29,9 +29,13 @@ public static class ObjectListPlacement
   ///   The bounds of a <paramref name="width" /> by <paramref name="height" /> list at <paramref name="spot" /> for a
   ///   room drawn at <paramref name="room" />, nudged <paramref name="right" /> and <paramref name="down" />.
   /// </summary>
-  public static Rect Bounds(Rect room, ObjectListSpot spot, float width, float height, float right = 0, float down = 0)
+  public static Rect Bounds(Rect room, ObjectListSpot spot, float width, float height, float right = 0, float down = 0) =>
+    Bounds(room, spot, width, height, Settings.ObjectListOffsetFromRoom, right, down);
+
+  /// <summary>As <see cref="Bounds(Rect, ObjectListSpot, float, float, float, float)" />, with a gap of its own.</summary>
+  public static Rect Bounds(Rect room, ObjectListSpot spot, float width, float height, float offset, float right,
+    float down)
   {
-    var offset = Settings.ObjectListOffsetFromRoom;
     if (spot.Inside)
       return new Rect(room.Left + offset + right, room.Bottom - offset - height + down, width, height);
 

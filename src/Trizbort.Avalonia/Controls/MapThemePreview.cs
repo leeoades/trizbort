@@ -52,6 +52,7 @@ public class MapThemePreview : Control
     private const double SampleHeight = 290;
     private const double CompactWidth = 440;
     private const double CompactHeight = 150;
+    private const double SampleLeftRoom = 80;
 
     private static readonly CoreRect Lighthouse = new(40, 50, 130, 70);
     private static readonly CoreRect Cellar = new(300, 100, 130, 70);
@@ -134,26 +135,24 @@ public class MapThemePreview : Control
     ///   Where an object list dropped at <paramref name="point" /> (control coordinates) would go: inside the room, or
     ///   beside it at the nearest of eight points, with its gap from the room in map units.
     /// </summary>
-    public (CompassPoint Side, bool Inside, float Gap) ObjectSpotAt(Point point)
+    /// <summary>
+    ///   The spot for an object list being dragged to <paramref name="dragged" /> (in this control): whichever of the
+    ///   eight spots beside the room, or inside it, puts the list nearest where it's held. The gap stays as it is.
+    /// </summary>
+    public ObjectListSpot ObjectSpotFor(Rect dragged)
     {
-        var p = new Point((point.X - _offset.X) / Scale, (point.Y - _offset.Y) / Scale);
-        var room = new Rect(Lighthouse.X, Lighthouse.Y, Lighthouse.Width, Lighthouse.Height);
-        if (room.Contains(p)) return (CompassPoint.South, true, 0);
-        var dx = p.X < room.X ? p.X - room.X : p.X > room.Right ? p.X - room.Right : 0;
-        var dy = p.Y < room.Y ? p.Y - room.Y : p.Y > room.Bottom ? p.Y - room.Bottom : 0;
-        var side = (Math.Sign(dx), Math.Sign(dy)) switch
+        var at = new Point((dragged.Center.X - _offset.X) / Scale, (dragged.Center.Y - _offset.Y) / Scale);
+        var size = new Size(dragged.Width / Scale, dragged.Height / Scale);
+        var gap = Look?.ObjectListOffset ?? 0;
+        var spots = ObjectListPlacement.Sides.Select(side => new ObjectListSpot(side, false))
+            .Append(new ObjectListSpot(CompassPoint.South, true));
+        return spots.MinBy(spot =>
         {
-            (0, -1) => CompassPoint.North,
-            (1, -1) => CompassPoint.NorthEast,
-            (1, 0) => CompassPoint.East,
-            (1, 1) => CompassPoint.SouthEast,
-            (0, 1) => CompassPoint.South,
-            (-1, 1) => CompassPoint.SouthWest,
-            (-1, 0) => CompassPoint.West,
-            _ => CompassPoint.NorthWest
-        };
-        var gap = (float)Math.Clamp(Math.Round(Math.Max(Math.Abs(dx), Math.Abs(dy))) - 6, 0, 40);
-        return (side, false, gap);
+            var r = ListBounds(spot, gap, size);
+            var dx = r.X + r.Width / 2 - at.X;
+            var dy = r.Y + r.Height / 2 - at.Y;
+            return dx * dx + dy * dy;
+        });
     }
 
     public override void Render(DrawingContext context)
@@ -167,10 +166,14 @@ public class MapThemePreview : Control
         context.DrawRectangle(Named("canvas", CoreColor.White).ToBrush(), null, new Rect(Bounds.Size));
 
         var (width, height) = Compact ? (CompactWidth, CompactHeight) : (SampleWidth, SampleHeight);
+        // the full sample leaves room left of the Lighthouse, so its object list can go there
+        var left = Compact ? 0 : SampleLeftRoom;
+        width += left;
         var scale = Math.Min(Bounds.Width / width, Bounds.Height / height);
         Scale = scale;
         // thumbnails show only the top of the sample: the two rooms and their join
-        var offset = new Vector((Bounds.Width - width * scale) / 2, (Bounds.Height - height * scale) / 2 - (Compact ? 30 * scale : 0));
+        var offset = new Vector((Bounds.Width - width * scale) / 2 + left * scale,
+            (Bounds.Height - height * scale) / 2 - (Compact ? 30 * scale : 0));
         _offset = offset;
         Rect ToControl(Rect r) => new(r.X * scale + offset.X, r.Y * scale + offset.Y, r.Width * scale, r.Height * scale);
 
@@ -288,25 +291,16 @@ public class MapThemePreview : Control
         Drawn?.Invoke(this, EventArgs.Empty);
     }
 
-    /// <summary>Where the sample object list goes for the theme's spot and gap.</summary>
+    /// <summary>Where the sample object list goes for the theme's spot and gap: where a map puts it.</summary>
     private static Point ObjectsAt(MapTheme theme, Size text)
     {
-        var r = new Rect(Lighthouse.X, Lighthouse.Y, Lighthouse.Width, Lighthouse.Height);
-        var gap = Math.Clamp(theme.ObjectListOffset, 0, 40) + 2;
-        if (theme.ObjectsInside) return new Point(r.Right - text.Width - 6, r.Bottom - text.Height - 2);
         var side = Enum.TryParse<CompassPoint>(theme.ObjectsPosition, true, out var at) ? at : CompassPoint.South;
-        return side switch
-        {
-            CompassPoint.North => new Point(r.X, r.Y - gap - text.Height),
-            CompassPoint.NorthEast => new Point(r.Right + gap, r.Y - gap - text.Height),
-            CompassPoint.East => new Point(r.Right + gap, r.Y),
-            CompassPoint.SouthEast => new Point(r.Right + gap, r.Bottom + gap),
-            CompassPoint.SouthWest => new Point(r.X - gap - text.Width, r.Bottom + gap),
-            CompassPoint.West => new Point(r.X - gap - text.Width, r.Y),
-            CompassPoint.NorthWest => new Point(r.X - gap - text.Width, r.Y - gap - text.Height),
-            _ => new Point(r.X, r.Bottom + gap)
-        };
+        var r = ListBounds(new ObjectListSpot(side, theme.ObjectsInside), theme.ObjectListOffset, text);
+        return new Point(r.X, r.Y);
     }
+
+    private static CoreRect ListBounds(ObjectListSpot spot, float gap, Size size) =>
+        ObjectListPlacement.Bounds(Lighthouse, spot, (float)size.Width, (float)size.Height, gap, 0, 0);
 
     private static CoreRect Inflate(CoreRect r, float by) => new(r.X - by, r.Y - by, r.Width + by * 2, r.Height + by * 2);
 

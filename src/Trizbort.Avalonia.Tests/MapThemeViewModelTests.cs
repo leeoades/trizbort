@@ -231,6 +231,46 @@ public class MapThemeViewModelTests
     }
 
     /// <summary>
+    ///   Lee, 29 Nov 2026: dragging the object list jumped about, a list left of the Lighthouse was cut off, and he
+    ///   couldn't put it below the bottom right corner. Each spot is shown whole, and holding the list where a spot
+    ///   puts it chooses that spot.
+    /// </summary>
+    [AvaloniaTest]
+    public void EverySpotForTheObjectList_IsShownWhole_AndChosenByHoldingTheListThere()
+    {
+        var vm = NewViewModel();
+        vm.SelectedEntry = vm.Duplicate(vm.Themes.First(entry => entry.Name == Classic));
+        UseFluentTheme();
+        var dialog = new MapThemeDialog { DataContext = vm, Width = 1120, Height = 740 };
+        dialog.Show();
+        try
+        {
+            var sample = dialog.FindControl<MapThemePreview>("Sample")!;
+            var spots = Trizbort.Domain.Elements.ObjectListPlacement.Sides
+                .Select(side => new Trizbort.Domain.Elements.ObjectListSpot(side, false))
+                .Append(new Trizbort.Domain.Elements.ObjectListSpot(Trizbort.Domain.Misc.CompassPoint.South, true));
+            foreach (var spot in spots)
+            {
+                vm.Designer!.PlaceObjects(spot.Side, spot.Inside, 8);
+                for (var i = 0; i < 2; i++)
+                {
+                    Dispatcher.UIThread.RunJobs();
+                    dialog.UpdateLayout();
+                    dialog.CaptureRenderedFrame()?.Dispose();
+                }
+
+                var list = sample.PartsOf(ThemeSampleElement.Objects).Single();
+                new Rect(sample.Bounds.Size).Contains(list).ShouldBeTrue($"{spot}: the list at {list} is cut off");
+                sample.ObjectSpotFor(list).ShouldBe(spot);
+            }
+        }
+        finally
+        {
+            dialog.Close();
+        }
+    }
+
+    /// <summary>
     ///   Lee, 29 Nov 2026: the room's name and border are every room's, so the Cellar's choose them as the Lighthouse's
     ///   do, and both are outlined.
     /// </summary>

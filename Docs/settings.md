@@ -146,8 +146,8 @@ room's, so clicking the Cellar's chooses them too, and both rooms show what you'
 
 - **Text:** the font, **−** and **+** for its size, bold, italic and colour. Room names take their colour from the
   map's default region.
-- **Object list:** drag it round the room to any side or corner, or into the room; how far you drag it out sets its
-  gap. **−** and **+** change the gap too.
+- **Object list:** drag it round the room. It snaps to whichever side or corner, or inside the room, is nearest where
+  you hold it, and sits there as it will on your map. **−** and **+** set its gap from the room.
 - **Join:** thickness, arrow size, how far it goes straight out of a room before turning, and its colour. A join's
   label has its gap from the join.
 - **Room:** the shape, **Hand-drawn** (rooms and joins), its fill and its border colour.

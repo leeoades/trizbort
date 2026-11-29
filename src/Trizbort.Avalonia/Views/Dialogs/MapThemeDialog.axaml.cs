@@ -25,6 +25,7 @@ public partial class MapThemeDialog : Window
     private ThemeDesignerViewModel? _designer;
     private Point? _dragStart;
     private bool _dragging;
+    private Rect _dragFrom;
 
     public MapThemeDialog()
     {
@@ -162,10 +163,13 @@ public partial class MapThemeDialog : Window
         _designer.Selected = hit;
         _dragStart = hit == ThemeSampleElement.Objects && _designer.IsEditable ? point : null;
         _dragging = false;
+        // where the list was held, so it moves with the pointer
+        _dragFrom = Sample.PartsOf(ThemeSampleElement.Objects).FirstOrDefault();
         Dispatcher.UIThread.Post(PlaceToolbar, DispatcherPriority.Background);
     }
 
-    // drag the object list round its room: the nearest of eight spots beside it, or inside it, and the gap
+    // drag the object list round its room: it goes to whichever spot beside the room, or inside it, is nearest where
+    // it's held; the gap stays (the toolbar sets it)
     private void OnSampleMoved(object? sender, PointerEventArgs e)
     {
         if (_designer == null || _dragStart is not { } start) return;
@@ -177,8 +181,9 @@ public partial class MapThemeDialog : Window
             _designer.BeginDrag();
         }
 
-        var (side, inside, gap) = Sample.ObjectSpotAt(point);
-        _designer.PlaceObjects(side, inside, gap);
+        var held = _dragFrom.Translate(point - start);
+        var spot = Sample.ObjectSpotFor(held);
+        _designer.PlaceObjects(spot.Side, spot.Inside, _designer.Working.ObjectListOffset);
     }
 
     private void OnStepClick(object? sender, RoutedEventArgs e)
