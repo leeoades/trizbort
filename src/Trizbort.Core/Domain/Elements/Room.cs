@@ -985,7 +985,7 @@ public class Room : Element, ISizeable
     Load(element, null);
   }
 
-  public void Load(XmlElementReader element, Action<string, string> reportWarning)
+  public void Load(XmlElementReader element, Action<UiText, UiText> reportWarning)
   {
     if (Guid.TryParse(element.Attribute("stableId").Text, out var stableId) && stableId != Guid.Empty)
       StableId = stableId;
@@ -1010,16 +1010,12 @@ public class Room : Element, ISizeable
     ZOrder = element.Attribute("ZOrder").ToInt();
     if (IsStartRoom)
       if (Settings.StartRoomLoaded)
-        reportWarning?.Invoke(
-          $"{Name} is a duplicate start room. You may need to erase \"isStartRoom=YES\" from the XML.",
-          "Duplicate start room warning");
+        reportWarning?.Invoke(new UiText("map.duplicateStartRoom", Name), new UiText("map.duplicateStartRoomTitle"));
       else
         Settings.StartRoomLoaded = true;
     if (IsEndRoom)
       if (Settings.EndRoomLoaded)
-        reportWarning?.Invoke(
-          $"{Name} is a duplicate end room. You may need to erase \"isEndRoom=YES\" from the XML.",
-          "Duplicate end room warning");
+        reportWarning?.Invoke(new UiText("map.duplicateEndRoom", Name), new UiText("map.duplicateEndRoomTitle"));
       else
         Settings.EndRoomLoaded = true;
 

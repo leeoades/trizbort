@@ -435,6 +435,7 @@ directions.summary,{0} to {1}.{2}{3},Directions panel (Project > Directions): th
 directions.whereFrom,Where from? Right-click a room and choose Navigate from Here.,Directions panel (Project > Directions): the line above the steps,
 directions.whereTo,Where to? Right-click a room and choose Navigate to Here.,Directions panel (Project > Directions): the line above the steps,
 directions.youreAt,You're at {0}.,Directions panel (Project > Directions): the line above the steps,{0} is a room's name
+element.background,Background,Map: a background's name,In tooltips and lists
 export.files.adventuronSourceFiles,Adventuron Source Files,File > Export: the file types in the save window,
 export.files.alanSourceFiles,Alan Source Files,File > Export: the file types in the save window,
 export.files.hugoSourceFiles,Hugo Source Files,File > Export: the file types in the save window,
@@ -496,6 +497,8 @@ key.shift,Shift,"Key names, in tooltips that say a button's shortcut",As written
 key.space,Space,"Key names, in tooltips that say a button's shortcut",As written on the key
 key.tab,Tab,"Key names, in tooltips that say a button's shortcut",As written on the key
 key.up,Up,"Key names, in tooltips that say a button's shortcut",As written on the key
+label.newText,Label,Map: a new label's text,What a new label says until you change it
+labelStyle.default,Default,Label styles: the style every map starts with,"Its name, until you rename it"
 loadFromWeb.cantOpen,Could not open {0}: {1},File > Load from Web,"{0} is the web address, {1} why (one of loadFromWeb's reasons, or the system's error)"
 loadFromWeb.empty,Please enter an address.,File > Load from Web,
 loadFromWeb.invalid,Please enter a valid http or https address.,File > Load from Web,
@@ -514,6 +517,10 @@ mainWindow.download,Download,Main window > the update bar under the toolbar,Butt
 mainWindow.releasesPage,Releases Page,Main window > the update bar under the toolbar,Button label
 mainWindow.tryAgain,Try Again,Main window > the update bar under the toolbar,Button label; also beside a language pack that failed to download (App Settings)
 mainWindow.whatsNew,What's New,Main window > the update bar under the toolbar,Button label
+map.duplicateEndRoom,"{0} is a duplicate end room. You may need to erase ""isEndRoom=YES"" from the XML.",Message when a map is opened,"{0} is a room's name; isEndRoom=YES is in the map file, as it is"
+map.duplicateEndRoomTitle,Duplicate end room warning,Message when a map is opened,The message's title
+map.duplicateStartRoom,"{0} is a duplicate start room. You may need to erase ""isStartRoom=YES"" from the XML.",Message when a map is opened,"{0} is a room's name; isStartRoom=YES is in the map file, as it is"
+map.duplicateStartRoomTitle,Duplicate start room warning,Message when a map is opened,The message's title
 map.notAMap,Not a Trizbort map file.,Message when a map can't be opened,
 map.unknownFile,'{0}' is not a known Trizbort file.,Message when a map can't be opened,{0} is the file's path
 map.untitled,Untitled,"The window's title, and elsewhere",A map that hasn't been saved yet
