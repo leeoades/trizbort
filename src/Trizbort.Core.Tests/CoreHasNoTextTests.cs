@@ -20,8 +20,9 @@ namespace Trizbort.Core.Tests;
 [Category("Unit")]
 public class CoreHasNoTextTests
 {
-  private static readonly Regex Literal = new(@"\$?@?""((?:[^""\\\n]|\\.)*)""", RegexOptions.Compiled);
-  private static readonly Regex Words = new(@"[A-Za-z]{2,}[ ,.:;!?'()-]+[A-Za-z]{2,}", RegexOptions.Compiled);
+  private static readonly Regex _literal = new(@"\$?@?""((?:[^""\\\n]|\\.)*)""", RegexOptions.Compiled);
+  private static readonly Regex _key = new(@"^[a-z][A-Za-z0-9]*(\.[A-Za-z0-9]*)+$", RegexOptions.Compiled);
+  private static readonly Regex _words = new(@"[A-Za-z]{2,}[ ,.:;!?'()-]+[A-Za-z]{2,}", RegexOptions.Compiled);
 
   private static string Repository()
   {
@@ -47,10 +48,11 @@ public class CoreHasNoTextTests
       {
         var trimmed = line.TrimStart();
         if (trimmed.StartsWith("//", StringComparison.Ordinal)) continue;
-        foreach (Match match in Literal.Matches(line))
+        foreach (Match match in _literal.Matches(line))
         {
           var text = match.Groups[1].Value;
-          if (Words.IsMatch(text)) found.Add(relative + ": " + text);
+          // a key ("stats.connections") isn't English
+          if (_words.IsMatch(text) && !_key.IsMatch(text)) found.Add(relative + ": " + text);
         }
       }
     }

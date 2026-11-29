@@ -452,7 +452,7 @@ public sealed class ThemeFont
     if (!string.Equals(font.FontFamily.Name, Name, StringComparison.OrdinalIgnoreCase))
     {
       font.Dispose();
-      throw new InvalidDataException($"The theme font '{Name}' is not installed on this computer.");
+      throw new UiTextException(new UiText("theme.error.fontNotInstalled", Name));
     }
 
     return font;

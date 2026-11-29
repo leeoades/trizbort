@@ -1230,6 +1230,7 @@ tells.wayTo,{0} to {1},Automap: telling apart rooms with the same name (when it 
 tells.ways,ways: {0},Automap: telling apart rooms with the same name (when it asks which room you mean),"{0} is the ways out (tells.wayTo, separated by commas)"
 theme.error.emptyThemeColour,Empty theme colour.,Map Theme: why a theme file can't be imported,
 theme.error.emptyThemeFontName,Empty theme font name.,Map Theme: why a theme file can't be imported,
+theme.error.fontNotInstalled,The theme font '{0}' is not installed on this computer.,Map Theme: why a theme file can't be imported,{0} is the font's name
 theme.error.invalidColour,Invalid theme colour: {0}.,Map Theme: why a theme file can't be imported,{0} is the colour as written in the file
 theme.error.invalidDefaultRoomShape,Invalid default room shape.,Map Theme: why a theme file can't be imported,
 theme.error.invalidThemeFontStyle,Invalid theme font style.,Map Theme: why a theme file can't be imported,
