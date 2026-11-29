@@ -78,11 +78,6 @@ the text of an `ABOUT` command in the game.
 
 ![Map Settings, Lines & Grid: the join labels, with a preview.](images/map-settings-lines.png)
 
-- **Hand-drawn style** gives the whole map a sketched look: rooms, joins and labels drawn with a gentle pen-like
-  wobble. A room can be set straight or hand-drawn in its own properties.
-- **Width** of lines, and **Arrow Size** on one-way joins.
-- **Room Arrow Stalk Length**: a join leaves a room straight out from its port for this far before heading off.
-- **Text Offset From Line**: the gap between a join and its labels.
 - **Preferred Distance Between Rooms**: how far apart automap and **Ctrl+arrow** put new rooms.
 - **Join labels:** whether to write the direction at the end of a join leaving from a side (N, E, S, W) or a corner
   (NE, SE, SW, NW) when it has no label of its own, and whether to show up and down. **Direction words** draws
@@ -95,26 +90,15 @@ the text of an `ABOUT` command in the game.
 
 ![Map Settings, Rooms & Editing: drag the object list to where it should go.](images/map-settings-rooms.png)
 
-- **Default Room Text**, the name a new room starts with, and its **Default Shape**.
-- **Darkness Stripe Size**: the dark corner on a dark room.
-- **Object List Offset**, and **Object List Position**: drag the sample list to where object lists go, beside a side
-  or corner of the room or inside it.
+- **Default Room Text**, the name a new room starts with.
+- **Object List Position**: drag the sample list to where object lists go, beside a side or corner of the room or
+  inside it.
 - **Advanced:** the size of handles and ports, and how near you must click to pick something
   (**Snap to Element Distance**). Make it bigger if things are hard to pick up.
 - **Margins:** **Wrap Text at Dashes**, and margins round this map's exported pictures.
 
-### Colours
-
-![Map Settings, Colours.](images/map-settings-colours.png)
-
-The map's colours: the canvas, room borders, joins (and joins selected or under the mouse, which don't show in
-exports), subtitle, object and join text, the grid, and the start and end rooms. Rooms take their fill and name
-colour from their region.
-
-### Fonts
-
-The fonts for room names, objects, joins and subtitles. Someone opening the map without a font sees another one
-instead.
+The map's colours, fonts, line widths, arrows, room shape and hand-drawn style are in the
+[Theme Designer](#theme-designer).
 
 ### Regions
 
@@ -154,5 +138,26 @@ the chosen theme on a few sample rooms; **Apply Theme** uses it.
   change reaches those rooms too. Rooms that differ keep their own styling.
 
 Applying a theme is one undo step.
+
+## Theme Designer
+
+**Edit > Theme Designer...** changes the look of your map by clicking a sample of it. Click a room's name, its
+subtitle, the object list, a join, its label, a room, the dark room's corner or the map itself, and a small toolbar
+appears beside it.
+
+![Theme Designer: the room name chosen, with its font, size and colour.](images/theme-designer.png)
+
+- **Text:** the font, **−** and **+** for its size, bold, italic and colour. Room names take their colour from the
+  map's default region.
+- **Object list:** drag it up or down for the gap below its room, or use **−** and **+**.
+- **Join:** thickness, arrow size, how far it goes straight out of a room, and its colour. A join's label has its
+  gap from the join.
+- **Room:** the shape new rooms get, its fill and its border colour.
+- **Along the bottom:** the canvas, grid and highlight colours (joins selected or under the mouse, which don't show in
+  exports), start and end rooms, and **Hand-drawn** for a sketched look.
+
+**Undo** and **Redo** (Ctrl+Z, Ctrl+Y) step through your changes. **Save** puts them on the map as one undo step;
+**Cancel** throws them away. A map you've changed shows as **This map** in Map Theme, where **Export Theme...** keeps
+the look for other maps.
 
 Next: [Exporting](exporting.md)

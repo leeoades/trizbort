@@ -573,6 +573,19 @@ public class DialogService(IServiceScopeFactory serviceScopeFactory, ICommandSer
         return result;
     }
 
+    public async Task<bool> ShowThemeDesignerAsync(Window? owner)
+    {
+        using var scope = _serviceScopeFactory.CreateScope();
+        var viewModel = scope.ServiceProvider.GetRequiredService<ThemeDesignerViewModel>();
+        viewModel.Initialize();
+
+        var dialog = new ThemeDesignerDialog { DataContext = viewModel };
+        var result = owner != null && await dialog.ShowDialog<bool>(owner);
+        if (!result || !viewModel.HasChanges) return false;
+        _commandService.Session.ApplyTheme(viewModel.Working, false);
+        return true;
+    }
+
     public async Task<bool> ShowAppSettingsAsync(Window? owner)
     {
         using var scope = _serviceScopeFactory.CreateScope();

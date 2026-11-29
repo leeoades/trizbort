@@ -43,6 +43,7 @@ public interface IDialogService
     Task<Trizbort.Editor.NewRegionChoice?> ShowNewRegionAsync(Window owner) =>
         Task.FromResult<Trizbort.Editor.NewRegionChoice?>(null);
     Task<bool> ShowMapThemeAsync(Window? owner);
+    Task<bool> ShowThemeDesignerAsync(Window? owner) => Task.FromResult(false);
     Task<bool> ShowAppSettingsAsync(Window? owner);
     Task<AutomapSettings?> ShowAutomapSettingsAsync(Window? owner);
 

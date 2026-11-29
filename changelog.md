@@ -12,7 +12,17 @@ Recast version numbers start again at 0.9 and follow [semantic versioning](https
 
 ## [Unreleased]
 
+### Added
+
+- **Edit > Theme Designer...** changes the map's look by clicking a sample map: a small toolbar appears beside the
+  room name, subtitle, object list, join, join label, room or dark corner you click, with its font, size (− and +),
+  colours, line thickness, arrow size and room shape. Drag the object list for its gap from the room. Undo and Redo
+  work as you go; Save puts it all on the map as one undo step.
+
 ### Changed
+
+- **Map Settings** no longer has Colours and Fonts tabs, or the line width, arrow, stalk, label gap, room shape,
+  dark-corner and hand-drawn settings: they're all in the Theme Designer.
 
 - **Map Theme** shows a picture of each theme, in the list and larger beside it, so you can see a theme before you
   apply it. The theme the map uses is highlighted; a map changed since its theme is listed first as This map.

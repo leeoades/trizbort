@@ -113,6 +113,37 @@ public sealed class MapTheme
     return Colors != null && Colors.TryGetValue(name, out var value) ? ParseColor(value) : fallback;
   }
 
+  /// <summary>A copy that can be changed without touching this one.</summary>
+  public MapTheme Clone() => JsonConvert.DeserializeObject<MapTheme>(JsonConvert.SerializeObject(this));
+
+  /// <summary>The theme as text, for comparing and for undo in the designer.</summary>
+  public string ToJson() => JsonConvert.SerializeObject(this);
+
+  public static MapTheme FromJson(string json) => JsonConvert.DeserializeObject<MapTheme>(json);
+
+  /// <summary>Sets a named colour ("canvas", "border", ...).</summary>
+  public void SetColor(string name, Color color)
+  {
+    Colors ??= new Dictionary<string, string>();
+    Colors[name] = ColorTranslator.ToHtml(color);
+  }
+
+  /// <summary>Sets the fill and/or text colour of the default region, the colours rooms get unless a region says otherwise.</summary>
+  public void SetDefaultRegionColors(Color? fill, Color? text)
+  {
+    Regions ??= new List<ThemeRegion>();
+    var region = Regions.FirstOrDefault(r => string.Equals(r.Name, Region.DefaultRegion, StringComparison.OrdinalIgnoreCase));
+    if (region == null)
+    {
+      var (oldFill, oldText) = RegionColors(Region.DefaultRegion);
+      region = new ThemeRegion { Name = Region.DefaultRegion, Fill = ColorTranslator.ToHtml(oldFill), Text = ColorTranslator.ToHtml(oldText) };
+      Regions.Insert(0, region);
+    }
+
+    if (fill is { } f) region.Fill = ColorTranslator.ToHtml(f);
+    if (text is { } t) region.Text = ColorTranslator.ToHtml(t);
+  }
+
   /// <summary>The fill and text colours the theme gives a region (the default region when it isn't listed).</summary>
   public (Color Fill, Color Text) RegionColors(string regionName)
   {

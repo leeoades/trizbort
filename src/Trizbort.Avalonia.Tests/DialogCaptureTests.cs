@@ -174,6 +174,11 @@ public class DialogCaptureTests
             CaptureDialog(output, files, "MapTheme", new MapThemeDialog { DataContext = themeVm });
             Directory.Delete(themeFolder, true);
 
+            var designerVm = sp.GetRequiredService<ThemeDesignerViewModel>();
+            designerVm.Initialize(MapTheme.BuiltInThemes()[1]);
+            designerVm.Selected = Trizbort.Avalonia.Controls.ThemeSampleElement.RoomName;
+            CaptureDialog(output, files, "ThemeDesigner", new ThemeDesignerDialog { DataContext = designerVm });
+
             var appSettingsVm = sp.GetRequiredService<AppSettingsViewModel>();
             appSettingsVm.Initialize();
             // the guide's picture shows an installed copy, not the note a plain copy gets

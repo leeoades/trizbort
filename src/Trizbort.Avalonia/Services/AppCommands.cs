@@ -178,6 +178,14 @@ public static class AppCommands
         });
         c.Register(new EditorCommand
         {
+            Id = "edit.themeDesigner",
+            Title = "Theme _Designer...",
+            MenuPath = "Edit",
+            Group = "4-settings",
+            ExecuteAsyncFunc = Run(() => vm!.ShowThemeDesignerAsync())
+        });
+        c.Register(new EditorCommand
+        {
             Id = "edit.appSettings",
             Title = "_Application Settings...",
             MenuPath = "Edit",
