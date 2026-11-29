@@ -68,8 +68,11 @@ public partial class ThemeDesignerDialog : Window
         if (y < 4) y = origin.Y + bounds.Bottom + 12;
         x = Math.Clamp(x, 4, Math.Max(4, Overlay.Bounds.Width - size.Width - 4));
         y = Math.Clamp(y, 4, Math.Max(4, Overlay.Bounds.Height - size.Height - 4));
-        if (Math.Abs(Canvas.GetLeft(Toolbar) - x) > 0.5) Canvas.SetLeft(Toolbar, x);
-        if (Math.Abs(Canvas.GetTop(Toolbar) - y) > 0.5) Canvas.SetTop(Toolbar, y);
+        // unset at first (NaN), so compare with care
+        var left = Canvas.GetLeft(Toolbar);
+        var top = Canvas.GetTop(Toolbar);
+        if (double.IsNaN(left) || Math.Abs(left - x) > 0.5) Canvas.SetLeft(Toolbar, x);
+        if (double.IsNaN(top) || Math.Abs(top - y) > 0.5) Canvas.SetTop(Toolbar, y);
     }
 
     private void OnSamplePressed(object? sender, PointerPressedEventArgs e)
