@@ -69,6 +69,7 @@ New text in the app goes through the packs:
   `menu.<path>` (its `MenuPath`, as `edit/rooms`). Add the English for a new one to `en-GB.json` by hand; the tests
   say what's missing. Anything else Core shows is a `UiText`: a key and the values for its `{0}` blanks.
 
-After changing text, run the tests with `TRIZBORT_WRITE_LANG=1` set: they add the new English to `en-GB.json`, a row to
-`context.csv` and the American spelling to `en-US.json` (check it), and take out text nothing uses. Without it, the
-tests fail until the files are up to date. A release uploads each pack as `lang-<code>.json`.
+After changing text, run the tests with `TRIZBORT_WRITE_LANG=1` set: they add the English the app's code gives to
+`en-GB.json`, a row to `context.csv` for each new key (fill in where it's shown and notes) and the American spelling to
+`en-US.json` (check it). Text nothing uses any more is reported, for you to take out by hand. Without it, the tests fail
+until the files are up to date. A release uploads each pack as `lang-<code>.json`.
