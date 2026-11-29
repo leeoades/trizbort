@@ -130,7 +130,7 @@ public class UndoStackTests
     var a = AddRoomStep("Add a", 0);
     var b = AddRoomStep("Add b", 300);
     var c = AddRoomStep("Add c", 600);
-    _session.Execute("Connect", () =>
+    _session.Execute(UiText.Plain("Connect"), () =>
     {
       Connect(a, b);
       Connect(b, c);
@@ -138,7 +138,7 @@ public class UndoStackTests
     ConnectionCount().ShouldBe(2);
 
     _session.Selection.Set(new Element[] { b });
-    _session.Execute("Delete", () => _session.DeleteSelected());
+    _session.Execute(UiText.Plain("Delete"), () => _session.DeleteSelected());
     RoomCount().ShouldBe(2);
     ConnectionCount().ShouldBe(0);
 
@@ -170,7 +170,7 @@ public class UndoStackTests
     var b = AddRoomStep("Add b", 300);
     _session.Selection.Set(new Element[] { a, b });
 
-    _session.Execute("Delete", () => _session.DeleteSelected());
+    _session.Execute(UiText.Plain("Delete"), () => _session.DeleteSelected());
     _session.Selection.Count.ShouldBe(0);
 
     _session.PerformUndo();
@@ -220,10 +220,10 @@ public class UndoStackTests
   [Test]
   public void Transaction_Nested_RecordsOneStep()
   {
-    using (_session.BeginTransaction("Outer"))
+    using (_session.BeginTransaction(UiText.Plain("Outer")))
     {
-      _session.Execute("Inner one", () => _session.AddRoom(new Vector(0, 0)));
-      using (_session.BeginTransaction("Inner two"))
+      _session.Execute(UiText.Plain("Inner one"), () => _session.AddRoom(new Vector(0, 0)));
+      using (_session.BeginTransaction(UiText.Plain("Inner two")))
       {
         _session.AddRoom(new Vector(300, 0));
       }
@@ -244,8 +244,8 @@ public class UndoStackTests
     AddRoomStep();
     var title = _session.Undo.UndoTitle;
 
-    _session.Execute("Nothing", () => { });
-    using (_session.BeginTransaction("Also nothing"))
+    _session.Execute(UiText.Plain("Nothing"), () => { });
+    using (_session.BeginTransaction(UiText.Plain("Also nothing")))
     {
     }
 
@@ -258,7 +258,7 @@ public class UndoStackTests
   public void Transaction_Cancel_RestoresAndRecordsNothing()
   {
     AddRoomStep();
-    var transaction = _session.BeginTransaction("Drag");
+    var transaction = _session.BeginTransaction(UiText.Plain("Drag"));
     _session.AddRoom(new Vector(300, 0));
     RoomCount().ShouldBe(2);
 
@@ -277,7 +277,7 @@ public class UndoStackTests
   {
     AddRoomStep();
 
-    var ex = Should.Throw<InvalidOperationException>(() => _session.Execute("Failing", AddThenThrow));
+    var ex = Should.Throw<InvalidOperationException>(() => _session.Execute(UiText.Plain("Failing"), AddThenThrow));
 
     ex.Message.ShouldBe("boom");
     RoomCount().ShouldBe(1);
@@ -289,7 +289,7 @@ public class UndoStackTests
   public void Undo_InsideTransaction_StackThrows_SessionIgnores()
   {
     AddRoomStep();
-    using (_session.BeginTransaction("Open"))
+    using (_session.BeginTransaction(UiText.Plain("Open")))
     {
       // The stack itself still refuses (a programming error if code calls it directly)...
       Should.Throw<InvalidOperationException>(() => _session.Undo.Undo(_session));
@@ -396,9 +396,9 @@ public class UndoStackTests
   {
     var room = AddRoomStep();
 
-    _session.Execute("Move", () => room.Position = new Vector(400, 400), new Element[] { room });
-    _session.Execute("Null hint", () => Project.Current.Elements.OfType<Room>().First().Position = new Vector(10, 10), null);
-    using (_session.BeginTransaction("Hint with null item", new Element[] { null }))
+    _session.Execute(UiText.Plain("Move"), () => room.Position = new Vector(400, 400), new Element[] { room });
+    _session.Execute(UiText.Plain("Null hint"), () => Project.Current.Elements.OfType<Room>().First().Position = new Vector(10, 10), null);
+    using (_session.BeginTransaction(UiText.Plain("Hint with null item"), new Element[] { null }))
     {
       Project.Current.Elements.OfType<Room>().First().Position = new Vector(20, 20);
     }

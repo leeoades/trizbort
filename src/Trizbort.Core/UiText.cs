@@ -13,8 +13,8 @@ public sealed record UiText(string Key, params object[] Args)
   /// </summary>
   public static System.Func<UiText, string> Words { get; set; } = text => text.ToString();
 
-  /// <summary>This text in the app's language (<see cref="Words" />).</summary>
-  public string InWords() => Words(this);
+  /// <summary>Where words are wanted, the text in the app's language (<see cref="InWords" />); null stays null.</summary>
+  public static implicit operator string(UiText text) => text == null ? null : Words(text);
 
   /// <summary>The user's own words (a room's or region's name), shown as they are.</summary>
   public static UiText Plain(string text) => new(null, text);
@@ -37,4 +37,11 @@ public sealed record UiText(string Key, params object[] Args)
   }
 
   public override string ToString() => Key == null ? $"\"{Args?[0]}\"" : $"{Key}({string.Join(", ", Args ?? System.Array.Empty<object>())})";
+}
+
+/// <summary>Wording <see cref="UiText" />.</summary>
+public static class UiTextWords
+{
+  /// <summary>The text in the app's language (<see cref="UiText.Words" />); null stays null.</summary>
+  public static string InWords(this UiText text) => text == null ? null : UiText.Words(text);
 }

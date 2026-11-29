@@ -153,7 +153,7 @@ public class AutomapUndoTests : IsolatedProjectTests
     {
       await WaitUntil(() => parser.Status == WaitingStatus, run, deadline.Token);
 
-      var drag = session.BeginTransaction("Move");
+      var drag = session.BeginTransaction(UiText.Plain("Move"));
       File.AppendAllText(settings.FileName, "\nSecond Room\nAnother room.\n\n>");
       await Task.Delay(400, deadline.Token);
       Rooms().Count.ShouldBe(1); // waiting for the drag

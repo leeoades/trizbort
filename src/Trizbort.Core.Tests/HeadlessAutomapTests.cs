@@ -66,7 +66,7 @@ public class HeadlessAutomapTests : IsolatedProjectTests
       Project.Current, Files.File("missing.txt"), Settings(), NonInteractiveEditorPrompts.Instance);
 
     result.Succeeded.ShouldBeFalse();
-    result.Error.ShouldContain("not found");
+    result.Error.InWords().ShouldContain("not found");
     Project.Current.Elements.OfType<Room>().ShouldBeEmpty();
   }
 

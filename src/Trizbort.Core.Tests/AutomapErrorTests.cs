@@ -254,7 +254,7 @@ public class AutomapErrorTests : IsolatedProjectTests
     var parser = new Parser(null, prompts);
     using var session = new EditorSession();
 
-    using (session.BeginTransaction("Automap"))
+    using (session.BeginTransaction(UiText.Plain("Automap")))
     {
       await parser.StartCl(new ThrowingCanvas(parser), SettingsFor(WriteTranscript(TwoRooms)));
     }

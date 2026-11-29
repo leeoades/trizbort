@@ -157,7 +157,7 @@ public class RoomPropertiesViewModelTests
         vm.IsDark = true;
         vm.Shape = RoomShape.Ellipse;
 
-        session.Apply("Edit room properties", room, () => vm.ApplyTo(room));
+        session.Apply(UiText.Plain("Edit room properties"), room, () => vm.ApplyTo(room));
         var edited = Project.Current.Elements.OfType<Room>().Single();
         edited.Name.ShouldBe("Grotto");
 

@@ -64,7 +64,7 @@ public class EditorSessionUndoTests
     _session.AddRoom(new Vector(0, 0));
     var undo = Trizbort.Editor.Commands.CommandCatalogue.CreateDefault().Find("edit.undo");
 
-    using (_session.BeginTransaction("Automap: Garden"))
+    using (_session.BeginTransaction(UiText.Plain("Automap: Garden")))
     {
       _session.Undo.IsRecording.ShouldBeTrue();
       undo.CanExecute(_session).ShouldBeFalse();
@@ -99,7 +99,7 @@ public class EditorSessionUndoTests
   {
     var a = _session.AddRoom(new Vector(0, 0));
     var b = _session.AddRoom(new Vector(300, 0));
-    _session.Execute("Connect", () => Connect(a, b));
+    _session.Execute(UiText.Plain("Connect"), () => Connect(a, b));
     var undoDepthMarker = _session.Undo.UndoTitle;
     undoDepthMarker.ShouldBe("Connect");
 
@@ -120,7 +120,7 @@ public class EditorSessionUndoTests
   {
     var a = _session.AddRoom(new Vector(0, 0));
     var b = _session.AddRoom(new Vector(300, 0));
-    _session.Execute("Connect", () => Connect(a, b));
+    _session.Execute(UiText.Plain("Connect"), () => Connect(a, b));
     _session.SelectAll();
     var json = _session.CopySelected();
     var countBefore = Project.Current.Elements.Count;
@@ -194,7 +194,7 @@ public class EditorSessionUndoTests
   {
     var room = _session.AddRoom(new Vector(0, 0));
 
-    _session.Apply("Edit room", room, () =>
+    _session.Apply(UiText.Plain("Edit room"), room, () =>
     {
       room.Name = "Kitchen";
       room.Position = new Vector(64, 64);
@@ -212,7 +212,7 @@ public class EditorSessionUndoTests
     var room = _session.AddRoom(new Vector(0, 0));
     _session.Undo.Clear();
 
-    _session.Apply("Edit room", room, () => room.Name = room.Name);
+    _session.Apply(UiText.Plain("Edit room"), room, () => room.Name = room.Name);
 
     _session.Undo.CanUndo.ShouldBeFalse();
     _session.Undo.IsDirty.ShouldBeFalse();
@@ -222,7 +222,7 @@ public class EditorSessionUndoTests
   public void AutomapBatch_OneStep()
   {
     var canvas = new AutomapCanvas();
-    using (_session.BeginTransaction("Automap"))
+    using (_session.BeginTransaction(UiText.Plain("Automap")))
     {
       var first = canvas.CreateRoom(null, "First");
       var second = canvas.CreateRoom(first, "Second");
@@ -268,7 +268,7 @@ public class EditorSessionUndoTests
     var raised = 0;
     _session.Undo.Changed += (_, _) => raised++;
 
-    using (_session.BeginTransaction("Nothing"))
+    using (_session.BeginTransaction(UiText.Plain("Nothing")))
     {
       _session.Undo.IsRecording.ShouldBeTrue();
     }

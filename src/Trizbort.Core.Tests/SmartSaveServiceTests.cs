@@ -150,7 +150,7 @@ public class SmartSaveServiceTests
 
     result.Succeeded.ShouldBeFalse();
     result.Files.Count.ShouldBe(2);
-    result.Files[0].Error.ShouldBe("pdf locked");
+    result.Files[0].Error.InWords().ShouldBe("pdf locked");
     result.Files[1].Succeeded.ShouldBeTrue();
     writers.Written.ShouldBe(new[] { plan.ImagePath });
     result.Summary.InWords().ShouldContain("There was an error saving the PDF file");
@@ -167,7 +167,7 @@ public class SmartSaveServiceTests
     var result = await SmartSaveService.RunAsync(_project, plan, writers, null);
 
     result.Files[0].Kind.ShouldBe(SmartSaveKind.Pdf);
-    result.Files[0].Error.ShouldContain("not supported");
+    result.Files[0].Error.InWords().ShouldContain("not supported");
     result.Files[1].Succeeded.ShouldBeTrue();
   }
 

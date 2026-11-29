@@ -35,7 +35,7 @@ public class TidyAfterTheMoveTests : IsolatedProjectTests
   {
     var hall = AddRoom("Hall", 0, 0);
     Room kitchen;
-    using (session.BeginTransaction("Automap: Kitchen"))
+    using (session.BeginTransaction(UiText.Plain("Automap: Kitchen")))
     {
       kitchen = AddRoom("Kitchen", 16, 0);
       Join(hall, CompassPoint.East, kitchen, CompassPoint.West);
@@ -94,7 +94,7 @@ public class TidyAfterTheMoveTests : IsolatedProjectTests
 
     var tidy = canvas.PlanTidyAround(kitchen);
     var moves = tidy.Run();
-    using (session.BeginTransaction("Add room")) AddRoom("Garden", 400, 400);
+    using (session.BeginTransaction(UiText.Plain("Add room"))) AddRoom("Garden", 400, 400);
 
     canvas.FinishTidyAround(tidy, moves).ShouldBe(0);
 
