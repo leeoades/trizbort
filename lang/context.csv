@@ -626,3 +626,6 @@ undo.tidyMap,Tidy map,Edit menu: Undo / Redo (named after what they undo),"An un
 undo.tidySelectedRooms,Tidy selected rooms,Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo"
 undo.tidyTheMap,Tidy the map,Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo"
 undo.toggleDarkness,Toggle darkness,Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo"
+updates.couldntCheck,Couldn't check for updates: {0},"The update bar, under the toolbar",{0} is the system's error
+updates.couldntDownload,Couldn't download Recast {0}: {1},"The update bar, under the toolbar","{0} is the version, {1} the system's error"
+updates.couldntFindRelease,Couldn't look for the last full release: {0},"The update bar, under the toolbar",{0} is the system's error

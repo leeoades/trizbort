@@ -89,7 +89,7 @@ public class HeadlessAutomapTests : IsolatedProjectTests
   {
     var problem = HeadlessSave.QuickSave(Project.Current, Files.File("nope/out.trizbort"));
 
-    problem.ShouldContain("Folder not found");
+    problem.InWords().ShouldContain("Folder not found");
     Project.Current.FileName.ShouldBeEmpty();
   }
 

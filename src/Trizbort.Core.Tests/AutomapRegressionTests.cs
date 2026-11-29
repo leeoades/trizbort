@@ -585,7 +585,7 @@ public class AutomapRegressionTests : IsolatedProjectTests
     var run = parser.Start(canvas, settings);
     try
     {
-      while (!parser.Status.Contains("waiting for you to step"))
+      while (!parser.Status.InWords().Contains("waiting for you to step"))
       {
         deadline.Token.ThrowIfCancellationRequested();
         run.IsCompleted.ShouldBeFalse();
@@ -653,7 +653,7 @@ public class AutomapRegressionTests : IsolatedProjectTests
 
   private static async Task WaitForSingleStep(Parser parser, Task run, CancellationToken token)
   {
-    while (!parser.Status.Contains("waiting for you to step"))
+    while (!parser.Status.InWords().Contains("waiting for you to step"))
     {
       token.ThrowIfCancellationRequested();
       run.IsCompleted.ShouldBeFalse();

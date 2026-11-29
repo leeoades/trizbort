@@ -50,7 +50,7 @@ public class UndoStackTests
   private Room AddRoomStep(string title = "Add room", float x = 0)
   {
     Room room = null;
-    _session.Execute(title, () => room = _session.AddRoom(new Vector(x, 0)));
+    _session.Execute(UiText.Plain(title), () => room = _session.AddRoom(new Vector(x, 0)));
     return room;
   }
 

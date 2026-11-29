@@ -603,6 +603,9 @@
     "undo.tidyMap": "Tidy map",
     "undo.tidySelectedRooms": "Tidy selected rooms",
     "undo.tidyTheMap": "Tidy the map",
-    "undo.toggleDarkness": "Toggle darkness"
+    "undo.toggleDarkness": "Toggle darkness",
+    "updates.couldntCheck": "Couldn't check for updates: {0}",
+    "updates.couldntDownload": "Couldn't download Recast {0}: {1}",
+    "updates.couldntFindRelease": "Couldn't look for the last full release: {0}"
   }
 }

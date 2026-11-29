@@ -16,7 +16,7 @@ namespace Trizbort.Core.Tests;
 [Category("Unit")]
 public class EditorSessionDialogTests
 {
-  private const string LabelEditTitle = "Edit label properties";
+  private static readonly UiText LabelEditTitle = new("undo.editLabelProperties");
 
   private Project _previousProject;
   private Project _project;
@@ -83,7 +83,7 @@ public class EditorSessionDialogTests
     restored.BackgroundColor.ShouldBe(Color.White);
 
     // The single step is gone: nothing further to undo, and redo brings back the whole edit.
-    _session.Undo.UndoTitle.ShouldNotBe(LabelEditTitle);
+    _session.Undo.UndoTitle.InWords().ShouldNotBe(LabelEditTitle.InWords());
     _session.Undo.RedoTitle.InWords().ShouldBe(LabelEditTitle);
   }
 

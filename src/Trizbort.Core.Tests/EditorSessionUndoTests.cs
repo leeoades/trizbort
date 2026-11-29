@@ -101,7 +101,7 @@ public class EditorSessionUndoTests
     var b = _session.AddRoom(new Vector(300, 0));
     _session.Execute(UiText.Plain("Connect"), () => Connect(a, b));
     var undoDepthMarker = _session.Undo.UndoTitle;
-    undoDepthMarker.ShouldBe("Connect");
+    undoDepthMarker.InWords().ShouldBe("Connect");
 
     _session.Select(a, false, false);
     _session.DeleteSelected();

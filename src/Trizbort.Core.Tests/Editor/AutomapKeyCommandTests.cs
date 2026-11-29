@@ -64,7 +64,7 @@ public class AutomapKeyCommandTests
 
     public void RaiseStatus(string status)
     {
-      StatusChanged?.Invoke(status);
+      StatusChanged?.Invoke(UiText.Plain(status));
     }
 
     public void RaiseFailed(Exception exception)

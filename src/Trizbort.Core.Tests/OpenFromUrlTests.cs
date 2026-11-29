@@ -122,7 +122,7 @@ public class OpenFromUrlTests
   {
     MapUrl.TryParse(text, out var uri, out var error).ShouldBeFalse();
     uri.ShouldBeNull();
-    error.ShouldNotBeNullOrEmpty();
+    error.InWords().ShouldNotBeNullOrEmpty();
   }
 
   [Test]
