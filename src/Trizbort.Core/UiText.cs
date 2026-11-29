@@ -12,4 +12,20 @@ public sealed record UiText(string Key, params object[] Args)
 
   /// <summary>Shown as it is, not looked up.</summary>
   public bool IsPlain => Key == null;
+
+  /// <summary>The same key and the same values.</summary>
+  public bool Equals(UiText other)
+  {
+    return other is not null && Key == other.Key &&
+           System.Linq.Enumerable.SequenceEqual(Args ?? System.Array.Empty<object>(), other.Args ?? System.Array.Empty<object>());
+  }
+
+  public override int GetHashCode()
+  {
+    var hash = Key?.GetHashCode() ?? 0;
+    foreach (var arg in Args ?? System.Array.Empty<object>()) hash = hash * 31 + (arg?.GetHashCode() ?? 0);
+    return hash;
+  }
+
+  public override string ToString() => Key == null ? $"\"{Args?[0]}\"" : $"{Key}({string.Join(", ", Args ?? System.Array.Empty<object>())})";
 }
