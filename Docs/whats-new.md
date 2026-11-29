@@ -4,6 +4,12 @@
 
 The highlights of each release, newest first. Every change is listed in the [changelog](../changelog.md).
 
+## Coming next
+
+- **Map Theme** shows each theme as a picture, and keeps the themes you import or save in a **My themes** list for
+  every map, where you can rename, export or delete them. See [Themes](settings.md#themes).
+- Styling most rooms share becomes the map's default as a map opens, so themes reach rooms that were styled one by one.
+
 ## 0.16 (26 November 2026)
 
 0.16.1 (27 November) adds updates for Macs, and 0.16.2 a disk image (`.dmg`) to install them from: open it and

@@ -12,6 +12,16 @@ Recast version numbers start again at 0.9 and follow [semantic versioning](https
 
 ## [Unreleased]
 
+### Changed
+
+- **Map Theme** shows a picture of each theme, in the list and larger beside it, so you can see a theme before you
+  apply it. The list is grouped into This map, Built-in and My themes.
+- **Imported themes stay**: **Import Theme...** adds the theme to My themes for every map, and **Save Map's Look as
+  Theme** adds the map's look there too. Rename your themes in place, **Export...** one to share it, or **Delete** it.
+  **Export Selected Theme** has gone (apply a built-in theme, then save the map's look, if you want a copy of one).
+- **Infer Default Room Style has gone**: it now happens as a map opens. Styling most rooms share becomes the map's
+  default, so the map looks the same and themes and Map Settings changes reach those rooms.
+
 ### Fixed
 
 - **Reset View** (Home) goes to the middle of the whole map, at 100%, as in the original Trizbort, and **Reset Zoom**

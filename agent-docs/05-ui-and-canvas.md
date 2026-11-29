@@ -36,8 +36,11 @@ Maps without individual style overrides apply themes immediately, including room
 label colours. Otherwise, application asks whether to replace individual styles (Yes),
 preserve them (No, the default), or cancel. Detection uses `MapTheme.HasIndividualStyles`;
 errors are displayed without silently falling back to another font.
-**Infer default room style from rooms...** uses `Setup\RoomStyleInference.cs` to preview and
-then promote majority room styling to map defaults (see the storage reference).
+The Avalonia `MapThemeDialog` lists `ThemeEntry` rows (This map, Built-in, My themes) with a `MapThemePreview`
+(Controls) thumbnail and a large preview drawn from the `MapTheme` itself, without applying it. My themes are
+`.trizbort-theme` files in `ThemeLibrary.Default` (`<config folder>/Themes`); import and "Save Map's Look" copy into
+it, and rename/export/delete act on those files. There is no Infer button: `LegacyMapFileEngine.Load(path)` runs
+`RoomStyleInference` (`Apply(whileLoading: true)`, not dirty, no undo step) as a file opens.
 See the theme format and preservation rules in the storage reference.
 
 ## `UI\Controls\` — the drawing surface and supporting controls

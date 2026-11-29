@@ -210,7 +210,9 @@ point of the sketched stroke (`Sketch.Nearest`) and drawn as jittered, notched a
 when the map setting is on. `RoomStyleInference` does not infer hand-drawn style.
 
 `Setup\RoomStyleInference.cs` lifts per-room styling into map defaults so it can be
-exported. `Analyze` evaluates each property independently and requires ≥75% agreement
+exported. It runs automatically when `LegacyMapFileEngine.Load(fileName)` opens a file (not for stream loads such as
+snapshots), with `Apply(true)` so the map isn't marked dirty; `EditorSession.ApplyRoomStyleInference` remains as an
+undoable step. User themes live in `Setup\ThemeLibrary.cs` (`<config folder>/Themes/*.trizbort-theme`). `Analyze` evaluates each property independently and requires ≥75% agreement
 among at least three rooms, using effective colours (override or current default): shape →
 `Settings.DefaultRoomShape`; fill/name text per resolved region (case-insensitive, falling back
 to `NoRegion`) → region `RColor`/`TextColor`; border/subtitle/object text → `Colors.Border`,

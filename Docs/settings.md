@@ -135,18 +135,21 @@ Styles are saved in the map. Older versions draw each label as it looks now.
 
 ## Themes
 
-A theme changes the whole look of a map in one go: Classic, Parchment, Dark, High contrast or Sketch. Choose
-**Edit > Map Theme...**.
+A theme changes the whole look of a map in one go. Choose **Edit > Map Theme...**: the list on the left has
+**This map** (how it looks now), the **Built-in** themes (Classic, Parchment, Dark, High contrast and Sketch) and
+**My themes**. The picture on the right shows the chosen theme on a few sample rooms; **Apply Theme** uses it.
 
-![Map Theme: the built-in themes.](images/map-themes.png)
+![Map Theme: the themes, with a picture of the one chosen.](images/map-themes.png)
 
 - **A theme** sets the map's colours, fonts, region colours, default room shape, hand-drawn style, line sizes, grid and
   margins. It never changes your rooms, joins, names or layout. Regions are matched by name.
-- **Reset individual room/line styles** also clears colours and shapes you've set on single rooms and joins.
-- **Export Selected Theme...** and **Export Current Map Theme...** save a `.trizbort-theme` file to share, and
-  **Import Theme...** reads one. A theme needs its fonts installed.
-- **Infer Default Room Style...** helps when every room was styled by hand: it finds the look most rooms share and
-  makes it the map's default, so a theme exported afterwards carries it. A preview lists the changes first.
+- **Also reset rooms and lines with their own styling** clears colours and shapes you've set on single rooms and joins.
+- **Import Theme...** adds a `.trizbort-theme` file to My themes, and **Save Map's Look as Theme** adds this map's
+  look. Either way it stays in the list for every map. Type in the name box to rename one of your themes, **Export...**
+  saves it to a file to share, and **Delete** takes it out of the list. A theme needs its fonts installed.
+- **When a map opens**, styling most of its rooms share (at least three quarters, in the same region) becomes the map's
+  default, and the rooms stop carrying their own copy. The map looks the same, but now a theme or **Map Settings**
+  change reaches those rooms too. Rooms that differ keep their own styling.
 
 Applying a theme is one undo step.
 
