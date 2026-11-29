@@ -1,4 +1,4 @@
-using Trizbort.Localisation;
+using Trizbort.Avalonia.Localisation;
 using System.Windows.Input;
 using Avalonia;
 using Avalonia.Controls;

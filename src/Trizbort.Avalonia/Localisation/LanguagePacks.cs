@@ -1,3 +1,4 @@
+#nullable disable
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -7,7 +8,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Trizbort.Domain.AppSettings;
 
-namespace Trizbort.Localisation;
+namespace Trizbort.Avalonia.Localisation;
 
 /// <summary>
 ///   The downloaded language packs, in the settings folder's Languages folder, and fetching them. A pack comes from

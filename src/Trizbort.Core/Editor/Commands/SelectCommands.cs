@@ -59,8 +59,7 @@ public static class SelectCommands
     catalogue.Register(new EditorCommand
     {
       Id = "edit.selectAll",
-      Title = "Select _All",
-      MenuPath = "Edit",
+      MenuPath = "edit",
       Group = "1-select",
       Gestures = new[] { new KeyGesture(InputKey.A, ModifierKeys.Primary) },
       CanExecuteFunc = s => s.Selection.Count < s.Project.Elements.Count,
@@ -69,8 +68,7 @@ public static class SelectCommands
     catalogue.Register(new EditorCommand
     {
       Id = "edit.selectNone",
-      Title = "Select _None",
-      MenuPath = "Edit",
+      MenuPath = "edit",
       Group = "1-select",
       Scope = CommandScope.Canvas,
       Gestures = new[] { new KeyGesture(InputKey.Escape, ModifierKeys.None) },
@@ -92,8 +90,7 @@ public static class SelectCommands
     catalogue.Register(new EditorCommand
     {
       Id = id,
-      Title = title,
-      MenuPath = "Edit/Select Special",
+      MenuPath = "edit/selectSpecial",
       Group = "1-select",
       CanExecuteFunc = s => Find(s.Project, kind).Count > 0,
       ExecuteAsyncFunc = s => Run(() => s.SelectSpecial(kind))

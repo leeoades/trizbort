@@ -4,7 +4,6 @@ using System.Linq;
 using System.Threading.Tasks;
 using Trizbort.Domain.Enums;
 using Trizbort.Editor.Input;
-using Trizbort.Localisation;
 
 namespace Trizbort.Editor.Commands;
 
@@ -32,27 +31,8 @@ public sealed partial class CommandCatalogue
     if (string.IsNullOrEmpty(command.Id)) throw new ArgumentException("Command id is required.", nameof(command));
     if (_byId.ContainsKey(command.Id)) throw new InvalidOperationException($"Duplicate command id '{command.Id}'.");
 
-    command = Localise(command);
     _byId[command.Id] = command;
     _commands.Add(command);
-  }
-
-  /// <summary>
-  ///   The command's titles in the app's language (<see cref="Strings" />): "command.&lt;id&gt;" (or its
-  ///   <see cref="EditorCommand.TextKey" />), ".context" for the right-click title, and "contextMenu.&lt;name&gt;" for
-  ///   its right-click submenu. Titles made as the menu opens (<see cref="EditorCommand.DynamicTitle" />) aren't yet.
-  /// </summary>
-  public static EditorCommand Localise(EditorCommand command)
-  {
-    var key = command.TextKey ?? "command." + command.Id;
-    return command with
-    {
-      Title = command.Title == null ? null : Strings.Get(key, command.Title),
-      ContextTitle = command.ContextTitle == null ? null : Strings.Get(key + ".context", command.ContextTitle),
-      ContextSubmenu = command.ContextSubmenu == null
-        ? null
-        : Strings.Get("contextMenu." + Strings.Slug(command.ContextSubmenu), command.ContextSubmenu)
-    };
   }
 
   /// <summary>The command of the given scope bound to <paramref name="gesture" />, or null.</summary>
@@ -105,9 +85,8 @@ public sealed partial class CommandCatalogue
     {
       Id = "edit.undo",
       ToolbarOrder = 62, ToolbarGroup = "2-edit", ShowInToolbar = true, IconKey = "IconUndo",
-      Title = "_Undo",
-      DynamicTitle = s => s.Undo.CanUndo ? "_Undo " + s.Undo.UndoTitle : "_Undo",
-      MenuPath = "Edit",
+      DynamicTitle = s => s.Undo.CanUndo ? new UiText("command.edit.undo.named", s.Undo.UndoTitle) : new UiText("command.edit.undo"),
+      MenuPath = "edit",
       Group = "0-undo",
       Gestures = new[] { new KeyGesture(InputKey.Z, primary) },
       CanExecuteFunc = s => s.Undo.CanUndo && !s.Undo.IsRecording && !s.IsInteractionActive,
@@ -117,9 +96,8 @@ public sealed partial class CommandCatalogue
     {
       Id = "edit.redo",
       ToolbarOrder = 64, ToolbarGroup = "2-edit", ShowInToolbar = true, IconKey = "IconRedo",
-      Title = "_Redo",
-      DynamicTitle = s => s.Undo.CanRedo ? "_Redo " + s.Undo.RedoTitle : "_Redo",
-      MenuPath = "Edit",
+      DynamicTitle = s => s.Undo.CanRedo ? new UiText("command.edit.redo.named", s.Undo.RedoTitle) : new UiText("command.edit.redo"),
+      MenuPath = "edit",
       Group = "0-undo",
       Gestures = new[] { new KeyGesture(InputKey.Y, primary), new KeyGesture(InputKey.Z, primary | ModifierKeys.Shift) },
       CanExecuteFunc = s => s.Undo.CanRedo && !s.Undo.IsRecording && !s.IsInteractionActive,
@@ -129,8 +107,7 @@ public sealed partial class CommandCatalogue
     {
       Id = "view.zoomIn",
       ToolbarOrder = 70, ToolbarGroup = "3-view", ShowInToolbar = true, IconKey = "IconZoomIn",
-      Title = "Zoom _In",
-      MenuPath = "View",
+      MenuPath = "view",
       Group = "1-zoom",
       Gestures = new[]
       {
@@ -143,8 +120,7 @@ public sealed partial class CommandCatalogue
     {
       Id = "view.zoomOut",
       ToolbarOrder = 80, ToolbarGroup = "3-view", ShowInToolbar = true, IconKey = "IconZoomOut",
-      Title = "Zoom _Out",
-      MenuPath = "View",
+      MenuPath = "view",
       Group = "1-zoom",
       Gestures = new[]
       {
@@ -157,8 +133,7 @@ public sealed partial class CommandCatalogue
     {
       Id = "view.resetZoom",
       ToolbarOrder = 90, ToolbarGroup = "3-view", ShowInToolbar = true, IconKey = "IconZoomReset",
-      Title = "_Reset Zoom",
-      MenuPath = "View",
+      MenuPath = "view",
       Group = "1-zoom",
       Gestures = new[]
       {
@@ -170,8 +145,7 @@ public sealed partial class CommandCatalogue
     catalogue.Register(new EditorCommand
     {
       Id = "view.fitToMap",
-      Title = "Zoom to _Entire Map",
-      MenuPath = "View",
+      MenuPath = "view",
       Group = "1-zoom",
       Gestures = new[] { new KeyGesture(InputKey.Home, primary) },
       ExecuteAsyncFunc = s => Run(() => s.Viewport.FitToMap(s.Project.Elements))
@@ -180,8 +154,7 @@ public sealed partial class CommandCatalogue
     {
       Id = "view.toggleGrid",
       ToolbarOrder = 100, ToolbarGroup = "3-view", ShowInToolbar = true, IconKey = "IconGrid",
-      Title = "Show _Grid",
-      MenuPath = "View",
+      MenuPath = "view",
       Group = "2-display",
       IsCheckedFunc = s => s.ShowGrid,
       ExecuteAsyncFunc = s => Run(() => s.ShowGrid = !s.ShowGrid)
@@ -192,8 +165,7 @@ public sealed partial class CommandCatalogue
       Id = "project.addRoom",
       ToolbarOrder = 40, ToolbarGroup = "2-edit", ShowInToolbar = true, IconKey = "IconAddRoom",
       ContextOrder = 40, ContextGroup = "4-add",
-      Title = "Add _Room",
-      MenuPath = "Project",
+      MenuPath = "project",
       Group = "1-add",
       Scope = CommandScope.Canvas,
       Gestures = new[] { new KeyGesture(InputKey.R, ModifierKeys.None) },

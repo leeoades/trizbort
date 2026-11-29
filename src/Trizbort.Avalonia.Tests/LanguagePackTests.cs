@@ -6,7 +6,7 @@ using Trizbort.Avalonia.Services;
 using Trizbort.Avalonia.ViewModels;
 using Trizbort.Domain.AppSettings;
 using Trizbort.Editor.Commands;
-using Trizbort.Localisation;
+using Trizbort.Avalonia.Localisation;
 
 namespace Trizbort.Avalonia.Tests;
 
@@ -14,9 +14,10 @@ namespace Trizbort.Avalonia.Tests;
 ///   Language packs (Lee, 29 Nov 2026): the text is in lang/&lt;code&gt;.json, and what each piece of it is, for
 ///   translators, in lang/context.csv. These tests keep the packs in step with the code.
 ///   <para>
-///     With TRIZBORT_WRITE_LANG=1 they write the packs instead of checking them: new or changed text from the code goes
-///     into en-GB.json, with a row in context.csv; en-US.json gets what it's missing, in American spelling; text the
-///     code no longer has is taken out. (scripts/localise-xaml.py does the same for a .axaml file.)
+///     Core has no text: commands and menus have keys, and their English is in en-GB.json. With
+///     TRIZBORT_WRITE_LANG=1 the tests write the packs instead of checking them: each key new to en-GB.json gets a row
+///     in context.csv; English given in the app's code (Strings.Get("key", "English")) goes into en-GB.json;
+///     en-US.json gets what it's missing, in American spelling; text nothing uses is taken out. (scripts/localise-xaml.py does the same for a .axaml file.)
 ///   </para>
 /// </summary>
 [TestFixture]
@@ -25,6 +26,8 @@ namespace Trizbort.Avalonia.Tests;
 public class LanguagePackTests
 {
     private static readonly bool Writing = Environment.GetEnvironmentVariable("TRIZBORT_WRITE_LANG") == "1";
+
+    private const string AccessKeyNote = "_ marks the access key (Alt + the letter after it): keep one, before a letter of yours";
 
     private static string LangFolder()
     {
@@ -39,67 +42,91 @@ public class LanguagePackTests
     private static void Write(LanguagePack pack) =>
         File.WriteAllText(Path.Combine(LangFolder(), pack.Language + ".json"), pack.ToJson(), new UTF8Encoding(false));
 
-    /// <summary>The text the code gives (commands, their menus), with where it is shown.</summary>
-    private static SortedDictionary<string, (string Text, string Where, string Notes)> CodeText()
+    /// <summary>
+    ///   The keys the commands and menus use (Core has the keys, the app the text), with where each is shown and notes
+    ///   for translators.
+    /// </summary>
+    private static SortedDictionary<string, (string Where, string Notes)> CommandKeys()
     {
         var catalogue = AppCommands.CreateCatalogue(null);
-        var text = new SortedDictionary<string, (string, string, string)>(StringComparer.Ordinal);
-        const string accessKey = "_ marks the access key (Alt + the letter after it): keep one, before a letter of yours";
+        var keys = new SortedDictionary<string, (string, string)>(StringComparer.Ordinal);
         foreach (var command in catalogue.All)
         {
-            var key = command.TextKey ?? "command." + command.Id;
             var where = command.MenuPath != null
-                ? "Menu: " + string.Join(" > ", command.MenuPath.Split('/'))
+                ? "Menu: " + MenuWhere(command.MenuPath)
                 : command.ContextTargets != ContextTargets.None
                     ? "Right-click menu"
                     : "Not on a menu: a key's name, shown in tooltips and lists of keys";
             var notes = "Menu item" + (command.IsCheckedFunc != null ? " (ticked when on)" : string.Empty);
-            if (command.TextKey == "command.file.exit.quit") notes += "; Mac and Linux (Windows has command.file.exit)";
-            if (command.Id == "file.exit") notes += "; Windows (Mac and Linux have command.file.exit.quit)";
             if (command.Id.StartsWith("debug.", StringComparison.Ordinal)) notes += "; only with --debug (for developers)";
-            if (Asked(key) is { } title) text[key] = (title, where, Mnemonic(notes, title));
-            if (command.ContextTitle != null && Asked(key + ".context") is { } context)
+            keys[command.TitleKey] = (where, notes);
+            if (command.ContextTitleKey != null)
             {
-                text[key + ".context"] = (context, "Right-click menu", Mnemonic($"The same as {key}, on the right-click menu, where it needs to say more", context));
+                keys[command.ContextTitleKey] = ("Right-click menu", $"The same as {command.TitleKey}, on the right-click menu, where it needs to say more");
             }
-            if (command.ContextSubmenu != null && Asked("contextMenu." + Strings.Slug(command.ContextSubmenu)) is { } submenu)
-            {
-                text["contextMenu." + Strings.Slug(command.ContextSubmenu)] = (submenu, "Right-click menu", Mnemonic("A submenu's name", submenu));
-            }
+            if (command.ContextSubmenu != null) keys["contextMenu." + command.ContextSubmenu] = ("Right-click menu", "A submenu's name");
             if (command.MenuPath == null) continue;
             var segments = command.MenuPath.Split('/');
             for (var i = 0; i < segments.Length; i++)
             {
-                var path = string.Join("/", segments.Take(i + 1));
-                var name = segments[i];
-                text[Strings.MenuKey(path)] = (name, i == 0 ? "Menu bar" : "Menu: " + string.Join(" > ", segments.Take(i)),
+                keys[Strings.MenuKey(string.Join("/", segments.Take(i + 1)))] = (
+                    i == 0 ? "Menu bar" : "Menu: " + MenuWhere(string.Join("/", segments.Take(i))),
                     i == 0 ? "A menu's name; its access key is its first letter unless you mark one with _" : "A submenu's name");
             }
         }
-        // the debug menu is Developer on a Mac (View > Debug elsewhere), and Quit is Exit on Windows
-        if (OperatingSystem.IsMacOS()) text["menu.view.debug"] = ("Debug", "Menu: View", "A submenu's name (only with --debug, for developers)");
-        else text["menu.developer"] = ("Developer", "Menu bar (Mac, with --debug, for developers)", "A menu's name");
-        text["command.file.exit.quit"] = ("_Quit", "Menu: File", Mnemonic("Menu item; Mac and Linux (Windows has command.file.exit)", "_Quit"));
-        if (!OperatingSystem.IsWindows()) text["command.file.exit"] = ("E_xit", "Menu: File", Mnemonic("Menu item; Windows (Mac and Linux have command.file.exit.quit)", "E_xit"));
-        return text;
+        // what only another platform asks for, and the titles that change with the map (DynamicTitle)
+        keys.TryAdd("command.file.exit", ("Menu: File", "Menu item; Windows (Mac and Linux have command.file.exit.quit)"));
+        keys.TryAdd("command.file.exit.quit", ("Menu: File", "Menu item; Mac and Linux (Windows has command.file.exit)"));
+        keys.TryAdd("menu.developer", ("Menu bar (Mac, with --debug, for developers)", "A menu's name"));
+        keys.TryAdd("menu.view.debug", ("Menu: View", "A submenu's name (only with --debug, for developers)"));
+        foreach (var key in new[]
+                 {
+                     "command.room.toggleAutomapPause.enable", "command.room.toggleMoves.stop", "command.edit.undo.named",
+                     "command.edit.redo.named", "command.connection.bringEnd.named", "command.connection.bringStart.named",
+                     "region.none", "region.addNew"
+                 })
+        {
+            keys.TryAdd(key, (string.Empty, string.Empty));
+        }
+        return keys;
 
-        static string Mnemonic(string notes, string title) => title.Contains('_') ? notes + "; " + accessKey : notes;
+        static string MenuWhere(string path) => string.Join(" > ",
+            Enumerable.Range(1, path.Split('/').Length).Select(n => Read(Strings.SourceLanguage).Strings
+                .GetValueOrDefault(Strings.MenuKey(string.Join("/", path.Split('/').Take(n))), path.Split('/')[n - 1])
+                .Replace("_", string.Empty)));
     }
 
-    private static string? Asked(string key) => Strings.Asked.TryGetValue(key, out var text) ? text : null;
+    /// <summary>The English the app's own code gives with a key (<c>Strings.Get("key", "English")</c>).</summary>
+    private static Dictionary<string, string> CodeEnglish()
+    {
+        var src = Path.Combine(Path.GetDirectoryName(LangFolder())!, "src", "Trizbort.Avalonia");
+        return Directory.EnumerateFiles(src, "*.cs", SearchOption.AllDirectories)
+            .SelectMany(file => Regex.Matches(File.ReadAllText(file), @"Strings\.Get\(\s*""([\w.]+)""\s*,\s*""((?:[^""\\]|\\.)*)""\s*\)"))
+            .GroupBy(m => m.Groups[1].Value)
+            .ToDictionary(g => g.Key, g => Regex.Unescape(g.First().Groups[2].Value));
+    }
 
     [Test]
-    public void TheBuiltInEnglish_HasTheCodesText()
+    public void EveryCommandAndMenu_HasItsText()
+    {
+        var pack = Read(Strings.SourceLanguage);
+        var missing = CommandKeys().Keys.Where(key => !pack.Strings.ContainsKey(key)).ToList();
+        missing.ShouldBeEmpty("Add each command's title to lang/en-GB.json (then TRIZBORT_WRITE_LANG=1 adds its context row)");
+        CatalogueValidator.Validate(AppCommands.CreateCatalogue(null), Strings.Has).ShouldBeEmpty();
+    }
+
+    [Test]
+    public void TheCodesEnglish_IsTheBuiltIn()
     {
         var pack = Read(Strings.SourceLanguage);
         var context = Context.Read(LangFolder());
         var wrong = new List<string>();
-        foreach (var (key, (text, where, notes)) in CodeText())
+        foreach (var (key, text) in CodeEnglish())
         {
             if (pack.Strings.TryGetValue(key, out var packed) && packed == text) continue;
             wrong.Add($"{key}: code \"{text}\", en-GB \"{packed}\"");
             pack.Strings[key] = text;
-            context.Rows[key] = new Context.Row(key, text, where, notes);
+            if (!context.Rows.ContainsKey(key)) context.Rows[key] = new Context.Row(key, text, string.Empty, string.Empty);
         }
         if (Writing)
         {
@@ -125,7 +152,7 @@ public class LanguagePackTests
     [Test]
     public void EveryPieceOfText_HasItsContext()
     {
-        CodeText();
+        var commands = CommandKeys();
         var pack = Read(Strings.SourceLanguage);
         var context = Context.Read(LangFolder());
         var stale = context.Rows.Keys.Where(key => !pack.Strings.ContainsKey(key)).ToList();
@@ -135,7 +162,12 @@ public class LanguagePackTests
         if (Writing)
         {
             foreach (var key in stale) context.Rows.Remove(key);
-            foreach (var key in missing) context.Rows[key] = new Context.Row(key, pack.Strings[key], string.Empty, string.Empty);
+            foreach (var key in missing)
+            {
+                var (where, notes) = commands.TryGetValue(key, out var known) ? known : (string.Empty, string.Empty);
+                if (pack.Strings[key].Contains('_')) notes += (notes.Length > 0 ? "; " : string.Empty) + AccessKeyNote;
+                context.Rows[key] = new Context.Row(key, pack.Strings[key], where, notes);
+            }
             context.Write(LangFolder(), pack);
             return;
         }
@@ -147,7 +179,6 @@ public class LanguagePackTests
     [Test]
     public void TheBuiltInEnglish_HasNoTextTheAppDoesntUse()
     {
-        CodeText();
         var pack = Read(Strings.SourceLanguage);
         var src = Path.Combine(Path.GetDirectoryName(LangFolder())!, "src", "Trizbort.Avalonia");
         var xaml = Directory.EnumerateFiles(src, "*.axaml", SearchOption.AllDirectories)
@@ -157,7 +188,7 @@ public class LanguagePackTests
             .Where(file => !file.Contains("Tests"))
             .SelectMany(file => Regex.Matches(File.ReadAllText(file), "\"([a-z][\\w]*\\.[\\w.]+)\"").Select(m => m.Groups[1].Value))
             .ToHashSet();
-        var known = CodeText().Keys.ToHashSet();
+        var known = CommandKeys().Keys.ToHashSet();
         var unused = pack.Strings.Keys.Where(key => !xaml.Contains(key) && !code.Contains(key) && !known.Contains(key)).ToList();
         if (Writing && unused.Count > 0)
         {
@@ -234,7 +265,9 @@ public class LanguagePackTests
             Strings.Get("common.ok", "OK").ShouldBe("Yes");
             Strings.Get("common.cancel", "Cancel").ShouldBe("Cancel");
             Strings.Get("no.such.key", "Code's own").ShouldBe("Code's own");
-            CommandCatalogue.Localise(new EditorCommand { Id = "x", Title = "T" }).Title.ShouldBe("T");
+            Strings.Format(new UiText("command.edit.undo.named", "Move_It"), menu: true).ShouldBe("_Undo Move__It");
+            Strings.Format(new UiText("command.edit.undo.named", "Move")).ShouldBe("_Undo Move");
+            Strings.Format(UiText.Plain("Cave_1"), menu: true).ShouldBe("Cave__1");
         }
         finally
         {

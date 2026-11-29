@@ -1,11 +1,15 @@
+#nullable disable
 using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text;
+using System.Globalization;
+using Trizbort.Editor;
+using Trizbort.Editor.Commands;
 
-namespace Trizbort.Localisation;
+namespace Trizbort.Avalonia.Localisation;
 
 /// <summary>
 ///   The app's text in the chosen language (language packs, Lee 29 Nov 2026). Every piece of text has a key
@@ -20,7 +24,6 @@ public static class Strings
 
   private static readonly Lazy<LanguagePack> _builtIn = new(() => LoadEmbedded("Trizbort.lang.en-GB.json"));
   private static readonly Lazy<IReadOnlyList<LanguageInfo>> _available = new(LoadAvailable);
-  private static readonly ConcurrentDictionary<string, string> _asked = new(StringComparer.Ordinal);
   private static LanguagePack _pack;
 
   /// <summary>The built-in English (UK) text.</summary>
@@ -32,9 +35,6 @@ public static class Strings
   /// <summary>The languages there are packs for (lang/languages.json, embedded), English (UK) first.</summary>
   public static IReadOnlyList<LanguageInfo> Available => _available.Value;
 
-  /// <summary>Every key asked for so far, with the text the code gave for it (for the tests that check the packs).</summary>
-  public static IReadOnlyDictionary<string, string> Asked => _asked;
-
   /// <summary>Uses <paramref name="pack" /> from now on (null for English (UK)). Text already shown doesn't change.</summary>
   public static void Use(LanguagePack pack)
   {
@@ -43,21 +43,59 @@ public static class Strings
 
   /// <summary>
   ///   The text for <paramref name="key" />: the chosen pack's, else the built-in English, else
-  ///   <paramref name="fallback" /> (the code's own English, which the tests keep the same as the built-in), else the key.
+  ///   <paramref name="fallback" /> (English the app's code gives, which the tests keep the same as the built-in), else
+  ///   the key.
   /// </summary>
   public static string Get(string key, string fallback = null)
   {
     if (key == null) return fallback;
-    _asked.TryAdd(key, fallback);
     if (_pack != null && _pack.Strings.TryGetValue(key, out var text) && !string.IsNullOrEmpty(text)) return text;
     if (BuiltIn.Strings.TryGetValue(key, out text)) return text;
     return fallback ?? key;
   }
 
-  /// <summary>A menu's key from its path in the command catalogue: "File/Export" is "menu.file.export".</summary>
+  /// <summary>There's text for <paramref name="key" /> (in the chosen pack or the built-in English).</summary>
+  public static bool Has(string key)
+  {
+    return key != null && ((_pack != null && _pack.Strings.ContainsKey(key)) || BuiltIn.Strings.ContainsKey(key));
+  }
+
+  /// <summary>
+  ///   What Core asked to show (<see cref="UiText" />), in the app's language: its text with the blanks filled in.
+  ///   <paramref name="menu" />: it's a menu item's title, so underscores in the values (a room's name) aren't taken
+  ///   as access keys.
+  /// </summary>
+  public static string Format(UiText text, bool menu = false)
+  {
+    if (text == null) return string.Empty;
+    var values = (text.Args ?? Array.Empty<object>())
+      .Select(value => value is UiText inner ? Format(inner) : Convert.ToString(value, CultureInfo.CurrentCulture) ?? string.Empty)
+      .Select(value => menu ? value.Replace("_", "__") : value)
+      .ToArray();
+    if (text.IsPlain) return values.Length > 0 ? values[0] : string.Empty;
+    var format = Get(text.Key);
+    if (values.Length == 0) return format;
+    try
+    {
+      return string.Format(CultureInfo.CurrentCulture, format, values);
+    }
+    catch (FormatException)
+    {
+      // a pack that lost a blank: the text as it is, rather than nothing
+      return format;
+    }
+  }
+
+  /// <summary>A command's title now (<see cref="EditorCommand.TitleFor" />), for a menu.</summary>
+  public static string TitleOf(EditorCommand command, EditorSession session)
+  {
+    return Format(command.TitleFor(session), menu: true);
+  }
+
+  /// <summary>A menu's key from its path of ids in the command catalogue: "file/export" is "menu.file.export".</summary>
   public static string MenuKey(string path)
   {
-    return "menu." + string.Join(".", path.Split('/').Select(Slug));
+    return "menu." + path.Replace('/', '.');
   }
 
   /// <summary>

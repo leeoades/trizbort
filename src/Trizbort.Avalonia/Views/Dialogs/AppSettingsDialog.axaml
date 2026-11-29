@@ -3,7 +3,7 @@
         xmlns:l="using:Trizbort.Avalonia.Localisation"
         xmlns:vm="using:Trizbort.Avalonia.ViewModels"
         xmlns:controls="using:Trizbort.Avalonia.Controls"
-        xmlns:loc="using:Trizbort.Localisation"
+        xmlns:loc="using:Trizbort.Avalonia.Localisation"
         x:Class="Trizbort.Avalonia.Views.Dialogs.AppSettingsDialog"
         x:DataType="vm:AppSettingsViewModel"
         Title="{l:T appSettings.applicationSettings}"

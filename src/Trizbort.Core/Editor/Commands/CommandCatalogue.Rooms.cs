@@ -20,8 +20,7 @@ public sealed partial class CommandCatalogue
     {
       Id = "room.toggleDark",
       ContextOrder = 50, ContextGroup = "5-room",
-      Title = "Toggle _Darkness",
-      MenuPath = "Edit/Rooms",
+      MenuPath = "edit/rooms",
       Group = "1-lighting",
       Scope = CommandScope.Canvas,
       Gestures = new[] { new KeyGesture(InputKey.K, ModifierKeys.None) },
@@ -34,11 +33,10 @@ public sealed partial class CommandCatalogue
     {
       Id = "room.toggleAutomapPause",
       ContextOrder = 62, ContextGroup = "5-room",
-      Title = "_Disable Automap on This Room",
-      DynamicTitle = s => s.PrimaryRoom != null && s.PrimaryRoom.AutomapPause
-        ? "_Enable Automap on This Room"
-        : "_Disable Automap on This Room",
-      MenuPath = "Edit/Rooms",
+      DynamicTitle = s => new UiText(s.PrimaryRoom != null && s.PrimaryRoom.AutomapPause
+        ? "command.room.toggleAutomapPause.enable"
+        : "command.room.toggleAutomapPause"),
+      MenuPath = "edit/rooms",
       Group = "6-automap",
       ContextTargets = ContextTargets.Room,
       CanExecuteFunc = s => s.Selection.Rooms.Any(room => !room.IsReference),
@@ -56,12 +54,11 @@ public sealed partial class CommandCatalogue
     {
       Id = "room.toggleMoves",
       ContextOrder = 64, ContextGroup = "5-room",
-      Title = "This Room M_oves",
       // says what choosing it does: a room that moves offers to stop it moving
-      DynamicTitle = s => s.PrimaryRoom != null && (s.PrimaryRoom.Moves || s.PrimaryRoom.IsStop)
-        ? "This Room Doesn't M_ove"
-        : "This Room M_oves",
-      MenuPath = "Edit/Rooms",
+      DynamicTitle = s => new UiText(s.PrimaryRoom != null && (s.PrimaryRoom.Moves || s.PrimaryRoom.IsStop)
+        ? "command.room.toggleMoves.stop"
+        : "command.room.toggleMoves"),
+      MenuPath = "edit/rooms",
       Group = "6-automap",
       ContextTargets = ContextTargets.Room,
       CanExecuteFunc = s => s.Selection.Rooms.Any(room => !room.IsReference || room.IsStop),
@@ -81,8 +78,7 @@ public sealed partial class CommandCatalogue
     {
       Id = "room.addStop",
       ContextOrder = 65, ContextGroup = "5-room",
-      Title = "Add Another _Stop",
-      MenuPath = "Edit/Rooms",
+      MenuPath = "edit/rooms",
       Group = "6-automap",
       ContextTargets = ContextTargets.Room,
       CanExecuteFunc = s => s.SelectedRooms.Count == 1 && RoomCopies.CanAddStop(s.SelectedRooms[0]),
@@ -100,8 +96,7 @@ public sealed partial class CommandCatalogue
     {
       Id = "room.copy.goTo",
       ContextOrder = 66, ContextGroup = "5-room",
-      Title = "_Go to the Room It Stands For",
-      MenuPath = "Edit/Rooms",
+      MenuPath = "edit/rooms",
       Group = "6-automap",
       ContextTargets = ContextTargets.Room,
       CanExecuteFunc = s => s.SelectedRooms.Count == 1 && s.SelectedRooms[0].IsReference,
@@ -111,8 +106,7 @@ public sealed partial class CommandCatalogue
     {
       Id = "room.copy.moveJoins",
       ContextOrder = 67, ContextGroup = "5-room",
-      Title = "Move _Joins to the Room It Stands For",
-      MenuPath = "Edit/Rooms",
+      MenuPath = "edit/rooms",
       Group = "6-automap",
       ContextTargets = ContextTargets.Room,
       CanExecuteFunc = s => s.SelectedRooms.Count == 1 && s.SelectedRooms[0].IsReference,
@@ -128,8 +122,7 @@ public sealed partial class CommandCatalogue
     {
       Id = "room.copy.ownRoom",
       ContextOrder = 68, ContextGroup = "5-room",
-      Title = "Make It a Room of Its _Own",
-      MenuPath = "Edit/Rooms",
+      MenuPath = "edit/rooms",
       Group = "6-automap",
       ContextTargets = ContextTargets.Room,
       CanExecuteFunc = s => s.SelectedRooms.Count == 1 && s.SelectedRooms[0].IsReference,
@@ -143,8 +136,7 @@ public sealed partial class CommandCatalogue
     {
       Id = "room.newArea",
       ContextOrder = 65, ContextGroup = "5-room",
-      Title = "Move to a New _Area...",
-      MenuPath = "Edit/Rooms",
+      MenuPath = "edit/rooms",
       Group = "6-automap",
       ContextTargets = ContextTargets.Room,
       CanExecuteFunc = s => NewArea.CanMove(s.SelectedRooms),
@@ -154,8 +146,7 @@ public sealed partial class CommandCatalogue
     {
       Id = "room.merge",
       ContextOrder = 63, ContextGroup = "5-room",
-      Title = "_Merge Rooms",
-      MenuPath = "Edit/Rooms",
+      MenuPath = "edit/rooms",
       Group = "6-automap",
       ContextTargets = ContextTargets.Room,
       CanExecuteFunc = s => s.Selection.Rooms.Skip(1).Any(),
@@ -172,8 +163,7 @@ public sealed partial class CommandCatalogue
     {
       Id = "room.split",
       ContextOrder = 63, ContextGroup = "5-room",
-      Title = "S_plit Room...",
-      MenuPath = "Edit/Rooms",
+      MenuPath = "edit/rooms",
       Group = "6-automap",
       ContextTargets = ContextTargets.Room,
       CanExecuteFunc = s => s.SelectedRooms.Count == 1 && !s.SelectedRooms[0].IsReference &&
@@ -183,8 +173,7 @@ public sealed partial class CommandCatalogue
     catalogue.Register(new EditorCommand
     {
       Id = "room.forceDark",
-      Title = "_Force Darkness",
-      MenuPath = "Edit/Rooms",
+      MenuPath = "edit/rooms",
       Group = "1-lighting",
       Gestures = new[] { new KeyGesture(InputKey.K, primary) },
       CanExecuteFunc = s => s.Selection.Rooms.Any(),
@@ -193,8 +182,7 @@ public sealed partial class CommandCatalogue
     catalogue.Register(new EditorCommand
     {
       Id = "room.forceLit",
-      Title = "Force _Lighted",
-      MenuPath = "Edit/Rooms",
+      MenuPath = "edit/rooms",
       Group = "1-lighting",
       Gestures = new[] { new KeyGesture(InputKey.K, primary | ModifierKeys.Shift) },
       CanExecuteFunc = s => s.Selection.Rooms.Any(),
@@ -206,8 +194,7 @@ public sealed partial class CommandCatalogue
     {
       Id = "room.setStart",
       ContextOrder = 51, ContextGroup = "5-room",
-      Title = "_Start Room",
-      MenuPath = "Edit/Rooms",
+      MenuPath = "edit/rooms",
       Group = "2-markers",
       Gestures = new[] { new KeyGesture(InputKey.F5, primary) },
       ContextTargets = ContextTargets.Room,
@@ -219,8 +206,7 @@ public sealed partial class CommandCatalogue
     {
       Id = "room.setEnd",
       ContextOrder = 52, ContextGroup = "5-room",
-      Title = "_End Room",
-      MenuPath = "Edit/Rooms",
+      MenuPath = "edit/rooms",
       Group = "2-markers",
       Scope = CommandScope.Canvas,
       Gestures = new[] { new KeyGesture(InputKey.F5, ModifierKeys.Shift) },
@@ -232,20 +218,20 @@ public sealed partial class CommandCatalogue
 
     // Shapes (027). Primary+E is Ellipse (the legacy canvas wrongly set square corners).
     RegisterResetObjectList(catalogue);
-    RegisterShape(catalogue, "room.shape.square", "S_quare Corners", InputKey.H, RoomShape.SquareCorners, 53);
-    RegisterShape(catalogue, "room.shape.ellipse", "_Ellipse", InputKey.E, RoomShape.Ellipse, 54);
-    RegisterShape(catalogue, "room.shape.rounded", "_Rounded Edges", InputKey.R, RoomShape.RoundedCorners, 55);
-    RegisterShape(catalogue, "room.shape.octagonal", "_Octagonal Edges", InputKey.D8, RoomShape.Octagonal, 56);
+    RegisterShape(catalogue, "room.shape.square", InputKey.H, RoomShape.SquareCorners, 53);
+    RegisterShape(catalogue, "room.shape.ellipse", InputKey.E, RoomShape.Ellipse, 54);
+    RegisterShape(catalogue, "room.shape.rounded", InputKey.R, RoomShape.RoundedCorners, 55);
+    RegisterShape(catalogue, "room.shape.octagonal", InputKey.D8, RoomShape.Octagonal, 56);
 
     // Swaps (029): exactly two rooms; distinguished by exact modifiers.
-    RegisterSwap(catalogue, "room.swap.objects", "Swap _Objects", new KeyGesture(InputKey.W, ModifierKeys.None),
+    RegisterSwap(catalogue, "room.swap.objects", new KeyGesture(InputKey.W, ModifierKeys.None),
       CommandScope.Canvas, 57, s => s.SwapRoomObjects());
     // not Ctrl+W, which closes (Lee, 29 Nov 2026)
-    RegisterSwap(catalogue, "room.swap.names", "Swap _Names", new KeyGesture(InputKey.W, ModifierKeys.Alt | ModifierKeys.Shift),
+    RegisterSwap(catalogue, "room.swap.names", new KeyGesture(InputKey.W, ModifierKeys.Alt | ModifierKeys.Shift),
       CommandScope.Window, 58, s => s.SwapRoomNames());
-    RegisterSwap(catalogue, "room.swap.formats", "Swap _Formats", new KeyGesture(InputKey.W, ModifierKeys.Shift),
+    RegisterSwap(catalogue, "room.swap.formats", new KeyGesture(InputKey.W, ModifierKeys.Shift),
       CommandScope.Canvas, 59, s => s.SwapRoomFormats());
-    RegisterSwap(catalogue, "room.swap.regions", "Swap _Regions", new KeyGesture(InputKey.W, ModifierKeys.Alt),
+    RegisterSwap(catalogue, "room.swap.regions", new KeyGesture(InputKey.W, ModifierKeys.Alt),
       CommandScope.Canvas, 60, s => s.SwapRoomRegions());
 
     // Tidy Map...: asks which rooms and which way, works it out in the background, then applies it as one undo step.
@@ -253,8 +239,7 @@ public sealed partial class CommandCatalogue
     {
       Id = "map.tidy",
       ContextOrder = 61, ContextGroup = "5-room",
-      Title = "_Tidy Map...",
-      MenuPath = "Edit/Rooms",
+      MenuPath = "edit/rooms",
       Group = "5-tidy",
       ContextTargets = ContextTargets.Room,
       CanExecuteFunc = s => s.Project.Elements.OfType<Room>().Skip(1).Any(),
@@ -299,14 +284,13 @@ public sealed partial class CommandCatalogue
   }
 
   private static void RegisterShape(
-    CommandCatalogue catalogue, string id, string title, InputKey key, RoomShape shape, int contextOrder)
+    CommandCatalogue catalogue, string id, InputKey key, RoomShape shape, int contextOrder)
   {
     catalogue.Register(new EditorCommand
     {
       Id = id,
       ContextOrder = contextOrder, ContextGroup = "5-room",
-      Title = title,
-      MenuPath = "Edit/Rooms/Room Shape",
+      MenuPath = "edit/rooms/roomShape",
       Group = "3-shape",
       Gestures = new[] { new KeyGesture(key, ModifierKeys.Primary) },
       ContextTargets = ContextTargets.Room,
@@ -319,7 +303,6 @@ public sealed partial class CommandCatalogue
   private static void RegisterSwap(
     CommandCatalogue catalogue,
     string id,
-    string title,
     KeyGesture gesture,
     CommandScope scope,
     int contextOrder,
@@ -329,8 +312,7 @@ public sealed partial class CommandCatalogue
     {
       Id = id,
       ContextOrder = contextOrder, ContextGroup = "5-room",
-      Title = title,
-      MenuPath = "Edit/Rooms/Swap",
+      MenuPath = "edit/rooms/swap",
       Group = "4-swap",
       Scope = scope,
       Gestures = new[] { gesture },
@@ -350,8 +332,7 @@ public sealed partial class CommandCatalogue
     catalogue.Register(new EditorCommand
     {
       Id = "room.resetObjectList",
-      Title = "Reset Object List _Position",
-      MenuPath = "Edit/Rooms",
+      MenuPath = "edit/rooms",
       Group = "3-shape",
       ContextTargets = ContextTargets.Room,
       CanExecuteFunc = s => s.SelectedRooms.Any(room => room.ObjectsPlaced),

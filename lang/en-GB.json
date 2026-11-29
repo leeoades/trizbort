@@ -80,7 +80,9 @@
     "command.automap.step": "Single _Step (debug)",
     "command.automap.suspend": "_Tracking Only",
     "command.connection.bringEnd": "_Bring the Far Room Here",
+    "command.connection.bringEnd.named": "_Bring '{0}' to '{1}'...",
     "command.connection.bringStart": "Bring the _Near Room Here",
+    "command.connection.bringStart.named": "B_ring '{0}' to '{1}'...",
     "command.connection.label.down": "_Down",
     "command.connection.label.in": "_In",
     "command.connection.label.out": "_Out",
@@ -120,9 +122,11 @@
     "command.edit.properties": "_Properties...",
     "command.edit.quickFind": "_Quick Find...",
     "command.edit.redo": "_Redo",
+    "command.edit.redo.named": "_Redo {0}",
     "command.edit.selectAll": "Select _All",
     "command.edit.selectNone": "Select _None",
     "command.edit.undo": "_Undo",
+    "command.edit.undo.named": "_Undo {0}",
     "command.element.bringToFront": "Bring to _Front",
     "command.element.sendToBack": "Send to _Back",
     "command.export.clipboard.adventuron": "A_dventuron",
@@ -230,8 +234,10 @@
     "command.room.swap.objects": "Swap _Objects",
     "command.room.swap.regions": "Swap _Regions",
     "command.room.toggleAutomapPause": "_Disable Automap on This Room",
+    "command.room.toggleAutomapPause.enable": "_Enable Automap on This Room",
     "command.room.toggleDark": "Toggle _Darkness",
     "command.room.toggleMoves": "This Room M_oves",
+    "command.room.toggleMoves.stop": "This Room Doesn't M_ove",
     "command.select.nearestToCentre": "Select Room Nearest _Centre",
     "command.select.regions": "Select Rooms in _Regions",
     "command.select.special.connections": "All _Connections",
@@ -310,6 +316,8 @@
     "menu.project.automap": "Automap",
     "menu.project.directions": "Directions",
     "menu.view": "View",
-    "menu.view.debug": "Debug"
+    "menu.view.debug": "Debug",
+    "region.addNew": "Add New Region...",
+    "region.none": "No Region"
   }
 }

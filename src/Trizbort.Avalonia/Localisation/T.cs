@@ -1,5 +1,4 @@
 using Avalonia.Markup.Xaml;
-using Trizbort.Localisation;
 
 namespace Trizbort.Avalonia.Localisation;
 

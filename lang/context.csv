@@ -76,7 +76,9 @@ command.automap.run,_Play to the End,Menu: Project > Automap,"Menu item; _ marks
 command.automap.step,Single _Step (debug),Menu: Project > Automap,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 command.automap.suspend,_Tracking Only,Menu: Project > Automap,"Menu item (ticked when on); _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 command.connection.bringEnd,_Bring the Far Room Here,Menu: Edit > Joins,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.connection.bringEnd.named,_Bring '{0}' to '{1}'...,Menu: Edit > Joins; right-click menu on a split join,"Menu item, when a split join is selected: brings room {0} (at the far end) next to room {1}; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 command.connection.bringStart,Bring the _Near Room Here,Menu: Edit > Joins,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.connection.bringStart.named,B_ring '{0}' to '{1}'...,Menu: Edit > Joins; right-click menu on a split join,"Menu item, when a split join is selected: brings room {0} (at the near end) next to room {1}; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 command.connection.label.down,_Down,Menu: Edit > Joins > Line Styles,"Menu item (ticked when on); _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 command.connection.label.in,_In,Menu: Edit > Joins > Line Styles,"Menu item (ticked when on); _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 command.connection.label.out,_Out,Menu: Edit > Joins > Line Styles,"Menu item (ticked when on); _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
@@ -116,9 +118,11 @@ command.edit.paste,_Paste,Menu: Edit,"Menu item; _ marks the access key (Alt + t
 command.edit.properties,_Properties...,Menu: Edit,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 command.edit.quickFind,_Quick Find...,Menu: Edit,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 command.edit.redo,_Redo,Menu: Edit,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.edit.redo.named,_Redo {0},Menu: Edit,"Menu item; {0} is what's redone (Move, Delete...); _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 command.edit.selectAll,Select _All,Menu: Edit,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 command.edit.selectNone,Select _None,Menu: Edit,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 command.edit.undo,_Undo,Menu: Edit,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.edit.undo.named,_Undo {0},Menu: Edit,"Menu item; {0} is what's undone (Move, Delete...); _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 command.element.bringToFront,Bring to _Front,Menu: Edit > Arrange,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 command.element.sendToBack,Send to _Back,Menu: Edit > Arrange,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 command.export.clipboard.adventuron,A_dventuron,Menu: File > Export > To _Clipboard,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
@@ -226,8 +230,10 @@ command.room.swap.names,Swap _Names,Menu: Edit > Rooms > Swap,"Menu item; _ mark
 command.room.swap.objects,Swap _Objects,Menu: Edit > Rooms > Swap,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 command.room.swap.regions,Swap _Regions,Menu: Edit > Rooms > Swap,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 command.room.toggleAutomapPause,_Disable Automap on This Room,Menu: Edit > Rooms,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.room.toggleAutomapPause.enable,_Enable Automap on This Room,Menu: Edit > Rooms; right-click menu > Room,"Menu item, instead of command.room.toggleAutomapPause when the room's automap is off; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 command.room.toggleDark,Toggle _Darkness,Menu: Edit > Rooms,"Menu item (ticked when on); _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 command.room.toggleMoves,This Room M_oves,Menu: Edit > Rooms,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.room.toggleMoves.stop,This Room Doesn't M_ove,Menu: Edit > Rooms; right-click menu > Room,"Menu item, instead of command.room.toggleMoves when the room already moves (it stops it); _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 command.select.nearestToCentre,Select Room Nearest _Centre,"Not on a menu: a key's name, shown in tooltips and lists of keys","Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 command.select.regions,Select Rooms in _Regions,Menu: Edit > Select Special,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 command.select.special.connections,All _Connections,Menu: Edit > Select Special,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
@@ -307,3 +313,5 @@ menu.project.automap,Automap,Menu: Project,A submenu's name
 menu.project.directions,Directions,Menu: Project,A submenu's name
 menu.view,View,Menu bar,A menu's name; its access key is its first letter unless you mark one with _
 menu.view.debug,Debug,Menu: View,A submenu's name
+region.addNew,Add New Region...,Menu: Edit > Rooms > Region (the list of regions),Menu item: makes a new region for the selected rooms
+region.none,No Region,Menu: Edit > Rooms > Region (the list of regions),"The default region, for rooms in no region"

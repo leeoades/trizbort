@@ -1,10 +1,11 @@
+#nullable disable
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 
-namespace Trizbort.Localisation;
+namespace Trizbort.Avalonia.Localisation;
 
 /// <summary>
 ///   One language's text: lang/&lt;code&gt;.json. The translators' notes on what each piece of text is are kept apart,
@@ -97,9 +98,9 @@ public sealed record LanguageInfo(string Code, string Name, string EnglishName)
         list.Add(new LanguageInfo(code, name, (string)language["englishName"] ?? name));
       }
     }
-    if (!list.Any(l => l.Code == Localisation.Strings.SourceLanguage))
+    if (!list.Any(l => l.Code == Strings.SourceLanguage))
     {
-      list.Insert(0, new LanguageInfo(Localisation.Strings.SourceLanguage, "English (UK)", "English (UK)"));
+      list.Insert(0, new LanguageInfo(Strings.SourceLanguage, "English (UK)", "English (UK)"));
     }
     return list;
   }

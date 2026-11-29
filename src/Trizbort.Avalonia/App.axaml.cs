@@ -78,14 +78,14 @@ public partial class App : Application
     {
         var code = Trizbort.Domain.AppSettings.ApplicationSettingsController.AppSettings.Language;
         var version = Assembly.GetExecutingAssembly().GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion ?? "0";
-        if (!Trizbort.Localisation.LanguagePacks.UseChosen(code, version, out _)) return;
+        if (!Trizbort.Avalonia.Localisation.LanguagePacks.UseChosen(code, version, out _)) return;
         _ = Task.Run(async () =>
         {
             try
             {
                 using var client = new System.Net.Http.HttpClient { Timeout = TimeSpan.FromSeconds(30) };
                 client.DefaultRequestHeaders.UserAgent.ParseAdd("TrizbortRecast/" + version.Split('+')[0]);
-                await Trizbort.Localisation.LanguagePacks.DownloadAsync(code, version, client);
+                await Trizbort.Avalonia.Localisation.LanguagePacks.DownloadAsync(code, version, client);
             }
             catch (Exception)
             {

@@ -2,7 +2,7 @@ using System.Net.Http;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Trizbort.Domain.AppSettings;
-using Trizbort.Localisation;
+using Trizbort.Avalonia.Localisation;
 
 namespace Trizbort.Avalonia.ViewModels;
 
