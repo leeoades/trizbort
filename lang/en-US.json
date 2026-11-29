@@ -1191,6 +1191,7 @@
     "tells.ways": "ways: {0}",
     "theme.error.emptyThemeColour": "Empty theme color.",
     "theme.error.emptyThemeFontName": "Empty theme font name.",
+    "theme.error.fontNotInstalled": "The theme font '{0}' is not installed on this computer.",
     "theme.error.invalidColour": "Invalid theme color: {0}.",
     "theme.error.invalidDefaultRoomShape": "Invalid default room shape.",
     "theme.error.invalidThemeFontStyle": "Invalid theme font style.",
