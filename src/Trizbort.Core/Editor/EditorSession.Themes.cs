@@ -13,6 +13,22 @@ public sealed partial class EditorSession
     RaiseChanged(EditorChange.Model);
   }
 
+  /// <summary>
+  ///   Puts the theme designer's look on the map as one undo step: the theme, and its list of room properties (added,
+  ///   renamed and deleted ones carried to the rooms).
+  /// </summary>
+  public void ApplyDesign(MapTheme theme)
+  {
+    if (theme == null) throw new ArgumentNullException(nameof(theme));
+    Execute("Change map look", () =>
+    {
+      theme.Apply(false);
+      if (theme.RoomProperties != null) RoomProperties.UseList(Project, theme.RoomProperties);
+      Settings.NotifyThemeApplied();
+    });
+    RaiseChanged(EditorChange.Model);
+  }
+
   /// <summary>Applies an analysed room style inference as one undo step.</summary>
   public void ApplyRoomStyleInference(RoomStyleInference inference)
   {

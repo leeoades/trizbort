@@ -255,3 +255,16 @@ dirty (written atomically, ~2s after the last change by `RecoveryService` in the
 `<session>.lock` exclusively; a copy whose lock is free is an orphan. `RecoveryStartup` offers Recover / Discard /
 Decide later at start-up (before reopening a file). `CrashReporter` handles unhandled exceptions: recovery copy now,
 crash log in `<config>/crash-logs/`, message, carry on. Setting: `ApplicationSettings.KeepRecoveryCopy` (default on).
+
+## Room properties (Lee, 29 Nov 2026)
+
+`Setup\RoomProperties.cs`: `RoomProperty` (name + mark: Corner/EdgeBand/Pattern/Badge and its options, colour or
+empty for the border colour) and `RoomProperties` (defaults: Dark, Underwater, Light source, Dangerous). The map's
+list is `Settings.RoomProperties`, saved as `<roomProperties><property name mark .../></roomProperties>` in the
+settings block; a map without the element gets the defaults; Dark is always first. Dark stays `Room.IsDark`
+(`isDark`); other properties are `Room.Properties`, saved as the room attribute `properties="A|B"` (names can't hold
+`|`). `MapTheme.RoomProperties` (optional in theme JSON) carries marks by name: `Apply` re-marks the map's
+properties with matching names and never adds or removes any. The theme designer's save calls
+`RoomProperties.UseList`, which carries renames (via the designer-only `Key`, the name when it opened) and deletions
+to the rooms. Drawing: `Avalonia\Drawing\RoomPropertyMarks.cs`, from `RoomDrawingAdapter` step 8; Dark with a
+top-right corner keeps the legacy `GetDarknessTriangle`.

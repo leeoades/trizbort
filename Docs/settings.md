@@ -156,6 +156,15 @@ appears beside it.
 - **Along the bottom:** the canvas, grid and highlight colours (joins selected or under the mouse, which don't show in
   exports), start and end rooms, and **Hand-drawn** for a sketched look.
 
+### Room properties
+
+The **Room properties** page shows a sample room for each of the map's properties: Dark, Underwater, Light source,
+Dangerous and any you add with **+ New property**. Click one to change how it's marked: a **corner**, a **band** along
+an edge (waves, solid or dotted), a **pattern** over the room (dots, hatching, a grid or stars) or a **badge** with a
+letter or symbol. Marks are drawn over the room and never change its fill or border, so regions and colours still
+show. Leave the colour unset to use the map's border colour. Rename a property and its rooms follow; delete one and
+its rooms lose it. Dark can't be renamed or deleted. Tick properties for a room in its **Room Properties**.
+
 **Undo** and **Redo** (Ctrl+Z, Ctrl+Y) step through your changes. **Save** puts them on the map as one undo step;
 **Cancel** throws them away. A map you've changed shows as **This map** in Map Theme, where **Export Theme...** keeps
 the look for other maps.

@@ -582,7 +582,7 @@ public class DialogService(IServiceScopeFactory serviceScopeFactory, ICommandSer
         var dialog = new ThemeDesignerDialog { DataContext = viewModel };
         var result = owner != null && await dialog.ShowDialog<bool>(owner);
         if (!result || !viewModel.HasChanges) return false;
-        _commandService.Session.ApplyTheme(viewModel.Working, false);
+        _commandService.Session.ApplyDesign(viewModel.Working);
         return true;
     }
 

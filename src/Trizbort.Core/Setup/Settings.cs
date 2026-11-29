@@ -370,6 +370,13 @@ public static class Settings
 
   public static List<Region> Regions { get; set; }
 
+  /// <summary>The map's room properties, Dark first, and how each is marked (Lee, 29 Nov 2026). See <see cref="Setup.RoomProperties" />.</summary>
+  public static List<RoomProperty> RoomProperties { get; set; } = Setup.RoomProperties.Defaults();
+
+  /// <summary>The property of this name, if the map has one (ignoring case).</summary>
+  public static RoomProperty FindRoomProperty(string name) =>
+    RoomProperties?.FirstOrDefault(p => string.Equals(p.Name, name, StringComparison.OrdinalIgnoreCase));
+
   /// <summary>The map's label styles, Default first (Lee, 24 Nov 2026). See <see cref="Setup.LabelStyles" />.</summary>
   public static List<LabelStyle> LabelStyles { get; set; }
 
@@ -483,6 +490,9 @@ public static class Settings
         tRegion.RColor = region.ToColor(System.Drawing.Color.White);
         Regions.Add(tRegion);
       }
+
+    // room properties: older maps have none, so the defaults
+    RoomProperties = Setup.RoomProperties.Load(element["roomProperties"]);
 
     // label styles: older maps have none, so just Default (which sets nothing: labels look as they did)
     LabelStyles = Setup.LabelStyles.Initial();
@@ -643,6 +653,7 @@ public static class Settings
       new() { RegionName = Region.DefaultRegion, RColor = System.Drawing.Color.White }
     };
     LabelStyles = Setup.LabelStyles.Initial();
+    RoomProperties = Setup.RoomProperties.Defaults();
   }
 
   public static void Save(XmlScribe scribe)
@@ -663,6 +674,8 @@ public static class Settings
       scribe.EndElement();
     }
     scribe.EndElement();
+
+    Setup.RoomProperties.Save(scribe, RoomProperties);
 
     scribe.StartElement("labelStyles");
     foreach (var style in LabelStyles)

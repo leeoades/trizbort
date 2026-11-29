@@ -1,0 +1,198 @@
+using System.Globalization;
+using Avalonia;
+using Avalonia.Media;
+using Trizbort.Domain.Elements;
+using Trizbort.Setup;
+using CoreColor = System.Drawing.Color;
+using CoreRect = Trizbort.Domain.Misc.Rect;
+
+namespace Trizbort.Avalonia.Drawing;
+
+/// <summary>
+///   Draws a room property's mark on a room: a shaded corner, a band along an edge, a pattern over the room, or a
+///   badge. Marks go on top of the room's fill and inside its outline, and never change its fill or border colour, so
+///   regions and room styles still decide those. Dark keeps the original Trizbort corner. Lee, 29 Nov 2026.
+/// </summary>
+public static class RoomPropertyMarks
+{
+    /// <summary>Draws <paramref name="property" />'s mark in <paramref name="bounds" />, clipped to the room's outline.</summary>
+    public static void Draw(DrawingContext context, RoomProperty property, CoreRect bounds, Geometry outline, CoreColor border,
+        RoomShape shape, CornerRadii? corners, float darkCornerSize)
+    {
+        var color = property.ColorOr(border);
+        var brush = color.ToBrush();
+        var r = new Rect(bounds.X, bounds.Y, bounds.Width, bounds.Height);
+        var size = Math.Clamp(property.Size, 2, Math.Max(2, Math.Min(r.Width, r.Height) / 2));
+
+        if (property.Mark == PropertyMark.Badge)
+        {
+            DrawBadge(context, property, r, color, size);
+            return;
+        }
+
+        using (context.PushGeometryClip(outline))
+        {
+            switch (property.Mark)
+            {
+                case PropertyMark.Corner when property.IsDark && property.Corner == MarkCorner.TopRight:
+                    // the original dark-room corner, sized by shape as Trizbort always did
+                    var tri = RoomDrawingAdapter.GetDarknessTriangle(bounds, shape, corners, darkCornerSize);
+                    context.DrawGeometry(brush, null, Polygon(tri.Select(v => new Point(v.X, v.Y)).ToArray()));
+                    break;
+                case PropertyMark.Corner:
+                    var s = property.IsDark ? Math.Clamp(darkCornerSize, 2, Math.Min(r.Width, r.Height) / 2) : size;
+                    context.DrawGeometry(brush, null, CornerTriangle(r, property.Corner, s));
+                    break;
+                case PropertyMark.EdgeBand:
+                    DrawBand(context, property, r, color, size);
+                    break;
+                case PropertyMark.Pattern:
+                    DrawPattern(context, property.Pattern, r, color, Math.Clamp(property.Size, 6, 40));
+                    break;
+            }
+        }
+    }
+
+    public static Geometry CornerTriangle(Rect r, MarkCorner corner, double size)
+    {
+        return corner switch
+        {
+            MarkCorner.TopLeft => Polygon(r.TopLeft, r.TopLeft + new Vector(size, 0), r.TopLeft + new Vector(0, size)),
+            MarkCorner.BottomLeft => Polygon(r.BottomLeft, r.BottomLeft + new Vector(size, 0), r.BottomLeft + new Vector(0, -size)),
+            MarkCorner.BottomRight => Polygon(r.BottomRight, r.BottomRight + new Vector(-size, 0), r.BottomRight + new Vector(0, -size)),
+            _ => Polygon(r.TopRight, r.TopRight + new Vector(-size, 0), r.TopRight + new Vector(0, size))
+        };
+    }
+
+    private static void DrawBand(DrawingContext context, RoomProperty property, Rect r, CoreColor color, double thickness)
+    {
+        var horizontal = property.Edge is MarkEdge.Top or MarkEdge.Bottom;
+        var band = property.Edge switch
+        {
+            MarkEdge.Top => new Rect(r.X, r.Y, r.Width, thickness),
+            MarkEdge.Left => new Rect(r.X, r.Y, thickness, r.Height),
+            MarkEdge.Right => new Rect(r.Right - thickness, r.Y, thickness, r.Height),
+            _ => new Rect(r.X, r.Bottom - thickness, r.Width, thickness)
+        };
+        switch (property.Band)
+        {
+            case EdgeBandStyle.Solid:
+                context.DrawRectangle(color.ToBrush(), null, band);
+                break;
+            case EdgeBandStyle.Dotted:
+            {
+                var pen = new Pen(color.ToBrush(), Math.Max(1.5, thickness / 3), new DashStyle(new double[] { 0.1, 2.2 }, 0), PenLineCap.Round);
+                var mid = horizontal ? new Point(0, band.Center.Y) : new Point(band.Center.X, 0);
+                if (horizontal) context.DrawLine(pen, new Point(band.X + 2, mid.Y), new Point(band.Right - 2, mid.Y));
+                else context.DrawLine(pen, new Point(mid.X, band.Y + 2), new Point(mid.X, band.Bottom - 2));
+                break;
+            }
+            default:
+            {
+                // two rows of waves
+                var pen = new Pen(color.ToBrush(), Math.Max(1, thickness / 7));
+                var wave = Math.Max(6, thickness * 1.2);
+                for (var row = 0; row < 2; row++)
+                {
+                    var geometry = new StreamGeometry();
+                    using (var g = geometry.Open())
+                    {
+                        if (horizontal)
+                        {
+                            var y = band.Y + band.Height * (row == 0 ? 0.3 : 0.75);
+                            g.BeginFigure(new Point(band.X, y), false);
+                            for (var x = band.X; x < band.Right; x += wave)
+                                g.QuadraticBezierTo(new Point(x + wave / 2, y - thickness / 4), new Point(x + wave, y));
+                        }
+                        else
+                        {
+                            var x = band.X + band.Width * (row == 0 ? 0.3 : 0.75);
+                            g.BeginFigure(new Point(x, band.Y), false);
+                            for (var y = band.Y; y < band.Bottom; y += wave)
+                                g.QuadraticBezierTo(new Point(x - thickness / 4, y + wave / 2), new Point(x, y + wave));
+                        }
+
+                        g.EndFigure(false);
+                    }
+
+                    context.DrawGeometry(null, pen, geometry);
+                }
+
+                break;
+            }
+        }
+    }
+
+    private static void DrawPattern(DrawingContext context, MarkPattern pattern, Rect r, CoreColor color, double spacing)
+    {
+        var faint = CoreColor.FromArgb(150, color.R, color.G, color.B).ToBrush();
+        var pen = new Pen(faint, 1);
+        switch (pattern)
+        {
+            case MarkPattern.Hatch:
+                for (var d = -r.Height; d < r.Width; d += spacing)
+                    context.DrawLine(pen, new Point(r.X + d, r.Bottom), new Point(r.X + d + r.Height, r.Y));
+                break;
+            case MarkPattern.Grid:
+                for (var x = r.X + spacing / 2; x < r.Right; x += spacing) context.DrawLine(pen, new Point(x, r.Y), new Point(x, r.Bottom));
+                for (var y = r.Y + spacing / 2; y < r.Bottom; y += spacing) context.DrawLine(pen, new Point(r.X, y), new Point(r.Right, y));
+                break;
+            case MarkPattern.Stars:
+            {
+                // scattered small stars, the same each time
+                var random = new Random(7);
+                var count = (int)(r.Width * r.Height / (spacing * spacing));
+                for (var i = 0; i < count; i++)
+                {
+                    var p = new Point(r.X + random.NextDouble() * r.Width, r.Y + random.NextDouble() * r.Height);
+                    var arm = 1 + random.NextDouble() * 1.5;
+                    context.DrawLine(pen, p + new Vector(-arm, 0), p + new Vector(arm, 0));
+                    context.DrawLine(pen, p + new Vector(0, -arm), p + new Vector(0, arm));
+                }
+
+                break;
+            }
+            default:
+                for (var y = r.Y + spacing / 2; y < r.Bottom; y += spacing)
+                for (var x = r.X + spacing / 2 + ((int)((y - r.Y) / spacing) % 2) * spacing / 2; x < r.Right; x += spacing)
+                    context.DrawEllipse(faint, null, new Point(x, y), 1.4, 1.4);
+                break;
+        }
+    }
+
+    private static void DrawBadge(DrawingContext context, RoomProperty property, Rect r, CoreColor color, double size)
+    {
+        var inset = 4.0;
+        var centre = property.Corner switch
+        {
+            MarkCorner.TopLeft => new Point(r.X + inset + size / 2, r.Y + inset + size / 2),
+            MarkCorner.TopRight => new Point(r.Right - inset - size / 2, r.Y + inset + size / 2),
+            MarkCorner.BottomLeft => new Point(r.X + inset + size / 2, r.Bottom - inset - size / 2),
+            _ => new Point(r.Right - inset - size / 2, r.Bottom - inset - size / 2)
+        };
+        var box = new Rect(centre.X - size / 2, centre.Y - size / 2, size, size);
+        if (property.BadgeShape == BadgeShape.Square) context.DrawRectangle(color.ToBrush(), null, box, 2, 2);
+        else context.DrawEllipse(color.ToBrush(), null, centre, size / 2, size / 2);
+
+        var text = (property.BadgeText ?? string.Empty).Trim();
+        if (text.Length == 0) return;
+        var light = color.GetBrightness() < 0.6 || color.R * 0.299 + color.G * 0.587 + color.B * 0.114 < 150;
+        var formatted = new FormattedText(text, CultureInfo.CurrentCulture, FlowDirection.LeftToRight,
+            new Typeface(FontFamily.Default, FontStyle.Normal, FontWeight.Bold), size * 0.7,
+            light ? Brushes.White : Brushes.Black);
+        context.DrawText(formatted, new Point(centre.X - formatted.Width / 2, centre.Y - formatted.Height / 2));
+    }
+
+    private static Geometry Polygon(params Point[] points)
+    {
+        var geometry = new StreamGeometry();
+        using (var g = geometry.Open())
+        {
+            g.BeginFigure(points[0], true);
+            for (var i = 1; i < points.Length; i++) g.LineTo(points[i]);
+            g.EndFigure(true);
+        }
+
+        return geometry;
+    }
+}

@@ -218,23 +218,20 @@ public static class RoomDrawingAdapter
             }
         }
 
-        // 8. Draw Darkness Indicator
-        if (drawBody && look.IsDark)
+        // 8. Room properties' marks: Dark's corner (as Trizbort always drew it) and any others the room has, each as
+        //    the map's list says (corner, edge band, pattern or badge). Lee, 29 Nov 2026.
+        if (drawBody)
         {
-            using (context.PushGeometryClip(geometry))
+            var border = Settings.Color[CoreColors.Border];
+            if (look.IsDark)
             {
-                var tri = GetDarknessTriangle(bounds, look.Shape, corners, Settings.DarknessStripeSize);
-                var darkGeo = new StreamGeometry();
-                using (var darkCtx = darkGeo.Open())
-                {
-                    darkCtx.BeginFigure(tri[0].ToAvaloniaPoint(), true);
-                    darkCtx.LineTo(tri[1].ToAvaloniaPoint());
-                    darkCtx.LineTo(tri[2].ToAvaloniaPoint());
-                    darkCtx.EndFigure(true);
-                }
-                // Legacy fills with palette.BorderBrush (Room.cs:893-895).
-                context.DrawGeometry(Settings.Color[CoreColors.Border].ToBrush(), null, darkGeo);
+                var dark = Settings.FindRoomProperty(RoomProperty.Dark) ?? RoomProperties.Defaults()[0];
+                RoomPropertyMarks.Draw(context, dark, bounds, geometry, border, look.Shape, corners, Settings.DarknessStripeSize);
             }
+
+            foreach (var name in look.Properties)
+                if (Settings.FindRoomProperty(name) is { } property)
+                    RoomPropertyMarks.Draw(context, property, bounds, geometry, border, look.Shape, corners, Settings.DarknessStripeSize);
         }
 
         // 8b. Little signs in the top left corner: the start room (green "play"), and automap doesn't map from here

@@ -126,6 +126,8 @@ public partial class ThemeDesignerDialog : Window
             case "biggerArrow": _vm.BiggerArrow(); break;
             case "shorterStalk": _vm.ShorterStalk(); break;
             case "longerStalk": _vm.LongerStalk(); break;
+            case "markSmaller": _vm.MarkSmaller(); break;
+            case "markLarger": _vm.MarkLarger(); break;
         }
     }
 
@@ -145,6 +147,24 @@ public partial class ThemeDesignerDialog : Window
             e.Handled = true;
         }
     }
+
+    private void OnPropertyTileClick(object? sender, RoutedEventArgs e)
+    {
+        if (_vm != null && sender is Control { Tag: int index }) _vm.SelectedPropertyIndex = index;
+    }
+
+    private void OnAddPropertyClick(object? sender, RoutedEventArgs e)
+    {
+        if (_vm == null) return;
+        _vm.AddProperty();
+        Dispatcher.UIThread.Post(() =>
+        {
+            PropertyNameBox.Focus();
+            PropertyNameBox.SelectAll();
+        }, DispatcherPriority.Background);
+    }
+
+    private void OnDeletePropertyClick(object? sender, RoutedEventArgs e) => _vm?.DeleteProperty();
 
     private void OnUndoClick(object? sender, RoutedEventArgs e) => _vm?.Undo();
     private void OnRedoClick(object? sender, RoutedEventArgs e) => _vm?.Redo();

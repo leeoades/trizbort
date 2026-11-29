@@ -121,6 +121,9 @@ public partial class RoomPropertiesViewModel : ViewModelBase
     [ObservableProperty]
     private bool _isDark;
 
+    /// <summary>The map's room properties other than Dark, each ticked if the room has it.</summary>
+    public System.Collections.ObjectModel.ObservableCollection<RoomPropertyChoice> OtherProperties { get; } = [];
+
     /// <summary>Automap doesn't map from this room (see <see cref="Room.AutomapPause" />).</summary>
     [ObservableProperty]
     private bool _automapPause;
@@ -377,6 +380,12 @@ public partial class RoomPropertiesViewModel : ViewModelBase
         CustomPositionRight = room.ObjectsCustomPositionRight;
         ObjectListPlaced = room.ObjectsPlaced;
         IsDark = room.IsDark;
+        OtherProperties.Clear();
+        foreach (var property in Settings.RoomProperties.Where(p => !p.IsDark))
+            OtherProperties.Add(new RoomPropertyChoice(property.Name, room.HasProperty(property.Name)));
+        // a property the room has that the map's list no longer does is kept
+        foreach (var name in room.Properties.Where(n => Settings.FindRoomProperty(n) == null))
+            OtherProperties.Add(new RoomPropertyChoice(name, true));
         AutomapPause = room.AutomapPause;
         Moves = room.Moves;
         IsStartRoom = room.IsStartRoom;
@@ -440,6 +449,7 @@ public partial class RoomPropertiesViewModel : ViewModelBase
         if (ObjectListPlaced || UseCustomPosition || ObjectsPosition != CompassPoint.South) room.ObjectsPlaced = true;
         else room.ResetObjectListPosition();
         room.IsDark = IsDark;
+        room.Properties = OtherProperties.Where(p => p.IsChecked).Select(p => p.Name).ToList();
         room.AutomapPause = AutomapPause;
         room.Moves = Moves;
         room.IsStartRoom = IsStartRoom;
@@ -496,4 +506,19 @@ public sealed partial class OtherDescription : ObservableObject
 
     [CommunityToolkit.Mvvm.Input.RelayCommand]
     private void Remove() => _remove(this);
+}
+
+/// <summary>One of the map's room properties, ticked or not, in the room's dialog.</summary>
+public sealed partial class RoomPropertyChoice : ObservableObject
+{
+    public RoomPropertyChoice(string name, bool isChecked)
+    {
+        Name = name;
+        _isChecked = isChecked;
+    }
+
+    public string Name { get; }
+
+    [ObservableProperty]
+    private bool _isChecked;
 }

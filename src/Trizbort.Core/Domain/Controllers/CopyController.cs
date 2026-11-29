@@ -206,6 +206,7 @@ public class CopyController
     newRoom.Name = room.Name;
     newRoom.SubTitle = room.SubTitle;
     newRoom.IsDark = room.IsDark;
+    newRoom.Properties = room.Properties ?? new List<string>();
     newRoom.Objects = room.Objects;
     newRoom.ObjectsPosition = room.ObjectsPosition;
     newRoom.BorderStyle = room.BorderStyle;
@@ -245,6 +246,7 @@ public class CopyController
       Shape = room.Shape,
       SubTitle = room.SubTitle,
       IsDark = room.IsDark,
+      Properties = room.Properties.ToList(),
       Objects = room.Objects,
       ObjectsPosition = room.ObjectsPosition,
       BorderStyle = room.BorderStyle,
@@ -430,6 +432,7 @@ public class CopyController
     public bool Ellipse { get; set; }
     public int Id { get; set; }
     public bool IsDark { get; set; }
+    public List<string> Properties { get; set; } = new();
     public bool IsEndRoom { get; set; }
     public bool IsStartRoom { get; set; }
     public string Name { get; set; }

@@ -42,6 +42,13 @@ public sealed class MapTheme
   [JsonProperty(Required = Required.Default)]
   public bool HandDrawn { get; set; }
 
+  /// <summary>
+  ///   How each room property is marked, by name. Optional: older themes have none and leave the map's marks alone.
+  ///   Applying sets the marks of the map's properties with these names; it doesn't add or remove properties.
+  /// </summary>
+  [JsonProperty(Required = Required.Default)]
+  public List<RoomProperty> RoomProperties { get; set; }
+
   public static MapTheme Capture(string name)
   {
     var colors = new Dictionary<string, string>();
@@ -76,7 +83,8 @@ public sealed class MapTheme
       HorizontalMargin = Settings.DocHorizontalMargin,
       VerticalMargin = Settings.DocVerticalMargin,
       WrapTextAtDashes = Settings.WrapTextAtDashes,
-      HandDrawn = Settings.HandDrawn
+      HandDrawn = Settings.HandDrawn,
+      RoomProperties = Settings.RoomProperties.Select(p => p.Clone()).ToList()
     };
   }
 
@@ -270,6 +278,16 @@ public sealed class MapTheme
     Settings.DocVerticalMargin = VerticalMargin;
     Settings.WrapTextAtDashes = WrapTextAtDashes;
     Settings.HandDrawn = HandDrawn;
+    if (RoomProperties != null)
+      foreach (var look in RoomProperties)
+      {
+        var index = Settings.RoomProperties.FindIndex(p => string.Equals(p.Name, look.Name, StringComparison.OrdinalIgnoreCase));
+        if (index < 0) continue;
+        var marked = look.Clone();
+        marked.Name = Settings.RoomProperties[index].Name;
+        marked.Key = null;
+        Settings.RoomProperties[index] = marked;
+      }
 
     if (replaceIndividualStyles)
     {
@@ -457,7 +475,8 @@ public sealed class MapTheme
       LineFont = new ThemeFont { Name = fontName, Size = 9 },
       LineWidth = 2, ArrowSize = 12, TextOffset = 4, DarknessStripeSize = 24,
       ObjectListOffset = 4, ConnectionStalkLength = 32, DefaultRoomShape = shape,
-      GridSize = 32, GridVisible = true, ShowOrigin = true, WrapTextAtDashes = true, HandDrawn = handDrawn
+      GridSize = 32, GridVisible = true, ShowOrigin = true, WrapTextAtDashes = true, HandDrawn = handDrawn,
+      RoomProperties = Setup.RoomProperties.Defaults()
     };
   }
 }

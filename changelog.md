@@ -18,6 +18,9 @@ Recast version numbers start again at 0.9 and follow [semantic versioning](https
   room name, subtitle, object list, join, join label, room or dark corner you click, with its font, size (− and +),
   colours, line thickness, arrow size and room shape. Drag the object list for its gap from the room. Undo and Redo
   work as you go; Save puts it all on the map as one undo step.
+- **Room properties**: as well as Dark, a room can be **Underwater**, a **Light source** or **Dangerous**, or have
+  properties you add yourself. Tick them in Room Properties. Each has a mark drawn over its rooms (a corner, a band
+  along an edge, a pattern or a badge), set on the Theme Designer's Room properties page and carried by themes.
 
 ### Changed
 

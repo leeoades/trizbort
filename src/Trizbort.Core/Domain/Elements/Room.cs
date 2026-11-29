@@ -161,6 +161,45 @@ public class Room : Element, ISizeable
     }
   }
 
+  private List<string> _properties = new();
+
+  /// <summary>
+  ///   The room's properties other than Dark (which is <see cref="IsDark" />), by name: see
+  ///   <see cref="Setup.RoomProperties" />. Lee, 29 Nov 2026.
+  /// </summary>
+  public IReadOnlyList<string> Properties {
+    get => _properties;
+    set {
+      var names = (value ?? Array.Empty<string>())
+        .Where(name => !string.IsNullOrWhiteSpace(name) && !string.Equals(name, Setup.RoomProperty.Dark, StringComparison.OrdinalIgnoreCase))
+        .Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+      if (names.SequenceEqual(_properties)) return;
+      _properties = names;
+      RaiseChanged();
+    }
+  }
+
+  /// <summary>Whether the room has a property, Dark included (ignoring case).</summary>
+  public bool HasProperty(string name)
+  {
+    return string.Equals(name, Setup.RoomProperty.Dark, StringComparison.OrdinalIgnoreCase)
+      ? IsDark
+      : _properties.Any(p => string.Equals(p, name, StringComparison.OrdinalIgnoreCase));
+  }
+
+  /// <summary>Gives the room a property or takes it away, Dark included.</summary>
+  public void SetProperty(string name, bool on)
+  {
+    if (string.Equals(name, Setup.RoomProperty.Dark, StringComparison.OrdinalIgnoreCase))
+    {
+      IsDark = on;
+      return;
+    }
+
+    if (on == HasProperty(name)) return;
+    Properties = on ? _properties.Append(name).ToList() : _properties.Where(p => !string.Equals(p, name, StringComparison.OrdinalIgnoreCase)).ToList();
+  }
+
   public bool IsDark {
     get { return _isDark; }
     set {
@@ -793,6 +832,7 @@ public class Room : Element, ISizeable
     _descriptions.AddRange(ReferenceRoom.Descriptions);
     SubTitle = ReferenceRoom.SubTitle;
     IsDark = ReferenceRoom.IsDark;
+    Properties = ReferenceRoom.Properties.ToList();
     Objects = ReferenceRoom.Objects;
     ObjectsPosition = ReferenceRoom.ObjectsPosition;
     BorderStyle = ReferenceRoom.BorderStyle;
@@ -922,7 +962,8 @@ public class Room : Element, ISizeable
 
   public override string GetToolTipHeader()
   {
-    var text = $"{Name}{(IsDark ? " (Dark)" : string.Empty)}";
+    var marks = (IsDark ? new[] { Setup.RoomProperty.Dark } : Array.Empty<string>()).Concat(_properties).ToList();
+    var text = $"{Name}{(marks.Count > 0 ? $" ({string.Join(", ", marks)})" : string.Empty)}";
     if (!Valid())
     {
       if (text.Length > 0) text += " - ";
@@ -1005,6 +1046,7 @@ public class Room : Element, ISizeable
     Region = element.Attribute("region").Text;
     ReferenceRoomId = element.Attribute("referenceRoom").ToInt();
     IsDark = element.Attribute("isDark").ToBool();
+    Properties = Setup.RoomProperties.Split(element.Attribute("properties").Text);
     PlacedByHand = element.Attribute("placedByHand").ToBool();
     AutomapPause = element.Attribute("automapPause").ToBool();
     Moves = element.Attribute("moves").ToBool();
@@ -1180,6 +1222,9 @@ public class Room : Element, ISizeable
     if (IsDark)
       scribe.Attribute("isDark", IsDark);
 
+    if (_properties.Count > 0)
+      scribe.Attribute("properties", Setup.RoomProperties.Join(_properties));
+
     if (PlacedByHand)
       scribe.Attribute("placedByHand", PlacedByHand);
 
@@ -1330,6 +1375,7 @@ public class Room : Element, ISizeable
     RoomSubtitleColor = source.RoomSubtitleColor;
     RoomObjectTextColor = source.RoomObjectTextColor;
     IsDark = source.IsDark;
+    Properties = source.Properties.ToList();
     ObjectsPosition = source.ObjectsPosition;
   }
 

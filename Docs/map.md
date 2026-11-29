@@ -52,6 +52,9 @@ At the top:
 - **Dark**: the room is drawn with a dark corner, and exported as dark. **K** turns it on and off on the map. With
   several rooms selected, **K** switches each one over, while **Ctrl+K** makes them all dark and **Ctrl+Shift+K** all
   lit.
+- **Underwater**, **Light source**, **Dangerous** and any others your map has: each puts its mark on the room (a
+  band of waves, a small badge...). Add your own, and change how each is marked, in the
+  [Theme Designer](settings.md#theme-designer)'s **Room properties** page.
 - **Moves**: a lift, a car or a train, a room that takes you with it. Automap shows it at each stop as a copy with
   its name (see [Automap](automap.md)).
 - **Don't automap from here**: for a maze, or anywhere automap can't follow.

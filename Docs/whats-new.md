@@ -8,6 +8,8 @@ The highlights of each release, newest first. Every change is listed in the [cha
 
 - **Theme Designer** (**Edit > Theme Designer...**): click a room name, join or room in a sample map and change its
   font, size, colours or line thickness right there. See [Theme Designer](settings.md#theme-designer).
+- **Room properties**: rooms can be underwater, a light source, dangerous, or anything you add, each with its own mark
+  on the map.
 - **Map Theme** shows each theme as a picture, highlights the one your map uses, and keeps the themes you import or
   export in a **My themes** list for every map. See [Themes](settings.md#themes).
 - Styling most rooms share becomes the map's default as a map opens, so themes reach rooms that were styled one by one.

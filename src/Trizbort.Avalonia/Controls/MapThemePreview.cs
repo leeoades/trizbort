@@ -196,17 +196,9 @@ public class MapThemePreview : Control
         var size = Math.Clamp(theme.DarknessStripeSize, 6, bounds.Height / 2);
         if (dark)
         {
-            // a dark room's shaded corner
-            var corner = new StreamGeometry();
-            using (var g = corner.Open())
-            {
-                g.BeginFigure(new Point(bounds.Right - size, bounds.Y), true);
-                g.LineTo(new Point(bounds.Right, bounds.Y));
-                g.LineTo(new Point(bounds.Right, bounds.Y + size));
-                g.EndFigure(true);
-            }
-
-            using (context.PushGeometryClip(geometry)) context.DrawGeometry(border.ToBrush(), null, corner);
+            // a dark room's mark, as the theme draws it (a shaded corner unless changed)
+            var mark = theme.RoomProperties?.FirstOrDefault(p => p.IsDark) ?? RoomProperties.Defaults()[0];
+            RoomPropertyMarks.Draw(context, mark, bounds, geometry, border, theme.DefaultRoomShape, null, theme.DarknessStripeSize);
         }
 
         context.DrawGeometry(null, new Pen(border.ToBrush(), lineWidth), geometry);
