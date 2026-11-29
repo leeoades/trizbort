@@ -51,8 +51,8 @@ and Recast downloads it, a small file for this version of Recast, and uses it fr
 offline, it says so: choose **Try Again** when you're back. Each new version of Recast fetches the language again, in
 the background, so its words match.
 
-So far there's English (UK) and English (US), and the menus and Application Settings are translated; the rest of
-Recast stays in English (UK) for now. Want Recast in your language? [Translating Recast](https://github.com/leeoades/trizbort/blob/master/lang/README.md)
+So far there's English (UK) and English (US). Nearly all of Recast's text is translated; Map Settings, Map Theme and
+Room Properties stay in English (UK) for now. Want Recast in your language? [Translating Recast](https://github.com/leeoades/trizbort/blob/master/lang/README.md)
 says how.
 
 ### Updates

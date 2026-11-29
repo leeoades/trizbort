@@ -16,9 +16,9 @@ Recast version numbers start again at 0.9 and follow [semantic versioning](https
 
 - **Languages.** Choose the language Recast is in under **Application Settings > General > Language**. English (UK)
   is built in; other languages are downloaded when you choose them (so Recast doesn't carry every language) and used
-  from the next start. English (US) is the first: the menus, right-click menus and Application Settings are translated,
-  and the rest of Recast follows. Translators: everything to translate is in `lang/`, with a sheet saying what each
-  piece of text is and where it's shown.
+  from the next start. English (US) is the first. Nearly all of Recast's text can be translated: the menus, messages,
+  windows, panels and tooltips (Map Settings, Map Theme and Room Properties follow). Translators: everything to
+  translate is in `lang/`, with a sheet saying what each piece of text is and where it's shown.
 
 ### Changed
 

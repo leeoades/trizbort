@@ -67,7 +67,10 @@ New text in the app goes through the packs:
 - Core (`Trizbort.Core`) has no text a user sees: it says what to show by key. A command's title is
   `command.<id>`, a right-click title `command.<id>.context`, a right-click submenu `contextMenu.<id>` and a menu
   `menu.<path>` (its `MenuPath`, as `edit/rooms`). Add the English for a new one to `en-GB.json` by hand; the tests
-  say what's missing. Anything else Core shows is a `UiText`: a key and the values for its `{0}` blanks.
+  say what's missing. Anything else Core shows is a `UiText`: a key and the values for its `{0}` blanks. A test fails
+  on new English in Core (`CoreHasNoTextTests`); only developers' messages, the game's words and map data may stay,
+  listed in `src/Trizbort.Core.Tests/core-text-allowed.txt`.
+- In the app's code, text with blanks: `Strings.Text("key", "English {0}", value)`.
 
 After changing text, run the tests with `TRIZBORT_WRITE_LANG=1` set: they add the English the app's code gives to
 `en-GB.json`, a row to `context.csv` for each new key (fill in where it's shown and notes) and the American spelling to

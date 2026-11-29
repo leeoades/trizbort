@@ -306,8 +306,15 @@ re-fetched in the background. App Settings > General > Language picks it (`AppSe
   values; `UiText.Plain` for the user's own words, such as a region's name). `TitleFor` gives the `UiText`;
   `Strings.TitleOf`/`Strings.Format` word it, escaping underscores in values for menus. A new command needs its
   English in `lang/en-GB.json`; `CatalogueValidator.Validate(catalogue, Strings.Has)` checks.
-- `UiText` (Core, namespace `Trizbort`) is how the rest of Core will say what to show (status, automap, validation,
-  undo names, prompts), area by area.
+- `UiText` (Core, namespace `Trizbort`) is how Core says what to show everywhere else: undo names, prompts
+  (`IEditorPrompts` takes `UiText`), status messages, automap's status and explanations, directions, validation,
+  tooltips (`Element.GetToolTip*`), errors for the user (`UiTextException`; `UiTextException.Of(ex)` falls back to the
+  system's message). Values can be `UiText` too, and `UiText.Plain` is the user's own words. The app words them with
+  `Strings.Format`; a `UiText` converts to a string the same way (`UiText.Words`, set by the app at start-up, which
+  Core also uses for what it writes itself: the statistics log, the command line, key names). Core's tests word it in
+  English from lang/en-GB.json (`EnglishWords`). `CoreHasNoTextTests` fails on new English in Core;
+  `core-text-allowed.txt` lists what's left (developers' messages, the game's words, export output, map data).
+- The app's own code: `Strings.Get("key", "English")` and `Strings.Text("key", "English {0}", values)`.
 - XAML: `{l:T key}` (`Avalonia/Localisation/T.cs`); `scripts/localise-xaml.py` converts a file's literal text.
 - `lang/context.csv` (key, English, where, notes) is for translators, kept out of the packs. `LanguagePackTests` check
   the packs and the sheet against the commands, code and XAML; `TRIZBORT_WRITE_LANG=1` writes them instead (context
