@@ -17,7 +17,7 @@ namespace Trizbort.Avalonia.Tests;
 ///     Core has no text: commands and menus have keys, and their English is in en-GB.json. With
 ///     TRIZBORT_WRITE_LANG=1 the tests write the packs instead of checking them: each key new to en-GB.json gets a row
 ///     in context.csv; English given in the app's code (Strings.Get("key", "English")) goes into en-GB.json;
-///     en-US.json gets what it's missing, in American spelling; text nothing uses is taken out. (scripts/localise-xaml.py does the same for a .axaml file.)
+///     en-US.json gets what it's missing, in American spelling. (scripts/localise-xaml.py does the same for a .axaml file.)
 ///   </para>
 /// </summary>
 [TestFixture]
@@ -186,20 +186,15 @@ public class LanguagePackTests
             .ToHashSet();
         var code = Directory.EnumerateFiles(Path.GetDirectoryName(src)!, "*.cs", SearchOption.AllDirectories)
             .Where(file => !file.Contains("Tests"))
-            .SelectMany(file => Regex.Matches(File.ReadAllText(file), "\"([a-z][\\w]*\\.[\\w.]+)\"").Select(m => m.Groups[1].Value))
+            .SelectMany(file => Regex.Matches(File.ReadAllText(file), "\"([a-z][\\w]*\\.[\\w.]*)\"").Select(m => m.Groups[1].Value))
             .ToHashSet();
         var known = CommandKeys().Keys.ToHashSet();
         // a key made in code from a prefix ("automap.arrival.way." + the direction)
         var prefixes = code.Where(key => key.EndsWith('.')).ToList();
         var unused = pack.Strings.Keys.Where(key => !xaml.Contains(key) && !code.Contains(key) && !known.Contains(key) &&
                                                     !prefixes.Any(key.StartsWith)).ToList();
-        if (Writing && unused.Count > 0)
-        {
-            foreach (var key in unused) pack.Strings.Remove(key);
-            Write(pack);
-            return;
-        }
-        unused.ShouldBeEmpty("lang/en-GB.json has text nothing uses");
+        // not taken out by TRIZBORT_WRITE_LANG: a key made in code can look unused, so take them out by hand
+        unused.ShouldBeEmpty("lang/en-GB.json has text nothing uses (take it out by hand, and from context.csv)");
     }
 
     [Test]
