@@ -1,3 +1,4 @@
+using Trizbort.Avalonia.Localisation;
 using System;
 using Avalonia.Media.Imaging;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -45,7 +46,7 @@ public partial class AppSettingsViewModel : ViewModelBase
 
     /// <summary>The file your own token is drawn from, by name, or a hint when there's none.</summary>
     public string HereTokenFileName =>
-        string.IsNullOrWhiteSpace(HereTokenFile) ? "No picture chosen yet" : System.IO.Path.GetFileName(HereTokenFile);
+        string.IsNullOrWhiteSpace(HereTokenFile) ? Strings.Get("appSettings.noPictureChosenYet", "No picture chosen yet") : System.IO.Path.GetFileName(HereTokenFile);
 
     private string HereTokenKey =>
         HereTokenIndex >= 0 && HereTokenIndex < HereToken.Choices.Count ? HereToken.Choices[HereTokenIndex].Key : HereToken.WoodenDisc;
@@ -233,7 +234,7 @@ public partial class AppSettingsViewModel : ViewModelBase
 
     /// <summary>For a plain copy: what to install instead, on this computer.</summary>
     public string HowToGetUpdates { get; } =
-        $"It wasn't installed, so these settings will only apply once it is. To get updates, {UpdateDownload.HowToInstall()}. Your settings are kept.";
+        Strings.Text("appSettings.itWasntInstalledSoThese", "It wasn't installed, so these settings will only apply once it is. To get updates, {0}. Your settings are kept.", UpdateDownload.HowToInstall());
 
     /// <summary>Where the update-ready downloads are.</summary>
     public Uri ReleasesPage { get; } = new(UpdateBarViewModel.ReleasesPage);

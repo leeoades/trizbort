@@ -58,9 +58,8 @@ public sealed partial class AreaBranchesViewModel : ViewModelBase
     public IReadOnlyList<AreaBranchItem> Branches { get; }
 
     public string IntroText =>
-        (Branches.Count == 1 ? "This part of the map is" : "These parts of the map are") +
-        " joined to the rest only through the rooms you're moving. Ticked ones go too, keeping their layout; " +
-        "joins to rooms left behind are split.";
+        (Branches.Count == 1 ? Strings.Get("areaBranches.thisPartOfTheMap", "This part of the map is") : Strings.Get("areaBranches.thesePartsOfTheMap", "These parts of the map are")) +
+        Strings.Get("areaBranches.joinedToTheRestOnly", " joined to the rest only through the rooms you're moving. Ticked ones go too, keeping their layout; joins to rooms left behind are split.");
 
     /// <summary>"12 rooms will move": highlighted on the map.</summary>
     public string Summary
@@ -68,7 +67,7 @@ public sealed partial class AreaBranchesViewModel : ViewModelBase
         get
         {
             var count = RoomsToMove().Count;
-            return count == 1 ? "1 room will move (highlighted on the map)." : count + " rooms will move (highlighted on the map).";
+            return count == 1 ? Strings.Get("areaBranches.1RoomWillMoveHighlighted", "1 room will move (highlighted on the map).") : count + Strings.Get("areaBranches.roomsWillMoveHighlightedOn", " rooms will move (highlighted on the map).");
         }
     }
 

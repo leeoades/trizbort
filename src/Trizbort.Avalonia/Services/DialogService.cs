@@ -1,3 +1,4 @@
+using Trizbort.Avalonia.Localisation;
 using Trizbort.Setup;
 using Avalonia;
 using Avalonia.Controls;
@@ -121,7 +122,7 @@ public class DialogService(IServiceScopeFactory serviceScopeFactory, ICommandSer
 
         var okButton = new Button
         {
-            Content = "Yes",
+            Content = Strings.Get("dialogs.yes", "Yes"),
             Width = 75,
             IsDefault = true
         };
@@ -196,21 +197,21 @@ public class DialogService(IServiceScopeFactory serviceScopeFactory, ICommandSer
         };
         Grid.SetRow(buttonPanel, 1);
 
-        var saveButton = new Button { Content = "Save", Width = 80, IsDefault = true };
+        var saveButton = new Button { Content = Strings.Get("dialogs.save", "Save"), Width = 80, IsDefault = true };
         saveButton.Click += (_, _) =>
         {
             result = ConfirmationResult.Save;
             dialog.Close();
         };
 
-        var discardButton = new Button { Content = "Don't Save", Width = 95 };
+        var discardButton = new Button { Content = Strings.Get("dialogs.dontSave", "Don't Save"), Width = 95 };
         discardButton.Click += (_, _) =>
         {
             result = ConfirmationResult.Discard;
             dialog.Close();
         };
 
-        var cancelButton = new Button { Content = "Cancel", Width = 80, IsCancel = true };
+        var cancelButton = new Button { Content = Strings.Get("dialogs.cancel", "Cancel"), Width = 80, IsCancel = true };
         cancelButton.Click += (_, _) =>
         {
             result = ConfirmationResult.Cancel;
@@ -285,7 +286,7 @@ public class DialogService(IServiceScopeFactory serviceScopeFactory, ICommandSer
             dialog.Close();
         };
 
-        var laterButton = new Button { Content = "_Ask Me Next Time", MinWidth = 110, IsCancel = true };
+        var laterButton = new Button { Content = Strings.Get("dialogs.askMeNextTime", "_Ask Me Next Time"), MinWidth = 110, IsCancel = true };
         laterButton.Click += (_, _) =>
         {
             result = RecoveryChoice.DecideLater;
@@ -600,16 +601,14 @@ public class DialogService(IServiceScopeFactory serviceScopeFactory, ICommandSer
     /// </summary>
     private async Task OfferGoingBackAsync(Window? owner, Trizbort.Updates.UpdateCoordinator updates)
     {
-        var choice = await ShowChoiceAsync(owner, "Test Versions",
-            $"You're on a test version of Recast ({updates.CurrentVersion}). Go back to the last full release now, or stay "
-            + "on this version until the next full release?\n\nMaps saved with something new in this version may lose it "
-            + "in the older one.",
-            "_Go Back", "_Stay on This Version");
+        var choice = await ShowChoiceAsync(owner, Strings.Get("dialogs.testVersions", "Test Versions"),
+            Strings.Text("dialogs.youreOnATestVersion", "You're on a test version of Recast ({0}). Go back to the last full release now, or stay on this version until the next full release?\n\nMaps saved with something new in this version may lose it in the older one.", updates.CurrentVersion),
+            Strings.Get("dialogs.goBack", "_Go Back"), Strings.Get("dialogs.stayOnThisVersion", "_Stay on This Version"));
         if (choice != 0) return;
         if (await updates.GoBackAsync()) return; // the bar offers Restart to Go Back
         if (updates.State != Trizbort.Updates.UpdateState.Failed)
-            await ShowMessageAsync(owner, "Test Versions",
-                "There's no full release to go back to yet. You'll get the first one when it's out.");
+            await ShowMessageAsync(owner, Strings.Get("dialogs.testVersions", "Test Versions"),
+                Strings.Get("dialogs.theresNoFullReleaseTo", "There's no full release to go back to yet. You'll get the first one when it's out."));
     }
 
     /// <summary>A question with a button for each answer; the index of the one chosen, or -1 when closed.</summary>

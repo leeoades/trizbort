@@ -45,11 +45,11 @@ public static class MacMenuBar
         foreach (var top in tops)
         {
             var header = Plain(top.Header);
-            if (header == "Help") bar.Items.Add(WindowMenu(window));
+            if (header == Strings.Get("menu.help")) bar.Items.Add(WindowMenu(window));
             bar.Items.Add(new NativeMenuItem { Header = header, Menu = MirrorMenu(window, top) });
         }
 
-        if (!tops.Any(t => Plain(t.Header) == "Help")) bar.Items.Add(WindowMenu(window));
+        if (!tops.Any(t => Plain(t.Header) == Strings.Get("menu.help"))) bar.Items.Add(WindowMenu(window));
         return bar;
     }
 

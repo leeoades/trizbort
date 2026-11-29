@@ -541,7 +541,7 @@ public sealed class AvaloniaEditorPrompts(Func<Window?> getOwner, IDialogService
                 ShowOverwritePrompt = true,
                 FileTypeChoices =
                 [
-                    new global::Avalonia.Platform.Storage.FilePickerFileType("Log files") { Patterns = ["*" + extension] },
+                    new global::Avalonia.Platform.Storage.FilePickerFileType(Strings.Get("prompts.logFiles", "Log files")) { Patterns = ["*" + extension] },
                     global::Avalonia.Platform.Storage.FilePickerFileTypes.All
                 ]
             };
@@ -639,7 +639,7 @@ public sealed class AvaloniaEditorPrompts(Func<Window?> getOwner, IDialogService
         var ok = new Button { Content = "_OK", IsDefault = true, MinWidth = 80 };
         var cancel = new Button { Content = "_Cancel", IsCancel = true, MinWidth = 80 };
         // Lee, 24 Nov 2026: a new region for these rooms, made in Map Settings
-        var add = new Button { Content = "_New Region...", Name = "NewRegionButton" };
+        var add = new Button { Content = Strings.Get("prompts.newRegion", "_New Region..."), Name = "NewRegionButton" };
         var buttons = new DockPanel { Children = { add } };
         var right = new StackPanel
         {
@@ -657,7 +657,7 @@ public sealed class AvaloniaEditorPrompts(Func<Window?> getOwner, IDialogService
 
         var dialog = new Window
         {
-            Title = "Change Region",
+            Title = Strings.Get("prompts.changeRegion", "Change Region"),
             Width = 320,
             Height = 320,
             CanResize = false,

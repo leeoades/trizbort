@@ -39,11 +39,11 @@ public class CoreColorToNameOrHexConverter : IValueConverter
     {
         if (value is CoreColor coreColor)
         {
-            if (coreColor == CoreColor.Transparent) return "Default / None";
+            if (coreColor == CoreColor.Transparent) return Strings.Get("choices.defaultNone", "Default / None");
             if (coreColor.IsNamedColor) return coreColor.Name;
             return $"#{coreColor.R:X2}{coreColor.G:X2}{coreColor.B:X2}";
         }
-        return "Default";
+        return Strings.Get("choices.default", "Default");
     }
 
     public object? ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)

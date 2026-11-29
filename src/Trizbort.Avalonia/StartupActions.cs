@@ -43,8 +43,8 @@ public static class StartupActions
             {
                 vm.UpdateState();
                 vm.StatusText = string.IsNullOrWhiteSpace(options.FileName)
-                    ? "Recovered unsaved changes"
-                    : $"Recovered unsaved changes; {Path.GetFileName(options.FileName)} wasn't opened";
+                    ? Strings.Get("startup.recoveredUnsavedChanges", "Recovered unsaved changes")
+                    : Strings.Text("startup.recoveredUnsavedChangesWasntOpened", "Recovered unsaved changes; {0} wasn't opened", Path.GetFileName(options.FileName));
             }
         }
 
@@ -244,16 +244,16 @@ public static class StartupActions
             if (await storage.OpenMapFromPathAsync(path, owner))
             {
                 vm.UpdateState();
-                vm.StatusText = $"Opened map: {Path.GetFileName(path)}";
+                vm.StatusText = Strings.Text("startup.openedMap", "Opened map: {0}", Path.GetFileName(path));
             }
             else
             {
-                vm.StatusText = $"Could not reopen {path}";
+                vm.StatusText = Strings.Text("startup.couldNotReopen", "Could not reopen {0}", path);
             }
         }
         catch (Exception)
         {
-            vm.StatusText = $"Could not reopen {path}";
+            vm.StatusText = Strings.Text("startup.couldNotReopen", "Could not reopen {0}", path);
         }
     }
 
@@ -273,14 +273,14 @@ public static class StartupActions
 
         if (!isUrl && !File.Exists(path))
         {
-            await dialogs.ShowMessageAsync(owner, "Open Map", $"File not found: {path}");
+            await dialogs.ShowMessageAsync(owner, Strings.Get("startup.openMap", "Open Map"), Strings.Text("startup.fileNotFound", "File not found: {0}", path));
             return;
         }
 
         if (await storage.OpenMapFromPathAsync(path, owner))
         {
             vm.UpdateState();
-            vm.StatusText = $"Opened map: {Path.GetFileName(path)}";
+            vm.StatusText = Strings.Text("startup.openedMap", "Opened map: {0}", Path.GetFileName(path));
         }
     }
 }

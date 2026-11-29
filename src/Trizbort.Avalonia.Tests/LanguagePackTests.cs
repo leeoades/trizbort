@@ -101,7 +101,7 @@ public class LanguagePackTests
     {
         var src = Path.Combine(Path.GetDirectoryName(LangFolder())!, "src", "Trizbort.Avalonia");
         return Directory.EnumerateFiles(src, "*.cs", SearchOption.AllDirectories)
-            .SelectMany(file => Regex.Matches(File.ReadAllText(file), @"Strings\.Get\(\s*""([\w.]+)""\s*,\s*""((?:[^""\\]|\\.)*)""\s*\)"))
+            .SelectMany(file => Regex.Matches(File.ReadAllText(file), @"Strings\.(?:Get|Text)\(\s*""([\w.]+)""\s*,\s*""((?:[^""\\]|\\.)*)""\s*[,)]"))
             .GroupBy(m => m.Groups[1].Value)
             .ToDictionary(g => g.Key, g => Regex.Unescape(g.First().Groups[2].Value));
     }

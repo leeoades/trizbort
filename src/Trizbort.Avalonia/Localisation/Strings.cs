@@ -61,6 +61,24 @@ public static class Strings
     UiText.Words = text => Format(text);
   }
 
+  /// <summary>
+  ///   Text the app's code gives, with blanks filled in: <c>Strings.Text("storage.cantOpen", "Can't open {0}", name)</c>.
+  ///   The English is the built-in text's (a test keeps them the same); the chosen pack's replaces it.
+  /// </summary>
+  public static string Text(string key, string english, params object[] values)
+  {
+    var format = Get(key, english);
+    if (values == null || values.Length == 0) return format;
+    try
+    {
+      return string.Format(CultureInfo.CurrentCulture, format, values.Select(v => v is UiText t ? Format(t) : v).ToArray());
+    }
+    catch (FormatException)
+    {
+      return string.Format(CultureInfo.CurrentCulture, english, values);
+    }
+  }
+
   /// <summary>There's text for <paramref name="key" /> (in the chosen pack or the built-in English).</summary>
   public static bool Has(string key)
   {
