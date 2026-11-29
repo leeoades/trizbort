@@ -106,24 +106,33 @@ public partial class MapThemeDialog : Window
         var part = Sample.BoundsOf(_designer.Selected);
         if (_designer.Selected == ThemeSampleElement.Canvas || part == default) part = new Rect(Sample.Bounds.Width / 2, 0, 0, 0);
         part = part.Translate(new Vector(origin.X, origin.Y));
-        var rooms = Sample.RoomBounds.Select(r => r.Translate(new Vector(origin.X, origin.Y)).Inflate(4)).ToList();
+        var shift = new Vector(origin.X, origin.Y);
+        var rooms = Sample.RoomBounds.Select(r => r.Translate(shift).Inflate(6)).ToList();
+        var join = Sample.BoundsOf(ThemeSampleElement.Join).Translate(shift);
+        // around the part, and around the room it's in, so text in a room puts the toolbar off the room
+        var around = rooms.Where(r => r.Intersects(part)).Aggregate(part, (u, r) => u.Union(r));
         var size = Toolbar.DesiredSize;
         var area = new Rect(Overlay.Bounds.Size).Deflate(4);
-        const double gap = 12;
-        var candidates = new[]
+        const double gap = 10;
+        var spots = new List<Point>();
+        foreach (var r in new[] { part, around })
         {
-            new Point(part.Center.X - size.Width / 2, part.Y - size.Height - gap),
-            new Point(part.Center.X - size.Width / 2, part.Bottom + gap),
-            new Point(part.Right + gap, part.Center.Y - size.Height / 2),
-            new Point(part.X - size.Width - gap, part.Center.Y - size.Height / 2),
-            new Point(part.X, part.Y - size.Height - gap),
-            new Point(part.Right - size.Width, part.Bottom + gap)
-        }.Select(p => new Rect(
+            spots.Add(new Point(r.Center.X - size.Width / 2, r.Y - size.Height - gap));
+            spots.Add(new Point(r.Center.X - size.Width / 2, r.Bottom + gap));
+            spots.Add(new Point(r.Right + gap, r.Center.Y - size.Height / 2));
+            spots.Add(new Point(r.X - size.Width - gap, r.Center.Y - size.Height / 2));
+            spots.Add(new Point(r.X, r.Y - size.Height - gap));
+            spots.Add(new Point(r.X, r.Bottom + gap));
+            spots.Add(new Point(r.Right - size.Width, r.Bottom + gap));
+        }
+
+        var candidates = spots.Select(p => new Rect(
             Math.Clamp(p.X, area.X, Math.Max(area.X, area.Right - size.Width)),
             Math.Clamp(p.Y, area.Y, Math.Max(area.Y, area.Bottom - size.Height)), size.Width, size.Height)).ToList();
-        double Covered(Rect r) => rooms.Sum(room => r.Intersect(room) is var i && i.Width > 0 && i.Height > 0 ? i.Width * i.Height : 0) +
-                                  (r.Intersect(part) is var p && p.Width > 0 && p.Height > 0 ? p.Width * p.Height * 4 : 0);
-        var best = candidates.OrderBy(Covered).First();
+        static double Overlap(Rect a, Rect b) => a.Intersect(b) is var i && i.Width > 0 && i.Height > 0 ? i.Width * i.Height : 0;
+        double Covered(Rect r) => rooms.Sum(room => Overlap(r, room)) + Overlap(r, join) * 0.5 + Overlap(r, part) * 4;
+        // least covered; among equals, the nearest to the part
+        var best = candidates.OrderBy(Covered).ThenBy(r => Point.Distance(r.Center, part.Center)).First();
 
         // unset at first (NaN), so compare with care
         var left = Canvas.GetLeft(Toolbar);
