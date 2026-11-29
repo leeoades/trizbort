@@ -43,6 +43,9 @@ public partial class AppSettingsViewModel
     public Func<string, Task<LanguagePack>> DownloadLanguage { get; set; } =
         code => LanguagePacks.DownloadAsync(code, AppVersion, _http.Value);
 
+    /// <summary>The download started by the last choice (done when there was nothing to download).</summary>
+    public Task LanguageDownload { get; private set; } = Task.CompletedTask;
+
     /// <summary>The chosen language is ready to use (built in, or downloaded): OK saves it.</summary>
     public bool LanguageReady => SelectedLanguage is { } language && LanguagePacks.Installed(language.Code) != null;
 
@@ -70,13 +73,13 @@ public partial class AppSettingsViewModel
     partial void OnSelectedLanguageChanged(LanguageInfo? value)
     {
         if (_loadingLanguage || value == null) return;
-        _ = ChooseLanguageAsync(value);
+        LanguageDownload = ChooseLanguageAsync(value);
     }
 
     [RelayCommand]
     private Task RetryLanguageAsync()
     {
-        return SelectedLanguage is { } language ? ChooseLanguageAsync(language) : Task.CompletedTask;
+        return LanguageDownload = SelectedLanguage is { } language ? ChooseLanguageAsync(language) : Task.CompletedTask;
     }
 
     /// <summary>Downloads the language's pack if it isn't here (or is for another version), and says when it's used.</summary>

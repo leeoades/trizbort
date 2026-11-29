@@ -294,13 +294,17 @@ public class LanguagePackTests
             var us = viewModel.Languages.Single(l => l.Code == "en-US");
 
             // offline: says so, offers Try Again, and OK keeps the language you had
-            await viewModel.ChooseLanguageAsync(us);
+            ApplicationSettingsController.AppSettings.Language = Strings.SourceLanguage;
+            viewModel.SelectedLanguage = us;
+            await viewModel.LanguageDownload;
             viewModel.LanguageStatus.ShouldContain("Couldn't download English (US) (404 Not Found)");
             viewModel.CanRetryLanguage.ShouldBeTrue();
             viewModel.LanguageReady.ShouldBeFalse();
+            viewModel.ApplyToSettings();
+            ApplicationSettingsController.AppSettings.Language.ShouldBe(Strings.SourceLanguage);
 
             fail = false;
-            await viewModel.ChooseLanguageAsync(us);
+            await viewModel.RetryLanguageCommand.ExecuteAsync(null);
             asked.ShouldBe(new[] { "en-US", "en-US" });
             viewModel.CanRetryLanguage.ShouldBeFalse();
             viewModel.LanguageStatus.ShouldBe("Recast will be in English (US) the next time it starts.");
@@ -308,11 +312,13 @@ public class LanguagePackTests
             File.Exists(LanguagePacks.PathOf("en-US")).ShouldBeTrue();
 
             // already here (for this version): not downloaded again
-            await viewModel.ChooseLanguageAsync(us);
+            viewModel.SelectedLanguage = viewModel.Languages[0];
+            await viewModel.LanguageDownload;
+            viewModel.LanguageStatus.ShouldBeEmpty("English (UK) is what's in use");
+            viewModel.SelectedLanguage = us;
+            await viewModel.LanguageDownload;
             asked.Count.ShouldBe(2);
 
-            ApplicationSettingsController.AppSettings.Language = Strings.SourceLanguage;
-            viewModel.SelectedLanguage = us;
             viewModel.ApplyToSettings();
             ApplicationSettingsController.AppSettings.Language.ShouldBe("en-US");
 
