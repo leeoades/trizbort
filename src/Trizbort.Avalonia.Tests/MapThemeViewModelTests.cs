@@ -194,6 +194,8 @@ public class MapThemeViewModelTests
         dialog.Show();
         try
         {
+            // the sample's page, as when the dialog opens
+            dialog.FindControl<TabControl>("Pages")!.SelectedIndex = 0;
             var sample = dialog.FindControl<MapThemePreview>("Sample")!;
             var toolbar = dialog.FindControl<Border>("Toolbar")!;
             var overlay = dialog.FindControl<Canvas>("Overlay")!;
@@ -242,6 +244,8 @@ public class MapThemeViewModelTests
         dialog.Show();
         try
         {
+            // the sample's page, as when the dialog opens
+            dialog.FindControl<TabControl>("Pages")!.SelectedIndex = 0;
             for (var i = 0; i < 3; i++)
             {
                 Dispatcher.UIThread.RunJobs();
