@@ -319,7 +319,8 @@ public class MapThemePreview : Control
         double lineWidth, bool dark, int seed)
     {
         var geometry = Shape(theme, bounds, seed);
-        context.DrawGeometry(fill.ToBrush(), null, geometry);
+        // the border, then any mark over it, as a map draws them
+        context.DrawGeometry(fill.ToBrush(), new Pen(border.ToBrush(), lineWidth), geometry);
         if (dark)
         {
             // a dark room's mark, as the theme draws it (a shaded corner unless changed)
@@ -327,7 +328,6 @@ public class MapThemePreview : Control
             RoomPropertyMarks.Draw(context, mark, bounds, geometry, border, theme.DefaultRoomShape, null, theme.DarknessStripeSize);
         }
 
-        context.DrawGeometry(null, new Pen(border.ToBrush(), lineWidth), geometry);
         return new Rect(bounds.X, bounds.Y, bounds.Width, bounds.Height);
     }
 

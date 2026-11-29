@@ -64,8 +64,9 @@ public sealed class RoomPropertySample : Control
             _ => DrawingAdapters.CreateSquareGeometry(room, theme.HandDrawn, 2)
         };
         context.DrawGeometry(fill.ToBrush(), null, geometry);
-        RoomPropertyMarks.Draw(context, property, room, geometry, border, theme.DefaultRoomShape, null, theme.DarknessStripeSize);
+        // the border, then the mark over it, as a map draws them
         context.DrawGeometry(null, new Pen(border.ToBrush(), Math.Clamp(theme.LineWidth, 0.5, 6)), geometry);
+        RoomPropertyMarks.Draw(context, property, room, geometry, border, theme.DefaultRoomShape, null, theme.DarknessStripeSize);
 
         var name = new FormattedText(property.Name, CultureInfo.CurrentCulture, FlowDirection.LeftToRight,
             theme.RoomFont.ToTypeface(), Math.Clamp(theme.RoomFont.Size, 6, 22), text.ToBrush())
