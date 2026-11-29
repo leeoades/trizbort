@@ -338,8 +338,8 @@ public class TooltipStateTests : CanvasGestureTestBase
     tooltip.ShouldNotBeNull();
     tooltip.Element.ShouldBe(room);
     tooltip.Kind.ShouldBe(TooltipElementKind.Room);
-    tooltip.Title.ShouldContain("Cellar");
-    tooltip.Body.ShouldContain("A damp cellar.");
+    tooltip.Title.InWords().ShouldContain("Cellar");
+    tooltip.Body.InWords().ShouldContain("A damp cellar.");
     Interaction.Adorners.TooltipTarget.ShouldBe(room);
   }
 

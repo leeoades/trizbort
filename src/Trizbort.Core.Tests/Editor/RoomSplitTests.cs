@@ -120,7 +120,7 @@ public class RoomSplitTests : IsolatedProjectTests
     var join = Project.Current.Elements.OfType<Connection>().Single();
 
     var exits = RoomSplit.ExitsOf(gold);
-    exits.Select(exit => exit.Text).ShouldBe(new[] { "west → Maze (rod)", "from Maze (rod), going east" });
+    exits.Select(exit => exit.Text.InWords()).ShouldBe(new[] { "west → Maze (rod)", "from Maze (rod), going east" });
     var wayIn = RoomSplit.SuggestedExit(exits);
     wayIn.Inward.ShouldBeTrue();
 

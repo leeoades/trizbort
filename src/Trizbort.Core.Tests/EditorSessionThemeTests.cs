@@ -64,7 +64,7 @@ public class EditorSessionThemeTests
 
     var inference = RoomStyleInference.Analyze(_project);
     inference.HasChanges.ShouldBeTrue();
-    inference.Changes.Any(c => c.StartsWith("Fill colour")).ShouldBeTrue();
+    inference.Changes.Any(c => c.InWords().StartsWith("Fill colour")).ShouldBeTrue();
 
     _session.ApplyRoomStyleInference(inference);
 
