@@ -107,6 +107,22 @@ public sealed class MapTheme
     return theme;
   }
 
+  /// <summary>A named colour from the theme ("canvas", "border", ...), or <paramref name="fallback" /> when it has none.</summary>
+  public Color ColorOf(string name, Color fallback)
+  {
+    return Colors != null && Colors.TryGetValue(name, out var value) ? ParseColor(value) : fallback;
+  }
+
+  /// <summary>The fill and text colours the theme gives a region (the default region when it isn't listed).</summary>
+  public (Color Fill, Color Text) RegionColors(string regionName)
+  {
+    var region = Regions?.FirstOrDefault(r => string.Equals(r.Name, regionName, StringComparison.OrdinalIgnoreCase)) ??
+                 Regions?.FirstOrDefault(r => string.Equals(r.Name, Region.DefaultRegion, StringComparison.OrdinalIgnoreCase));
+    return region == null
+      ? (Color.White, ColorOf("border", Color.MidnightBlue))
+      : (ParseColor(region.Fill), ParseColor(region.Text));
+  }
+
   public void Save(string fileName)
   {
     Validate();

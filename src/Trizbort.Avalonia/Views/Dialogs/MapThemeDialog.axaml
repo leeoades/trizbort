@@ -1,74 +1,84 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="using:Trizbort.Avalonia.ViewModels"
+        xmlns:controls="using:Trizbort.Avalonia.Controls"
         x:Class="Trizbort.Avalonia.Views.Dialogs.MapThemeDialog"
         x:DataType="vm:MapThemeViewModel"
         Title="Map Themes"
-        Width="640" Height="520"
-        MinWidth="544" MinHeight="442"
+        Width="860" Height="580"
+        MinWidth="640" MinHeight="460"
         WindowStartupLocation="CenterOwner"
         ShowInTaskbar="False">
 
     <Grid RowDefinitions="*,Auto" Margin="16">
-        <Grid Grid.Row="0" ColumnDefinitions="200,12,*">
-            <!-- Theme list -->
-            <HeaderedContentControl Grid.Column="0" Classes="group" Header="Theme">
-                <DockPanel>
-                    <TextBlock DockPanel.Dock="Bottom" Classes="hint" Margin="0,8,0,0" Text="{Binding CurrentMatchText}" />
-                    <Label DockPanel.Dock="Top" Classes="field-label" Content="_Available themes:" Target="{Binding #ThemeList}" />
-                    <ListBox x:Name="ThemeList" ItemsSource="{Binding Themes}" SelectedItem="{Binding SelectedTheme}">
-                        <ListBox.ItemTemplate>
-                            <DataTemplate>
-                                <TextBlock Text="{Binding Name}" FontWeight="Medium" />
-                            </DataTemplate>
-                        </ListBox.ItemTemplate>
-                    </ListBox>
-                </DockPanel>
-            </HeaderedContentControl>
+        <Grid Grid.Row="0" ColumnDefinitions="260,16,*">
+            <!-- Choosing: the list of themes -->
+            <DockPanel Grid.Column="0">
+                <StackPanel DockPanel.Dock="Bottom" Spacing="8" Margin="0,10,0,0">
+                    <Button x:Name="ImportButton" Content="_Import Theme..." HorizontalAlignment="Stretch"
+                            HorizontalContentAlignment="Center" Click="OnImportThemeClick"
+                            ToolTip.Tip="Adds a .trizbort-theme file to My themes, for every map." />
+                    <Button x:Name="SaveLookButton" Content="_Save Map's Look as Theme" HorizontalAlignment="Stretch"
+                            HorizontalContentAlignment="Center" Click="OnSaveLookClick"
+                            ToolTip.Tip="Adds this map's colours, fonts and lines to My themes, for every map." />
+                </StackPanel>
+                <Label DockPanel.Dock="Top" Classes="field-label" Content="_Themes:" Target="{Binding #ThemeList}" />
+                <ListBox x:Name="ThemeList" ItemsSource="{Binding Themes}" SelectedItem="{Binding SelectedEntry}">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate x:DataType="vm:ThemeEntry">
+                            <StackPanel Spacing="4">
+                                <TextBlock Text="{Binding GroupTitle}" IsVisible="{Binding StartsGroup}"
+                                           FontSize="11" FontWeight="SemiBold" Opacity="0.7" Margin="0,4,0,0" />
+                                <StackPanel Orientation="Horizontal" Spacing="10">
+                                    <Border Width="64" Height="38" BorderBrush="#33808080" BorderThickness="1" CornerRadius="3" ClipToBounds="True">
+                                        <controls:MapThemePreview Theme="{Binding Theme}" Compact="True" />
+                                    </Border>
+                                    <TextBlock Text="{Binding Name}" VerticalAlignment="Center" FontWeight="Medium"
+                                               TextTrimming="CharacterEllipsis" MaxWidth="150" />
+                                </StackPanel>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
 
-            <Grid Grid.Column="2" RowDefinitions="Auto,12,*">
-                <!-- Details -->
-                <HeaderedContentControl Grid.Row="0" Classes="group" Header="Details">
-                    <Grid ColumnDefinitions="Auto,12,*" RowDefinitions="Auto,Auto,Auto" RowSpacing="4"
-                          DataContext="{Binding SelectedTheme}">
-                        <TextBlock Grid.Row="0" Grid.Column="0" Text="Name:" Opacity="0.8" />
-                        <TextBlock Grid.Row="0" Grid.Column="2" Text="{Binding Name}" FontWeight="SemiBold" />
-
-                        <TextBlock Grid.Row="1" Grid.Column="0" Text="Default shape:" Opacity="0.8" />
-                        <TextBlock Grid.Row="1" Grid.Column="2" Text="{Binding DefaultRoomShape, Converter={x:Static vm:EnumDisplay.Converter}}" />
-
-                        <TextBlock Grid.Row="2" Grid.Column="0" Text="Room font:" Opacity="0.8" />
-                        <TextBlock Grid.Row="2" Grid.Column="2" Text="{Binding RoomFont.Name}" />
-                    </Grid>
-                </HeaderedContentControl>
-
-                <!-- Options -->
-                <HeaderedContentControl Grid.Row="2" Classes="group" Header="Options">
-                    <StackPanel Spacing="8">
-                        <CheckBox Content="_Reset individual room/line styles"
-                                  IsChecked="{Binding ReplaceIndividualStyles}"
-                                  ToolTip.Tip="Overrides any custom colors and shapes set on individual rooms/connections to match the theme." />
-
-                        <TextBlock x:Name="WarningText" Classes="hint" />
-
-                        <Separator />
-
-                        <WrapPanel Orientation="Horizontal">
-                            <Button Content="_Import Theme..." Margin="0,0,8,8" Click="OnImportThemeClick" />
-                            <Button x:Name="ExportSelectedButton" Content="E_xport Selected Theme..." Margin="0,0,8,8" Click="OnExportThemeClick" />
-                            <Button Content="Export _Current Map Theme..." Margin="0,0,8,8" Click="OnExportCurrentThemeClick"
-                                    ToolTip.Tip="Saves the map's current look as a theme file." />
-                            <Button Content="Infer _Default Room Style..." Margin="0,0,8,8" Click="OnInferStyleClick"
-                                    ToolTip.Tip="Promotes room styling shared by most rooms to the map default." />
-                        </WrapPanel>
+            <!-- Details of the chosen theme, with a picture of it -->
+            <Grid Grid.Column="2" RowDefinitions="*,Auto" RowSpacing="8">
+            <Grid Grid.Row="0" RowDefinitions="Auto,Auto,*" RowSpacing="8"
+                  DataContext="{Binding SelectedEntry}" x:DataType="vm:ThemeEntry">
+                <Grid Grid.Row="0" ColumnDefinitions="*,Auto">
+                    <TextBlock Grid.Column="0" Text="{Binding Name}" IsVisible="{Binding IsNotMine}"
+                               FontSize="18" FontWeight="SemiBold" VerticalAlignment="Center" />
+                    <TextBox x:Name="NameBox" Grid.Column="0" Text="{Binding Name}" IsVisible="{Binding IsMine}"
+                             FontSize="16" MaxWidth="320" HorizontalAlignment="Left" MinWidth="200"
+                             AutomationProperties.Name="Theme name" />
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" IsVisible="{Binding IsMine}">
+                        <Button x:Name="ExportButton" Content="_Export..." Click="OnExportThemeClick"
+                                ToolTip.Tip="Saves this theme to a file to share." />
+                        <Button x:Name="DeleteButton" Content="_Delete" Click="OnDeleteThemeClick"
+                                ToolTip.Tip="Removes this theme from My themes." />
                     </StackPanel>
-                </HeaderedContentControl>
+                </Grid>
+                <TextBlock Grid.Row="1" Text="{Binding Facts}" Classes="hint" />
+                <Border Grid.Row="2" BorderBrush="#40808080" BorderThickness="1" CornerRadius="6" ClipToBounds="True">
+                    <controls:MapThemePreview x:Name="Preview" Theme="{Binding Theme}" />
+                </Border>
+            </Grid>
+            <TextBlock Grid.Row="1" Text="{Binding SelectedNote}" Classes="hint" TextWrapping="Wrap" />
             </Grid>
         </Grid>
 
-        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8" Margin="0,12,0,0">
-            <Button Classes="dialog-button" Content="_Apply Theme" IsDefault="True" Click="OnApplyClick" />
-            <Button Classes="dialog-button" Content="_Cancel" IsCancel="True" Click="OnCancelClick" />
-        </StackPanel>
+        <Grid Grid.Row="1" ColumnDefinitions="*,Auto" Margin="0,14,0,0">
+            <StackPanel Grid.Column="0" Spacing="4" Margin="0,0,16,0">
+                <CheckBox Content="Also _reset rooms and lines with their own styling"
+                          IsChecked="{Binding ReplaceIndividualStyles}"
+                          ToolTip.Tip="Overrides any custom colours and shapes set on individual rooms and connections to match the theme." />
+                <TextBlock x:Name="WarningText" Classes="hint" TextWrapping="Wrap" />
+            </StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Bottom">
+                <Button Classes="dialog-button" Content="_Apply Theme" IsDefault="True" Click="OnApplyClick" />
+                <Button Classes="dialog-button" Content="_Cancel" IsCancel="True" Click="OnCancelClick" />
+            </StackPanel>
+        </Grid>
     </Grid>
 </Window>

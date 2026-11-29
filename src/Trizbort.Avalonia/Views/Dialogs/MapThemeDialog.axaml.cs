@@ -1,12 +1,16 @@
 using Avalonia.Controls;
 using Avalonia.Interactivity;
+using Avalonia.Threading;
 using Microsoft.Extensions.DependencyInjection;
 using Trizbort.Avalonia.Services;
 using Trizbort.Avalonia.ViewModels;
-using Trizbort.Setup;
 
 namespace Trizbort.Avalonia.Views.Dialogs;
 
+/// <summary>
+///   Choose a theme from the list (this map's look, the built-in themes and the user's own), see it in the picture
+///   beside, and apply it. Importing or saving the map's look adds a theme to My themes for good. Lee, 29 Nov 2026.
+/// </summary>
 public partial class MapThemeDialog : Window
 {
     public MapThemeDialog()
@@ -22,103 +26,85 @@ public partial class MapThemeDialog : Window
         };
     }
 
-    /// <summary>Applies an inferred room style to the open map as one undo step (set by the dialog service).</summary>
-    public Action<RoomStyleInference>? ApplyInference { get; set; }
-
-    private async void OnExportCurrentThemeClick(object? sender, RoutedEventArgs e)
-    {
-        if (DataContext is not MapThemeViewModel vm) return;
-
-        var storageService = App.Services?.GetService<IStorageService>();
-        if (storageService == null) return;
-
-        var path = await storageService.SaveThemeFileAsync(this, "My theme");
-        if (string.IsNullOrEmpty(path)) return;
-        try
-        {
-            vm.ExportCurrentTheme(path);
-        }
-        catch (Exception ex)
-        {
-            var dialogService = App.Services?.GetService<IDialogService>();
-            if (dialogService != null)
-            {
-                await dialogService.ShowMessageAsync(this, "Export Theme Error", $"Failed to export theme:\n{ex.Message}");
-            }
-        }
-    }
-
-    private async void OnInferStyleClick(object? sender, RoutedEventArgs e)
-    {
-        if (DataContext is not MapThemeViewModel vm) return;
-
-        var dialogService = App.Services?.GetService<IDialogService>();
-        if (dialogService == null) return;
-
-        var inference = vm.AnalyzeRoomStyles();
-        if (!inference.HasChanges)
-        {
-            await dialogService.ShowMessageAsync(this, "Infer default room style", MapThemeViewModel.NothingToInferText);
-            return;
-        }
-
-        var confirmed = await dialogService.ShowConfirmationAsync(
-            this, "Infer default room style", MapThemeViewModel.InferenceSummary(inference));
-        if (!confirmed) return;
-
-        ApplyInference?.Invoke(inference);
-        vm.Initialize();
-    }
-
     private async void OnImportThemeClick(object? sender, RoutedEventArgs e)
     {
         if (DataContext is not MapThemeViewModel vm) return;
-
         var storageService = App.Services?.GetService<IStorageService>();
         if (storageService == null) return;
 
         var path = await storageService.OpenThemeFileAsync(this);
-        if (!string.IsNullOrEmpty(path))
+        if (string.IsNullOrEmpty(path)) return;
+        try
         {
-            try
+            vm.ImportTheme(path);
+            ThemeList.ScrollIntoView(vm.SelectedEntry!);
+        }
+        catch (Exception ex)
+        {
+            await ShowErrorAsync("Import Theme Error", $"Failed to import theme:\n{ex.Message}");
+        }
+    }
+
+    private async void OnSaveLookClick(object? sender, RoutedEventArgs e)
+    {
+        if (DataContext is not MapThemeViewModel vm) return;
+        try
+        {
+            vm.SaveCurrentLook();
+            ThemeList.ScrollIntoView(vm.SelectedEntry!);
+            // ready to be named
+            Dispatcher.UIThread.Post(() =>
             {
-                var theme = MapTheme.Load(path);
-                vm.AddCustomTheme(theme);
-            }
-            catch (Exception ex)
-            {
-                var dialogService = App.Services?.GetService<IDialogService>();
-                if (dialogService != null)
-                {
-                    await dialogService.ShowMessageAsync(this, "Import Theme Error", $"Failed to import theme:\n{ex.Message}");
-                }
-            }
+                NameBox.Focus();
+                NameBox.SelectAll();
+            }, DispatcherPriority.Background);
+        }
+        catch (Exception ex)
+        {
+            await ShowErrorAsync("Save Theme Error", $"Failed to save the theme:\n{ex.Message}");
         }
     }
 
     private async void OnExportThemeClick(object? sender, RoutedEventArgs e)
     {
-        if (DataContext is not MapThemeViewModel vm || vm.SelectedTheme == null) return;
-
+        if (DataContext is not MapThemeViewModel { SelectedEntry: { IsMine: true } entry }) return;
         var storageService = App.Services?.GetService<IStorageService>();
         if (storageService == null) return;
 
-        var path = await storageService.SaveThemeFileAsync(this, vm.SelectedTheme.Name);
-        if (!string.IsNullOrEmpty(path))
+        var path = await storageService.SaveThemeFileAsync(this, entry.Name);
+        if (string.IsNullOrEmpty(path)) return;
+        try
         {
-            try
-            {
-                vm.SelectedTheme.Save(path);
-            }
-            catch (Exception ex)
-            {
-                var dialogService = App.Services?.GetService<IDialogService>();
-                if (dialogService != null)
-                {
-                    await dialogService.ShowMessageAsync(this, "Export Theme Error", $"Failed to export theme:\n{ex.Message}");
-                }
-            }
+            MapThemeViewModel.ExportTheme(entry, path);
         }
+        catch (Exception ex)
+        {
+            await ShowErrorAsync("Export Theme Error", $"Failed to export theme:\n{ex.Message}");
+        }
+    }
+
+    private async void OnDeleteThemeClick(object? sender, RoutedEventArgs e)
+    {
+        if (DataContext is not MapThemeViewModel { SelectedEntry: { IsMine: true } entry } vm) return;
+        var dialogService = App.Services?.GetService<IDialogService>();
+        if (dialogService != null &&
+            !await dialogService.ShowConfirmationAsync(this, "Delete Theme",
+                $"Delete the theme '{entry.Name}'? Maps that use its look keep it; it just leaves this list."))
+            return;
+        try
+        {
+            vm.DeleteTheme(entry);
+        }
+        catch (Exception ex)
+        {
+            await ShowErrorAsync("Delete Theme Error", $"Failed to delete theme:\n{ex.Message}");
+        }
+    }
+
+    private async Task ShowErrorAsync(string title, string message)
+    {
+        var dialogService = App.Services?.GetService<IDialogService>();
+        if (dialogService != null) await dialogService.ShowMessageAsync(this, title, message);
     }
 
     private void OnApplyClick(object? sender, RoutedEventArgs e)

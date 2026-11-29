@@ -5,12 +5,75 @@ using Trizbort.Setup;
 
 namespace Trizbort.Avalonia.ViewModels;
 
-public partial class MapThemeViewModel : ViewModelBase
+/// <summary>Which part of the theme list an entry belongs to.</summary>
+public enum ThemeGroup
 {
-    public ObservableCollection<MapTheme> Themes { get; } = [];
+    ThisMap,
+    BuiltIn,
+    Mine
+}
+
+/// <summary>One row of the theme list: the map's own look, a built-in theme, or one of the user's themes.</summary>
+public sealed partial class ThemeEntry : ObservableObject
+{
+    public ThemeEntry(MapTheme theme, ThemeGroup group, SavedTheme? saved = null)
+    {
+        Theme = theme;
+        Group = group;
+        Saved = saved;
+        _name = theme.Name;
+    }
+
+    public MapTheme Theme { get; }
+    public ThemeGroup Group { get; }
+
+    /// <summary>The file a user theme lives in; null for built-in themes and the map's own look.</summary>
+    public SavedTheme? Saved { get; }
+
+    public bool IsMine => Group == ThemeGroup.Mine;
+    public bool IsNotMine => !IsMine;
+
+    /// <summary>The first entry of its group shows the group's heading above it.</summary>
+    [ObservableProperty]
+    private bool _startsGroup;
+
+    public string GroupTitle => Group switch
+    {
+        ThemeGroup.ThisMap => "This map",
+        ThemeGroup.BuiltIn => "Built-in",
+        _ => "My themes"
+    };
 
     [ObservableProperty]
-    private MapTheme? _selectedTheme;
+    private string _name;
+
+    /// <summary>A user theme's new name is saved to its file straight away; an empty name isn't.</summary>
+    partial void OnNameChanged(string value)
+    {
+        if (Saved == null || string.IsNullOrWhiteSpace(value) || value == Theme.Name) return;
+        Theme.Name = value.Trim();
+        try
+        {
+            ThemeLibrary.Update(Saved);
+        }
+        catch (Exception)
+        {
+            // a read-only folder: the name still shows for this session
+        }
+    }
+
+    public string Facts =>
+        $"{EnumDisplay.For(Theme.DefaultRoomShape)} · {Theme.RoomFont.Name} {Theme.RoomFont.Size:0.#} pt · " +
+        $"{Theme.LineWidth:0.#} px lines" + (Theme.HandDrawn ? " · hand-drawn" : string.Empty);
+}
+
+public partial class MapThemeViewModel : ViewModelBase
+{
+    public ObservableCollection<ThemeEntry> Themes { get; } = [];
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(SelectedTheme), nameof(SelectedNote))]
+    private ThemeEntry? _selectedEntry;
 
     [ObservableProperty]
     private bool _replaceIndividualStyles;
@@ -19,7 +82,16 @@ public partial class MapThemeViewModel : ViewModelBase
     private bool _hasIndividualStyles;
 
     /// <summary>Name of the entry that stands for the map's current settings.</summary>
-    public const string CurrentThemeName = "(Current map settings)";
+    public const string CurrentThemeName = "Current map settings";
+
+    /// <summary>The name a theme saved from the map starts with, until it's renamed.</summary>
+    public const string NewThemeName = "My theme";
+
+    /// <summary>Where the user's own themes are kept. Tests point it at a folder of their own.</summary>
+    public ThemeLibrary Library { get; set; } = ThemeLibrary.Default;
+
+    /// <summary>The theme the selected entry stands for.</summary>
+    public MapTheme? SelectedTheme => SelectedEntry?.Theme;
 
     /// <summary>The map's current look, listed first so it can be selected without changing anything.</summary>
     public MapTheme? CurrentTheme { get; private set; }
@@ -30,76 +102,89 @@ public partial class MapThemeViewModel : ViewModelBase
     [ObservableProperty]
     private string _currentMatchText = string.Empty;
 
+    /// <summary>A line about the selected theme: what choosing it does.</summary>
+    public string SelectedNote => SelectedEntry?.Group switch
+    {
+        ThemeGroup.ThisMap => CurrentMatchText + " Choosing this changes nothing. Save Map's Look adds it to My themes for your other maps.",
+        ThemeGroup.BuiltIn => "Built-in themes come with Trizbort and can't be changed or deleted.",
+        ThemeGroup.Mine => "Your theme. It stays in this list on every map until you delete it. Type to rename it.",
+        _ => string.Empty
+    };
+
     public static string ApplyWarning(bool hasIndividualStyles)
     {
         var text = "Applying a theme replaces map-wide colours, fonts, line and grid settings and the default room shape. " +
                    "Map text, room sizes and positions, region membership and game properties are preserved. " +
                    "You can undo this with Edit > Undo.";
         return hasIndividualStyles
-            ? "Some rooms or connections have custom styling. Checking \"Reset individual room/line styles\" replaces individual room styles and room, connection and label colours; unchecked keeps them. " + text
+            ? "Some rooms or connections have custom styling. Checking \"Also reset rooms and lines with their own styling\" replaces individual room styles and room, connection and label colours; unchecked keeps them. " + text
             : text;
     }
 
-    /// <summary>Saves the map's current look as a theme file named after the file (the legacy "Export current map theme").</summary>
-    public void ExportCurrentTheme(string path)
-    {
-        MapTheme.Capture(Path.GetFileNameWithoutExtension(path)).Save(path);
-    }
-
-    /// <summary>Analyses the open map for room styling that could become the map default.</summary>
-    public RoomStyleInference AnalyzeRoomStyles()
-    {
-        return RoomStyleInference.Analyze(Project.Current);
-    }
-
-    /// <summary>The prompt text shown before the default room style is inferred (legacy wording).</summary>
-    public static string InferenceSummary(RoomStyleInference inference)
-    {
-        var changes = inference.Changes.Count > 0
-            ? "  - " + string.Join("\n  - ", inference.Changes)
-            : "  (map defaults already match)";
-        return $"Styling shared by at least {RoomStyleInference.DefaultThreshold:P0} of rooms will become the map default:\n\n{changes}\n\n" +
-               $"{inference.RedundantOverrides} individual colour override(s) on {inference.RoomsSimplified} room(s) will be removed " +
-               "because the default now provides them. Rooms that differ keep their own styling, and the map will look the same.\n\n" +
-               "Room shapes are stored per room, so a new default shape applies to new rooms and themes. " +
-               "You can undo this with Edit > Undo.\n\nContinue?";
-    }
-
-    public static string NothingToInferText =>
-        $"No room styling is shared by at least {RoomStyleInference.DefaultThreshold:P0} of rooms that isn't already the map default, " +
-        "and no rooms have overrides that duplicate the defaults.";
-
     public void Initialize()
     {
-        Themes.Clear();
         CurrentTheme = MapTheme.Capture(CurrentThemeName);
-        Themes.Add(CurrentTheme);
-        MatchingBuiltInTheme = null;
-        foreach (var theme in MapTheme.BuiltInThemes())
-        {
-            Themes.Add(theme);
-            if (MatchingBuiltInTheme == null && MapTheme.SameLook(theme, CurrentTheme)) MatchingBuiltInTheme = theme;
-        }
-
+        MatchingBuiltInTheme = MapTheme.BuiltInThemes().FirstOrDefault(theme => MapTheme.SameLook(theme, CurrentTheme));
         CurrentMatchText = MatchingBuiltInTheme != null
-            ? $"The current map settings match the '{MatchingBuiltInTheme.Name}' theme."
-            : "The current map settings do not match a built-in theme.";
-        SelectedTheme = CurrentTheme;
+            ? $"The map matches the '{MatchingBuiltInTheme.Name}' theme."
+            : "The map doesn't match a built-in theme.";
+        Rebuild(null);
+        SelectedEntry = Themes[0];
         HasIndividualStyles = MapTheme.HasIndividualStyles(Project.Current);
         ReplaceIndividualStyles = false;
     }
 
-    public void ApplySelectedTheme()
+    /// <summary>Adds a theme file to My themes for good (a copy, so the original can go) and selects it.</summary>
+    public ThemeEntry ImportTheme(string path)
     {
-        if (SelectedTheme != null)
-        {
-            SelectedTheme.Apply(ReplaceIndividualStyles);
-        }
+        return AddToLibrary(MapTheme.Load(path));
     }
 
-    public void AddCustomTheme(MapTheme theme)
+    /// <summary>Saves the map's current look as a new theme in My themes and selects it, ready to be named.</summary>
+    public ThemeEntry SaveCurrentLook()
     {
-        Themes.Add(theme);
-        SelectedTheme = theme;
+        var names = Themes.Where(entry => entry.IsMine).Select(entry => entry.Name).ToHashSet(StringComparer.CurrentCultureIgnoreCase);
+        var name = NewThemeName;
+        for (var n = 2; names.Contains(name); n++) name = $"{NewThemeName} {n}";
+        return AddToLibrary(MapTheme.Capture(name));
+    }
+
+    /// <summary>Removes one of the user's themes from the list and deletes its file.</summary>
+    public void DeleteTheme(ThemeEntry entry)
+    {
+        if (entry.Saved == null) return;
+        ThemeLibrary.Delete(entry.Saved);
+        var index = Themes.IndexOf(entry);
+        Rebuild(null);
+        SelectedEntry = Themes[Math.Clamp(index - 1, 0, Themes.Count - 1)];
+    }
+
+    /// <summary>Writes a user theme to a file to share.</summary>
+    public static void ExportTheme(ThemeEntry entry, string path)
+    {
+        entry.Theme.Save(path);
+    }
+
+    public void ApplySelectedTheme()
+    {
+        SelectedTheme?.Apply(ReplaceIndividualStyles);
+    }
+
+    private ThemeEntry AddToLibrary(MapTheme theme)
+    {
+        var saved = Library.Add(theme);
+        Rebuild(saved.FilePath);
+        var entry = Themes.First(e => e.Saved?.FilePath == saved.FilePath);
+        SelectedEntry = entry;
+        return entry;
+    }
+
+    private void Rebuild(string? keepPath)
+    {
+        Themes.Clear();
+        Themes.Add(new ThemeEntry(CurrentTheme!, ThemeGroup.ThisMap));
+        foreach (var theme in MapTheme.BuiltInThemes()) Themes.Add(new ThemeEntry(theme, ThemeGroup.BuiltIn));
+        foreach (var saved in Library.LoadAll()) Themes.Add(new ThemeEntry(saved.Theme, ThemeGroup.Mine, saved));
+        for (var i = 0; i < Themes.Count; i++) Themes[i].StartsGroup = i == 0 || Themes[i - 1].Group != Themes[i].Group;
     }
 }
