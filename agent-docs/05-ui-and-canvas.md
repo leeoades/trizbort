@@ -41,7 +41,13 @@ listed theme has the map's look, by `MapTheme.SameLook`; otherwise the matching 
 `MapThemePreview` (Controls) thumbnail and a large preview drawn from the `MapTheme` itself, without applying it. My
 themes are `.trizbort-theme` files in `ThemeLibrary.Default` (`<config folder>/Themes`); Import and Export Theme
 (which captures the map's look, saves it to the chosen file and adds it) copy into it; rename/delete act on those
-files. Apply asks Change/Keep/Cancel for individually styled rooms only when `MapTheme.HasIndividualStyles`. There is no Infer button: `LegacyMapFileEngine.Load(path)` runs
+files. Apply asks Change/Keep/Cancel for individually styled rooms only when `MapTheme.HasIndividualStyles`.
+`ThemeDesignerDialog` (Edit > Theme Designer) edits a working `MapTheme` (`ThemeDesignerViewModel.Working`, captured
+from the map). Clicking the large `MapThemePreview` uses `HitTest`/`BoundsOf` (`ThemeSampleElement`) to choose a part;
+a toolbar in an overlay `Canvas` is placed beside it after each `Drawn`. Every change goes through `Change` (JSON
+snapshot undo/redo; a drag is one step via `BeginDrag`). Save applies the working theme with
+`EditorSession.ApplyTheme(theme, false)` as one undo step. Map Settings no longer has Colours/Fonts tabs or the line,
+arrow, stalk, label-gap, shape, dark-corner, object-gap and hand-drawn settings (Regions is tab 3, Styles tab 4). There is no Infer button: `LegacyMapFileEngine.Load(path)` runs
 `RoomStyleInference` (`Apply(whileLoading: true)`, not dirty, no undo step) as a file opens.
 See the theme format and preservation rules in the storage reference.
 
