@@ -199,9 +199,37 @@ public class MapCanvasControlGestureTests
         }
     }
 
-    /// <summary>Elsewhere, Ctrl+click still takes a room from the selection, with no menu.</summary>
+    /// <summary>Shift+F10 or the Menu key opens the right-click menu for what's selected (29 Nov 2026).</summary>
     [AvaloniaTest]
-    public void ControlClick_NotOnAMac_TakesFromTheSelection()
+    public void ShiftF10_OpensTheMenuForTheSelection()
+    {
+        var theme = new global::Avalonia.Themes.Fluent.FluentTheme();
+        Application.Current!.Styles.Add(theme);
+        var (window, canvas, service) = CreateTestHarness();
+        try
+        {
+            var room = new Room(Project.Current) { Name = "Kitchen", Position = new Vector(150, 150), Size = new Vector(96, 64) };
+            Project.Current.Elements.Add(room);
+            service.Session.Select(room, false, false);
+            canvas.Focus();
+
+            window.KeyPress(Key.F10, RawInputModifiers.Shift, PhysicalKey.F10, null);
+
+            canvas.LastContextMenu.ShouldNotBeNull();
+            canvas.LastContextMenu!.IsOpen.ShouldBeTrue();
+            canvas.LastContextMenu.Items.OfType<MenuItem>().ShouldNotBeEmpty();
+            canvas.LastContextMenu.Close();
+        }
+        finally
+        {
+            Application.Current!.Styles.Remove(theme);
+            window.Close();
+        }
+    }
+
+    /// <summary>Elsewhere, Ctrl+click adds a room to the selection or takes it away, with no menu.</summary>
+    [AvaloniaTest]
+    public void ControlClick_NotOnAMac_TakesASelectedRoomOut()
     {
         AvaloniaKeyMapper.TestIsMacOS = false;
         var (window, canvas, service) = CreateTestHarness();
@@ -997,7 +1025,7 @@ public class MapCanvasControlGestureTests
             window.MouseMove(end);
             window.MouseUp(end, MouseButton.Left, RawInputModifiers.Shift);
 
-            // Shift only adds; an already selected element stays selected (Ctrl takes away).
+            // Shift only adds; an already selected element stays selected (Ctrl adds or takes away).
             service.SelectedElements.ShouldContain(room1);
             service.SelectedElements.ShouldContain(room2);
         }
