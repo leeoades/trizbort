@@ -210,10 +210,43 @@ public class MapThemeViewModelTests
                 }
 
                 var origin = sample.TranslatePoint(new Point(0, 0), overlay) ?? default;
-                var bounds = sample.BoundsOf(part).Translate(new Vector(origin.X, origin.Y));
-                if (bounds == default) continue;
                 var at = new Rect(Canvas.GetLeft(toolbar), Canvas.GetTop(toolbar), toolbar.Bounds.Width, toolbar.Bounds.Height);
-                at.Intersects(bounds).ShouldBeFalse($"{part}: the toolbar at {at} covers it at {bounds}");
+                foreach (var drawn in sample.PartsOf(part))
+                {
+                    var bounds = drawn.Translate(new Vector(origin.X, origin.Y));
+                    at.Intersects(bounds).ShouldBeFalse($"{part}: the toolbar at {at} covers it at {bounds}");
+                }
+            }
+        }
+        finally
+        {
+            dialog.Close();
+        }
+    }
+
+    /// <summary>
+    ///   Lee, 29 Nov 2026: the room's name and border are every room's, so the Cellar's choose them as the Lighthouse's
+    ///   do, and both are outlined.
+    /// </summary>
+    [AvaloniaTest]
+    public void TheCellarsNameAndBorder_ChooseTheRoomsNameAndBorder()
+    {
+        var vm = NewViewModel();
+        var dialog = new MapThemeDialog { DataContext = vm };
+        dialog.Show();
+        try
+        {
+            Dispatcher.UIThread.RunJobs();
+            dialog.UpdateLayout();
+            var sample = dialog.FindControl<MapThemePreview>("Sample")!;
+            foreach (var part in new[] { ThemeSampleElement.RoomName, ThemeSampleElement.Room })
+            {
+                var drawn = sample.PartsOf(part);
+                drawn.Count.ShouldBe(2, $"{part}: the Lighthouse's and the Cellar's");
+                // the middle of the Cellar's name; for the border, its left edge, clear of the name and the dark corner
+                var cellar = drawn[1];
+                var point = part == ThemeSampleElement.Room ? new Point(cellar.X + 4, cellar.Bottom - 6) : cellar.Center;
+                sample.HitTest(point).ShouldBe(part);
             }
         }
         finally

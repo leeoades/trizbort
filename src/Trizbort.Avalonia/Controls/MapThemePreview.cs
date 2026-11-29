@@ -60,6 +60,7 @@ public class MapThemePreview : Control
     private static readonly CoreRect Jetty = new(330, 205, 110, 50);
 
     private readonly Dictionary<ThemeSampleElement, Rect> _bounds = new();
+    private readonly Dictionary<ThemeSampleElement, Rect> _also = new();
     private readonly List<Rect> _rooms = new();
     private Vector _offset;
 
@@ -99,6 +100,18 @@ public class MapThemePreview : Control
         return _bounds.TryGetValue(element, out var rect) ? rect : default;
     }
 
+    /// <summary>
+    ///   Everywhere a part is drawn: the room's name and border are the Lighthouse's and the Cellar's too, as a change
+    ///   to them is a change to every room (Lee, 29 Nov 2026). Clicking either chooses it; both are outlined.
+    /// </summary>
+    public IReadOnlyList<Rect> PartsOf(ThemeSampleElement element)
+    {
+        var parts = new List<Rect>();
+        if (_bounds.TryGetValue(element, out var rect)) parts.Add(rect);
+        if (_also.TryGetValue(element, out var more)) parts.Add(more);
+        return parts;
+    }
+
     /// <summary>Every sample room (with its caption), in this control's coordinates: where a toolbar shouldn't go.</summary>
     public IReadOnlyList<Rect> RoomBounds => _rooms;
 
@@ -112,7 +125,7 @@ public class MapThemePreview : Control
                      ThemeSampleElement.EndRoom, ThemeSampleElement.SelectedRoom, ThemeSampleElement.HoverRoom,
                      ThemeSampleElement.Room
                  })
-            if (_bounds.TryGetValue(element, out var rect) && rect.Contains(point))
+            if (PartsOf(element).Any(rect => rect.Contains(point)))
                 return element;
         return new Rect(Bounds.Size).Contains(point) ? ThemeSampleElement.Canvas : ThemeSampleElement.None;
     }
@@ -146,6 +159,7 @@ public class MapThemePreview : Control
     public override void Render(DrawingContext context)
     {
         _bounds.Clear();
+        _also.Clear();
         _rooms.Clear();
         if (Look is not { } theme || Bounds.Width < 2 || Bounds.Height < 2) return;
         CoreColor Named(string name, CoreColor fallback) => SafeColor(() => theme.ColorOf(name, fallback), fallback);
@@ -214,17 +228,15 @@ public class MapThemePreview : Control
             _bounds[ThemeSampleElement.DarkCorner] = ToControl(new Rect(Cellar.Right - 26, Cellar.Y, 26, 26));
             _rooms.Add(ToControl(lighthouse));
             _rooms.Add(ToControl(new Rect(Cellar.X, Cellar.Y, Cellar.Width, Cellar.Height)));
-
-            // the start room's sign
-            RoomDrawingAdapter.DrawBadge(context, new RoomBadge(RoomBadgeKind.StartRoom,
-                new Domain.Misc.Vector(Lighthouse.X + 9, Lighthouse.Y + 9), 6));
+            _also[ThemeSampleElement.Room] = ToControl(new Rect(Cellar.X, Cellar.Y, Cellar.Width, Cellar.Height));
+            // no start room sign: a theme doesn't change it (Lee, 29 Nov 2026)
 
             if (!Compact)
             {
                 _bounds[ThemeSampleElement.RoomName] = ToControl(DrawText(context, "Lighthouse", theme.RoomFont, roomText, Lighthouse, 0.35));
                 _bounds[ThemeSampleElement.Subtitle] =
                     ToControl(DrawText(context, "top of the stairs", theme.SubtitleFont, Named("subTitle", roomText), Lighthouse, 0.75));
-                DrawText(context, "Cellar", theme.RoomFont, roomText, Cellar, 0.5);
+                _also[ThemeSampleElement.RoomName] = ToControl(DrawText(context, "Cellar", theme.RoomFont, roomText, Cellar, 0.5));
                 var mid = new Point((from.X + to.X) / 2, (from.Y + to.Y) / 2);
                 var label = Format("east", theme.LineFont, Named("lineText", line));
                 var labelAt = new Point(mid.X - label.Width / 2 + 8, mid.Y - theme.TextOffset - label.Height - 2);
@@ -267,10 +279,10 @@ public class MapThemePreview : Control
             }
         }
 
-        if (Selected != ThemeSampleElement.None && _bounds.TryGetValue(Selected, out var chosen))
+        if (Selected != ThemeSampleElement.None)
         {
             var ring = new Pen(new SolidColorBrush(Color.FromRgb(0x2f, 0x5b, 0xd3)), 2, new DashStyle(new double[] { 3, 2 }, 0));
-            context.DrawRectangle(null, ring, chosen.Inflate(5));
+            foreach (var chosen in PartsOf(Selected)) context.DrawRectangle(null, ring, chosen.Inflate(5));
         }
 
         Drawn?.Invoke(this, EventArgs.Empty);

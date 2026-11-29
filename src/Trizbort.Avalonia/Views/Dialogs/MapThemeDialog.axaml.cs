@@ -104,6 +104,8 @@ public partial class MapThemeDialog : Window
         Toolbar.IsVisible = _designer.Selected != ThemeSampleElement.None;
         var origin = Sample.TranslatePoint(new Point(0, 0), Overlay) ?? default;
         var part = Sample.BoundsOf(_designer.Selected);
+        // the same part in the other room (the Cellar's name): kept clear too
+        var others = Sample.PartsOf(_designer.Selected).Skip(1).Select(r => r.Translate(new Vector(origin.X, origin.Y)).Inflate(5)).ToList();
         if (_designer.Selected == ThemeSampleElement.Canvas || part == default) part = new Rect(Sample.Bounds.Width / 2, 0, 0, 0);
         part = part.Translate(new Vector(origin.X, origin.Y));
         var shift = new Vector(origin.X, origin.Y);
@@ -141,7 +143,8 @@ public partial class MapThemeDialog : Window
         static double Overlap(Rect a, Rect b) => a.Intersect(b) is var i && i.Width > 0 && i.Height > 0 ? i.Width * i.Height : 0;
         // never over the part being edited if it can be helped, then as little room and join as can be, then near it
         var keepClear = part.Inflate(gap / 2);
-        double Covered(Rect r) => Overlap(r, keepClear) * 1000 + rooms.Sum(room => Overlap(r, room)) + Overlap(r, join) * 0.5;
+        double Covered(Rect r) => (Overlap(r, keepClear) + others.Sum(other => Overlap(r, other))) * 1000 +
+                                  rooms.Sum(room => Overlap(r, room)) + Overlap(r, join) * 0.5;
         var best = candidates.OrderBy(Covered).ThenBy(r => Point.Distance(r.Center, part.Center)).First();
 
         // unset at first (NaN), so compare with care

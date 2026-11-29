@@ -133,6 +133,9 @@
                                                     <RadioButton GroupName="shape" Content="Rounded" IsChecked="{Binding IsRounded}" />
                                                     <RadioButton GroupName="shape" Content="Ellipse" IsChecked="{Binding IsEllipse}" />
                                                     <RadioButton GroupName="shape" Content="Octagon" IsChecked="{Binding IsOctagonal}" />
+                                                    <!-- here too, with the shape (Lee, 29 Nov 2026); it draws the joins by hand as well -->
+                                                    <CheckBox Content="Hand-_drawn" IsChecked="{Binding HandDrawn}"
+                                                              ToolTip.Tip="Rooms and joins look drawn by hand" />
                                                 </StackPanel>
                                                 <StackPanel Orientation="Horizontal" Spacing="6" IsVisible="{Binding IsRoom}">
                                                     <TextBlock Classes="caption" Text="Fill" />
