@@ -388,7 +388,8 @@ public class LanguagePackTests
             var context = new Context();
             var path = Path.Combine(folder, "context.csv");
             if (!File.Exists(path)) return context;
-            foreach (var fields in Parse(File.ReadAllText(path, Encoding.UTF8)).Skip(1))
+            // a checkout may have turned the line breaks inside fields into \r\n
+            foreach (var fields in Parse(File.ReadAllText(path, Encoding.UTF8).Replace("\r\n", "\n")).Skip(1))
             {
                 if (fields.Count < 4) continue;
                 context.Rows[fields[0]] = new Row(fields[0], fields[1], fields[2], fields[3]);
