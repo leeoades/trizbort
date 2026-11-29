@@ -225,14 +225,14 @@ public class MoreCommandTests
   [Test]
   public void TheDefaultRegion_IsCalledNoRegion_OnScreen_AndNoOtherRegionCanBe()
   {
-    Region.DisplayName(Region.DefaultRegion).ShouldBe("No Region");
-    Region.DisplayName(null).ShouldBe("No Region");
-    Region.DisplayName("Cellars").ShouldBe("Cellars");
+    Region.DisplayName(Region.DefaultRegion).InWords().ShouldBe("No Region");
+    Region.DisplayName(null).InWords().ShouldBe("No Region");
+    Region.DisplayName("Cellars").InWords().ShouldBe("Cellars");
     // the file keeps the name the original Trizbort knows
     Region.DefaultRegion.ShouldBe("NoRegion");
-    RegionNaming.Validate("No Region", new string[0], null).ShouldNotBeEmpty();
-    RegionNaming.Validate("noregion", new string[0], null).ShouldNotBeEmpty();
-    RegionNaming.Validate("Cellars", new string[0], null).ShouldBeEmpty();
+    RegionNaming.Validate("No Region", new string[0], null).InWords().ShouldNotBeEmpty();
+    RegionNaming.Validate("noregion", new string[0], null).InWords().ShouldNotBeEmpty();
+    RegionNaming.Validate("Cellars", new string[0], null).ShouldBeNull();
   }
 
   [Test]
