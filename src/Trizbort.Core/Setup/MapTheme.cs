@@ -195,17 +195,9 @@ public sealed class MapTheme
     if (project.Elements.OfType<Connection>().Any(connection => connection.ConnectionColor != Color.Transparent))
       return true;
 
-    var fill = Settings.Regions.FirstOrDefault(region => region.RegionName == Region.DefaultRegion)?.RColor ??
-               Color.White;
+    // a label counts when it has colours of its own; a label style's colours are the map's choice, kept by a theme
     return project.Elements.OfType<MapLabel>().Any(label =>
-      !IsDefaultLabelColor(label.TextColor, Color.Black, Settings.Color[Domain.Misc.Colors.LineText]) ||
-      !IsDefaultLabelColor(label.BorderColor, Color.Black, Settings.Color[Domain.Misc.Colors.Border]) ||
-      !IsDefaultLabelColor(label.BackgroundColor, Color.White, fill));
-  }
-
-  private static bool IsDefaultLabelColor(Color color, Color initial, Color themed)
-  {
-    return color.ToArgb() == initial.ToArgb() || color.ToArgb() == themed.ToArgb();
+      label.Own.TextColor != null || label.Own.BorderColor != null || label.Own.BackgroundColor != null);
   }
 
   public void Apply(bool replaceIndividualStyles)

@@ -379,6 +379,64 @@ public class MapThemeTests
     MapTheme.HasIndividualStyles(project).ShouldBeTrue();
   }
 
+  [TestCase("fill")]
+  [TestCase("borderColor")]
+  [TestCase("nameColor")]
+  [TestCase("subtitleColor")]
+  [TestCase("objectColor")]
+  [TestCase("secondFill")]
+  [TestCase("shape")]
+  [TestCase("borderStyle")]
+  [TestCase("handDrawn")]
+  [TestCase("corners")]
+  [TestCase("unequalCorners")]
+  [TestCase("connectionColor")]
+  [TestCase("labelText")]
+  [TestCase("labelBorder")]
+  [TestCase("labelBackground")]
+  [TestCase("labelStyle")]
+  public void ChangingThem_LeavesNothingToAskAboutNextTime(string style)
+  {
+    var project = Project.Current;
+    var room = new Room(project) { HandDrawnStyle = HandDrawnStyle.MapDefault };
+    project.Elements.Add(room);
+    var label = new MapLabel(project);
+    project.Elements.Add(label);
+    var connection = new Connection(project);
+    project.Elements.Add(connection);
+    switch (style)
+    {
+      case "fill": room.RoomFillColor = Color.Red; break;
+      case "borderColor": room.RoomBorderColor = Color.Red; break;
+      case "nameColor": room.RoomNameColor = Color.Red; break;
+      case "subtitleColor": room.RoomSubtitleColor = Color.Red; break;
+      case "objectColor": room.RoomObjectTextColor = Color.Red; break;
+      case "secondFill": room.SecondFillColor = Color.Red; break;
+      case "shape": room.Shape = RoomShape.Ellipse; break;
+      case "borderStyle": room.BorderStyle = BorderDashStyle.None; break;
+      case "handDrawn": room.HandDrawnStyle = HandDrawnStyle.HandDrawn; break;
+      case "corners": room.Corners.TopLeft = 20; break;
+      case "unequalCorners": room.AllCornersEqual = false; break;
+      case "connectionColor": connection.ConnectionColor = Color.Red; break;
+      case "labelText": label.TextColor = Color.Red; break;
+      case "labelBorder": label.BorderColor = Color.Red; break;
+      case "labelBackground": label.BackgroundColor = Color.Red; break;
+      case "labelStyle":
+        // a label on a coloured style of the map's own
+        LabelStyles.Current.Styles.Add(new LabelStyle {
+          Id = "warning", Name = "Warning", TextColor = Color.Red, BackgroundColor = Color.Yellow
+        });
+        label.StyleId = "warning";
+        break;
+    }
+
+    foreach (var theme in MapTheme.BuiltInThemes())
+    {
+      theme.Apply(true);
+      MapTheme.HasIndividualStyles(project).ShouldBeFalse(theme.Name);
+    }
+  }
+
   private static Room AddRoom(
     Project project,
     string region = null,

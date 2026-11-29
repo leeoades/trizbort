@@ -190,7 +190,7 @@ public class MapThemeViewModelTests
     {
         var vm = NewViewModel();
         vm.SelectedEntry = vm.Duplicate(vm.Themes.First(entry => entry.Name == Classic));
-        var dialog = new MapThemeDialog { DataContext = vm };
+        var dialog = new MapThemeDialog { DataContext = vm, Width = 1120, Height = 740 };
         dialog.Show();
         try
         {
@@ -238,7 +238,7 @@ public class MapThemeViewModelTests
     {
         var vm = NewViewModel();
         vm.SelectedEntry = vm.Themes.First(entry => entry.Name == Classic);
-        var dialog = new MapThemeDialog { DataContext = vm };
+        var dialog = new MapThemeDialog { DataContext = vm, Width = 1120, Height = 740 };
         dialog.Show();
         try
         {
