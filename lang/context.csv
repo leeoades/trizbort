@@ -1,4 +1,18 @@
 key,english,where,notes
+about.aCrossPlatformRebuildOf,"A cross-platform rebuild of Trizbort, the interactive fiction map editor.",About,TextBlock text
+about.aboutTrizbortRecast,About Trizbort: Recast,About,Window window title
+about.avaloniaUiAvaloniaFontsInter,"Avalonia UI, Avalonia Fonts (Inter), SkiaSharp, PDFsharp (copyright empira Software GmbH), CommunityToolkit.Mvvm, Microsoft.Extensions.DependencyInjection, CommandLineParser, Newtonsoft.Json and System.Drawing.Common are used under their own licences (MIT, including PDFsharp and SkiaSharp, except the Inter font under the SIL Open Font License 1.1).",About > Third-party software group,TextBlock text
+about.credits,Credits,About,HeaderedContentControl heading
+about.enhancementsByJasonLautzenheiser,Enhancements by Jason Lautzenheiser,About > Credits group,TextBlock text
+about.githubComGensteinTrizbort,github.com/genstein/trizbort,About > Credits group,HyperlinkButton label
+about.githubComJasonlautzenheiserTrizbort,github.com/JasonLautzenheiser/trizbort,About > Credits group,HyperlinkButton label
+about.githubComLeeoadesTrizbort,github.com/LeeOades/trizbort,About > Credits group,HyperlinkButton label
+about.interactiveFictionMapEditor,Interactive Fiction Map Editor,About,TextBlock text
+about.licence,Licence,About,HeaderedContentControl heading
+about.originalByGenstein,Original by Genstein,About > Credits group,TextBlock text
+about.thirdPartySoftware,Third-party software,About,HeaderedContentControl heading
+about.trizbortRecast,Trizbort: Recast,About,TextBlock text
+about.trizbortRecastByLeeOades,Trizbort: Recast by Lee Oades,About > Credits group,TextBlock text
 appSettings.aTransparentPngOrAn,"A transparent PNG, or an SVG. A picture taller than it is wide stands on the room, like the pawn; anything else lies flat, like the disc.",App Settings > Map tab > Where you are group,Button tooltip
 appSettings.allPorts16,All ports (16),App Settings > General tab > Preferences group,ComboBoxItem label
 appSettings.alwaysPan,Always pan,App Settings > General tab > Preferences group,ComboBoxItem label
@@ -73,6 +87,7 @@ area.branchVia,{0} (off {1}),Window: choosing which rooms go with rooms moved to
 area.bringTitle,Bring '{0}' to '{1}',Window title: choosing which rooms come with a room brought across a split join,{0} and {1} are rooms' names
 area.moveRoomTitle,Move '{0}' to a New Area,Window title: choosing which rooms go with a room moved to a new area,{0} is a room's name
 area.moveRoomsTitle,Move {0} rooms to a New Area,Window title: choosing which rooms go with rooms moved to a new area,{0} is how many
+areaBranches.moveNothing,Move nothing,Move to a New Area,Button tooltip
 automap.arrival.anotherCalled," Another room on the map is also called {0}, so it may be that one.","Automap panel: what automap guessed when you arrived, above the buttons to correct it",Added to the end of a sentence (keep the space before it); {0} is a room's name
 automap.arrival.command,"""{0}""","Automap panel: what automap guessed when you arrived, above the buttons to correct it","The way you went: the game command, in quotes; {0} is the command (in the game's language)"
 automap.arrival.followed,"{0} from {1} leads to {2} on the map, so automap took you there.{3}","Automap panel: what automap guessed when you arrived, above the buttons to correct it","{0} is the way, {1} where from, {2} the room; {3} is automap.arrival.anotherCalled or othersCalled, or nothing"
@@ -140,6 +155,80 @@ automap.status.youreIn,Automap: you're in {0}.,Automap: the status line (main wi
 automap.status.youreInNot,"Automap: you're in {0}, not {1}.",Automap: the status line (main window's status bar and the automap panel),{0} and {1} are rooms' names
 automap.status.youreInNotTaken,"Automap: you're in {0}, not the room automap took it for.",Automap: the status line (main window's status bar and the automap panel),{0} is a room's name
 automap.thatWay,that way,Automap: asking about a way that now leads somewhere else,"The way you went, when it isn't a direction or command"
+automapPanel.addCurrentRoom,Add Current Room,Automap panel (beside the map),Button label
+automapPanel.addRoomsAndJoinsAs,Add rooms and joins as you go,Automap panel (beside the map),RadioButton tooltip
+automapPanel.automap,Automap,Automap panel (beside the map),TextBlock text
+automapPanel.automapGuessedRightPutThis,Automap guessed right: put this away,Automap panel (beside the map),Button tooltip
+automapPanel.automapGuessedWhereYouAre,Automap guessed where you are,Automap panel (beside the map),TextBlock text
+automapPanel.automapSettingsTidyingAsYou,"Automap Settings: tidying as you go, best guess which room, and more",Automap panel (beside the map),Button tooltip
+automapPanel.centerOnCurrentRoom,Center on Current Room,Automap panel (beside the map),Button label
+automapPanel.copyFullPathPutThe,Copy Full Path: put the transcript's full path on the clipboard,Automap panel (beside the map),Button tooltip
+automapPanel.dragToMakeThePanel,Drag to make the panel wider (double-click: the usual width),Automap panel (beside the map),Border tooltip
+automapPanel.followWhereYouAreWithout,Follow where you are without changing the map,Automap panel (beside the map),RadioButton tooltip
+automapPanel.glideTheMapToThe,Glide the map to the room automap thinks you're in,Automap panel (beside the map),Button tooltip
+automapPanel.goBackAMoveIn,"Go back a move in the transcript, leaving the map as it is (F9)",Automap panel (beside the map),Button tooltip
+automapPanel.goLive,Go Live,Automap panel (beside the map),Button label
+automapPanel.goLiveToMapEach,"Go live to map each move as you play it, or keep stepping with Next Move.",Automap panel (beside the map),TextBlock text
+automapPanel.greenMappingAmberNotChanging,Green: mapping. Amber: not changing the map. Grey: in the dark.,Automap panel (beside the map),Ellipse tooltip
+automapPanel.mapping,MAPPING,Automap panel (beside the map),TextBlock text
+automapPanel.mapping2,Mapping,Automap panel (beside the map),RadioButton label
+automapPanel.movesInTheTranscriptEach,Moves in the transcript: each command typed at the prompt,Automap panel (beside the map),TextBlock tooltip
+automapPanel.nextMove,Next Move ▶,Automap panel (beside the map),Button label
+automapPanel.openFolderShowTheTranscript,Open Folder: show the transcript in its folder,Automap panel (beside the map),Button tooltip
+automapPanel.pause,Pause,Automap panel (beside the map),Button label
+automapPanel.pauseBeforeTheNextMove,"Pause before the next move, to step through the transcript a move at a time",Automap panel (beside the map),Button tooltip
+automapPanel.playEveryMoveLeftWithout,"Play every move left without pausing, then follow the game as it goes on (F5)",Automap panel (beside the map),Button tooltip
+automapPanel.playTheMovesWaitingThen,"Play the moves waiting, then follow the game as it goes on (F5)",Automap panel (beside the map),Button tooltip
+automapPanel.playTheNextMoveThen,"Play the next move, then pause (F10)",Automap panel (beside the map),Button tooltip
+automapPanel.playToTheEnd,Play to the End ⏭,Automap panel (beside the map),Button label
+automapPanel.playsEveryMoveLeftAsks,Plays every move left; asks first if there are many.,Automap panel (beside the map),TextBlock text
+automapPanel.previousMove,◀ Previous Move,Automap panel (beside the map),Button label
+automapPanel.putTheRoomYoureIn,"Put the room you're in on the map, beside the room you came from, and map on from there",Automap panel (beside the map),Button tooltip
+automapPanel.stop,Stop,Automap panel (beside the map),Button label
+automapPanel.stopAutomapping,Stop automapping,Automap panel (beside the map),Button tooltip
+automapPanel.thatsRight,That's Right,Automap panel (beside the map),Button label
+automapPanel.theMapIsLockedUntil,The map is locked until it's done. Pause stops it before the next move.,Automap panel (beside the map),TextBlock text
+automapPanel.trackingOnly,Tracking only,Automap panel (beside the map),RadioButton label
+automapPanel.trackingOnlyLetsYouStep,"Tracking only lets you step back and forward through the transcript to check automap follows the rooms you expect. Fix the map if not, then switch back to Mapping.",Automap panel (beside the map),TextBlock text
+automapPanel.transcript,TRANSCRIPT,Automap panel (beside the map),TextBlock text
+automapPanel.whereYouAre,WHERE YOU ARE,Automap panel (beside the map),TextBlock text
+automapPanel.wrongRoomChoose,Wrong Room: Choose…,Automap panel (beside the map),Button label
+automapPanel.wrongRoomRightClickThe,Wrong room? Right-click the room you're in and choose Automap: I'm Here.,Automap panel (beside the map),TextBlock text
+automapPanel.yourePlayingTheGameBut,"You're playing the game, but automap is paused.",Automap panel (beside the map),TextBlock text
+automapPanel.youreSomewhereElsePickThe,"You're somewhere else: pick the room you're really in (another with this name, or a new one), and the way you came moves there",Automap panel (beside the map),Button tooltip
+automapSettings.assumeJoinsGoBothWays,Assume _joins go both ways.,Automap settings (Start Automap),"CheckBox label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+automapSettings.atTheInGamePrompt,At the in-game prompt:,Automap settings (Start Automap),TextBlock text; beside the box it names
+automapSettings.browse,_Browse...,Automap settings (Start Automap),"Button label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+automapSettings.chooseATranscriptFile,Choose a transcript file,Automap settings (Start Automap),TextBlock text
+automapSettings.commandTypedInTheGame,"Command typed in the game to add an object to the map, for example: tb see lamp",Automap settings (Start Automap),TextBox tooltip
+automapSettings.commandTypedInTheGame2,"Command typed in the game to put the current room in a region, for example: tb region Cellar",Automap settings (Start Automap),TextBox tooltip
+automapSettings.commands,_Commands,Automap settings (Start Automap),"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+automapSettings.followedByAnObjectName,followed by an object name adds it to the map.,Automap settings (Start Automap),TextBlock text
+automapSettings.followedByRegionNameTo,followed by region name to add room to region.,Automap settings (Start Automap),TextBlock text
+automapSettings.goingNorthFromOneRoom,"Going north from one room to another, automap also maps south as the way back, before you've tried it. If the way back turns out to lead somewhere else, automap moves it. Off: a join goes one way until you've gone back along it, which suits mazes and twisty passages.",Automap settings (Start Automap),controls:InfoTip text
+automapSettings.guessPossibleExitsFromA,_Guess possible exits from a room by reading its initial description.,Automap settings (Start Automap),"CheckBox label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+automapSettings.options,_Options,Automap settings (Start Automap),"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+automapSettings.pathToTranscriptFile,Path to transcript file...,Automap settings (Start Automap),TextBox placeholder in an empty box
+automapSettings.playTheTranscriptAMove,"_Play the transcript a move at a time, starting paused.",Automap settings (Start Automap),"CheckBox label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+automapSettings.readsEachNewRoomsDescription,"Reads each new room's description for ways out (""To the east..."", ""a passage leads north"") and draws them as short stubs from the room, so you can see the ways you haven't tried yet. Going that way replaces the stub with the join.",Automap settings (Start Automap),controls:InfoTip text
+automapSettings.rearrangesTheRoomsNearYou,"Rearranges the rooms near you after each move, making space for new rooms. Off: rooms stay where automap first puts them, and you tidy by hand (Tidy Map...).",Automap settings (Start Automap),controls:InfoTip text
+automapSettings.singleStepThroughTheTranscript,Single step through the transcript with F11 (debug).,Automap settings (Start Automap),CheckBox label
+automapSettings.skipsWhatsAlreadyInThe,"Skips what's already in the transcript, and maps only what you play from now on: for a transcript you've mapped before, carrying on where you left off.",Automap settings (Start Automap),controls:InfoTip text
+automapSettings.startProcessingFromTheEnd,_Start processing from the end of the transcript file.,Automap settings (Start Automap),"CheckBox label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+automapSettings.startsPausedStepThroughWith,"Starts paused. Step through with Next Move and Previous Move on the automap panel, or Play to the End: good for checking a transcript you already have, a room at a time.",Automap settings (Start Automap),controls:InfoTip text
+automapSettings.tidyTheMapAsYou,"Tidy the map as you go, so _rooms make space for each other.",Automap settings (Start Automap),"CheckBox label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+automapSettings.transcriptFile,_Transcript File:,Automap settings (Start Automap),"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
+automapSettings.typeThisAtTheGames,"Type this at the game's prompt, then an object's name (tb see brass lantern), to add the object to the room you're in. The game won't understand it, which doesn't matter: automap reads it in the transcript. Automap doesn't follow objects as they're taken and dropped; this is for noting where things are.",Automap settings (Start Automap),controls:InfoTip text
+automapSettings.typeThisAtTheGames2,"Type this at the game's prompt, then a region's name (tb region Cellar), to put the room you're in into that region, made if it's new. Regions group rooms by area, and each can have its own colours (Map Settings, Regions). The game won't understand it, which doesn't matter: automap reads it in the transcript.",Automap settings (Start Automap),controls:InfoTip text
+backgroundProperties.backgroundProperties,Background Properties,Background Properties,Window window title
+backgroundProperties.border,Border,Background Properties,HeaderedContentControl heading
+backgroundProperties.colour,Colou_r:,Background Properties,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
+backgroundProperties.colour2,Co_lour:,Background Properties > Border group,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
+backgroundProperties.enabled,_Enabled,Background Properties > Border group,"CheckBox label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+backgroundProperties.insideABackgroundIsMap,"Inside a background is map like any other: click or box the rooms on it. Pick the background up by its edge, or Alt+click inside it.",Background Properties,TextBlock text
+backgroundProperties.lineStyle,Line st_yle:,Background Properties > Border group,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
+backgroundProperties.lines,Li_nes:,Background Properties,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
+backgroundProperties.shape,_Shape:,Background Properties,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
 backup.failed,Backup failed,Message after File > Backup,The message's title when it fails (the system's error follows)
 backup.notSaved,"The project has not been saved yet, so there is nothing to back up.",Message after File > Backup,
 backup.saved,"A backup of the project was saved to:
@@ -184,6 +273,32 @@ cli.saved,Saved map to {0},Command line (written to the console),{0} is the file
 cli.smartSaved,Smart saved {0},Command line (written to the console),{0} is a file's path
 cli.stepFailed,Command line step '{0}' failed: {1},Command line (written to the console),"{0} is the step (as typed), {1} the system's error"
 cli.transcriptNotFound,Transcript file not found: {0},Command line (written to the console),{0} is a file's path
+colourPicker.black,Black,Colour picker,Button tooltip
+colourPicker.blue,Blue,Colour picker,Button tooltip
+colourPicker.chooseColour,Choose Colour,Colour picker,TextBlock text
+colourPicker.clearColour,Clear colour,Colour picker,Button tooltip
+colourPicker.darkred,DarkRed,Colour picker,Button tooltip
+colourPicker.deepskyblue,DeepSkyBlue,Colour picker,Button tooltip
+colourPicker.defaultTransparent,Default / Transparent,Colour picker,Button label
+colourPicker.forestgreen,ForestGreen,Colour picker,Button tooltip
+colourPicker.gold,Gold,Colour picker,Button tooltip
+colourPicker.gray,Gray,Colour picker,Button tooltip
+colourPicker.green,Green,Colour picker,Button tooltip
+colourPicker.lightblue,LightBlue,Colour picker,Button tooltip
+colourPicker.lightgray,LightGray,Colour picker,Button tooltip
+colourPicker.lightgreen,LightGreen,Colour picker,Button tooltip
+colourPicker.lightyellow,LightYellow,Colour picker,Button tooltip
+colourPicker.magenta,Magenta,Colour picker,Button tooltip
+colourPicker.midnightblue,MidnightBlue,Colour picker,Button tooltip
+colourPicker.more,More...,Colour picker,ToggleButton label
+colourPicker.orange,Orange,Colour picker,Button tooltip
+colourPicker.purple,Purple,Colour picker,Button tooltip
+colourPicker.red,Red,Colour picker,Button tooltip
+colourPicker.rrggbb,#RRGGBB,Colour picker,TextBox placeholder in an empty box
+colourPicker.saddlebrown,SaddleBrown,Colour picker,Button tooltip
+colourPicker.set,Set,Colour picker,Button label
+colourPicker.tan,Tan,Colour picker,Button tooltip
+colourPicker.white,White,Colour picker,Button tooltip
 command.automap.back,P_revious Move,Menu: Project > Automap,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 command.automap.currentRoom,_Center on Current Room,Menu: Project > Automap,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; moves the map so the room is in the middle"
 command.automap.imHere,_I'm Here,Menu: Project > Automap,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
@@ -390,6 +505,7 @@ command.view.zoomMicroOut,Zoom Out 1%,Menu: View,Menu item
 command.view.zoomOut,Zoom _Out,Menu: View,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 command.view.zoomOut.key,Zoom Out (key),"Not on a menu: a key's name, shown in tooltips and lists of keys",Menu item
 common.cancel,Cancel,Shared: buttons,Button label
+common.close,Close,Shared: buttons,"Button label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 common.ok,OK,Shared: buttons,Button label
 common.or,{0} / {1},Edit > Rooms > Split Room: the ways in and out of the room,"Two ways, either: usually left as it is"
 common.sentences,{0} {1},Directions panel (Project > Directions): the line above the steps,"Two sentences, one after the other"
@@ -435,6 +551,24 @@ directions.summary,{0} to {1}.{2}{3},Directions panel (Project > Directions): th
 directions.whereFrom,Where from? Right-click a room and choose Navigate from Here.,Directions panel (Project > Directions): the line above the steps,
 directions.whereTo,Where to? Right-click a room and choose Navigate to Here.,Directions panel (Project > Directions): the line above the steps,
 directions.youreAt,You're at {0}.,Directions panel (Project > Directions): the line above the steps,{0} is a room's name
+directionsPanel.allow,Allow,Directions panel (beside the map),Button label
+directionsPanel.anUnreliableJoinDoesntAlways,"An unreliable join doesn't always lead where it's drawn (the game picks at random, or it depends on what you've done). Directions take it only when there's no other way. Saved with the map.",Directions panel (beside the map),MenuItem tooltip
+directionsPanel.avoidThisRoute,Avoid This Route,Directions panel (beside the map),MenuItem heading
+directionsPanel.avoiding,AVOIDING,Directions panel (beside the map),TextBlock text
+directionsPanel.closeTheDirections,Close the directions,Directions panel (beside the map),Button tooltip
+directionsPanel.copyCommands,Copy Commands,Directions panel (beside the map),Button label
+directionsPanel.copyTheCommandsOneA,"Copy the commands, one a line, to paste into the game",Directions panel (beside the map),Button tooltip
+directionsPanel.directions,Directions,Directions panel (beside the map),TextBlock text
+directionsPanel.directionsBackTheOtherWay,Directions back the other way,Directions panel (beside the map),Button tooltip
+directionsPanel.findAWayRoundThis,"Find a way round this step (to get there without a spell, say)",Directions panel (beside the map),MenuItem tooltip
+directionsPanel.followsTheJoinsOnThe,Follows the joins on the map: it can't solve puzzles. Click a step to see where it goes; right-click it to avoid it.,Directions panel (beside the map),TextBlock text
+directionsPanel.from,FROM,Directions panel (beside the map),TextBlock text
+directionsPanel.fromWhereYouAre,From Where You Are,Directions panel (beside the map),Button label
+directionsPanel.letTheDirectionsTakeThis,Let the directions take this way again,Directions panel (beside the map),Button tooltip
+directionsPanel.startFromTheRoomAutomap,"Start from the room automap has you in, and follow you as you play",Directions panel (beside the map),Button tooltip
+directionsPanel.steps,STEPS,Directions panel (beside the map),TextBlock text
+directionsPanel.swap,⇅ Swap,Directions panel (beside the map),Button label
+directionsPanel.to,TO,Directions panel (beside the map),TextBlock text
 element.background,Background,Map: a background's name,In tooltips and lists
 export.files.adventuronSourceFiles,Adventuron Source Files,File > Export: the file types in the save window,
 export.files.alanSourceFiles,Alan Source Files,File > Export: the file types in the save window,
@@ -456,7 +590,35 @@ export.title.exportQuestSourceCode,Export Quest Source Code,File > Export: the s
 export.title.exportQuestSourceCodeRoomsOnly,Export Quest Source Code (rooms only),File > Export: the save window's title,
 export.title.exportTadsSourceCode,Export TADS Source Code,File > Export: the save window's title,
 export.title.exportZilSourceCode,Export ZIL Source Code,File > Export: the save window's title,
+exportImage.actualSize100,_Actual size (100%),Export Image > Scale group,"RadioButton label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+exportImage.content,Content,Export Image,HeaderedContentControl heading
+exportImage.custom,C_ustom:,Export Image > Scale group,"RadioButton label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
+exportImage.customScalePercent,Custom scale percent,Export Image > Scale group,NumericUpDown name read out by screen readers
 exportImage.emptySelection,"Nothing is selected, so the whole map was exported.",Message after File > Export > Image of the selection,
+exportImage.exportImage,Export Image,Export Image,Window window title
+exportImage.exportOnlyTheSelectedRooms,"Export only the selected rooms, labels and connections.",Export Image > Content group,CheckBox tooltip
+exportImage.height,Height,Export Image,Window label
+exportImage.nothingIsSelected,Nothing is selected.,Export Image > Content group,TextBlock text
+exportImage.scale,Scale,Export Image,HeaderedContentControl heading
+exportImage.scalesTheWholeMapBy,Scales the whole map by the current zoom factor. It does not export only what is visible on screen.,Export Image > Scale group,RadioButton tooltip
+exportImage.selectionOnly,_Selection only,Export Image > Content group,"CheckBox label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+exportImage.wholeMapAtCurrentZoom,Whole map at current _zoom,Export Image > Scale group,"RadioButton label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+fontPicker.aabbyyzz123,AaBbYyZz 123,Font picker,TextBlock text
+fontPicker.b,B,Font picker,ToggleButton label
+fontPicker.bold,Bold,Font picker,ToggleButton name read out by screen readers
+fontPicker.chooseFont,Choose Font,Font picker,TextBlock text
+fontPicker.cloakroom,Cloakroom,Font picker,TextBlock text
+fontPicker.done,Done,Font picker,Button label
+fontPicker.filterFontFamilies,Filter font families,Font picker,TextBox name read out by screen readers
+fontPicker.font,Font,Font picker,Button name read out by screen readers
+fontPicker.fontFamily,Font family,Font picker,ListBox name read out by screen readers
+fontPicker.fontSample,Font sample,Font picker,TextBlock name read out by screen readers
+fontPicker.fontSize,Font size,Font picker,NumericUpDown name read out by screen readers
+fontPicker.i,I,Font picker,ToggleButton label
+fontPicker.italic,Italic,Font picker,ToggleButton name read out by screen readers
+fontPicker.roomNameSample,Room name sample,Font picker,TextBlock name read out by screen readers
+fontPicker.searchFonts,Search fonts,Font picker,TextBox placeholder in an empty box
+fontPicker.size,Size,Font picker,TextBlock text
 help.cantOpen,"Unable to open the link:
 
 {0}",Message when Help > Online Help can't open the guide,{0} is the web address
@@ -470,6 +632,38 @@ infer.objectText,Room object text colour,Map Theme > Infer default room style: t
 infer.region,region '{0}',Map Theme > Infer default room style: the list of what it would change,{0} is a region's name
 infer.shape,Default room shape: {0} -> {1},Map Theme > Infer default room style: the list of what it would change,{0} and {1} are shapes (shape.*)
 infer.subtitle,Room subtitle colour,Map Theme > Infer default room style: the list of what it would change,
+joinProperties.clearText,Clear te_xt,Join Properties > Text group,"Button label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+joinProperties.color,_Color:,Join Properties > Style group,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
+joinProperties.connectionProperties,Connection Properties,Join Properties,Window window title
+joinProperties.custom,Custo_m,Join Properties > Text group,"RadioButton label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+joinProperties.description,Descri_ption:,Join Properties,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
+joinProperties.door,Doo_r,Join Properties,"CheckBox label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+joinProperties.dotted,_Dotted,Join Properties > Style group,"CheckBox label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+joinProperties.downUp,Do_wn / Up,Join Properties > Text group,"RadioButton label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+joinProperties.drawTheJoinAsTwo,"Draw the join as two short stubs, one out of each room, each labelled with the room at the other end: for a long join, or one into another part of the map",Join Properties > Style group,CheckBox tooltip
+joinProperties.end,_End:,Join Properties > Text group,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
+joinProperties.endDirections,End directions,Join Properties > Text group,controls:DirectionPickerButton name read out by screen readers
+joinProperties.flip,Flip,Join Properties > Style group,Button label
+joinProperties.inOut,_In / Out,Join Properties > Text group,"RadioButton label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+joinProperties.itDoesntAlwaysLeadWhere,"It doesn't always lead where it's drawn: the game picks at random (Bedquilt in Colossal Cave), or it depends on what you've done (a closet that stays on the floor it was left at)",Join Properties > Style group,CheckBox tooltip
+joinProperties.lockable,Locka_ble,Join Properties,"CheckBox label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+joinProperties.locked,Loc_ked,Join Properties,"CheckBox label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+joinProperties.middle,Midd_le:,Join Properties > Text group,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
+joinProperties.name,_Name:,Join Properties,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
+joinProperties.oneWayArrow,One Wa_y Arrow,Join Properties > Style group,"CheckBox label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+joinProperties.open,_Open,Join Properties,"CheckBox label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+joinProperties.openable,Open_able,Join Properties,"CheckBox label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+joinProperties.outIn,Ou_t / In,Join Properties > Text group,"RadioButton label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+joinProperties.split,Split,Join Properties > Style group,CheckBox label
+joinProperties.start,_Start:,Join Properties > Text group,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
+joinProperties.startDirections,Start directions,Join Properties > Text group,controls:DirectionPickerButton name read out by screen readers
+joinProperties.style,Style,Join Properties,HeaderedContentControl heading
+joinProperties.text,Text,Join Properties,HeaderedContentControl heading
+joinProperties.textShownAtTheMiddle,Text shown at the middle of the connection line.,Join Properties > Text group,TextBox tooltip
+joinProperties.textShownNearThisRooms,Text shown near this room's end of the connection line.,Join Properties > Text group,TextBox tooltip
+joinProperties.turnTheArrowRoundIt,"Turn the arrow round: it points from the Start room to the End room, and Flip swaps them",Join Properties > Style group,Button tooltip
+joinProperties.unreliableDirectionsTakeItOnly,Unreliable: directions take it only when there's no other way,Join Properties > Style group,CheckBox label
+joinProperties.upDown,_Up / Down,Join Properties > Text group,"RadioButton label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 key.alt,Alt,"Key names, in tooltips that say a button's shortcut",As written on the key
 key.back,Backspace,"Key names, in tooltips that say a button's shortcut",As written on the key
 key.ctrl,Ctrl,"Key names, in tooltips that say a button's shortcut",As written on the key
@@ -498,6 +692,63 @@ key.space,Space,"Key names, in tooltips that say a button's shortcut",As written
 key.tab,Tab,"Key names, in tooltips that say a button's shortcut",As written on the key
 key.up,Up,"Key names, in tooltips that say a button's shortcut",As written on the key
 label.newText,Label,Map: a new label's text,What a new label says until you change it
+labelProperties.aLineAcross,A line across,Label Properties > Text tab,Button tooltip
+labelProperties.aLinkToARoom,"A link to a room, or an object's room, chosen from a list (Ctrl+K)",Label Properties > Text tab,Button tooltip
+labelProperties.aTableWithTwoHeadings,A table with two headings and a few rows to start from,Label Properties > Text tab,Button tooltip
+labelProperties.addALink,Add a Link,Label Properties > Text tab,TextBlock text
+labelProperties.addLink,Add Link…,Label Properties > Text tab,Button label
+labelProperties.b,B,Label Properties > Text tab,TextBlock text
+labelProperties.background,Background,Label Properties > Style tab,HeaderedContentControl heading
+labelProperties.basedOn,_Based on:,Label Properties > Style tab,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
+labelProperties.bold,Bold,Label Properties > Text tab,Button name read out by screen readers
+labelProperties.boldCtrlB,Bold (Ctrl+B),Label Properties > Text tab,Button tooltip
+labelProperties.bulletedList,Bulleted list,Label Properties > Text tab,Button tooltip
+labelProperties.changedFromItsStyle,(changed from its style),Label Properties > Style tab,TextBlock text
+labelProperties.changesHereAreForThis,Changes here are for this label only.,Label Properties > Style tab,TextBlock text
+labelProperties.closeTheLinkPanel,Close the link panel,Label Properties > Text tab,Button name read out by screen readers
+labelProperties.code,Code,Label Properties > Text tab,Button name read out by screen readers
+labelProperties.codeFixedWidthText,Code: fixed-width text,Label Properties > Text tab,Button tooltip
+labelProperties.colour,Co_lour:,Label Properties > Style tab > Outline group,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
+labelProperties.colour2,Colou_r:,Label Properties > Style tab > Background group,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
+labelProperties.enabled,_Enabled,Label Properties > Style tab > Outline group,"CheckBox label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+labelProperties.enabled2,E_nabled,Label Properties > Style tab > Background group,"CheckBox label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+labelProperties.font,_Font:,Label Properties > Style tab,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
+labelProperties.formatTheTextWithMarkdown,"Format the text with Markdown: # Heading, **bold**, *italic*, - lists, --- rules, tables (| Treasure | Room |, then |---|---|, then a row per line), and links: [[Room Name]] goes to a room when clicked on the map ([[Room Name|other text]] to show other words, [[Maze#42]] for a room that shares its name), [text](https://...) opens a web page.",Label Properties > Text tab,CheckBox tooltip
+labelProperties.h,H,Label Properties > Text tab,TextBlock text
+labelProperties.heading,Heading,Label Properties > Text tab,Button tooltip
+labelProperties.horizontalRule,Horizontal rule,Label Properties > Text tab,Button name read out by screen readers
+labelProperties.i,I,Label Properties > Text tab,TextBlock text
+labelProperties.insertLink,_Insert Link,Label Properties > Text tab,"Button label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+labelProperties.insertTable,Insert Table,Label Properties > Text tab,Button label
+labelProperties.italic,Italic,Label Properties > Text tab,Button name read out by screen readers
+labelProperties.italicCtrlI,Italic (Ctrl+I),Label Properties > Text tab,Button tooltip
+labelProperties.labelProperties,Label Properties,Label Properties,Window window title
+labelProperties.labelsInAStyleAll,"Labels in a style all look alike: change the style, and they all change.",Label Properties > Style tab,TextBlock text
+labelProperties.lineStyle,Line st_yle:,Label Properties > Style tab > Outline group,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
+labelProperties.manageStyles,Mana_ge Styles...,Label Properties > Style tab,"Button label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+labelProperties.markdown,_Markdown,Label Properties > Text tab,"CheckBox label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+labelProperties.modifyThisLabelsAppearance,_Modify this label's appearance...,Label Properties > Style tab,"Button label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+labelProperties.noneLitWhereLabelsUsually,"None lit: where labels usually have it, centered (or top left for Markdown)",Label Properties > Style tab,Label tooltip
+labelProperties.numberedList,Numbered list,Label Properties > Text tab,Button tooltip
+labelProperties.objects,O_bjects,Label Properties > Text tab,"RadioButton label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+labelProperties.orClickARoomOn,Or click a room on the map.,Label Properties > Text tab,TextBlock text
+labelProperties.outline,Outline,Label Properties > Style tab,HeaderedContentControl heading
+labelProperties.resetToStyle,_Reset to Style,Label Properties > Style tab,"Button label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+labelProperties.rooms,_Rooms,Label Properties > Text tab,"RadioButton label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+labelProperties.roomsAndObjects,Rooms and objects,Label Properties > Text tab,ListBox name read out by screen readers
+labelProperties.saveAsANewStyle,Sa_ve as a New Style...,Label Properties > Style tab,"Button label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+labelProperties.search,Search,Label Properties > Text tab,TextBox placeholder in an empty box
+labelProperties.shape,_Shape:,Label Properties > Style tab,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
+labelProperties.shapeAppliesToOutlineAnd,Shape applies to outline and background.,Label Properties > Style tab,TextBlock text
+labelProperties.style,Style,Label Properties,TabItem heading
+labelProperties.style2,S_tyle:,Label Properties > Style tab,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
+labelProperties.stylesEachShowingThisLabel,"Styles, each showing this label in it",Label Properties > Style tab,ListBox name read out by screen readers
+labelProperties.text,Text,Label Properties,TabItem heading
+labelProperties.textAlign,Text _Align:,Label Properties > Style tab,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
+labelProperties.textColour,Text Colo_ur:,Label Properties > Style tab,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
+labelProperties.theStyleThisLabelIs,The style this label is based on,Label Properties > Style tab,ComboBox name read out by screen readers
+labelProperties.thisLabelAsItWill,This label as it will look,Label Properties > Style tab,controls:LabelStylePreview name read out by screen readers
+labelProperties.thisLabelsAppearance,This label's appearance,Label Properties > Style tab,TextBlock text
 labelStyle.default,Default,Label styles: the style every map starts with,"Its name, until you rename it"
 loadFromWeb.cantOpen,Could not open {0}: {1},File > Load from Web,"{0} is the web address, {1} why (one of loadFromWeb's reasons, or the system's error)"
 loadFromWeb.empty,Please enter an address.,File > Load from Web,
@@ -506,6 +757,10 @@ loadFromWeb.notAMap,the file is not a valid Trizbort map.,File > Load from Web,"
 loadFromWeb.serverAnswered,the server answered {0} {1},File > Load from Web,"A reason, after ""Could not open ...:""; {0} is the web server's code and {1} its words (in English)"
 loadFromWeb.title,Load from Web,File > Load from Web,Window and message title
 loadFromWeb.url,URL:,File > Load from Web,Beside the box for the web address
+loadFromWebDialog.httpsExampleComMapTrizbort,https://example.com/map.trizbort,Load from Web,TextBox placeholder in an empty box
+loadFromWebDialog.loadFromWeb,Load from Web,Load from Web,Window window title
+loadFromWebDialog.theWebAddressHttpOr,The web address (http or https) of a Trizbort map.,Load from Web,TextBox tooltip
+loadFromWebDialog.url,_URL:,Load from Web,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
 macMenu.about,About Trizbort Recast,Mac menu bar > Trizbort Recast menu,Menu item (Mac only)
 macMenu.minimize,Minimize,Mac menu bar > Window menu,Menu item (Mac only); the word macOS uses
 macMenu.settings,Settings...,Mac menu bar > Trizbort Recast menu,Menu item (Mac only); opens App Settings
@@ -560,6 +815,12 @@ number.start.6,Six,In sentences,"The number, starting a sentence"
 number.start.7,Seven,In sentences,"The number, starting a sentence"
 number.start.8,Eight,In sentences,"The number, starting a sentence"
 number.start.9,Nine,In sentences,"The number, starting a sentence"
+progress.height,Height,Progress window,Window label
+progress.working,Working,Progress window,Window window title
+quickFind.enterRoomNameDescriptionOr,"_Enter room name, description, or objects:",Quick Find,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
+quickFind.find,_Find,Quick Find,"Button label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+quickFind.height,Height,Quick Find,Window label
+quickFind.quickFind,Quick Find,Quick Find,Window window title
 region.addNew,Add New Region...,Menu: Edit > Rooms > Region (the list of regions),Menu item: makes a new region for the selected rooms
 region.badCharacter,Region names can't contain '_' or ':'.,"Map Settings > Regions, and new regions","_ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 region.emptyName,You can't have an empty region name.,"Map Settings > Regions, and new regions",
@@ -570,6 +831,37 @@ roomProperties.changeStartRoom,The room '{0}' is set as the starting room.  Do y
 roomProperties.changeStartRoomTitle,Change Starting Room,Room Properties,The question's title
 roomProperties.unlock,"This room was automapped. Automap recognises it again by its name and description, so changing them could stop it knowing the room when you come back. Unlock them for editing?",Room Properties,Asked when you edit an automapped room's name
 roomProperties.unlockTitle,Unlock automapped room,Room Properties,The question's title
+roomsProperties.aLiftACarA,"A lift, a car, a train: the room takes you with it. Automap shows it at each stop as a copy with its name, and works out which stop you're at from the way you go out",Properties of several rooms,CheckBox tooltip
+roomsProperties.borderStyle,Border St_yle:,Properties of several rooms > Shapes &amp; Lines tab,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
+roomsProperties.colours,Colours,Properties of several rooms,TabItem heading
+roomsProperties.dark,_Dark,Properties of several rooms,"CheckBox label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+roomsProperties.descriptionObjects,Description & Objects,Properties of several rooms,TabItem heading
+roomsProperties.dontAutomapFromHere,Don't _automap from here,Properties of several rooms,"CheckBox label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+roomsProperties.eachRoomHasItsOwn,Each room has its own description and objects: open a room on its own to change them.,Properties of several rooms > Description &amp; Objects tab,TextBlock text
+roomsProperties.forAMazeOrA,"For a maze, or a room that moves (a lift): automap stops mapping while you're in it, and carries on from wherever you come out, with a dotted ? join for the way through",Properties of several rooms,CheckBox tooltip
+roomsProperties.lines,_Lines:,Properties of several rooms > Shapes &amp; Lines tab,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
+roomsProperties.mixed,Mixed,Properties of several rooms > Shapes &amp; Lines tab,ComboBox text
+roomsProperties.moves,_Moves,Properties of several rooms,"CheckBox label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+roomsProperties.objectListPosition,Object List Position,Properties of several rooms > Description &amp; Objects tab,HeaderedContentControl heading
+roomsProperties.objectText,Ob_ject Text:,Properties of several rooms > Colours tab,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
+roomsProperties.putEveryRoomsObjectList,Put every room's object list back at the default spot (or out of the way of joins),Properties of several rooms > Description &amp; Objects tab > Object List Position group,Button tooltip
+roomsProperties.region,Region,Properties of several rooms,TabItem heading
+roomsProperties.region2,Regio_n:,Properties of several rooms > Region tab,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
+roomsProperties.reset,_Reset,Properties of several rooms > Description &amp; Objects tab > Object List Position group,"Button label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+roomsProperties.roomBorder,Room _Border:,Properties of several rooms > Colours tab,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
+roomsProperties.roomFill,Room _Fill:,Properties of several rooms > Colours tab,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
+roomsProperties.roomProperties,Room Properties,Properties of several rooms,Window window title
+roomsProperties.roomText,Room _Text:,Properties of several rooms > Colours tab,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
+roomsProperties.rooms,Rooms:,Properties of several rooms,Label label; beside the box it names
+roomsProperties.secondFill,Second Fi_ll:,Properties of several rooms > Colours tab,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
+roomsProperties.secondFillLocation,Second Fill location,Properties of several rooms > Colours tab,ComboBox name read out by screen readers
+roomsProperties.setCustomColoursForThese,"Set custom colours for these rooms, or leave as Default to use the map settings.",Properties of several rooms > Colours tab,TextBlock text
+roomsProperties.shape,S_hape:,Properties of several rooms > Shapes &amp; Lines tab,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
+roomsProperties.shapesLines,Shapes & Lines,Properties of several rooms,TabItem heading
+roomsProperties.subtitleText,Subtitle Te_xt:,Properties of several rooms > Colours tab,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
+sameWay.automappingAWayLeadsSomewhere,Automapping: A Way Leads Somewhere New,Automap: a way that now leads somewhere else,Window window title
+sameWay.height,Height,Automap: a way that now leads somewhere else,Window label
+sameWay.whichIsItAutomapWaits,"Which is it? Automap waits for your answer, since a wrong one leads to more mistakes.",Automap: a way that now leads somewhere else,TextBlock text
 shape.ellipse,Ellipse,"Room shapes, by name",
 shape.notARoom,Not a room,"Room shapes, by name",
 shape.octagonal,Octagonal,"Room shapes, by name",
@@ -608,6 +900,8 @@ split.to,to {0},Edit > Rooms > Split Room: the ways in and out of the room,{0} i
 split.wayBackHere,"{0}, back here",Edit > Rooms > Split Room: the ways in and out of the room,"{0} is the way, which loops back into the room"
 split.wayTo,{0} to {1},Edit > Rooms > Split Room: the ways in and out of the room,"{0} is the way (a direction or command), {1} a room"
 split.withBack,{0} ({1} back),Edit > Rooms > Split Room: the ways in and out of the room,"{0} is a way to a room, {1} the way back"
+splitRoom.height,Height,Split Room,Window label
+splitRoom.splitRoom,Split Room,Split Room,Window window title
 stats.bent,"{0} bent connections, {1} with no text","Project > Map Statistics (the report, also saved as a log file)",
 stats.bentOne,"{0} bent connection, {1} with no text","Project > Map Statistics (the report, also saved as a log file)",When there's one
 stats.cantWrite,"Unable to write the log file:
@@ -667,6 +961,9 @@ stats.withMargins,"Dimensions with margins: height {0}, width {1}","Project > Ma
 stats.withoutMargins,"Dimensions without margins: height {0}, width {1}","Project > Map Statistics (the report, also saved as a log file)",{0} and {1} are sizes
 stats.written,Wrote log to {0},"Project > Map Statistics (the report, also saved as a log file)",{0} is the file's path
 stats.writtenTitle,Log file written,"Project > Map Statistics (the report, also saved as a log file)","Message title, after saving the report"
+statsWindow.copy,_Copy,Map Statistics,"Button label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+statsWindow.mapStatistics,Map Statistics,Map Statistics,Window window title
+statsWindow.saveAs,_Save as...,Map Statistics,"Button label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 status.addedBackground,Added background,"Status bar, at the bottom of the main window",
 status.addedLabel,Added label,"Status bar, at the bottom of the main window",
 status.addedRoom,Added room,"Status bar, at the bottom of the main window",
@@ -719,10 +1016,31 @@ theme.field.objectListOffset,object list offset,Map Theme: why a theme file can'
 theme.field.textOffset,text offset,Map Theme: why a theme file can't be imported,"What's out of range, inside theme.error.range"
 theme.field.verticalMargin,vertical margin,Map Theme: why a theme file can't be imported,"What's out of range, inside theme.error.range"
 tidy.progress,Tidying the map...,Shown while Tidy Map works (with a Cancel button),
+tidyMap.method,Method,Tidy Map,HeaderedContentControl heading
+tidyMap.movesRoomsAStepAt,"Moves rooms a step at a time while that makes the map read better, like the tidy while automapping but free to move rooms further. Keeps the map familiar. A few seconds at most.",Tidy Map > Method group,TextBlock text
+tidyMap.onlyTheSelectedRoomsMove,Only the selected rooms move; the rest of the map stays where it is.,Tidy Map > Rooms group,RadioButton tooltip
+tidyMap.rooms,Rooms,Tidy Map,HeaderedContentControl heading
+tidyMap.selectTwoOrMoreRooms,Select two or more rooms to tidy just those.,Tidy Map > Rooms group,TextBlock text
+tidyMap.solverThorough,Solver (t_horough),Tidy Map > Method group,"RadioButton label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+tidyMap.stepByStepQuick,Step by step (_quick),Tidy Map > Method group,"RadioButton label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+tidyMap.theSelectedRooms,The _selected rooms,Tidy Map > Rooms group,"RadioButton label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+tidyMap.theWholeMap,The _whole map,Tidy Map > Rooms group,"RadioButton label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+tidyMap.tidy,_Tidy,Tidy Map,"Button label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+tidyMap.tidyMap,Tidy Map,Tidy Map,Window window title
+tidyMap.worksTheWholeLayoutOut,"Works the whole layout out again in one go with a constraint solver, then polishes it step by step. Can untangle layouts the quick tidy gets stuck on, but may move rooms a long way. Takes about six seconds.",Tidy Map > Method group,TextBlock text
 tooltip.joinDoor,{0} (Door),Map: the tooltip when the pointer rests on a room or join,{0} is the join's name
 tooltip.roomDark,{0} (Dark),Map: the tooltip when the pointer rests on a room or join,{0} is the room's name
 tooltip.roomProblems,{0} - Room validation issues:,Map: a room's tooltip when Edit > Validation finds a problem with it,"{0} is the room's name, or tooltip.roomDark"
 tooltip.splitJoin,Split join between {0} and {1}: Ctrl-click a stub to go to the room at its other end.,Map: the tooltip when the pointer rests on a room or join,{0} and {1} are rooms' names
+transcript.currentRoom,Current Room,Transcript window,Button label
+transcript.goBackAMoveIn,"Go back a move in the transcript, leaving the map as it is; Next Move plays it again (F9)",Transcript window,Button tooltip
+transcript.nextMove,Next Move,Transcript window,Button label
+transcript.pause,Pause,Transcript window,Button label
+transcript.playToEnd,Play to End,Transcript window,Button label
+transcript.previousMove,Previous Move,Transcript window,Button label
+transcript.selectTheRoomAutomapThinks,"Select the room automap thinks you're in, and center the map on it",Transcript window,Button tooltip
+transcript.transcript,Transcript,Transcript window,Window window title
+transcriptMonitor.theGameSoFarClick,The game so far. Click to see the whole transcript and copy text from it.,Automap panel: the transcript,UserControl tooltip
 undo.addAnotherStopFor,Add another stop for {0},Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo; {0} is a room's name"
 undo.addBackground,Add background,Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo"
 undo.addConnection,Add connection,Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo"
@@ -810,5 +1128,17 @@ validation.danglingConnectors,Room has dangling connectors.,Map: a room's toolti
 validation.nameNotUnique,The room name is not unique.,Map: a room's tooltip when Edit > Validation finds a problem with it,
 validation.noDescription,There is no description for this room.,Map: a room's tooltip when Edit > Validation finds a problem with it,
 validation.noSubtitle,Room must have a subtitle.,Map: a room's tooltip when Edit > Validation finds a problem with it,
+whatMovedIt.dontSayTheJoinIs,"Don't say: the join is labelled '?', and automap asks again next time",What moved it? (automap),Button tooltip
+whatMovedIt.eGPushButton,e.g. push button,What moved it? (automap),TextBox placeholder in an empty box
+whatMovedIt.whatMovedIt,What Moved It?,What moved it? (automap),Window window title
+whichRoom.description,_Description,Automap: which room do you mean?,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+whichRoom.disambiguateRooms,Disambiguate Rooms,Automap: which room do you mean?,Window window title
+whichRoom.dontAskAgainMakeA,Don't ask again: make a best guess,Automap: which room do you mean?,CheckBox label
+whichRoom.mapNothingForThisAutomap,Map nothing for this: automap carries on from the next room it can place,Automap: which room do you mean?,Button tooltip
+whichRoom.objects,Objects,Automap: which room do you mean?,Label label
+whichRoom.room,_Room,Automap: which room do you mean?,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+whichRoom.whenTheTranscriptSays,When the transcript says:,Automap: which room do you mean?,Label label; beside the box it names
+whichRoom.whichRoomDoesItMean,Which room does it mean?,Automap: which room do you mean?,Label label
+whichRoom.youCanTurnThisBack,You can turn this back off in Automap Settings (the ⚙ on the automap panel).,Automap: which room do you mean?,TextBlock text
 window.title,{0}{1} - {2},The window's title bar,"{0} is the map's name, {1} * when it has unsaved changes, {2} the app's name"
 window.titleVersion,{0}{1} - {2} - {3},The window's title bar,"{0} is the map's name, {1} * when it has unsaved changes, {2} the app's name, {3} its version"
