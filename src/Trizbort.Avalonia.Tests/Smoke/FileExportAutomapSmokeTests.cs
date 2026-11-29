@@ -670,7 +670,8 @@ public class FileExportAutomapSmokeTests
 
         // Status bar indicator and the automap panel are both visibility-bound to IsAutomapActive.
         var xaml = LoadMainWindowXaml();
-        xaml.Descendants(Ui + "TextBlock").Any(t => (string?)t.Attribute("Text") == "Automap Running").ShouldBeTrue();
+        xaml.Descendants(Ui + "TextBlock").Any(t => (string?)t.Attribute("Text") == "{l:T mainWindow.automapRunning}").ShouldBeTrue();
+        Trizbort.Localisation.Strings.Get("mainWindow.automapRunning").ShouldBe("Automap Running");
         var bar = xaml.Descendants().First(e => e.Name.LocalName == "AutomapPanel");
         ((string?)bar.Attribute("IsVisible")).ShouldBe("{Binding IsAutomapActive}");
 
