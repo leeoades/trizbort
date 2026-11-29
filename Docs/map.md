@@ -53,8 +53,8 @@ At the top:
   several rooms selected, **K** switches each one over, while **Ctrl+K** makes them all dark and **Ctrl+Shift+K** all
   lit.
 - **Underwater**, **Light source**, **Dangerous** and any others your map has: each puts its mark on the room (a
-  band of waves, a small badge...). Add your own, and change how each is marked, in the
-  [Theme Designer](settings.md#theme-designer)'s **Room properties** page.
+  band of waves, a small badge...). Add your own, and change how each is marked, on the **Room properties** page of
+  [Map Theme](settings.md#room-properties).
 - **Moves**: a lift, a car or a train, a room that takes you with it. Automap shows it at each stop as a copy with
   its name (see [Automap](automap.md)).
 - **Don't automap from here**: for a maze, or anywhere automap can't follow.
@@ -109,7 +109,7 @@ Mrs Jones
 brackets, such as **[c]** for a container or **[m]** for a man: **Object syntax** above the list shows them all.
 They're used when exporting to game source and don't show on the map.
 
-On the map the list goes below the room, or wherever the map's default is (Map Settings, Rooms), and moves to another
+On the map the list goes below the room, or wherever the map's theme puts it ([Map Theme](settings.md#changing-a-theme)), and moves to another
 side if that spot would cross a join or another room. Drag a list to put it somewhere else, inside the room too once
 it's selected. **Reset Object List Position** (the room's right-click menu, Room) puts it back.
 

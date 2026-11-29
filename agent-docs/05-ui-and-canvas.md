@@ -36,18 +36,22 @@ Maps without individual style overrides apply themes immediately, including room
 label colours. Otherwise, application asks whether to replace individual styles (Yes),
 preserve them (No, the default), or cancel. Detection uses `MapTheme.HasIndividualStyles`;
 errors are displayed without silently falling back to another font.
-The Avalonia `MapThemeDialog` lists `ThemeEntry` rows (Built-in, My themes, and "This map" first only when no
-listed theme has the map's look, by `MapTheme.SameLook`; otherwise the matching theme is selected) with a
-`MapThemePreview` (Controls) thumbnail and a large preview drawn from the `MapTheme` itself, without applying it. My
-themes are `.trizbort-theme` files in `ThemeLibrary.Default` (`<config folder>/Themes`); Import and Export Theme
-(which captures the map's look, saves it to the chosen file and adds it) copy into it; rename/delete act on those
-files. Apply asks Change/Keep/Cancel for individually styled rooms only when `MapTheme.HasIndividualStyles`.
-`ThemeDesignerDialog` (Edit > Theme Designer) edits a working `MapTheme` (`ThemeDesignerViewModel.Working`, captured
-from the map). Clicking the large `MapThemePreview` uses `HitTest`/`BoundsOf` (`ThemeSampleElement`) to choose a part;
-a toolbar in an overlay `Canvas` is placed beside it after each `Drawn`. Every change goes through `Change` (JSON
-snapshot undo/redo; a drag is one step via `BeginDrag`). Save applies the working theme with
-`EditorSession.ApplyTheme(theme, false)` as one undo step. Map Settings no longer has Colours/Fonts tabs or the line,
-arrow, stalk, label-gap, shape, dark-corner, object-gap and hand-drawn settings (Regions is tab 3, Styles tab 4). There is no Infer button: `LegacyMapFileEngine.Load(path)` runs
+The Avalonia `MapThemeDialog` (Edit > Map Theme) is chooser and designer in one. The left list has `ThemeEntry` rows:
+Custom (the map's look, only when it matched no theme as the dialog opened, and kept for the session), Built-in, and
+My themes (`.trizbort-theme` files in `ThemeLibrary.Default`, `<config folder>/Themes`), each with a compact
+`MapThemePreview`. Duplicate copies any entry into My themes (how built-ins are changed); Import copies a file in;
+Export writes the chosen entry. Each entry gets a `ThemeDesignerViewModel` when chosen (`EnsureDesigner`), started
+from its theme with the map's room property list overlaid; built-ins are read-only (`IsEditable` false). The right side
+has two tabs: **Map style** (a large `MapThemePreview`: clicking uses `HitTest`/`BoundsOf` (`ThemeSampleElement`) to
+choose a part, and a toolbar in an overlay `Canvas` is placed after each `Drawn` at the candidate spot covering least of
+`RoomBounds`; dragging the object list uses `ObjectSpotAt` for side/inside/gap) and **Room properties** (sample tiles,
+`CornerPicker`). Every change goes through the designer's `Change` (JSON snapshot undo/redo; a drag is one step via
+`BeginDrag`). Apply calls `SaveChangedThemes` then `EditorSession.ApplyDesign(designer.Working, replace)` as one undo
+step; it asks Change/Keep/Cancel for individually styled rooms only when `MapTheme.HasIndividualStyles`. Cancel asks
+before throwing changes away. Map Settings no longer has Colours/Fonts tabs or the line, arrow, stalk, label-gap,
+shape, dark-corner, object position/gap and hand-drawn settings (Regions is tab 3, Styles tab 4).
+`MapTheme.Apply` also reshapes rooms that had the old default shape (and default corners), and sets
+`DefaultObjectsPosition/Inside` from `ObjectsPosition/ObjectsInside`. The selection halo uses the SelectedLine colour. There is no Infer button: `LegacyMapFileEngine.Load(path)` runs
 `RoomStyleInference` (`Apply(whileLoading: true)`, not dirty, no undo step) as a file opens.
 See the theme format and preservation rules in the storage reference.
 

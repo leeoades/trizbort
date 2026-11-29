@@ -264,7 +264,7 @@ list is `Settings.RoomProperties`, saved as `<roomProperties><property name mark
 settings block; a map without the element gets the defaults; Dark is always first. Dark stays `Room.IsDark`
 (`isDark`); other properties are `Room.Properties`, saved as the room attribute `properties="A|B"` (names can't hold
 `|`). `MapTheme.RoomProperties` (optional in theme JSON) carries marks by name: `Apply` re-marks the map's
-properties with matching names and never adds or removes any. The theme designer's save calls
+properties with matching names and never adds or removes any. Map Theme's Apply calls
 `RoomProperties.UseList`, which carries renames (via the designer-only `Key`, the name when it opened) and deletions
 to the rooms. Drawing: `Avalonia\Drawing\RoomPropertyMarks.cs`, from `RoomDrawingAdapter` step 8; Dark with a
 top-right corner keeps the legacy `GetDarknessTriangle`.

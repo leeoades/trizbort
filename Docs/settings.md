@@ -88,17 +88,15 @@ the text of an `ABOUT` command in the game.
 
 ### Rooms & Editing
 
-![Map Settings, Rooms & Editing: drag the object list to where it should go.](images/map-settings-rooms.png)
+![Map Settings, Rooms & Editing.](images/map-settings-rooms.png)
 
 - **Default Room Text**, the name a new room starts with.
-- **Object List Position**: drag the sample list to where object lists go, beside a side or corner of the room or
-  inside it.
 - **Advanced:** the size of handles and ports, and how near you must click to pick something
   (**Snap to Element Distance**). Make it bigger if things are hard to pick up.
 - **Margins:** **Wrap Text at Dashes**, and margins round this map's exported pictures.
 
-The map's colours, fonts, line widths, arrows, room shape and hand-drawn style are in the
-[Theme Designer](#theme-designer).
+The map's colours, fonts, line widths, arrows, room shape, where object lists go and the hand-drawn style are part of
+its [theme](#themes).
 
 ### Regions
 
@@ -119,58 +117,56 @@ Styles are saved in the map. Older versions draw each label as it looks now.
 
 ## Themes
 
-A theme changes the whole look of a map in one go. Choose **Edit > Map Theme...**: the list has the **Built-in**
-themes (Classic, Parchment, Dark, High contrast and Sketch) and **My themes**, with the one your map uses
-highlighted. If you've changed the map's look since, it's listed first as **This map**. The picture on the right shows
-the chosen theme on a few sample rooms; **Apply Theme** uses it.
+A theme is the whole look of a map: its colours, fonts, lines, room shape and the marks on rooms' properties. Choose
+**Edit > Map Theme...**. On the left are the **Built-in** themes (Classic, Parchment, Dark, High contrast and Sketch)
+and **My themes**, with the one your map uses chosen. If you've changed the map's look since, it's listed first as
+**Custom**, and stays there while the dialog is open so you can go back to it. On the right is the chosen theme on a
+sample map; **Apply Theme** puts it on your map, as one undo step.
 
-![Map Theme: the themes, with a picture of the one chosen.](images/map-themes.png)
+![Map Theme: one of your themes, with the room name chosen and its toolbar beside it.](images/map-themes.png)
 
-- **A theme** sets the map's colours, fonts, region colours, default room shape, hand-drawn style, line sizes, grid and
-  margins. It never changes your rooms, joins, names or layout. Regions are matched by name.
+- **A theme** sets the map's look. It never changes your rooms, joins, names or layout. Regions are matched by name.
+  Rooms with the map's usual shape take the theme's.
 - **If some rooms or lines have their own colours or shapes**, Apply asks whether to change them to the theme's too
   or keep them.
-- **Export Theme...** saves the map's look to a `.trizbort-theme` file to share, and adds it to My themes.
-  **Import Theme...** adds a theme file to My themes. Either way it stays in the list for every map. Type in the name
-  box to rename one of your themes, or **Delete** it. A theme needs its fonts installed.
+- **Duplicate** copies the chosen theme into My themes, ready to change and rename. It's how you change a built-in
+  theme. **Delete** takes one of your themes out of the list.
+- **Import Theme...** adds a `.trizbort-theme` file to My themes, for every map. **Export Theme...** saves the chosen
+  theme to a file to share. A theme needs its fonts installed.
 - **When a map opens**, styling most of its rooms share (at least three quarters, in the same region) becomes the map's
-  default, and the rooms stop carrying their own copy. The map looks the same, but now a theme or **Map Settings**
-  change reaches those rooms too. Rooms that differ keep their own styling.
+  default, and the rooms stop carrying their own copy. The map looks the same, but now a theme reaches those rooms too.
 
-Applying a theme is one undo step.
+### Changing a theme
 
-## Theme Designer
-
-**Edit > Theme Designer...** changes the look of your map by clicking a sample of it. Click a room's name, its
-subtitle, the object list, a join, its label, a room, the dark room's corner or the map itself, and a small toolbar
-appears beside it.
-
-![Theme Designer: the room name chosen, with its font, size and colour.](images/theme-designer.png)
+Your themes and **Custom** can be changed on the sample map (**Map style**). Click a room's name, its subtitle, the
+object list, a join, its label, a room, the dark room's corner, the end room, the selected room, the room under the
+mouse, or the map itself, and a small toolbar appears beside it, off the rooms:
 
 - **Text:** the font, **−** and **+** for its size, bold, italic and colour. Room names take their colour from the
   map's default region.
-- **Object list:** drag it up or down for the gap below its room, or use **−** and **+**.
-- **Join:** thickness, arrow size, how far it goes straight out of a room, and its colour. A join's label has its
-  gap from the join.
-- **Room:** the shape new rooms get, its fill and its border colour.
-- **Along the bottom:** the canvas, grid and highlight colours (joins selected or under the mouse, which don't show in
-  exports), start and end rooms, and **Hand-drawn** for a sketched look.
+- **Object list:** drag it round the room to any side or corner, or into the room; how far you drag it out sets its
+  gap. **−** and **+** change the gap too.
+- **Join:** thickness, arrow size, how far it goes straight out of a room before turning, and its colour. A join's
+  label has its gap from the join.
+- **Room:** the shape, its fill and its border colour.
+- **End room, Selected, Under the mouse:** the glow round the end room, and the colours for what you've selected
+  and what's under the mouse (they don't show in exports).
+- **The map:** the canvas and grid colours, and **Hand-drawn** for a sketched look.
+
+**Undo** and **Redo** (Ctrl+Z, Ctrl+Y) step through the changes to the chosen theme. Changes to your themes are saved
+when you apply; **Cancel** throws them all away (it asks first).
 
 ### Room properties
 
 The **Room properties** page shows a sample room for each of the map's properties: Dark, Underwater, Light source,
 Dangerous and any you add with **+ New property**. Click one to change how it's marked: a **corner**, a **band** along
 an edge (waves, solid or dotted), a **pattern** over the room (dots, hatching, a grid or stars) or a **badge** with a
-letter or symbol.
+letter or symbol. Click a corner of the little room to choose where a badge or corner goes.
 
-![Theme Designer, Room properties: Underwater chosen, a band of waves along the bottom.](images/theme-designer-properties.png)
+![Map Theme, Room properties: Underwater chosen, a band of waves along the bottom.](images/map-themes-properties.png)
 
-Marks are drawn over the room and never change its fill or border, so regions and colours still
-show. Leave the colour unset to use the map's border colour. Rename a property and its rooms follow; delete one and
-its rooms lose it. Dark can't be renamed or deleted. Tick properties for a room in its **Room Properties**.
-
-**Undo** and **Redo** (Ctrl+Z, Ctrl+Y) step through your changes. **Save** puts them on the map as one undo step;
-**Cancel** throws them away. A map you've changed shows as **This map** in Map Theme, where **Export Theme...** keeps
-the look for other maps.
+Marks are drawn over the room and never change its fill or border, so regions and colours still show. Leave the colour
+unset to use the map's border colour. Rename a property and its rooms follow; delete one and its rooms lose it. Dark
+can't be renamed or deleted. Tick properties for a room in its **Room Properties**.
 
 Next: [Exporting](exporting.md)

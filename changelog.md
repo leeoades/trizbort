@@ -14,24 +14,27 @@ Recast version numbers start again at 0.9 and follow [semantic versioning](https
 
 ### Added
 
-- **Edit > Theme Designer...** changes the map's look by clicking a sample map: a small toolbar appears beside the
-  room name, subtitle, object list, join, join label, room or dark corner you click, with its font, size (− and +),
-  colours, line thickness, arrow size and room shape. Drag the object list for its gap from the room. Undo and Redo
-  work as you go; Save puts it all on the map as one undo step.
+- **Change a theme by clicking it**: in **Map Theme**, click a part of the sample map (a room name, subtitle, object
+  list, join, its label, a room, the dark corner, the end room, a selected room, the room under the mouse, the map)
+  and a small toolbar appears beside it, off the rooms, with its font, size (− and +), colours, line thickness, arrow
+  size, how far joins go straight out of rooms, and room shape. Drag the object list round the room to put it at any
+  side or corner, or inside. Undo and Redo work as you go.
+- **Duplicate** a theme in Map Theme to make your own copy to change and rename; it's how you change a built-in theme.
 - **Room properties**: as well as Dark, a room can be **Underwater**, a **Light source** or **Dangerous**, or have
   properties you add yourself. Tick them in Room Properties. Each has a mark drawn over its rooms (a corner, a band
-  along an edge, a pattern or a badge), set on the Theme Designer's Room properties page and carried by themes.
+  along an edge, a pattern or a badge), set on Map Theme's Room properties page and carried by themes.
 
 ### Changed
 
 - **Map Settings** no longer has Colours and Fonts tabs, or the line width, arrow, stalk, label gap, room shape,
-  dark-corner and hand-drawn settings: they're all in the Theme Designer.
+  dark-corner, object list position and hand-drawn settings: they're all in Map Theme.
+- **Applying a theme reshapes rooms that had the map's usual shape**, so a theme's room shape shows on the map.
+- **The selection's glow** uses the theme's selected colour (it was always yellow).
 
 - **Map Theme** shows a picture of each theme, in the list and larger beside it, so you can see a theme before you
-  apply it. The theme the map uses is highlighted; a map changed since its theme is listed first as This map.
+  apply it. The theme the map uses is chosen; a map changed since its theme is listed first as Custom.
 - **Imported themes stay**: **Import Theme...** adds the theme to a My themes list for every map. **Export Theme...**
-  saves the map's look to a file and adds it there too. Rename your themes in place or **Delete** them. Export
-  Selected Theme and Export Current Map Theme are now just Export Theme.
+  saves the chosen theme to a file. Rename your themes in place or **Delete** them.
 - **Applying a theme asks** whether to change rooms and lines that have their own colours or shapes, only when the
   map has some. The checkbox for this has gone.
 - **Infer Default Room Style has gone**: it now happens as a map opens. Styling most rooms share becomes the map's
