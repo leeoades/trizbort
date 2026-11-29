@@ -3288,7 +3288,7 @@ public sealed class Automap : IAutomapController
   }
 
 
-  private static readonly UiText AccessErrorMessage = new("automap.error.access");
+  private static readonly UiText _accessErrorMessage = new("automap.error.access");
 
   /// <summary>
   ///   Writes an error log (the error, the transcript, the settings and automap's reasoning for the last lines) and
@@ -3431,7 +3431,7 @@ public sealed class Automap : IAutomapController
     }
     catch (UnauthorizedAccessException ex)
     {
-      await FailAsync(tokenSource, ex, new UiText("automap.error.accessTitle"), AccessErrorMessage);
+      await FailAsync(tokenSource, ex, new UiText("automap.error.accessTitle"), _accessErrorMessage);
       return;
     }
     catch (Exception ex) when (ex is not OperationCanceledException)
@@ -3642,7 +3642,7 @@ public sealed class Automap : IAutomapController
     }
     catch (UnauthorizedAccessException ex)
     {
-      await FailAsync(tokenSource, ex, new UiText("automap.error.accessTitle"), AccessErrorMessage);
+      await FailAsync(tokenSource, ex, new UiText("automap.error.accessTitle"), _accessErrorMessage);
     }
     catch (Exception ex) when (ex is not OperationCanceledException)
     {
