@@ -212,7 +212,7 @@ public class MapThemeViewModelTests
                     dialog.CaptureRenderedFrame()?.Dispose();
                 }
 
-                sample.PartsOf(part).ShouldNotBeEmpty($"{part} is drawn");
+                sample.PartsOf(part).ShouldNotBeEmpty($"{part} is drawn; bounds {sample.Bounds}, look {sample.Look?.Name}, visible {sample.IsEffectivelyVisible}, designer {vm.Designer != null}, dialog {dialog.Bounds}");
 
                 var origin = sample.TranslatePoint(new Point(0, 0), overlay) ?? default;
                 var at = new Rect(Canvas.GetLeft(toolbar), Canvas.GetTop(toolbar), toolbar.Bounds.Width, toolbar.Bounds.Height);
