@@ -177,6 +177,7 @@ public class DialogCaptureTests
             var designerVm = sp.GetRequiredService<ThemeDesignerViewModel>();
             designerVm.Initialize(MapTheme.BuiltInThemes()[1]);
             designerVm.Selected = Trizbort.Avalonia.Controls.ThemeSampleElement.RoomName;
+            designerVm.SelectedPropertyIndex = 1; // Underwater: an edge band of waves
             CaptureDialog(output, files, "ThemeDesigner", new ThemeDesignerDialog { DataContext = designerVm });
 
             var appSettingsVm = sp.GetRequiredService<AppSettingsViewModel>();

@@ -161,7 +161,11 @@ appears beside it.
 The **Room properties** page shows a sample room for each of the map's properties: Dark, Underwater, Light source,
 Dangerous and any you add with **+ New property**. Click one to change how it's marked: a **corner**, a **band** along
 an edge (waves, solid or dotted), a **pattern** over the room (dots, hatching, a grid or stars) or a **badge** with a
-letter or symbol. Marks are drawn over the room and never change its fill or border, so regions and colours still
+letter or symbol.
+
+![Theme Designer, Room properties: Underwater chosen, a band of waves along the bottom.](images/theme-designer-properties.png)
+
+Marks are drawn over the room and never change its fill or border, so regions and colours still
 show. Leave the colour unset to use the map's border colour. Rename a property and its rooms follow; delete one and
 its rooms lose it. Dark can't be renamed or deleted. Tick properties for a room in its **Room Properties**.
 

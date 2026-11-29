@@ -18,7 +18,8 @@ map-settings-lines.png              MapSettings__Lines-Grid__default.png
 map-settings-rooms.png              MapSettings__Rooms-Editing__default.png
 map-settings-styles.png             MapSettings__Styles__default.png
 map-themes.png                      MapTheme__main__default.png
-theme-designer.png                  ThemeDesigner__main__default.png
+theme-designer.png                  ThemeDesigner__Look__default.png
+theme-designer-properties.png       ThemeDesigner__Room-properties__default.png
 token-zoomed-out.png                here-token-zoomed-out.png
 backgrounds.png                     backgrounds.png
 quick-map.png                       quick-map.png
