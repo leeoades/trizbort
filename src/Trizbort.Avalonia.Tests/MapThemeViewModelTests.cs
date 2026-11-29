@@ -214,7 +214,7 @@ public class MapThemeViewModelTests
                     dialog.CaptureRenderedFrame()?.Dispose();
                 }
 
-                sample.PartsOf(part).ShouldNotBeEmpty($"{part} is drawn; bounds {sample.Bounds}, look {sample.Look?.Name}, visible {sample.IsEffectivelyVisible}, designer {vm.Designer != null}, dialog {dialog.Bounds}; up {string.Join(" < ", global::Avalonia.VisualTree.VisualExtensions.GetVisualAncestors(sample).Select(v => v.GetType().Name + ":" + v.Bounds.Size + (v.IsVisible ? "" : "(hidden)")))}");
+                sample.PartsOf(part).ShouldNotBeEmpty($"{part} is drawn; bounds {sample.Bounds}, look {sample.Look?.Name}, visible {sample.IsEffectivelyVisible}, designer {vm.Designer != null}, dialog {dialog.Bounds}; pages {dialog.FindControl<TabControl>("Pages")!.Bounds} sel {dialog.FindControl<TabControl>("Pages")!.SelectedIndex} pagesUp {string.Join(" < ", global::Avalonia.VisualTree.VisualExtensions.GetVisualAncestors(dialog.FindControl<TabControl>("Pages")!).Select(v => v.GetType().Name + ":" + v.Bounds.Size + (v.IsVisible ? "" : "(hidden)")))}; up {string.Join(" < ", global::Avalonia.VisualTree.VisualExtensions.GetVisualAncestors(sample).Select(v => v.GetType().Name + ":" + v.Bounds.Size + (v.IsVisible ? "" : "(hidden)")))}");
 
                 var origin = sample.TranslatePoint(new Point(0, 0), overlay) ?? default;
                 var at = new Rect(Canvas.GetLeft(toolbar), Canvas.GetTop(toolbar), toolbar.Bounds.Width, toolbar.Bounds.Height);
