@@ -4,6 +4,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using Trizbort.Domain.Enums;
 using Trizbort.Editor.Input;
+using Trizbort.Localisation;
 
 namespace Trizbort.Editor.Commands;
 
@@ -31,8 +32,27 @@ public sealed partial class CommandCatalogue
     if (string.IsNullOrEmpty(command.Id)) throw new ArgumentException("Command id is required.", nameof(command));
     if (_byId.ContainsKey(command.Id)) throw new InvalidOperationException($"Duplicate command id '{command.Id}'.");
 
+    command = Localise(command);
     _byId[command.Id] = command;
     _commands.Add(command);
+  }
+
+  /// <summary>
+  ///   The command's titles in the app's language (<see cref="Strings" />): "command.&lt;id&gt;" (or its
+  ///   <see cref="EditorCommand.TextKey" />), ".context" for the right-click title, and "contextMenu.&lt;name&gt;" for
+  ///   its right-click submenu. Titles made as the menu opens (<see cref="EditorCommand.DynamicTitle" />) aren't yet.
+  /// </summary>
+  public static EditorCommand Localise(EditorCommand command)
+  {
+    var key = command.TextKey ?? "command." + command.Id;
+    return command with
+    {
+      Title = command.Title == null ? null : Strings.Get(key, command.Title),
+      ContextTitle = command.ContextTitle == null ? null : Strings.Get(key + ".context", command.ContextTitle),
+      ContextSubmenu = command.ContextSubmenu == null
+        ? null
+        : Strings.Get("contextMenu." + Strings.Slug(command.ContextSubmenu), command.ContextSubmenu)
+    };
   }
 
   /// <summary>The command of the given scope bound to <paramref name="gesture" />, or null.</summary>

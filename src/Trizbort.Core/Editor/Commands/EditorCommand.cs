@@ -15,6 +15,12 @@ public sealed record EditorCommand
   public string Title { get; init; }
 
   /// <summary>
+  ///   The key of the title's text in a language pack, when it isn't "command.&lt;id&gt;": a title that differs by
+  ///   platform has a key for each ("command.file.exit.quit" is Quit, off Windows).
+  /// </summary>
+  public string TextKey { get; init; }
+
+  /// <summary>
   ///   The title on a right-click menu, when it needs more than the menu bar's (which has its submenu to say what
   ///   it's about): "Automap: I'm Here" for Project > Automap > I'm Here. Null to use <see cref="Title" />.
   /// </summary>

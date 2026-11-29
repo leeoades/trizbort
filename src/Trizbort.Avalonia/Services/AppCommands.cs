@@ -139,6 +139,7 @@ public static class AppCommands
             Id = "file.exit",
             // Exit on Windows, Quit on Linux and Mac, as each calls it
             Title = OperatingSystem.IsWindows() ? "E_xit" : "_Quit",
+            TextKey = OperatingSystem.IsWindows() ? null : "command.file.exit.quit",
             MenuPath = "File",
             Group = "3-exit",
             // Windows: Alt+F4 is handled by the OS (shown only). Linux: Primary+Q. macOS: Cmd+Q (Primary).

@@ -251,6 +251,7 @@ public partial class AppSettingsViewModel : ViewModelBase
             ? System.Drawing.Color.FromArgb(glow.R, glow.G, glow.B)
             : System.Drawing.Color.FromArgb(0x14, 0xB8, 0xA6);
         InvertMouseWheel = settings.InvertMouseWheel;
+        InitializeLanguage(settings);
         CantUpdateItself = Trizbort.Updates.UpdateCoordinator.Current?.CanUpdate != true;
         UpdatesNotify = settings.Updates == UpdateMode.Notify;
         UpdatesAutomatic = settings.Updates == UpdateMode.Automatic;
@@ -296,6 +297,7 @@ public partial class AppSettingsViewModel : ViewModelBase
             ? "#14B8A6"
             : $"#{HereGlowColor.R:X2}{HereGlowColor.G:X2}{HereGlowColor.B:X2}";
         settings.InvertMouseWheel = InvertMouseWheel;
+        ApplyLanguage(settings);
         settings.Updates = UpdateChoice;
         if (settings.OpenTrizbortFiles != OpenTrizbortFiles)
         {

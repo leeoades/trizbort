@@ -1,0 +1,82 @@
+key,english,where,notes
+appSettings.aTransparentPngOrAn,"A transparent PNG, or an SVG. A picture taller than it is wide stands on the room, like the pawn; anything else lies flat, like the disc.",App Settings > Map tab > Where you are group,Button tooltip
+appSettings.allPorts16,All ports (16),App Settings > General tab > Preferences group,ComboBoxItem label
+appSettings.alwaysPan,Always pan,App Settings > General tab > Preferences group,ComboBoxItem label
+appSettings.alwaysZoom,Always zoom,App Settings > General tab > Preferences group,ComboBoxItem label
+appSettings.appDefaults,App defaults,App Settings > General tab,HeaderedContentControl heading
+appSettings.applicationSettings,Application Settings,App Settings,Window window title
+appSettings.applyStyleToNewRooms,Apply _style to new rooms,App Settings > Map tab > Preferences group,"CheckBox label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+appSettings.automatic,Automatic,App Settings > General tab > Preferences group,ComboBoxItem label
+appSettings.automaticAMouseWheelZooms,"Automatic: a mouse wheel zooms, a trackpad two-finger scroll pans. Ctrl + scroll or a pinch always zooms.",App Settings > General tab > Preferences group,ComboBox tooltip
+appSettings.bmp,BMP,App Settings > General tab > Smart Save group,ComboBoxItem label
+appSettings.characters,characters,App Settings > Tooltips tab > Descriptions group,TextBlock text
+appSettings.checkForUpdatesButLet,"Check for updates, but let me choose whether to download a_nd install them",App Settings > General tab > Updates group,"AccessText text; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+appSettings.defaultFontName,Default _Font Name:,App Settings > General tab > App defaults group,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
+appSettings.defaultImageSaveType,_Default Image Save Type:,App Settings > General tab > Smart Save group,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
+appSettings.descriptions,Descriptions,App Settings > Tooltips tab,HeaderedContentControl heading
+appSettings.diagonals8,Diagonals (8),App Settings > General tab > Preferences group,ComboBoxItem label
+appSettings.doubleClickingAMapOpens,Double-clicking a map opens it in this copy of Recast,App Settings > General tab > Preferences group,CheckBox tooltip
+appSettings.downloadUpdatesButLetMe,"Do_wnload updates, but let me choose when to install them",App Settings > General tab > Updates group,"AccessText text; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+appSettings.fileSmartSaveSavesThe,"File > Smart Save saves the map, then the PDF and image ticked here beside it.",App Settings > General tab > Smart Save group,TextBlock text
+appSettings.general,General,App Settings,TabItem heading
+appSettings.getItFromTheReleases,Get it from the Releases page,App Settings > General tab > Updates group,HyperlinkButton label
+appSettings.getTestVersionsBetasBefore,Get test versions (_betas) before they're released,App Settings > General tab > Updates group,"AccessText text; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+appSettings.glowRoundTheRoom,_Glow round the room,App Settings > Map tab > Where you are group,"CheckBox label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+appSettings.horizontal,_Horizontal:,App Settings > General tab > App defaults group,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
+appSettings.ifThisIsCheckedNew,"If this is checked, new rooms adopt the style of the last selected room",App Settings > Map tab > Preferences group,CheckBox tooltip
+appSettings.ifThisIsCheckedTrizbort,"If this is checked, Trizbort will load the last project on startup",App Settings > General tab > Preferences group,CheckBox tooltip
+appSettings.ifThisIsUncheckedImages,"If this is unchecked, images will be saved at their current zoom %",App Settings > General tab > Preferences group,CheckBox tooltip
+appSettings.installUpdatesAutomatically,Install _updates automatically,App Settings > General tab > Updates group,"AccessText text; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+appSettings.invertMouseWheelZoom,Invert Mouse Wheel _Zoom,App Settings > General tab > Preferences group,"CheckBox label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+appSettings.jpeg,JPEG,App Settings > General tab > Smart Save group,ComboBoxItem label
+appSettings.keepARecoveryCopyOf,Keep a recovery cop_y of unsaved changes,App Settings > General tab > Preferences group,"CheckBox label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+appSettings.language,Language,App Settings > General tab,HeaderedContentControl heading
+appSettings.languageDownloadFailed,"Couldn't download {0} ({1}). Check you're online, then try again.",App Settings > General tab > Language group,"Shown when a language pack can't be downloaded; {0} is the language's name, {1} the error (in English)"
+appSettings.languageDownloading,Downloading {0}…,App Settings > General tab > Language group,Shown while a language pack downloads; {0} is the language's name
+appSettings.languageHint,"English (UK) is built in. Other languages are downloaded when you choose them, and used from the next time Recast starts. Text not yet translated stays in English.",App Settings > General tab > Language group,"TextBlock text, under the list of languages"
+appSettings.languageLabel,_Language:,App Settings > General tab > Language group,"Label label, beside the list of languages; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+appSettings.languageNextStart,Recast will be in {0} the next time it starts.,App Settings > General tab > Language group,Shown once a language is ready; {0} is the language's name
+appSettings.limitCharactersOfConnectionDescription,Limit Characters of Co_nnection Description to,App Settings > Tooltips tab > Descriptions group,"CheckBox label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+appSettings.limitCharactersOfRoomDescription,Limit Characters of _Room Description to,App Settings > Tooltips tab > Descriptions group,"CheckBox label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+appSettings.loadYourOwn,_Load Your Own…,App Settings > Map tab > Where you are group,"Button label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+appSettings.map,Map,App Settings,TabItem heading
+appSettings.nsew4,NSEW (4),App Settings > General tab > Preferences group,ComboBoxItem label
+appSettings.onTheRoomAutomapHas,On the room automap has you in. Drag it onto another room if you're really there.,App Settings > Map tab > Where you are group,TextBlock text
+appSettings.openLastProjectOnStart,_Open last project on start,App Settings > General tab > Preferences group,"CheckBox label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+appSettings.openTrizbortFilesWithRecast,Op_en .trizbort files with Recast,App Settings > General tab > Preferences group,"CheckBox label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+appSettings.png,PNG,App Settings > General tab > Smart Save group,ComboBoxItem label
+appSettings.portAdjustDetail,Port Ad_just Detail:,App Settings > General tab > Preferences group,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
+appSettings.preferences,Preferences,App Settings > General tab,HeaderedContentControl heading
+appSettings.recastLooksForANew,"Recast looks for a new version each time it starts (Help > Check for Updates looks now). Automatic updates are installed when you close Recast. Otherwise a downloaded update waits until you choose Restart to Update. Betas have the newest features first, and sometimes problems; without them you get full releases only.",App Settings > General tab > Updates group,TextBlock text
+appSettings.saveImagesAt100,_Save images at 100%,App Settings > General tab > Preferences group,"CheckBox label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+appSettings.saveTadsToAdv3lite,Save _TADS to ADV3Lite,App Settings > General tab > Smart Save group,"CheckBox label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+appSettings.saveToImage,Save to _Image,App Settings > General tab > Smart Save group,"CheckBox label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+appSettings.saveToPdf,Save to _PDF,App Settings > General tab > Smart Save group,"CheckBox label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+appSettings.savesACopyOfYour,"Saves a copy of your unsaved work in the settings folder, so it can be recovered if Trizbort: Recast closes unexpectedly",App Settings > General tab > Preferences group,CheckBox tooltip
+appSettings.scrollWheelTrackpadScroll,Scroll wheel / trac_kpad scroll:,App Settings > General tab > Preferences group,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
+appSettings.showCanvasTooltips,Show _Canvas Tooltips,App Settings > Tooltips tab,"CheckBox label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+appSettings.showDescriptionsInTooltip,Show _Descriptions in Tooltip,App Settings > Tooltips tab > Descriptions group,"CheckBox label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+appSettings.showFullPathInTitle,Show Full _Path in Title Bar,App Settings > General tab > Preferences group,"CheckBox label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+appSettings.showObjectsInTooltip,Show _Objects in Tooltip,App Settings > Tooltips tab,"CheckBox label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+appSettings.smartSave,Smart Save,App Settings > General tab,HeaderedContentControl heading
+appSettings.specifyMargins,Specify _margins,App Settings > General tab > App defaults group,"CheckBox label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+appSettings.thisCopyOfRecastCant,This copy of Recast can't update itself.,App Settings > General tab > Updates group,TextBlock text
+appSettings.token,Token,App Settings > Map tab > Where you are group,ListBox name read out by screen readers
+appSettings.tokenOnTheRoom,_Token on the room,App Settings > Map tab > Where you are group,"CheckBox label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+appSettings.tooltips,Tooltips,App Settings,TabItem heading
+appSettings.updates,Updates,App Settings > General tab,HeaderedContentControl heading
+appSettings.vertical,_Vertical:,App Settings > General tab > App defaults group,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
+appSettings.whereYouAre,Where you are,App Settings > Map tab,HeaderedContentControl heading
+common.cancel,Cancel,Shared: buttons,Button label
+common.ok,OK,Shared: buttons,Button label
+macMenu.about,About Trizbort Recast,Mac menu bar > Trizbort Recast menu,Menu item (Mac only)
+macMenu.minimize,Minimize,Mac menu bar > Window menu,Menu item (Mac only); the word macOS uses
+macMenu.settings,Settings...,Mac menu bar > Trizbort Recast menu,Menu item (Mac only); opens App Settings
+macMenu.window,Window,Mac menu bar,Menu name (Mac only)
+macMenu.zoom,Zoom,Mac menu bar > Window menu,"Menu item (Mac only): makes the window fill the screen, as macOS's Window > Zoom"
+mainWindow.automapRunning,Automap Running,Main window > status bar,TextBlock text
+mainWindow.closeRecastInstallTheNew,"Close Recast, install the new version and open it again. You're asked about unsaved changes first.",Main window > the update bar under the toolbar,Button tooltip
+mainWindow.download,Download,Main window > the update bar under the toolbar,Button label
+mainWindow.releasesPage,Releases Page,Main window > the update bar under the toolbar,Button label
+mainWindow.tryAgain,Try Again,Main window > the update bar under the toolbar,Button label; also beside a language pack that failed to download (App Settings)
+mainWindow.whatsNew,What's New,Main window > the update bar under the toolbar,Button label

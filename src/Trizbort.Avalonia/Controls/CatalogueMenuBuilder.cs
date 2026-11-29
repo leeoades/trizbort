@@ -14,6 +14,7 @@ using Avalonia.Media;
 using Avalonia.Threading;
 using Trizbort.Editor;
 using Trizbort.Editor.Commands;
+using Trizbort.Localisation;
 
 namespace Trizbort.Avalonia.Controls;
 
@@ -135,7 +136,7 @@ public static class CatalogueMenuBuilder
         var result = new List<MenuItem>();
         foreach (var root in ordered)
         {
-            var top = new MenuItem { Header = Mnemonic(root) };
+            var top = new MenuItem { Header = Mnemonic(Strings.Get(Strings.MenuKey(root), root)) };
             foreach (var child in BuildLevel(entries.Where(e => e.Segments[0] == root).ToList(), 1, session, commandFor, refreshers))
             {
                 top.Items.Add(child);
@@ -335,7 +336,8 @@ public static class CatalogueMenuBuilder
                 .ThenBy(e => e.Index)
                 .First();
 
-            var submenu = new MenuItem { Header = Mnemonic(name) };
+            var path = string.Join("/", children[0].Segments.Take(level + 1));
+            var submenu = new MenuItem { Header = Mnemonic(Strings.Get(Strings.MenuKey(path), name)) };
             foreach (var child in BuildLevel(children, level + 1, session, commandFor, refreshers))
             {
                 submenu.Items.Add(child);
