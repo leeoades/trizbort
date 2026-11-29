@@ -17,13 +17,6 @@ public partial class MapThemeDialog : Window
     {
         InitializeComponent();
         DialogFocus.Prepare(this);
-        DataContextChanged += (_, _) =>
-        {
-            if (DataContext is MapThemeViewModel vm)
-            {
-                WarningText.Text = MapThemeViewModel.ApplyWarning(vm.HasIndividualStyles);
-            }
-        };
     }
 
     private async void OnImportThemeClick(object? sender, RoutedEventArgs e)
@@ -45,37 +38,18 @@ public partial class MapThemeDialog : Window
         }
     }
 
-    private async void OnSaveLookClick(object? sender, RoutedEventArgs e)
-    {
-        if (DataContext is not MapThemeViewModel vm) return;
-        try
-        {
-            vm.SaveCurrentLook();
-            ThemeList.ScrollIntoView(vm.SelectedEntry!);
-            // ready to be named
-            Dispatcher.UIThread.Post(() =>
-            {
-                NameBox.Focus();
-                NameBox.SelectAll();
-            }, DispatcherPriority.Background);
-        }
-        catch (Exception ex)
-        {
-            await ShowErrorAsync("Save Theme Error", $"Failed to save the theme:\n{ex.Message}");
-        }
-    }
-
     private async void OnExportThemeClick(object? sender, RoutedEventArgs e)
     {
-        if (DataContext is not MapThemeViewModel { SelectedEntry: { IsMine: true } entry }) return;
+        if (DataContext is not MapThemeViewModel vm) return;
         var storageService = App.Services?.GetService<IStorageService>();
         if (storageService == null) return;
 
-        var path = await storageService.SaveThemeFileAsync(this, entry.Name);
+        var path = await storageService.SaveThemeFileAsync(this, vm.SuggestedExportName);
         if (string.IsNullOrEmpty(path)) return;
         try
         {
-            MapThemeViewModel.ExportTheme(entry, path);
+            vm.ExportCurrentLook(path);
+            ThemeList.ScrollIntoView(vm.SelectedEntry!);
         }
         catch (Exception ex)
         {
@@ -107,9 +81,58 @@ public partial class MapThemeDialog : Window
         if (dialogService != null) await dialogService.ShowMessageAsync(this, title, message);
     }
 
-    private void OnApplyClick(object? sender, RoutedEventArgs e)
+    private async void OnApplyClick(object? sender, RoutedEventArgs e)
     {
+        if (DataContext is not MapThemeViewModel { CanApply: true } vm) return;
+        vm.ReplaceIndividualStyles = false;
+        if (vm.HasIndividualStyles)
+        {
+            // only asked when some rooms or lines have styling a theme would otherwise leave alone
+            var answer = await AskReplaceAsync();
+            if (answer == null) return;
+            vm.ReplaceIndividualStyles = answer.Value;
+        }
+
         Close(true);
+    }
+
+    /// <summary>Change rooms' own colours and shapes too (true), keep them (false), or go back (null).</summary>
+    private async Task<bool?> AskReplaceAsync()
+    {
+        bool? answer = null;
+        var ask = new Window
+        {
+            Title = "Apply Theme",
+            Width = 460,
+            SizeToContent = SizeToContent.Height,
+            CanResize = false,
+            WindowStartupLocation = WindowStartupLocation.CenterOwner,
+            ShowInTaskbar = false
+        };
+        var change = new Button { Content = "_Change Them", IsDefault = true };
+        var keep = new Button { Content = "_Keep Them" };
+        var cancel = new Button { Content = "Cancel", IsCancel = true };
+        change.Click += (_, _) => { answer = true; ask.Close(); };
+        keep.Click += (_, _) => { answer = false; ask.Close(); };
+        cancel.Click += (_, _) => ask.Close();
+        ask.Content = new StackPanel
+        {
+            Margin = new global::Avalonia.Thickness(20),
+            Spacing = 16,
+            Children =
+            {
+                new TextBlock { Text = MapThemeViewModel.ReplaceQuestion, TextWrapping = global::Avalonia.Media.TextWrapping.Wrap },
+                new StackPanel
+                {
+                    Orientation = global::Avalonia.Layout.Orientation.Horizontal,
+                    HorizontalAlignment = global::Avalonia.Layout.HorizontalAlignment.Right,
+                    Spacing = 8,
+                    Children = { change, keep, cancel }
+                }
+            }
+        };
+        await ask.ShowDialog(this);
+        return answer;
     }
 
     private void OnCancelClick(object? sender, RoutedEventArgs e)

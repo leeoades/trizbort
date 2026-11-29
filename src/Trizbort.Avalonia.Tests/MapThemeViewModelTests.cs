@@ -18,6 +18,7 @@ public class MapThemeViewModelTests
     {
         _previousProject = Project.Current;
         Project.Current = new Project();
+        Settings.Reset();
         _folder = Path.Combine(Path.GetTempPath(), "trizbort-themes-" + Guid.NewGuid().ToString("N"));
     }
 
@@ -27,6 +28,7 @@ public class MapThemeViewModelTests
         var created = Project.Current;
         Project.Current = _previousProject!;
         created.Dispose();
+        Settings.Reset();
         if (Directory.Exists(_folder)) Directory.Delete(_folder, true);
     }
 
@@ -39,18 +41,35 @@ public class MapThemeViewModelTests
         return vm;
     }
 
+    private static string Classic => MapTheme.BuiltInThemes()[0].Name;
+
     [Test]
-    public void Initialize_ListsTheMapFirst_ThenBuiltIn_AndSelectsTheMap()
+    public void Initialize_SelectsTheThemeTheMapMatches_WithNoRowForTheMap()
     {
+        MapTheme.BuiltInThemes()[0].Apply(false);
+
         var vm = NewViewModel();
 
-        vm.Themes[0].Name.ShouldBe(MapThemeViewModel.CurrentThemeName);
+        vm.Themes.ShouldAllBe(entry => entry.Group == ThemeGroup.BuiltIn);
+        vm.SelectedEntry!.Name.ShouldBe(Classic);
+        vm.CanApply.ShouldBeTrue();
+        vm.Themes.Count(entry => entry.StartsGroup).ShouldBe(1);
+    }
+
+    [Test]
+    public void Initialize_ListsTheMapFirst_WhenItsLookHasChanged()
+    {
+        MapTheme.BuiltInThemes()[0].Apply(false);
+        Settings.LineWidth = 7;
+
+        var vm = NewViewModel();
+
         vm.Themes[0].Group.ShouldBe(ThemeGroup.ThisMap);
-        vm.SelectedTheme.ShouldBeSameAs(vm.CurrentTheme);
+        vm.SelectedEntry.ShouldBeSameAs(vm.Themes[0]);
+        vm.CanApply.ShouldBeFalse();
         vm.Themes.Count.ShouldBe(MapTheme.BuiltInThemes().Count + 1);
-        vm.Themes.Count(entry => entry.StartsGroup).ShouldBe(2);
-        vm.Themes.Skip(1).ShouldAllBe(entry => entry.Group == ThemeGroup.BuiltIn && !entry.IsMine);
-        vm.SelectedNote.ShouldContain("changes nothing");
+        vm.SelectedNote.ShouldContain("Export Theme");
+        vm.SuggestedExportName.ShouldBe("My theme");
     }
 
     [Test]
@@ -88,47 +107,53 @@ public class MapThemeViewModelTests
     }
 
     [Test]
-    public void SaveCurrentLook_AddsMyTheme_RenamesAndDeletes()
+    public void ExportCurrentLook_WritesAFile_AddsItToMyThemes_AndTheMapNowMatchesIt()
     {
+        MapTheme.BuiltInThemes()[0].Apply(false);
+        Settings.LineWidth = 7;
         var vm = NewViewModel();
+        var path = Path.Combine(Path.GetTempPath(), "trizbort-" + Guid.NewGuid().ToString("N"), "Lighthouse.trizbort-theme");
+        Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+        try
+        {
+            var entry = vm.ExportCurrentLook(path);
 
-        var first = vm.SaveCurrentLook();
-        var second = vm.SaveCurrentLook();
-        first.Name.ShouldBe(MapThemeViewModel.NewThemeName);
-        second.Name.ShouldBe(MapThemeViewModel.NewThemeName + " 2");
-        MapTheme.SameLook(second.Theme, MapTheme.Capture("x")).ShouldBeTrue();
-
-        second.Name = "Lighthouse";
-        NewViewModel().Themes.Where(e => e.IsMine).Select(e => e.Name).ShouldBe(new[] { "Lighthouse", "My theme" });
-
-        vm.DeleteTheme(second);
-        vm.Themes.ShouldNotContain(second);
-        vm.SelectedEntry.ShouldNotBeNull();
-        NewViewModel().Themes.Where(e => e.IsMine).Select(e => e.Name).ShouldBe(new[] { "My theme" });
+            MapTheme.Load(path).Name.ShouldBe("Lighthouse");
+            MapTheme.SameLook(MapTheme.Load(path), MapTheme.Capture("x")).ShouldBeTrue();
+            entry.IsMine.ShouldBeTrue();
+            vm.SelectedEntry.ShouldBeSameAs(entry);
+            vm.Themes.ShouldNotContain(e => e.Group == ThemeGroup.ThisMap);
+            NewViewModel().SelectedEntry!.Name.ShouldBe("Lighthouse");
+        }
+        finally
+        {
+            Directory.Delete(Path.GetDirectoryName(path)!, true);
+        }
     }
 
     [Test]
-    public void ExportTheme_WritesTheThemeToShare()
+    public void MyThemes_CanBeRenamedAndDeleted()
     {
+        MapTheme.BuiltInThemes()[0].Apply(false);
+        Settings.LineWidth = 7;
         var vm = NewViewModel();
-        var entry = vm.SaveCurrentLook();
-        var path = Path.Combine(Path.GetTempPath(), "trizbort-theme-" + Guid.NewGuid().ToString("N") + ".trizbort-theme");
+        var path = Path.Combine(Path.GetTempPath(), "trizbort-" + Guid.NewGuid().ToString("N") + ".trizbort-theme");
         try
         {
-            MapThemeViewModel.ExportTheme(entry, path);
-            MapTheme.SameLook(MapTheme.Load(path), entry.Theme).ShouldBeTrue();
+            var entry = vm.ExportCurrentLook(path);
+
+            entry.Name = "Coast";
+            NewViewModel().Themes.Single(e => e.IsMine).Name.ShouldBe("Coast");
+
+            vm.DeleteTheme(entry);
+            vm.Themes.ShouldNotContain(entry);
+            vm.Themes[0].Group.ShouldBe(ThemeGroup.ThisMap);
+            vm.SelectedEntry.ShouldNotBeNull();
+            NewViewModel().Themes.ShouldNotContain(e => e.IsMine);
         }
         finally
         {
             if (File.Exists(path)) File.Delete(path);
         }
-    }
-
-    [Test]
-    public void ApplyWarning_MentionsUndoAndStyles()
-    {
-        MapThemeViewModel.ApplyWarning(true).ShouldContain("Edit > Undo");
-        MapThemeViewModel.ApplyWarning(true).ShouldContain("custom styling");
-        MapThemeViewModel.ApplyWarning(false).ShouldNotContain("custom styling");
     }
 }

@@ -18,9 +18,9 @@
                     <Button x:Name="ImportButton" Content="_Import Theme..." HorizontalAlignment="Stretch"
                             HorizontalContentAlignment="Center" Click="OnImportThemeClick"
                             ToolTip.Tip="Adds a .trizbort-theme file to My themes, for every map." />
-                    <Button x:Name="SaveLookButton" Content="_Save Map's Look as Theme" HorizontalAlignment="Stretch"
-                            HorizontalContentAlignment="Center" Click="OnSaveLookClick"
-                            ToolTip.Tip="Adds this map's colours, fonts and lines to My themes, for every map." />
+                    <Button x:Name="ExportButton" Content="_Export Theme..." HorizontalAlignment="Stretch"
+                            HorizontalContentAlignment="Center" Click="OnExportThemeClick"
+                            ToolTip.Tip="Saves this map's colours, fonts and lines to a file to share, and adds them to My themes." />
                 </StackPanel>
                 <Label DockPanel.Dock="Top" Classes="field-label" Content="_Themes:" Target="{Binding #ThemeList}" />
                 <ListBox x:Name="ThemeList" ItemsSource="{Binding Themes}" SelectedItem="{Binding SelectedEntry}">
@@ -44,7 +44,7 @@
 
             <!-- Details of the chosen theme, with a picture of it -->
             <Grid Grid.Column="2" RowDefinitions="*,Auto" RowSpacing="8">
-            <Grid Grid.Row="0" RowDefinitions="Auto,Auto,*" RowSpacing="8"
+            <Grid Grid.Row="0" RowDefinitions="Auto,*" RowSpacing="10"
                   DataContext="{Binding SelectedEntry}" x:DataType="vm:ThemeEntry">
                 <Grid Grid.Row="0" ColumnDefinitions="*,Auto">
                     <TextBlock Grid.Column="0" Text="{Binding Name}" IsVisible="{Binding IsNotMine}"
@@ -53,14 +53,11 @@
                              FontSize="16" MaxWidth="320" HorizontalAlignment="Left" MinWidth="200"
                              AutomationProperties.Name="Theme name" />
                     <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" IsVisible="{Binding IsMine}">
-                        <Button x:Name="ExportButton" Content="_Export..." Click="OnExportThemeClick"
-                                ToolTip.Tip="Saves this theme to a file to share." />
                         <Button x:Name="DeleteButton" Content="_Delete" Click="OnDeleteThemeClick"
                                 ToolTip.Tip="Removes this theme from My themes." />
                     </StackPanel>
                 </Grid>
-                <TextBlock Grid.Row="1" Text="{Binding Facts}" Classes="hint" />
-                <Border Grid.Row="2" BorderBrush="#40808080" BorderThickness="1" CornerRadius="6" ClipToBounds="True">
+                <Border Grid.Row="1" BorderBrush="#40808080" BorderThickness="1" CornerRadius="6" ClipToBounds="True">
                     <controls:MapThemePreview x:Name="Preview" Look="{Binding Theme}" />
                 </Border>
             </Grid>
@@ -68,17 +65,10 @@
             </Grid>
         </Grid>
 
-        <Grid Grid.Row="1" ColumnDefinitions="*,Auto" Margin="0,14,0,0">
-            <StackPanel Grid.Column="0" Spacing="4" Margin="0,0,16,0">
-                <CheckBox Content="Also _reset rooms and lines with their own styling"
-                          IsChecked="{Binding ReplaceIndividualStyles}"
-                          ToolTip.Tip="Overrides any custom colours and shapes set on individual rooms and connections to match the theme." />
-                <TextBlock x:Name="WarningText" Classes="hint" TextWrapping="Wrap" />
-            </StackPanel>
-            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Bottom">
-                <Button Classes="dialog-button" Content="_Apply Theme" IsDefault="True" Click="OnApplyClick" />
-                <Button Classes="dialog-button" Content="_Cancel" IsCancel="True" Click="OnCancelClick" />
-            </StackPanel>
-        </Grid>
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right" Margin="0,14,0,0">
+            <Button Classes="dialog-button" Content="_Apply Theme" IsDefault="True" IsEnabled="{Binding CanApply}"
+                    Click="OnApplyClick" />
+            <Button Classes="dialog-button" Content="_Cancel" IsCancel="True" Click="OnCancelClick" />
+        </StackPanel>
     </Grid>
 </Window>

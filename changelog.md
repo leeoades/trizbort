@@ -15,10 +15,12 @@ Recast version numbers start again at 0.9 and follow [semantic versioning](https
 ### Changed
 
 - **Map Theme** shows a picture of each theme, in the list and larger beside it, so you can see a theme before you
-  apply it. The list is grouped into This map, Built-in and My themes.
-- **Imported themes stay**: **Import Theme...** adds the theme to My themes for every map, and **Save Map's Look as
-  Theme** adds the map's look there too. Rename your themes in place, **Export...** one to share it, or **Delete** it.
-  **Export Selected Theme** has gone (apply a built-in theme, then save the map's look, if you want a copy of one).
+  apply it. The theme the map uses is highlighted; a map changed since its theme is listed first as This map.
+- **Imported themes stay**: **Import Theme...** adds the theme to a My themes list for every map. **Export Theme...**
+  saves the map's look to a file and adds it there too. Rename your themes in place or **Delete** them. Export
+  Selected Theme and Export Current Map Theme are now just Export Theme.
+- **Applying a theme asks** whether to change rooms and lines that have their own colours or shapes, only when the
+  map has some. The checkbox for this has gone.
 - **Infer Default Room Style has gone**: it now happens as a map opens. Styling most rooms share becomes the map's
   default, so the map looks the same and themes and Map Settings changes reach those rooms.
 

@@ -1,4 +1,5 @@
 using System.Collections.ObjectModel;
+using System.IO;
 using CommunityToolkit.Mvvm.ComponentModel;
 using Trizbort.Domain.Application;
 using Trizbort.Setup;
@@ -39,7 +40,7 @@ public sealed partial class ThemeEntry : ObservableObject
 
     public string GroupTitle => Group switch
     {
-        ThemeGroup.ThisMap => "This map",
+        ThemeGroup.ThisMap => "Current",
         ThemeGroup.BuiltIn => "Built-in",
         _ => "My themes"
     };
@@ -61,10 +62,6 @@ public sealed partial class ThemeEntry : ObservableObject
             // a read-only folder: the name still shows for this session
         }
     }
-
-    public string Facts =>
-        $"{EnumDisplay.For(Theme.DefaultRoomShape)} · {Theme.RoomFont.Name} {Theme.RoomFont.Size:0.#} pt · " +
-        $"{Theme.LineWidth:0.#} px lines" + (Theme.HandDrawn ? " · hand-drawn" : string.Empty);
 }
 
 public partial class MapThemeViewModel : ViewModelBase
@@ -72,20 +69,17 @@ public partial class MapThemeViewModel : ViewModelBase
     public ObservableCollection<ThemeEntry> Themes { get; } = [];
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(SelectedTheme), nameof(SelectedNote))]
+    [NotifyPropertyChangedFor(nameof(SelectedTheme), nameof(SelectedNote), nameof(CanApply))]
     private ThemeEntry? _selectedEntry;
 
-    [ObservableProperty]
-    private bool _replaceIndividualStyles;
+    /// <summary>Whether applying also replaces colours and shapes set on single rooms and lines (asked on Apply).</summary>
+    public bool ReplaceIndividualStyles { get; set; }
 
-    [ObservableProperty]
-    private bool _hasIndividualStyles;
+    /// <summary>Whether any room or line has its own colours or shapes that a theme could replace.</summary>
+    public bool HasIndividualStyles { get; private set; }
 
-    /// <summary>Name of the entry that stands for the map's current settings.</summary>
-    public const string CurrentThemeName = "Current map settings";
-
-    /// <summary>The name a theme saved from the map starts with, until it's renamed.</summary>
-    public const string NewThemeName = "My theme";
+    /// <summary>Name of the entry for the map's own look, listed only when no theme in the list matches it.</summary>
+    public const string ThisMapName = "This map";
 
     /// <summary>Where the user's own themes are kept. Tests point it at a folder of their own.</summary>
     public ThemeLibrary Library { get; set; } = ThemeLibrary.Default;
@@ -93,43 +87,30 @@ public partial class MapThemeViewModel : ViewModelBase
     /// <summary>The theme the selected entry stands for.</summary>
     public MapTheme? SelectedTheme => SelectedEntry?.Theme;
 
-    /// <summary>The map's current look, listed first so it can be selected without changing anything.</summary>
+    /// <summary>The map's current look.</summary>
     public MapTheme? CurrentTheme { get; private set; }
 
-    /// <summary>The built-in theme that matches the current map settings, if any.</summary>
-    public MapTheme? MatchingBuiltInTheme { get; private set; }
-
-    [ObservableProperty]
-    private string _currentMatchText = string.Empty;
+    /// <summary>Applying the map's own look would change nothing.</summary>
+    public bool CanApply => SelectedEntry is { Group: not ThemeGroup.ThisMap };
 
     /// <summary>A line about the selected theme: what choosing it does.</summary>
     public string SelectedNote => SelectedEntry?.Group switch
     {
-        ThemeGroup.ThisMap => CurrentMatchText + " Choosing this changes nothing. Save Map's Look adds it to My themes for your other maps.",
+        ThemeGroup.ThisMap => "This map's look has been changed since its theme was applied. Export Theme saves it to a file and adds it to My themes.",
         ThemeGroup.BuiltIn => "Built-in themes come with Trizbort and can't be changed or deleted.",
         ThemeGroup.Mine => "Your theme. It stays in this list on every map until you delete it. Type to rename it.",
         _ => string.Empty
     };
 
-    public static string ApplyWarning(bool hasIndividualStyles)
-    {
-        var text = "Applying a theme replaces map-wide colours, fonts, line and grid settings and the default room shape. " +
-                   "Map text, room sizes and positions, region membership and game properties are preserved. " +
-                   "You can undo this with Edit > Undo.";
-        return hasIndividualStyles
-            ? "Some rooms or connections have custom styling. Checking \"Also reset rooms and lines with their own styling\" replaces individual room styles and room, connection and label colours; unchecked keeps them. " + text
-            : text;
-    }
+    /// <summary>The question asked on Apply when rooms or lines have styling of their own.</summary>
+    public const string ReplaceQuestion =
+        "Some rooms and lines have their own colours or shapes. Change them to the theme's as well, or keep them as they are?";
 
     public void Initialize()
     {
-        CurrentTheme = MapTheme.Capture(CurrentThemeName);
-        MatchingBuiltInTheme = MapTheme.BuiltInThemes().FirstOrDefault(theme => MapTheme.SameLook(theme, CurrentTheme));
-        CurrentMatchText = MatchingBuiltInTheme != null
-            ? $"The map matches the '{MatchingBuiltInTheme.Name}' theme."
-            : "The map doesn't match a built-in theme.";
-        Rebuild(null);
-        SelectedEntry = Themes[0];
+        CurrentTheme = MapTheme.Capture(ThisMapName);
+        Rebuild();
+        SelectedEntry = MatchingEntry() ?? Themes[0];
         HasIndividualStyles = MapTheme.HasIndividualStyles(Project.Current);
         ReplaceIndividualStyles = false;
     }
@@ -140,14 +121,20 @@ public partial class MapThemeViewModel : ViewModelBase
         return AddToLibrary(MapTheme.Load(path));
     }
 
-    /// <summary>Saves the map's current look as a new theme in My themes and selects it, ready to be named.</summary>
-    public ThemeEntry SaveCurrentLook()
+    /// <summary>
+    ///   Saves the map's current look to a file to share, named after the file, and adds it to My themes, where it's
+    ///   selected (and the map now matches it).
+    /// </summary>
+    public ThemeEntry ExportCurrentLook(string path)
     {
-        var names = Themes.Where(entry => entry.IsMine).Select(entry => entry.Name).ToHashSet(StringComparer.CurrentCultureIgnoreCase);
-        var name = NewThemeName;
-        for (var n = 2; names.Contains(name); n++) name = $"{NewThemeName} {n}";
-        return AddToLibrary(MapTheme.Capture(name));
+        var name = Path.GetFileNameWithoutExtension(path);
+        var theme = MapTheme.Capture(string.IsNullOrWhiteSpace(name) ? "My theme" : name);
+        theme.Save(path);
+        return AddToLibrary(theme);
     }
+
+    /// <summary>The name an exported theme's file starts with: the selected theme's, or "My theme" for the map's own.</summary>
+    public string SuggestedExportName => SelectedEntry is { Group: not ThemeGroup.ThisMap } entry ? entry.Name : "My theme";
 
     /// <summary>Removes one of the user's themes from the list and deletes its file.</summary>
     public void DeleteTheme(ThemeEntry entry)
@@ -155,36 +142,37 @@ public partial class MapThemeViewModel : ViewModelBase
         if (entry.Saved == null) return;
         ThemeLibrary.Delete(entry.Saved);
         var index = Themes.IndexOf(entry);
-        Rebuild(null);
+        Rebuild();
         SelectedEntry = Themes[Math.Clamp(index - 1, 0, Themes.Count - 1)];
-    }
-
-    /// <summary>Writes a user theme to a file to share.</summary>
-    public static void ExportTheme(ThemeEntry entry, string path)
-    {
-        entry.Theme.Save(path);
     }
 
     public void ApplySelectedTheme()
     {
-        SelectedTheme?.Apply(ReplaceIndividualStyles);
+        if (CanApply) SelectedTheme?.Apply(ReplaceIndividualStyles);
     }
 
     private ThemeEntry AddToLibrary(MapTheme theme)
     {
         var saved = Library.Add(theme);
-        Rebuild(saved.FilePath);
+        Rebuild();
         var entry = Themes.First(e => e.Saved?.FilePath == saved.FilePath);
         SelectedEntry = entry;
         return entry;
     }
 
-    private void Rebuild(string? keepPath)
+    /// <summary>The first listed theme that looks like the map, if any.</summary>
+    private ThemeEntry? MatchingEntry()
+    {
+        return Themes.FirstOrDefault(entry => entry.Group != ThemeGroup.ThisMap && MapTheme.SameLook(entry.Theme, CurrentTheme!));
+    }
+
+    private void Rebuild()
     {
         Themes.Clear();
-        Themes.Add(new ThemeEntry(CurrentTheme!, ThemeGroup.ThisMap));
         foreach (var theme in MapTheme.BuiltInThemes()) Themes.Add(new ThemeEntry(theme, ThemeGroup.BuiltIn));
         foreach (var saved in Library.LoadAll()) Themes.Add(new ThemeEntry(saved.Theme, ThemeGroup.Mine, saved));
+        // the map's own look is listed only when it has been changed from every theme
+        if (MatchingEntry() == null) Themes.Insert(0, new ThemeEntry(CurrentTheme!, ThemeGroup.ThisMap));
         for (var i = 0; i < Themes.Count; i++) Themes[i].StartsGroup = i == 0 || Themes[i - 1].Group != Themes[i].Group;
     }
 }

@@ -6,8 +6,8 @@ The highlights of each release, newest first. Every change is listed in the [cha
 
 ## Coming next
 
-- **Map Theme** shows each theme as a picture, and keeps the themes you import or save in a **My themes** list for
-  every map, where you can rename, export or delete them. See [Themes](settings.md#themes).
+- **Map Theme** shows each theme as a picture, highlights the one your map uses, and keeps the themes you import or
+  export in a **My themes** list for every map. See [Themes](settings.md#themes).
 - Styling most rooms share becomes the map's default as a map opens, so themes reach rooms that were styled one by one.
 
 ## 0.16 (26 November 2026)
