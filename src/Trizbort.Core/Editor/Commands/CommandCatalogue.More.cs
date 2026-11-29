@@ -27,6 +27,7 @@ public sealed partial class CommandCatalogue
     // Lee, 24 Nov 2026: make a region for the selected rooms from here
     items.Add(new DynamicMenuItem
     {
+      Text = new UiText("region.addNew"),
       IsCheckable = false,
       SeparatorBefore = true,
       ExecuteAsync = s => s.AddRegionForSelectedRoomsAsync()
