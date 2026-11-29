@@ -190,12 +190,11 @@ public class MapThemeViewModelTests
     {
         var vm = NewViewModel();
         vm.SelectedEntry = vm.Duplicate(vm.Themes.First(entry => entry.Name == Classic));
+        UseFluentTheme();
         var dialog = new MapThemeDialog { DataContext = vm, Width = 1120, Height = 740 };
         dialog.Show();
         try
         {
-            // the sample's page, as when the dialog opens
-            dialog.FindControl<TabControl>("Pages")!.SelectedIndex = 0;
             var sample = dialog.FindControl<MapThemePreview>("Sample")!;
             var toolbar = dialog.FindControl<Border>("Toolbar")!;
             var overlay = dialog.FindControl<Canvas>("Overlay")!;
@@ -214,7 +213,7 @@ public class MapThemeViewModelTests
                     dialog.CaptureRenderedFrame()?.Dispose();
                 }
 
-                sample.PartsOf(part).ShouldNotBeEmpty($"{part} is drawn; bounds {sample.Bounds}, look {sample.Look?.Name}, visible {sample.IsEffectivelyVisible}, designer {vm.Designer != null}, dialog {dialog.Bounds}; pages {dialog.FindControl<TabControl>("Pages")!.Bounds} sel {dialog.FindControl<TabControl>("Pages")!.SelectedIndex} pagesUp {string.Join(" < ", global::Avalonia.VisualTree.VisualExtensions.GetVisualAncestors(dialog.FindControl<TabControl>("Pages")!).Select(v => v.GetType().Name + ":" + v.Bounds.Size + (v.IsVisible ? "" : "(hidden)")))}; up {string.Join(" < ", global::Avalonia.VisualTree.VisualExtensions.GetVisualAncestors(sample).Select(v => v.GetType().Name + ":" + v.Bounds.Size + (v.IsVisible ? "" : "(hidden)")))}");
+                sample.PartsOf(part).ShouldNotBeEmpty($"{part} is drawn");
 
                 var origin = sample.TranslatePoint(new Point(0, 0), overlay) ?? default;
                 var at = new Rect(Canvas.GetLeft(toolbar), Canvas.GetTop(toolbar), toolbar.Bounds.Width, toolbar.Bounds.Height);
@@ -240,12 +239,11 @@ public class MapThemeViewModelTests
     {
         var vm = NewViewModel();
         vm.SelectedEntry = vm.Themes.First(entry => entry.Name == Classic);
+        UseFluentTheme();
         var dialog = new MapThemeDialog { DataContext = vm, Width = 1120, Height = 740 };
         dialog.Show();
         try
         {
-            // the sample's page, as when the dialog opens
-            dialog.FindControl<TabControl>("Pages")!.SelectedIndex = 0;
             for (var i = 0; i < 3; i++)
             {
                 Dispatcher.UIThread.RunJobs();
@@ -268,5 +266,13 @@ public class MapThemeViewModelTests
         {
             dialog.Close();
         }
+    }
+
+    /// <summary>The app's look, so the dialog's tabs show their pages.</summary>
+    private static void UseFluentTheme()
+    {
+        var app = Application.Current!;
+        if (!app.Styles.OfType<global::Avalonia.Themes.Fluent.FluentTheme>().Any())
+            app.Styles.Add(new global::Avalonia.Themes.Fluent.FluentTheme());
     }
 }
