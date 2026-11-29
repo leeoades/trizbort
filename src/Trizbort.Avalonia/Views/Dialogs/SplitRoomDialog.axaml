@@ -6,7 +6,7 @@
         x:Class="Trizbort.Avalonia.Views.Dialogs.SplitRoomDialog"
         x:DataType="vm:SplitRoomViewModel"
         Title="{l:T splitRoom.splitRoom}"
-        Width="1080" SizeToContent="{l:T splitRoom.height}"
+        Width="1080" SizeToContent="Height"
         MinWidth="720"
         ShowInTaskbar="False"
         WindowStartupLocation="CenterOwner">

@@ -18,7 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PACK = ROOT / "lang" / "en-GB.json"
 CONTEXT = ROOT / "lang" / "context.csv"
-ATTRIBUTES = r"(Text|Content|Header|ToolTip\.Tip|Title|Watermark|AutomationProperties\.Name)"
+ATTRIBUTES = r"(?<![\w.])(Text|Content|Header|ToolTip\.Tip|Title|Watermark|AutomationProperties\.Name)"
 COMMON = {"OK": "common.ok", "Cancel": "common.cancel", "Close": "common.close", "Apply": "common.apply"}
 KINDS = {"Text": "text", "Content": "label", "Header": "heading", "ToolTip.Tip": "tooltip", "Title": "window title",
          "Watermark": "placeholder in an empty box", "AutomationProperties.Name": "name read out by screen readers"}

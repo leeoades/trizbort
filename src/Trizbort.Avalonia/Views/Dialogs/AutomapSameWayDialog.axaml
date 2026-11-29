@@ -5,7 +5,7 @@
         x:Class="Trizbort.Avalonia.Views.Dialogs.AutomapSameWayDialog"
         x:DataType="vm:AutomapSameWayViewModel"
         Title="{l:T sameWay.automappingAWayLeadsSomewhere}"
-        Width="560" SizeToContent="{l:T sameWay.height}"
+        Width="560" SizeToContent="Height"
         MinWidth="440"
         CanResize="False"
         ShowInTaskbar="False"

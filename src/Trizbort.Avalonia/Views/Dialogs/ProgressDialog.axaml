@@ -3,7 +3,7 @@
         xmlns:l="using:Trizbort.Avalonia.Localisation"
         x:Class="Trizbort.Avalonia.Views.Dialogs.ProgressDialog"
         Title="{l:T progress.working}"
-        Width="380" SizeToContent="{l:T progress.height}"
+        Width="380" SizeToContent="Height"
         CanResize="False"
         WindowStartupLocation="CenterOwner"
         ShowInTaskbar="False">

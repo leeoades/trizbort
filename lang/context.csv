@@ -683,7 +683,6 @@ exportImage.customScalePercent,Custom scale percent,Export Image > Scale group,N
 exportImage.emptySelection,"Nothing is selected, so the whole map was exported.",Message after File > Export > Image of the selection,
 exportImage.exportImage,Export Image,Export Image,Window window title
 exportImage.exportOnlyTheSelectedRooms,"Export only the selected rooms, labels and connections.",Export Image > Content group,CheckBox tooltip
-exportImage.height,Height,Export Image,Window label
 exportImage.nothingIsSelected,Nothing is selected.,Export Image > Content group,TextBlock text
 exportImage.scale,Scale,Export Image,HeaderedContentControl heading
 exportImage.scalesTheWholeMapBy,Scales the whole map by the current zoom factor. It does not export only what is visible on screen.,Export Image > Scale group,RadioButton tooltip
@@ -976,14 +975,12 @@ number.start.9,Nine,In sentences,"The number, starting a sentence"
 overwrite.alreadyExistsReplaceIt,'{0}' already exists. Replace it?,Message before replacing a file,{0} is a file's name
 overwrite.confirmOverwrite,Confirm Overwrite,Message before replacing a file,
 progress.cancelling,Cancelling...,Progress window,
-progress.height,Height,Progress window,Window label
 progress.working,Working,Progress window,Window window title
 prompts.changeRegion,Change Region,Windows automap and other commands open,
 prompts.logFiles,Log files,Windows automap and other commands open,
 prompts.newRegion,_New Region...,Windows automap and other commands open,"_ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 quickFind.enterRoomNameDescriptionOr,"_Enter room name, description, or objects:",Quick Find,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
 quickFind.find,_Find,Quick Find,"Button label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
-quickFind.height,Height,Quick Find,Window label
 quickFind.quickFind,Quick Find,Quick Find,Window window title
 recent.fileNotFound,File not found: {0},File > Recent Maps,{0} is a file's name
 recent.openRecentMap,Open Recent Map,File > Recent Maps,
@@ -1041,7 +1038,6 @@ sameWay.aDifferent,A Different '{0}',Automap: a way that now leads somewhere els
 sameWay.automappingAWayLeadsSomewhere,Automapping: A Way Leads Somewhere New,Automap: a way that now leads somewhere else,Window window title
 sameWay.bothAreRight,Both Are Right,Automap: a way that now leads somewhere else,
 sameWay.fromNowLeadsToAnd,"{0} from {1} now leads to {2}, and it led to {3} before.",Automap: a way that now leads somewhere else,{0} is Way; {1} is From; {2} is Now; {3} is Before
-sameWay.height,Height,Automap: a way that now leads somewhere else,Window label
 sameWay.isALiftOrA,"'{0}' is a lift or a vehicle that took you with it. Automap adds a stop of it here, joined by what moved it (it asks you what), and works out which stop you're at from then on.",Automap: a way that now leads somewhere else,{0} is From
 sameWay.moves,'{0}' Moves,Automap: a way that now leads somewhere else,{0} is From
 sameWay.nowLeadsToAndIt,"{0} now leads to {1}, and it led to {2} before.",Automap: a way that now leads somewhere else,{0} is Way; {1} is Now; {2} is Before
@@ -1089,7 +1085,6 @@ split.wayTo,{0} to {1},Edit > Rooms > Split Room: the ways in and out of the roo
 split.withBack,{0} ({1} back),Edit > Rooms > Split Room: the ways in and out of the room,"{0} is a way to a room, {1} the way back"
 splitRoom.clickToKeepItOn,Click to keep it on this room instead,Split Room,
 splitRoom.clickToMoveItTo,Click to move it to the other room,Split Room,
-splitRoom.height,Height,Split Room,Window label
 splitRoom.isTwoPlacesWithThe,'{0}' is two places with the same name and description. Click a way in or out to move it to the other room.,Split Room,{0} is a name
 splitRoom.new,New,Split Room,
 splitRoom.newYouAreHere,New: you are here,Split Room,

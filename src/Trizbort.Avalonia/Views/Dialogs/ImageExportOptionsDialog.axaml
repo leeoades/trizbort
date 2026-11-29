@@ -3,7 +3,7 @@
         xmlns:l="using:Trizbort.Avalonia.Localisation"
         x:Class="Trizbort.Avalonia.Views.Dialogs.ImageExportOptionsDialog"
         Title="{l:T exportImage.exportImage}"
-        Width="420" SizeToContent="{l:T exportImage.height}"
+        Width="420" SizeToContent="Height"
         MinWidth="357"
         WindowStartupLocation="CenterOwner"
         ShowInTaskbar="False">
