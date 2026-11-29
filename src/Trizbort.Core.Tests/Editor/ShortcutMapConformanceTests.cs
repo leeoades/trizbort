@@ -393,6 +393,8 @@ public class ShortcutMapConformanceTests
   [Test]
   public void PrimaryShiftA_IsSelectRegions_NotSelectAll()
   {
+    // Linux has Ctrl+Alt+R instead (Ctrl+Shift+A types special characters there)
+    Assume.That(!OperatingSystem.IsLinux(), "Select Rooms in Regions is Ctrl+Alt+R on Linux.");
     var catalogue = Build(false);
     catalogue.FindByGesture(new KeyInput(InputKey.A, ModifierKeys.Primary | ModifierKeys.Shift), CommandScope.Canvas)
       .Id.ShouldBe("select.regions");

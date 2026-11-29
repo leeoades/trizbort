@@ -1050,9 +1050,9 @@ public class MapCanvasControlGestureTests
             var start = canvas.CanvasToClient(new Vector(-150, -150));
             var end = canvas.CanvasToClient(new Vector(0, 0));
             window.MouseMove(start);
-            window.MouseDown(start, MouseButton.Left, RawInputModifiers.Control);
+            window.MouseDown(start, MouseButton.Left, TestKeys.Primary);
             window.MouseMove(end);
-            window.MouseUp(end, MouseButton.Left, RawInputModifiers.Control);
+            window.MouseUp(end, MouseButton.Left, TestKeys.Primary);
 
             service.SelectedElements.ShouldNotContain(room1);
             service.SelectedElements.ShouldContain(room2);
@@ -1083,8 +1083,8 @@ public class MapCanvasControlGestureTests
 
             var c1 = canvas.CanvasToClient(new Vector(40, 25));
             window.MouseMove(c1);
-            window.MouseDown(c1, MouseButton.Left, RawInputModifiers.Control);
-            window.MouseUp(c1, MouseButton.Left, RawInputModifiers.Control);
+            window.MouseDown(c1, MouseButton.Left, TestKeys.Primary);
+            window.MouseUp(c1, MouseButton.Left, TestKeys.Primary);
             service.SelectedElements.ShouldNotContain(room1);
             service.SelectedElements.ShouldContain(room2);
         }
