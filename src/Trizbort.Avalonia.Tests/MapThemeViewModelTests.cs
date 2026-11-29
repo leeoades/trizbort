@@ -232,12 +232,17 @@ public class MapThemeViewModelTests
     public void TheCellarsNameAndBorder_ChooseTheRoomsNameAndBorder()
     {
         var vm = NewViewModel();
+        vm.SelectedEntry = vm.Themes.First(entry => entry.Name == Classic);
         var dialog = new MapThemeDialog { DataContext = vm };
         dialog.Show();
         try
         {
-            Dispatcher.UIThread.RunJobs();
-            dialog.UpdateLayout();
+            for (var i = 0; i < 3; i++)
+            {
+                Dispatcher.UIThread.RunJobs();
+                dialog.UpdateLayout();
+            }
+
             var sample = dialog.FindControl<MapThemePreview>("Sample")!;
             foreach (var part in new[] { ThemeSampleElement.RoomName, ThemeSampleElement.Room })
             {
