@@ -291,20 +291,18 @@ public class MapThemePreview : Control
                 var endColor = Named("endRoom", CoreColor.Red);
                 context.DrawGeometry(endColor.ToBrush(), null, Shape(theme, Inflate(Beach, 5), 7));
                 DrawRoom(context, theme, Beach, fill, border, lineWidth, false, 7);
-                DrawText(context, "Beach", theme.RoomFont, roomText, Beach, 0.5);
-                Caption(context, "end room", Beach);
+                // the rooms are named for what they show (Lee, 30 Nov 2026)
+                DrawText(context, "End Room", theme.RoomFont, roomText, Beach, 0.5);
 
                 var selected = Named("selectedLine", CoreColor.Gold);
                 context.DrawGeometry(CoreColor.FromArgb(120, selected.R, selected.G, selected.B).ToBrush(), null,
                     Shape(theme, Inflate(Pier, 10), 8));
                 DrawRoom(context, theme, Pier, fill, border, lineWidth, false, 8);
-                DrawText(context, "Pier", theme.RoomFont, roomText, Pier, 0.5);
-                Caption(context, "selected", Pier);
+                DrawText(context, "Selected Room", theme.RoomFont, roomText, Pier, 0.5);
 
                 DrawRoom(context, theme, Jetty, fill, border, lineWidth, false, 9);
                 context.DrawGeometry(null, new Pen(Named("hoverLine", CoreColor.DarkOrange).ToBrush(), lineWidth + 1), Shape(theme, Jetty, 9));
-                DrawText(context, "Jetty", theme.RoomFont, roomText, Jetty, 0.5);
-                Caption(context, "under the mouse", Jetty);
+                DrawText(context, "Hover over", theme.RoomFont, roomText, Jetty, 0.5);
 
                 // the key explains the marks: clicking it chooses them
                 _also[ThemeSampleElement.DarkCorner] = ToControl(DrawKey(context, theme, fill, border));
@@ -459,13 +457,6 @@ public class MapThemePreview : Control
         }
 
         return new Rect(bounds.X, bounds.Y, bounds.Width, bounds.Height);
-    }
-
-    private static void Caption(DrawingContext context, string text, CoreRect room)
-    {
-        var caption = new FormattedText(text, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, Typeface.Default, 10,
-            new SolidColorBrush(Color.FromRgb(0x6b, 0x72, 0x80)));
-        context.DrawText(caption, new Point(room.X + room.Width / 2 - caption.Width / 2, room.Bottom + 8));
     }
 
     private static Rect DrawText(DrawingContext context, string text, ThemeFont font, CoreColor color, CoreRect bounds, double down)

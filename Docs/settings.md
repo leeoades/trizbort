@@ -160,7 +160,7 @@ sample map; **Apply Theme** puts it on your map, as one undo step.
 
 Your themes and **Custom** can be changed on the sample map (**Map style**). Click a room's name, its subtitle, the
 object list, a join, its label, a room, the dark room's corner (or the key under the rooms, which says what the
-Cellar's marks mean), the room under the mouse, the selected room, the end room, or the map itself, and a small toolbar appears beside it, off the rooms. A room's name and border are every
+Cellar's marks mean), **Hover over** (the room under the mouse), **Selected Room**, **End Room**, or the map itself, and a small toolbar appears beside it, off the rooms. A room's name and border are every
 room's, so clicking the Cellar's chooses them too, and both rooms show what you're changing:
 
 - **Text:** the font, **−** and **+** for its size, bold, italic and colour. Room names take their colour from the

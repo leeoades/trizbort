@@ -701,7 +701,7 @@ public static class RoomDrawingAdapter
         // goes above it, and a room that grows grows by that much more (Lee, 30 Nov 2026)
         var drawn = room.GrowsForObjects && needed > bounds.Height ? new CoreRect(bounds.X, bounds.Y, bounds.Width, needed) : bounds;
         var at = ObjectListPlacement.Bounds(drawn, spot, listWidth, listHeight, ListRight(room), ListDown(room));
-        var list = new Rect(at.X, at.Y, at.Width, at.Height);
+        var list = new global::Avalonia.Rect(at.X, at.Y, at.Width, at.Height);
         float lift = 0;
         foreach (var mark in RoomPropertyMarks.Of(room))
             if (RoomPropertyMarks.Footprint(mark, drawn, Settings.DarknessStripeSize, Settings.MarkProminence) is { } footprint &&
