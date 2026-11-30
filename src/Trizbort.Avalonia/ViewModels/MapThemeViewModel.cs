@@ -80,12 +80,12 @@ public sealed partial class ThemeEntry : ObservableObject
         }
     }
 
-    /// <summary>Makes this entry's designer, starting from its look with the map's room properties.</summary>
-    public ThemeDesignerViewModel EnsureDesigner(IReadOnlyList<RoomProperty>? mapProperties)
+    /// <summary>Makes this entry's designer, starting from its look.</summary>
+    public ThemeDesignerViewModel EnsureDesigner()
     {
         if (Designer != null) return Designer;
         Designer = new ThemeDesignerViewModel { IsEditable = !IsBuiltIn };
-        Designer.Initialize(_original, mapProperties ?? Settings.RoomProperties);
+        Designer.Initialize(_original);
         Designer.Changed += (_, _) =>
         {
             OnPropertyChanged(nameof(Theme));
@@ -99,10 +99,7 @@ public sealed partial class ThemeEntry : ObservableObject
     /// <summary>The look to save to a file or a new theme: no designer notes in it.</summary>
     public MapTheme ToSave()
     {
-        var theme = Theme.Clone();
-        if (theme.RoomProperties != null)
-            foreach (var property in theme.RoomProperties) property.Key = null;
-        return theme;
+        return Theme.Clone();
     }
 }
 
@@ -121,7 +118,7 @@ public partial class MapThemeViewModel : ViewModelBase
         nameof(IsReadOnly))]
     private ThemeEntry? _selectedEntry;
 
-    partial void OnSelectedEntryChanged(ThemeEntry? value) => value?.EnsureDesigner(Settings.RoomProperties);
+    partial void OnSelectedEntryChanged(ThemeEntry? value) => value?.EnsureDesigner();
 
     /// <summary>Whether applying also replaces colours and shapes set on single rooms and lines (asked on Apply).</summary>
     public bool ReplaceIndividualStyles { get; set; }

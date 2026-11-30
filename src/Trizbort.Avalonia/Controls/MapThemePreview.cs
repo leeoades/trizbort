@@ -324,7 +324,7 @@ public class MapThemePreview : Control
         if (dark)
         {
             // a dark room's mark, as the theme draws it (a shaded corner unless changed)
-            var mark = theme.RoomProperties?.FirstOrDefault(p => p.IsDark) ?? RoomProperties.Defaults()[0];
+            var mark = Settings.FindRoomProperty(RoomProperty.Dark) ?? RoomProperties.Defaults()[0];
             RoomPropertyMarks.Draw(context, mark, bounds, geometry, border, theme.DefaultRoomShape, null, theme.DarknessStripeSize);
         }
 

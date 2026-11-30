@@ -261,8 +261,9 @@ public partial class MapSettingsViewModel : ViewModelBase
         Description = project.Description ?? string.Empty;
         History = project.History ?? string.Empty;
 
-        SelectedTabIndex = Math.Clamp(ApplicationSettingsController.AppSettings.MapSettingsLastTab, 0, StylesTab);
+        SelectedTabIndex = Math.Clamp(ApplicationSettingsController.AppSettings.MapSettingsLastTab, 0, RoomPropertiesTab);
         LabelStyles.Initialize();
+        RoomMarks.Initialize();
         HandleSize = Settings.HandleSize;
         SnapToElementDistance = Settings.SnapToElementSize;
         DefaultRoomNameError = string.Empty;
@@ -325,6 +326,7 @@ public partial class MapSettingsViewModel : ViewModelBase
 
         UpdateRoomRegions(project);
         LabelStyles.ApplyTo(project);
+        RoomMarks.ApplyTo(project);
 
         Settings.Regions.Clear();
         foreach (var r in Regions)
@@ -369,8 +371,14 @@ public partial class MapSettingsViewModel : ViewModelBase
     /// <summary>The Regions tab.</summary>
     public const int RegionsTab = 3;
 
-    /// <summary>The Styles tab, the last (Lee, 24 Nov 2026).</summary>
+    /// <summary>The Styles tab (Lee, 24 Nov 2026).</summary>
     public const int StylesTab = 4;
+
+    /// <summary>The Room properties tab, the last (Lee, 30 Nov 2026).</summary>
+    public const int RoomPropertiesTab = 5;
+
+    /// <summary>The map's room properties and their marks, on the Room properties tab.</summary>
+    public RoomMarksViewModel RoomMarks { get; } = new();
 
     /// <summary>The label styles, on the Styles tab.</summary>
     public LabelStylesEditorViewModel LabelStyles { get; } = new();

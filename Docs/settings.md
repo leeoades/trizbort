@@ -115,6 +115,22 @@ labels take the style it was based on.
 
 Styles are saved in the map. Older versions draw each label as it looks now.
 
+### Room properties
+
+A map's room properties belong to the map: spores only make sense in a game with spores. The page shows a sample room
+for each: Dark, Underwater, Light source, Dangerous and any you add with **+ New property**. Click one to change how
+it's marked: a **corner**, a **band** along an edge (waves, solid or dotted), a **pattern** over the room (dots,
+hatching, a grid or stars) or a **badge** with a letter or symbol. Click a corner of the little room to choose where a
+badge or corner goes.
+
+![Map Settings, Room properties: Underwater chosen, a band of waves along the bottom.](images/map-settings-properties.png)
+
+Marks are drawn over the room and never change its fill or border, so regions and colours still show. Leave the colour
+unset to use the theme's border colour, so the mark suits whichever theme the map has. Dark's corner is sized in **Map
+Theme**, with the rest of the look. Rename a property and its rooms follow; delete one and its rooms lose it (on
+**OK**). Dark can't be renamed or deleted. Tick properties for a room in its **Room Properties**, for one room or
+several. A theme never changes a map's properties or their marks.
+
 ## Themes
 
 A theme is the whole look of a map: its colours, fonts, lines, room shape and the marks on rooms' properties. Choose
@@ -157,18 +173,5 @@ room's, so clicking the Cellar's chooses them too, and both rooms show what you'
 
 **Undo** and **Redo** (Ctrl+Z, Ctrl+Y) step through the changes to the chosen theme. Changes to your themes are saved
 when you apply; **Cancel** throws them all away (it asks first).
-
-### Room properties
-
-The **Room properties** page shows a sample room for each of the map's properties: Dark, Underwater, Light source,
-Dangerous and any you add with **+ New property**. Click one to change how it's marked: a **corner**, a **band** along
-an edge (waves, solid or dotted), a **pattern** over the room (dots, hatching, a grid or stars) or a **badge** with a
-letter or symbol. Click a corner of the little room to choose where a badge or corner goes.
-
-![Map Theme, Room properties: Underwater chosen, a band of waves along the bottom.](images/map-themes-properties.png)
-
-Marks are drawn over the room and never change its fill or border, so regions and colours still show. Leave the colour
-unset to use the map's border colour. Rename a property and its rooms follow; delete one and its rooms lose it. Dark
-can't be renamed or deleted. Tick properties for a room in its **Room Properties**.
 
 Next: [Exporting](exporting.md)

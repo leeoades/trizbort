@@ -14,8 +14,8 @@ public sealed partial class EditorSession
   }
 
   /// <summary>
-  ///   Puts the theme designer's look on the map as one undo step: the theme, and its list of room properties (added,
-  ///   renamed and deleted ones carried to the rooms).
+  ///   Puts the theme designer's look on the map as one undo step. The map's room properties are the map's own, set in
+  ///   Map Settings: a theme leaves them alone.
   /// </summary>
   public void ApplyDesign(MapTheme theme, bool replaceIndividualStyles = false)
   {
@@ -23,7 +23,6 @@ public sealed partial class EditorSession
     Execute("Apply theme", () =>
     {
       theme.Apply(replaceIndividualStyles);
-      if (theme.RoomProperties != null) RoomProperties.UseList(Project, theme.RoomProperties);
       Settings.NotifyThemeApplied();
     });
     RaiseChanged(EditorChange.Model);

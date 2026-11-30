@@ -50,13 +50,6 @@ public sealed class MapTheme
   [JsonProperty(Required = Required.Default)]
   public bool ObjectsInside { get; set; }
 
-  /// <summary>
-  ///   How each room property is marked, by name. Optional: older themes have none and leave the map's marks alone.
-  ///   Applying sets the marks of the map's properties with these names; it doesn't add or remove properties.
-  /// </summary>
-  [JsonProperty(Required = Required.Default)]
-  public List<RoomProperty> RoomProperties { get; set; }
-
   public static MapTheme Capture(string name)
   {
     var colors = new Dictionary<string, string>();
@@ -93,8 +86,7 @@ public sealed class MapTheme
       WrapTextAtDashes = Settings.WrapTextAtDashes,
       HandDrawn = Settings.HandDrawn,
       ObjectsPosition = Settings.DefaultObjectsPosition.ToString(),
-      ObjectsInside = Settings.DefaultObjectsInside,
-      RoomProperties = Settings.RoomProperties.Select(p => p.Clone()).ToList()
+      ObjectsInside = Settings.DefaultObjectsInside
     };
   }
 
@@ -299,17 +291,6 @@ public sealed class MapTheme
     Settings.DocVerticalMargin = VerticalMargin;
     Settings.WrapTextAtDashes = WrapTextAtDashes;
     Settings.HandDrawn = HandDrawn;
-    if (RoomProperties != null)
-      foreach (var look in RoomProperties)
-      {
-        var index = Settings.RoomProperties.FindIndex(p => string.Equals(p.Name, look.Name, StringComparison.OrdinalIgnoreCase));
-        if (index < 0) continue;
-        var marked = look.Clone();
-        marked.Name = Settings.RoomProperties[index].Name;
-        marked.Key = null;
-        Settings.RoomProperties[index] = marked;
-      }
-
     if (replaceIndividualStyles)
     {
       foreach (var room in Project.Current.Elements.OfType<Room>())
@@ -497,8 +478,7 @@ public sealed class MapTheme
       LineWidth = 2, ArrowSize = 12, TextOffset = 4, DarknessStripeSize = 24,
       ObjectListOffset = 4, ConnectionStalkLength = 32, DefaultRoomShape = shape,
       GridSize = 32, GridVisible = true, ShowOrigin = true, WrapTextAtDashes = true, HandDrawn = handDrawn,
-      ObjectsPosition = nameof(CompassPoint.South),
-      RoomProperties = Setup.RoomProperties.Defaults()
+      ObjectsPosition = nameof(CompassPoint.South)
     };
   }
 }

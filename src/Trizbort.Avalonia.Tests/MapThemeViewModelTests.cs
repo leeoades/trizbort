@@ -122,7 +122,6 @@ public class MapThemeViewModelTests
         var reopened = NewViewModel().Themes.Single(e => e.IsMine);
         reopened.Name.ShouldBe("Coast");
         reopened.Theme.LineWidth.ShouldBe(copy.Theme.LineWidth);
-        reopened.Theme.RoomProperties.ShouldAllBe(p => p.Key == null);
     }
 
     [AvaloniaTest]

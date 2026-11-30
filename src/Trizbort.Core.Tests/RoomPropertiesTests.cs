@@ -113,37 +113,35 @@ public class RoomPropertiesTests
     Settings.RoomProperties.ShouldAllBe(p => p.Key == null);
   }
 
+  /// <summary>Lee, 30 Nov 2026: a map's room properties and their marks are the map's; a theme leaves them alone.</summary>
   [Test]
-  public void ATheme_MarksTheMapsPropertiesByName_WithoutAddingAny()
+  public void ATheme_LeavesTheMapsPropertiesAndMarksAlone()
   {
-    var theme = MapTheme.Capture("Mine");
-    theme.RoomProperties.Single(p => p.Name == "Underwater").Mark = PropertyMark.Badge;
-    theme.RoomProperties.Add(new RoomProperty { Name = "Not on this map" });
-    Settings.RoomProperties.RemoveAll(p => p.Name == "Dangerous");
+    Settings.RoomProperties.Add(new RoomProperty { Name = "Spores", Mark = PropertyMark.Pattern, Pattern = MarkPattern.Stars });
+    Settings.RoomProperties[1].Mark = PropertyMark.Badge;
+    var before = Settings.RoomProperties.Select(p => p.Clone()).ToList();
 
-    theme.Apply(false);
+    foreach (var theme in MapTheme.BuiltInThemes()) theme.Apply(false);
 
-    Settings.FindRoomProperty("Underwater").Mark.ShouldBe(PropertyMark.Badge);
-    Settings.FindRoomProperty("Not on this map").ShouldBeNull();
-    Settings.FindRoomProperty("Dangerous").ShouldBeNull();
+    Settings.RoomProperties.Count.ShouldBe(before.Count);
+    for (var i = 0; i < before.Count; i++) Settings.RoomProperties[i].SameLook(before[i]).ShouldBeTrue(before[i].Name);
   }
 
   [Test]
-  public void AThemeFromBeforeRoomProperties_StillLoads_AndLeavesTheMarksAlone()
+  public void AThemeFileWithMarksInIt_StillLoads_AndTheyreIgnored()
   {
-    var theme = MapTheme.Capture("Old");
-    theme.RoomProperties = null;
     var file = Path.ChangeExtension(_path, ".trizbort-theme");
     try
     {
-      theme.Save(file);
-      File.ReadAllText(file).ShouldNotContain("RoomProperties\": [");
+      MapTheme.Capture("Old").Save(file);
+      var json = Newtonsoft.Json.Linq.JObject.Parse(File.ReadAllText(file));
+      json["RoomProperties"] = Newtonsoft.Json.Linq.JArray.FromObject(new[] { new RoomProperty { Name = "Underwater", Mark = PropertyMark.Badge } });
+      File.WriteAllText(file, json.ToString());
       var loaded = MapTheme.Load(file);
-      Settings.RoomProperties[1].Mark = PropertyMark.Pattern;
 
       loaded.Apply(false);
 
-      Settings.RoomProperties[1].Mark.ShouldBe(PropertyMark.Pattern);
+      Settings.FindRoomProperty("Underwater").Mark.ShouldBe(PropertyMark.EdgeBand);
     }
     finally
     {

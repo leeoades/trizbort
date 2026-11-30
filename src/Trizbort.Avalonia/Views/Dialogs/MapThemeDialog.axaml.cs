@@ -206,8 +206,6 @@ public partial class MapThemeDialog : Window
             case "biggerArrow": d.BiggerArrow(); break;
             case "shorterStalk": d.ShorterStalk(); break;
             case "longerStalk": d.LongerStalk(); break;
-            case "markSmaller": d.MarkSmaller(); break;
-            case "markLarger": d.MarkLarger(); break;
         }
     }
 
@@ -230,23 +228,6 @@ public partial class MapThemeDialog : Window
     private void OnUndoClick(object? sender, RoutedEventArgs e) => _designer?.Undo();
     private void OnRedoClick(object? sender, RoutedEventArgs e) => _designer?.Redo();
 
-    private void OnPropertyTileClick(object? sender, RoutedEventArgs e)
-    {
-        if (_designer != null && sender is Control { Tag: int index }) _designer.SelectedPropertyIndex = index;
-    }
-
-    private void OnAddPropertyClick(object? sender, RoutedEventArgs e)
-    {
-        if (_designer == null) return;
-        _designer.AddProperty();
-        Dispatcher.UIThread.Post(() =>
-        {
-            PropertyNameBox.Focus();
-            PropertyNameBox.SelectAll();
-        }, DispatcherPriority.Background);
-    }
-
-    private void OnDeletePropertyClick(object? sender, RoutedEventArgs e) => _designer?.DeleteProperty();
 
     private void OnDuplicateClick(object? sender, RoutedEventArgs e)
     {

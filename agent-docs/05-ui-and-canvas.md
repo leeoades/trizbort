@@ -41,15 +41,15 @@ Custom (the map's look, only when it matched no theme as the dialog opened, and 
 My themes (`.trizbort-theme` files in `ThemeLibrary.Default`, `<config folder>/Themes`), each with a compact
 `MapThemePreview`. Duplicate copies any entry into My themes (how built-ins are changed); Import copies a file in;
 Export writes the chosen entry. Each entry gets a `ThemeDesignerViewModel` when chosen (`EnsureDesigner`), started
-from its theme with the map's room property list overlaid; built-ins are read-only (`IsEditable` false). The right side
-has two tabs: **Map style** (a large `MapThemePreview`: clicking uses `HitTest`/`BoundsOf` (`ThemeSampleElement`) to
+from its theme; built-ins are read-only (`IsEditable` false). The right side
+is **Map style** (a large `MapThemePreview`: clicking uses `HitTest`/`BoundsOf` (`ThemeSampleElement`) to
 choose a part, and a toolbar in an overlay `Canvas` is placed after each `Drawn` at the candidate spot covering least of
-`RoomBounds`; dragging the object list uses `ObjectSpotAt` for side/inside/gap) and **Room properties** (sample tiles,
-`CornerPicker`). Every change goes through the designer's `Change` (JSON snapshot undo/redo; a drag is one step via
+`RoomBounds`; dragging the object list uses `ObjectSpotFor`, the spot whose list is nearest the one held, the gap unchanged).
+Room properties are edited in Map Settings (tab 5, `RoomMarksViewModel`: sample tiles, `CornerPicker`). Every change goes through the designer's `Change` (JSON snapshot undo/redo; a drag is one step via
 `BeginDrag`). Apply calls `SaveChangedThemes` then `EditorSession.ApplyDesign(designer.Working, replace)` as one undo
 step; it asks Change/Keep/Cancel for individually styled rooms only when `MapTheme.HasIndividualStyles`. Cancel asks
 before throwing changes away. Map Settings no longer has Colours/Fonts tabs or the line, arrow, stalk, label-gap,
-shape, dark-corner, object position/gap and hand-drawn settings (Regions is tab 3, Styles tab 4).
+shape, dark-corner, object position/gap and hand-drawn settings (Regions is tab 3, Styles tab 4, Room properties tab 5).
 `MapTheme.Apply` also reshapes rooms that had the old default shape (and default corners), and sets
 `DefaultObjectsPosition/Inside` from `ObjectsPosition/ObjectsInside`. The selection halo uses the SelectedLine colour. There is no Infer button: `LegacyMapFileEngine.Load(path)` runs
 `RoomStyleInference` (`Apply(whileLoading: true)`, not dirty, no undo step) as a file opens.

@@ -568,9 +568,9 @@ public class DialogService(IServiceScopeFactory serviceScopeFactory, ICommandSer
         var result = owner != null ? await dialog.ShowDialog<bool>(owner) : false;
         if (result && viewModel.SelectedEntry is { } entry)
         {
-            // keep changes to your themes, then put the chosen look (with the map's room properties) on the map
+            // keep changes to your themes, then put the chosen look on the map
             viewModel.SaveChangedThemes();
-            var designer = entry.EnsureDesigner(Settings.RoomProperties);
+            var designer = entry.EnsureDesigner();
             _commandService.Session.ApplyDesign(designer.Working, viewModel.ReplaceIndividualStyles);
         }
         return result;

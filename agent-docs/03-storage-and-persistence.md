@@ -263,8 +263,9 @@ empty for the border colour) and `RoomProperties` (defaults: Dark, Underwater, L
 list is `Settings.RoomProperties`, saved as `<roomProperties><property name mark .../></roomProperties>` in the
 settings block; a map without the element gets the defaults; Dark is always first. Dark stays `Room.IsDark`
 (`isDark`); other properties are `Room.Properties`, saved as the room attribute `properties="A|B"` (names can't hold
-`|`). `MapTheme.RoomProperties` (optional in theme JSON) carries marks by name: `Apply` re-marks the map's
-properties with matching names and never adds or removes any. Map Theme's Apply calls
-`RoomProperties.UseList`, which carries renames (via the designer-only `Key`, the name when it opened) and deletions
-to the rooms. Drawing: `Avalonia\Drawing\RoomPropertyMarks.cs`, from `RoomDrawingAdapter` step 8; Dark with a
+`|`). The properties and their marks are the map's own (Lee, 30 Nov 2026): themes don't carry them (a theme file
+with an old `RoomProperties` entry loads, and it's ignored). Map Settings' Room properties tab
+(`RoomMarksViewModel`) edits a copy; OK calls `RoomProperties.UseList`, which carries renames (via `Key`, the name
+when the tab opened) and deletions to the rooms. A mark with no colour takes the theme's border colour; Dark's corner
+size is the theme's `DarknessStripeSize`. Drawing: `Avalonia\Drawing\RoomPropertyMarks.cs`, from `RoomDrawingAdapter` step 8; Dark with a
 top-right corner keeps the legacy `GetDarknessTriangle`.

@@ -54,7 +54,7 @@ At the top:
   lit.
 - **Underwater**, **Light source**, **Dangerous** and any others your map has: each puts its mark on the room (a
   band of waves, a small badge...). Add your own, and change how each is marked, on the **Room properties** page of
-  [Map Theme](settings.md#room-properties).
+  [Map Settings](settings.md#room-properties).
 - **Moves**: a lift, a car or a train, a room that takes you with it. Automap shows it at each stop as a copy with
   its name (see [Automap](automap.md)).
 - **Don't automap from here**: for a maze, or anywhere automap can't follow.
