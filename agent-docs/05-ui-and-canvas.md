@@ -44,7 +44,17 @@ Export writes the chosen entry. Each entry gets a `ThemeDesignerViewModel` when 
 from its theme; built-ins are read-only (`IsEditable` false). The right side
 is **Map style** (a large `MapThemePreview`: clicking uses `HitTest`/`BoundsOf` (`ThemeSampleElement`) to
 choose a part, and a toolbar in an overlay `Canvas` is placed after each `Drawn` at the candidate spot covering least of
-`RoomBounds`; dragging the object list uses `ObjectSpotFor`, the spot whose list is nearest the one held, the gap unchanged).
+`RoomBounds`; dragging the object list uses `ObjectSpotFor`, the spot whose list is nearest the one held, the gap unchanged; while
+held, `ShowsObjectSpots` draws a box at each place).
+
+Object list places (`ObjectListPlacement`, Lee 30 Nov 2026) are compass points lined up with the room: NNW/N/NNE above,
+SSW/S/SSE below (left edge, middle, right edge), WNW/W/WSW and ENE/E/ESE beside (top, middle, bottom), and SSW/S/SSE
+inside along the bottom. `Normalise` maps the old corners (NE to NNE...) and inside sides. Rooms save the place as
+`spot` and the nearest of N/E/S/W as `at` for older versions; a map without `spot` is read as the nearest place (a list
+it put inside goes bottom left). Automatic lists try only `AutomaticSides` (the middles, then above and below):
+trying the side-aligned places too doubled the canvas benchmark's allocations. Inside lists are laid out by
+`RoomDrawingAdapter.LayInside`: under the name, in `ColumnsFor` columns (up to three), and the room drawn taller when
+`Room.GrowsForObjects` (`ObjectsGrowRoom` ?? `Settings.ObjectsGrowRooms`); the saved size and the ports don't change.
 Room properties are edited in Map Settings (tab 5, `RoomMarksViewModel`: sample tiles, `CornerPicker`). Every change goes through the designer's `Change` (JSON snapshot undo/redo; a drag is one step via
 `BeginDrag`). Apply calls `SaveChangedThemes` then `EditorSession.ApplyDesign(designer.Working, replace)` as one undo
 step; it asks Change/Keep/Cancel for individually styled rooms only when `MapTheme.HasIndividualStyles`. Cancel asks
