@@ -91,6 +91,9 @@ the text of an `ABOUT` command in the game.
 ![Map Settings, Rooms & Editing.](images/map-settings-rooms.png)
 
 - **Default Room Text**, the name a new room starts with.
+- **Rooms grow to fit objects inside them:** a room whose object list is inside it is drawn tall enough for it. Its
+  size stays as you set it.
+- **Long object lists inside rooms go in columns:** up to three, as the room's width allows.
 - **Advanced:** the size of handles and ports, and how near you must click to pick something
   (**Snap to Element Distance**). Make it bigger if things are hard to pick up.
 - **Margins:** **Wrap Text at Dashes**, and margins round this map's exported pictures.
@@ -162,8 +165,10 @@ room's, so clicking the Cellar's chooses them too, and both rooms show what you'
 
 - **Text:** the font, **−** and **+** for its size, bold, italic and colour. Room names take their colour from the
   map's default region.
-- **Object list:** drag it round the room. While you hold it, a light box shows every place it can go: each
-  side and corner, and inside the room. It snaps to the one nearest where you hold it, and sits there as it will on
+- **Object list:** drag it round the room. While you hold it, a light box shows every place it can go: above
+  and below the room, lined up with its left edge, middle or right edge; either side, lined up with its top, middle or
+  bottom; and inside it along the bottom. The sample's objects go in columns, and its room grows to fit them, as your
+  map's settings say. It snaps to the one nearest where you hold it, and sits there as it will on
   your map. **−** and **+** set its gap from the room.
 - **Join:** thickness, arrow size, how far it goes straight out of a room before turning, and its colour. A join's
   label has its gap from the join.

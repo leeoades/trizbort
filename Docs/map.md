@@ -110,8 +110,18 @@ brackets, such as **[c]** for a container or **[m]** for a man: **Object syntax*
 They're used when exporting to game source and don't show on the map.
 
 On the map the list goes below the room, or wherever the map's theme puts it ([Map Theme](settings.md#changing-a-theme)), and moves to another
-side if that spot would cross a join or another room. Drag a list to put it somewhere else, inside the room too once
-it's selected. **Reset Object List Position** (the room's right-click menu, Room) puts it back.
+side if that spot would cross a join or another room. A list lines up with its room: above or below it, by the room's
+left edge, middle or right edge; either side, by its top, middle or bottom; or inside it, along the bottom, to the left,
+middle or right. Drag a list to put it somewhere else, inside the room too once it's selected. **Reset Object List
+Position** (the room's right-click menu, Room) puts it back.
+
+A list inside a room goes under its name. A long one goes in columns, up to three, as the room's width allows, and the
+room can be drawn taller to fit it (its size stays as you set it, so joins still meet it where they did). Map Settings
+turns both on or off for the map ([Rooms & Editing](settings.md#rooms--editing)), and **Grow to fit inside** and
+**Columns inside** in a room's Room Properties choose for that room.
+
+![Object lists inside rooms: along the bottom to the left, middle and right; a long list in three columns in a room
+drawn taller to fit it, and one in three columns that fits.](images/objects-inside.png)
 
 ### Hovering over a room
 

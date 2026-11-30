@@ -14,11 +14,15 @@ Recast version numbers start again at 0.9 and follow [semantic versioning](https
 
 ### Added
 
+- Object lists line up with their room: above or below it by its left edge, middle or right edge, either side by its
+  top, middle or bottom, or inside it along the bottom, to the left, middle or right. Older maps' lists move to the
+  nearest of these. A list inside a room goes under its name, in up to three columns when it's long, and the room can
+  be drawn taller to fit it: Map Settings sets both for the map, and each room can choose for itself.
 - **Change a theme by clicking it**: in **Map Theme**, click a part of the sample map (a room name, subtitle, object
   list, join, its label, a room, the dark corner, the end room, a selected room, the room under the mouse, the map)
   and a small toolbar appears beside it, off the rooms, with its font, size (− and +), colours, line thickness, arrow
-  size, how far joins go straight out of rooms, and room shape. Drag the object list round the room to put it at any
-  side or corner, or inside. Undo and Redo work as you go.
+  size, how far joins go straight out of rooms, and room shape. Drag the object list round the room: a light box shows
+  each place it can go. Undo and Redo work as you go.
 - **Duplicate** a theme in Map Theme to make your own copy to change and rename; it's how you change a built-in theme.
 - **Room properties**: as well as Dark, a room can be **Underwater**, a **Light source** or **Dangerous**, or have
   properties you add yourself. Tick them in Room Properties, for one room or several. Each has a mark drawn over its
