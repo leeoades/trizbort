@@ -232,12 +232,12 @@ public static class RoomDrawingAdapter
             if (look.IsDark)
             {
                 var dark = Settings.FindRoomProperty(RoomProperty.Dark) ?? RoomProperties.Defaults()[0];
-                RoomPropertyMarks.Draw(context, dark, bounds, geometry, border, look.Shape, corners, Settings.DarknessStripeSize);
+                RoomPropertyMarks.Draw(context, dark, bounds, geometry, border, look.Shape, corners, Settings.DarknessStripeSize, Settings.MarkProminence);
             }
 
             foreach (var name in look.Properties)
                 if (Settings.FindRoomProperty(name) is { } property)
-                    RoomPropertyMarks.Draw(context, property, bounds, geometry, border, look.Shape, corners, Settings.DarknessStripeSize);
+                    RoomPropertyMarks.Draw(context, property, bounds, geometry, border, look.Shape, corners, Settings.DarknessStripeSize, Settings.MarkProminence);
         }
 
         // 8b. Little signs in the top left corner: the start room (green "play"), and automap doesn't map from here

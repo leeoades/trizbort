@@ -28,6 +28,10 @@ public sealed class MapTheme
   public float ArrowSize { get; set; }
   public float TextOffset { get; set; }
   public float DarknessStripeSize { get; set; }
+
+  /// <summary>How prominent room property marks are, −3 (fainter) to 3 (bolder). Optional: older themes have 0.</summary>
+  [JsonProperty(Required = Required.Default)]
+  public int MarkProminence { get; set; }
   public float ObjectListOffset { get; set; }
   public float ConnectionStalkLength { get; set; }
   public RoomShape DefaultRoomShape { get; set; }
@@ -74,6 +78,7 @@ public sealed class MapTheme
       ArrowSize = Settings.ConnectionArrowSize,
       TextOffset = Settings.TextOffsetFromConnection,
       DarknessStripeSize = Settings.DarknessStripeSize,
+      MarkProminence = Settings.MarkProminence,
       ObjectListOffset = Settings.ObjectListOffsetFromRoom,
       ConnectionStalkLength = Settings.ConnectionStalkLength,
       DefaultRoomShape = Settings.DefaultRoomShape,
@@ -261,6 +266,7 @@ public sealed class MapTheme
     Settings.ConnectionArrowSize = ArrowSize;
     Settings.TextOffsetFromConnection = TextOffset;
     Settings.DarknessStripeSize = DarknessStripeSize;
+    Settings.MarkProminence = MarkProminence;
     Settings.ObjectListOffsetFromRoom = ObjectListOffset;
     Settings.ConnectionStalkLength = ConnectionStalkLength;
     // rooms that had the map's default shape (and its usual corners) follow the new default; rooms shaped on their own
@@ -369,6 +375,7 @@ public sealed class MapTheme
     ValidateRange(ArrowSize, 0, 4096, "arrow size");
     ValidateRange(TextOffset, 0, 4096, "text offset");
     ValidateRange(DarknessStripeSize, 0, 4096, "darkness stripe size");
+    ValidateRange(MarkProminence, -Settings.MaxMarkProminence, Settings.MaxMarkProminence, "mark prominence");
     ValidateRange(ObjectListOffset, 0, 4096, "object list offset");
     ValidateRange(ConnectionStalkLength, 0, 4096, "connection stalk length");
     ValidateRange(HorizontalMargin, 0, 4096, "horizontal margin");

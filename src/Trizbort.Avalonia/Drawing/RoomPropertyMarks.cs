@@ -15,14 +15,30 @@ namespace Trizbort.Avalonia.Drawing;
 /// </summary>
 public static class RoomPropertyMarks
 {
-    /// <summary>Draws <paramref name="property" />'s mark in <paramref name="bounds" />, clipped to the room's outline.</summary>
+    /// <summary>How much bigger and heavier a mark is at <paramref name="prominence" />: a quarter more a step.</summary>
+    public static double Weight(int prominence) => Math.Pow(1.25, prominence);
+
+    /// <summary>How solid a mark is at <paramref name="prominence" />: fainter steps fade it; bolder ones don't.</summary>
+    public static double Strength(int prominence) => prominence < 0 ? Math.Max(0.4, 1 + 0.2 * prominence) : 1;
+
+    /// <summary>
+    ///   Draws <paramref name="property" />'s mark in <paramref name="bounds" />, clipped to the room's outline, as
+    ///   prominent as the theme says (<paramref name="prominence" />: 0 as designed, more for bolder, less for fainter).
+    /// </summary>
     public static void Draw(DrawingContext context, RoomProperty property, CoreRect bounds, Geometry outline, CoreColor border,
-        RoomShape shape, CornerRadii? corners, float darkCornerSize)
+        RoomShape shape, CornerRadii? corners, float darkCornerSize, int prominence = 0)
+    {
+        using (context.PushOpacity(Strength(prominence)))
+            DrawMark(context, property, bounds, outline, border, shape, corners, darkCornerSize, Weight(prominence));
+    }
+
+    private static void DrawMark(DrawingContext context, RoomProperty property, CoreRect bounds, Geometry outline, CoreColor border,
+        RoomShape shape, CornerRadii? corners, float darkCornerSize, double weight)
     {
         var color = property.ColorOr(border);
         var brush = color.ToBrush();
         var r = new Rect(bounds.X, bounds.Y, bounds.Width, bounds.Height);
-        var size = Math.Clamp(property.Size, 2, Math.Max(2, Math.Min(r.Width, r.Height) / 2));
+        var size = Math.Clamp(property.Size * weight, 2, Math.Max(2, Math.Min(r.Width, r.Height) / 2));
 
         if (property.Mark == PropertyMark.Badge)
         {
@@ -47,7 +63,7 @@ public static class RoomPropertyMarks
                     DrawBand(context, property, r, color, size);
                     break;
                 case PropertyMark.Pattern:
-                    DrawPattern(context, property.Pattern, r, color, Math.Clamp(property.Size, 6, 40));
+                    DrawPattern(context, property.Pattern, r, color, Math.Clamp(property.Size, 6, 40), weight);
                     break;
             }
         }
@@ -123,10 +139,12 @@ public static class RoomPropertyMarks
         }
     }
 
-    private static void DrawPattern(DrawingContext context, MarkPattern pattern, Rect r, CoreColor color, double spacing)
+    private static void DrawPattern(DrawingContext context, MarkPattern pattern, Rect r, CoreColor color, double spacing,
+        double weight)
     {
-        var faint = CoreColor.FromArgb(150, color.R, color.G, color.B).ToBrush();
-        var pen = new Pen(faint, 1);
+        // bolder: heavier and more solid; the spacing stays, so the pattern still reads the same
+        var faint = CoreColor.FromArgb((int)Math.Clamp(150 * weight, 60, 255), color.R, color.G, color.B).ToBrush();
+        var pen = new Pen(faint, weight);
         switch (pattern)
         {
             case MarkPattern.Hatch:
@@ -145,7 +163,7 @@ public static class RoomPropertyMarks
                 for (var i = 0; i < count; i++)
                 {
                     var p = new Point(r.X + random.NextDouble() * r.Width, r.Y + random.NextDouble() * r.Height);
-                    var arm = 1 + random.NextDouble() * 1.5;
+                    var arm = (1 + random.NextDouble() * 1.5) * weight;
                     context.DrawLine(pen, p + new Vector(-arm, 0), p + new Vector(arm, 0));
                     context.DrawLine(pen, p + new Vector(0, -arm), p + new Vector(0, arm));
                 }
@@ -155,7 +173,7 @@ public static class RoomPropertyMarks
             default:
                 for (var y = r.Y + spacing / 2; y < r.Bottom; y += spacing)
                 for (var x = r.X + spacing / 2 + ((int)((y - r.Y) / spacing) % 2) * spacing / 2; x < r.Right; x += spacing)
-                    context.DrawEllipse(faint, null, new Point(x, y), 1.4, 1.4);
+                    context.DrawEllipse(faint, null, new Point(x, y), 1.4 * weight, 1.4 * weight);
                 break;
         }
     }

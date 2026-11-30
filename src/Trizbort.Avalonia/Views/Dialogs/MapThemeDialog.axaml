@@ -144,12 +144,23 @@
                                                     <controls:ColorPickerButton AllowNoColor="False" SelectedColor="{Binding BorderColor}" />
                                                 </StackPanel>
 
-                                                <StackPanel Orientation="Horizontal" Spacing="4" IsVisible="{Binding IsDarkCorner}">
-                                                    <TextBlock Classes="caption" Text="Corner size" />
-                                                    <Button Classes="step" Content="−" Tag="cornerSmaller" Click="OnStepClick" />
-                                                    <TextBlock Classes="value" Text="{Binding DarkCornerSize}" />
-                                                    <Button Classes="step" Content="+" Tag="cornerLarger" Click="OnStepClick" />
-                                                </StackPanel>
+                                                <Grid ColumnDefinitions="Auto,Auto,Auto,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="4" RowSpacing="4"
+                                                      IsVisible="{Binding IsDarkCorner}">
+                                                    <TextBlock Classes="caption" Text="Dark corner" />
+                                                    <Button Grid.Column="1" Classes="step" Content="−" Tag="cornerSmaller" Click="OnStepClick"
+                                                            ToolTip.Tip="A smaller corner on dark rooms" />
+                                                    <TextBlock Grid.Column="2" Classes="value" Text="{Binding DarkCornerSize}" />
+                                                    <Button Grid.Column="3" Classes="step" Content="+" Tag="cornerLarger" Click="OnStepClick"
+                                                            ToolTip.Tip="A bigger corner on dark rooms" />
+                                                    <TextBlock Grid.Row="1" Classes="caption" Text="All marks" />
+                                                    <Button Grid.Row="1" Grid.Column="1" Classes="step" Content="−" Tag="marksFainter" Click="OnStepClick"
+                                                            IsEnabled="{Binding CanMarksFainter}"
+                                                            ToolTip.Tip="Every room property's mark fainter: smaller and lighter" />
+                                                    <TextBlock Grid.Row="1" Grid.Column="2" Classes="value" Text="{Binding MarkProminence}" />
+                                                    <Button Grid.Row="1" Grid.Column="3" Classes="step" Content="+" Tag="marksBolder" Click="OnStepClick"
+                                                            IsEnabled="{Binding CanMarksBolder}"
+                                                            ToolTip.Tip="Every room property's mark bolder: bigger and heavier" />
+                                                </Grid>
 
                                                 <!-- joins: thickness, arrow, stalk, colour -->
                                                 <Grid ColumnDefinitions="Auto,Auto,Auto,Auto" RowDefinitions="Auto,Auto,Auto,Auto" ColumnSpacing="4" RowSpacing="4"

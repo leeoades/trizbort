@@ -42,6 +42,7 @@ public static class Settings
   private static bool _showOrigin;
   private static float _gridSize;
   private static float _darknessStripeSize;
+  private static int _markProminence;
   private static float _objectListOffsetFromRoom;
   private static float _connectionStalkLength;
   private static float _preferredDistanceBetweenRooms;
@@ -92,6 +93,24 @@ public static class Settings
       }
     }
   }
+
+  /// <summary>
+  ///   How prominent room property marks are: 0 as designed, up to <see cref="MaxMarkProminence" /> bolder (bigger,
+  ///   heavier), down to −<see cref="MaxMarkProminence" /> fainter (smaller, lighter). From the theme. Lee, 30 Nov 2026.
+  /// </summary>
+  public static int MarkProminence {
+    get { return _markProminence; }
+    set {
+      value = Math.Clamp(value, -MaxMarkProminence, MaxMarkProminence);
+      if (_markProminence != value)
+      {
+        _markProminence = value;
+        RaiseChanged();
+      }
+    }
+  }
+
+  public const int MaxMarkProminence = 3;
 
   public static float DarknessStripeSize {
     get { return _darknessStripeSize; }
@@ -547,6 +566,7 @@ public static class Settings
     };
 
     DarknessStripeSize = element["rooms"]["darknessStripeSize"].ToFloat(_darknessStripeSize);
+    MarkProminence = element["rooms"]["markProminence"].ToInt(0);
     ObjectListOffsetFromRoom = element["rooms"]["objectListOffset"].ToFloat(_objectListOffsetFromRoom);
     DefaultObjectsPosition = element["rooms"]["defaultObjectsAt"].ToCompassPoint(CompassPoint.South);
     DefaultObjectsInside = element["rooms"]["defaultObjectsInside"].ToBool(false);
@@ -634,6 +654,7 @@ public static class Settings
     EndRoomLoaded = false;
 
     DarknessStripeSize = 24.0f;
+    MarkProminence = 0;
     ObjectListOffsetFromRoom = 4.0f;
     DefaultObjectsPosition = CompassPoint.South;
     DefaultObjectsInside = false;
@@ -718,6 +739,7 @@ public static class Settings
 
     scribe.StartElement("rooms");
     scribe.Element("darknessStripeSize", _darknessStripeSize);
+    if (_markProminence != 0) scribe.Element("markProminence", _markProminence);
     scribe.Element("objectListOffset", _objectListOffsetFromRoom);
     scribe.Element("defaultObjectsAt", _defaultObjectsPosition);
     scribe.Element("defaultObjectsInside", _defaultObjectsInside);

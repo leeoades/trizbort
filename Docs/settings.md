@@ -126,10 +126,10 @@ badge or corner goes.
 ![Map Settings, Room properties: Underwater chosen, a band of waves along the bottom.](images/map-settings-properties.png)
 
 Marks are drawn over the room and never change its fill or border, so regions and colours still show. Leave the colour
-unset to use the theme's border colour, so the mark suits whichever theme the map has. Dark's corner is sized in **Map
-Theme**, with the rest of the look. Rename a property and its rooms follow; delete one and its rooms lose it (on
-**OK**). Dark can't be renamed or deleted. Tick properties for a room in its **Room Properties**, for one room or
-several. A theme never changes a map's properties or their marks.
+unset to use the theme's border colour, so the mark suits whichever theme the map has. **Map Theme** sizes Dark's
+corner and can make every mark bolder or fainter, with the rest of the look. Rename a property and its rooms follow;
+delete one and its rooms lose it (on **OK**). Dark can't be renamed or deleted. Tick properties for a room in its
+**Room Properties**, for one room or several. A theme never changes a map's properties or their marks.
 
 ## Themes
 
@@ -169,6 +169,8 @@ room's, so clicking the Cellar's chooses them too, and both rooms show what you'
 - **Room:** the shape, **Hand-drawn** (rooms and joins), its fill and its border colour.
 - **End room, Selected, Under the mouse:** the glow around the end room, and the colours for what you've selected
   and what's under the mouse (they don't show in exports).
+- **Room property marks** (click the Cellar's dark corner): the size of the dark corner, and **All marks**, **−** and
+  **+** to make every room property's mark fainter (smaller and lighter) or bolder (bigger and heavier) than designed.
 - **The map:** the canvas and grid colours, and **Hand-drawn** for a sketched look.
 
 **Undo** and **Redo** (Ctrl+Z, Ctrl+Y) step through the changes to the chosen theme. Changes to your themes are saved

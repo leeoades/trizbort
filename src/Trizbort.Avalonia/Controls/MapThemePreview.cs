@@ -323,9 +323,13 @@ public class MapThemePreview : Control
         context.DrawGeometry(fill.ToBrush(), new Pen(border.ToBrush(), lineWidth), geometry);
         if (dark)
         {
-            // a dark room's mark, as the theme draws it (a shaded corner unless changed)
-            var mark = Settings.FindRoomProperty(RoomProperty.Dark) ?? RoomProperties.Defaults()[0];
-            RoomPropertyMarks.Draw(context, mark, bounds, geometry, border, theme.DefaultRoomShape, null, theme.DarknessStripeSize);
+            // the map's marks, as prominent as the theme makes them: the dark corner, and the map's next property (Underwater
+            // unless changed) so bolder and fainter show
+            var marks = Settings.RoomProperties.Where(p => p.IsDark).Take(1)
+                .Concat(Settings.RoomProperties.Where(p => !p.IsDark).Take(1)).DefaultIfEmpty(RoomProperties.Defaults()[0]);
+            foreach (var mark in marks)
+                RoomPropertyMarks.Draw(context, mark, bounds, geometry, border, theme.DefaultRoomShape, null,
+                    theme.DarknessStripeSize, theme.MarkProminence);
         }
 
         return new Rect(bounds.X, bounds.Y, bounds.Width, bounds.Height);

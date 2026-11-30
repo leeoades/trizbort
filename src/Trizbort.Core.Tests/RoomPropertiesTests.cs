@@ -127,6 +127,26 @@ public class RoomPropertiesTests
     for (var i = 0; i < before.Count; i++) Settings.RoomProperties[i].SameLook(before[i]).ShouldBeTrue(before[i].Name);
   }
 
+  /// <summary>Lee, 30 Nov 2026: a theme can make every mark bolder or fainter, and the map keeps it.</summary>
+  [Test]
+  public void HowProminentMarksAre_ComesFromTheTheme_AndIsSavedInTheMap()
+  {
+    var theme = MapTheme.Capture("Bold");
+    theme.MarkProminence = 2;
+    theme.Apply(false);
+    Settings.MarkProminence.ShouldBe(2);
+    MapTheme.Capture("Again").MarkProminence.ShouldBe(2);
+
+    SaveAndOpen(Project.Current);
+
+    Settings.MarkProminence.ShouldBe(2);
+    Settings.MarkProminence = 99;
+    Settings.MarkProminence.ShouldBe(Settings.MaxMarkProminence);
+    var tooBold = MapTheme.Capture("Too bold");
+    tooBold.MarkProminence = 9;
+    Should.Throw<InvalidDataException>(() => tooBold.Validate());
+  }
+
   [Test]
   public void AThemeFileWithMarksInIt_StillLoads_AndTheyreIgnored()
   {

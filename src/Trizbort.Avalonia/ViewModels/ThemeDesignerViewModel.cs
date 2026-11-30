@@ -67,7 +67,7 @@ public partial class ThemeDesignerViewModel : ViewModelBase
         ThemeSampleElement.JoinLabel => "Join label",
         ThemeSampleElement.Room => "Room",
         ThemeSampleElement.Join => "Join",
-        ThemeSampleElement.DarkCorner => "Dark room",
+        ThemeSampleElement.DarkCorner => "Room property marks",
         ThemeSampleElement.Canvas => "Map",
         ThemeSampleElement.EndRoom => "End room",
         ThemeSampleElement.SelectedRoom => "Selected",
@@ -283,6 +283,19 @@ public partial class ThemeDesignerViewModel : ViewModelBase
     public string DarkCornerSize => $"{Working.DarknessStripeSize:0}";
     public void DarkCornerLarger() => Change(t => t.DarknessStripeSize = Math.Min(64, t.DarknessStripeSize + 2));
     public void DarkCornerSmaller() => Change(t => t.DarknessStripeSize = Math.Max(4, t.DarknessStripeSize - 2));
+
+    /// <summary>How prominent every room property mark is, in words (Lee, 30 Nov 2026).</summary>
+    public string MarkProminence => Working.MarkProminence switch
+    {
+        0 => "Normal",
+        > 0 => $"Bolder {Working.MarkProminence}",
+        _ => $"Fainter {-Working.MarkProminence}"
+    };
+
+    public bool CanMarksBolder => Working.MarkProminence < Settings.MaxMarkProminence;
+    public bool CanMarksFainter => Working.MarkProminence > -Settings.MaxMarkProminence;
+    public void MarksBolder() => Change(t => t.MarkProminence = Math.Min(Settings.MaxMarkProminence, t.MarkProminence + 1));
+    public void MarksFainter() => Change(t => t.MarkProminence = Math.Max(-Settings.MaxMarkProminence, t.MarkProminence - 1));
 
     // ---- joins
 

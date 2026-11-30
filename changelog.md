@@ -23,7 +23,8 @@ Recast version numbers start again at 0.9 and follow [semantic versioning](https
 - **Room properties**: as well as Dark, a room can be **Underwater**, a **Light source** or **Dangerous**, or have
   properties you add yourself. Tick them in Room Properties, for one room or several. Each has a mark drawn over its
   rooms (a corner, a band along an edge, a pattern or a badge). The properties and their marks belong to the map:
-  add and change them on Map Settings' Room properties page. A theme leaves them alone.
+  add and change them on Map Settings' Room properties page. A theme leaves them alone, but says how prominent marks
+  are: Map Theme makes them all bolder or fainter.
 
 ### Changed
 
