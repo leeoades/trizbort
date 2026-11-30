@@ -140,13 +140,22 @@
 
                     <!-- where the object list is drawn: dragged on the map, or automatic -->
                     <HeaderedContentControl Grid.Row="2" Classes="group" Header="Object List Position">
-                        <Grid ColumnDefinitions="*,12,Auto">
-                            <TextBlock x:Name="ObjectListPositionText" Text="{Binding ObjectListPositionText}"
+                        <Grid ColumnDefinitions="Auto,12,*,12,Auto" RowDefinitions="Auto,Auto,Auto" RowSpacing="6">
+                            <TextBlock Grid.ColumnSpan="3" x:Name="ObjectListPositionText" Text="{Binding ObjectListPositionText}"
                                        TextWrapping="Wrap" VerticalAlignment="Center" />
-                            <Button Grid.Column="2" x:Name="ResetObjectListButton" Content="_Reset"
+                            <Button Grid.Column="4" x:Name="ResetObjectListButton" Content="_Reset"
                                     Command="{Binding ResetObjectListPositionCommand}"
                                     IsEnabled="{Binding ObjectListPlaced}"
                                     ToolTip.Tip="Put the object list back at the default spot (or out of the way of joins)" />
+                            <!-- a list inside the room (Lee, 30 Nov 2026) -->
+                            <Label Grid.Row="1" Classes="field-label" Content="_Grow to fit inside:" Target="{Binding #ObjectsGrowCombo}" />
+                            <ComboBox Grid.Row="1" Grid.Column="2" x:Name="ObjectsGrowCombo" ItemsSource="{Binding MapChoices}"
+                                      SelectedIndex="{Binding ObjectsGrowChoice}" MinWidth="140"
+                                      ToolTip.Tip="Draw this room taller when its object list is inside it and doesn't fit (its size stays)" />
+                            <Label Grid.Row="2" Classes="field-label" Content="Co_lumns inside:" Target="{Binding #ObjectsColumnsCombo}" />
+                            <ComboBox Grid.Row="2" Grid.Column="2" x:Name="ObjectsColumnsCombo" ItemsSource="{Binding MapChoices}"
+                                      SelectedIndex="{Binding ObjectsColumnsChoice}" MinWidth="140"
+                                      ToolTip.Tip="Split a long object list inside this room into columns, up to three as the width allows" />
                         </Grid>
                     </HeaderedContentControl>
                 </Grid>

@@ -125,6 +125,15 @@
                             <TextBlock Grid.Row="1" Grid.Column="2" Classes="error" Text="{Binding DefaultRoomNameError}" IsVisible="{Binding HasDefaultRoomNameError}" />
                             <TextBlock Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3" Classes="hint" TextWrapping="Wrap"
                                        Text="The room shape, the dark-room corner and where object lists go are in Edit &gt; Map Theme." />
+                            <!-- an object list inside a room (Lee, 30 Nov 2026): each room can choose for itself too -->
+                            <StackPanel Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="3" Spacing="6">
+                                <CheckBox x:Name="ObjectsGrowRoomsBox" Content="Rooms _grow to fit objects inside them"
+                                          IsChecked="{Binding ObjectsGrowRooms}"
+                                          ToolTip.Tip="A room is drawn taller when its object list is inside it and doesn't fit; its size stays as you set it" />
+                                <CheckBox x:Name="ObjectsInColumnsBox" Content="Long object lists inside rooms go in _columns"
+                                          IsChecked="{Binding ObjectsInColumns}"
+                                          ToolTip.Tip="Up to three columns, as the room's width allows" />
+                            </StackPanel>
                         </Grid>
                         </HeaderedContentControl>
                         <HeaderedContentControl Classes="group" Header="Advanced">

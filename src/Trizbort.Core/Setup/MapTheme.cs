@@ -286,7 +286,7 @@ public sealed class MapTheme
     Settings.DefaultRoomShape = DefaultRoomShape;
     if (Enum.TryParse<CompassPoint>(ObjectsPosition, true, out var objectsAt))
     {
-      Settings.DefaultObjectsPosition = objectsAt;
+      Settings.DefaultObjectsPosition = ObjectListPlacement.Normalise(objectsAt, ObjectsInside);
       Settings.DefaultObjectsInside = ObjectsInside;
     }
     Settings.GridSize = GridSize;

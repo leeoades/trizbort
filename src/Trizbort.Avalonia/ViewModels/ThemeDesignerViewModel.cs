@@ -242,12 +242,10 @@ public partial class ThemeDesignerViewModel : ViewModelBase
     {
         ChangeWhileDragging(t =>
         {
+            // inside, the side says which of the three along the bottom
             t.ObjectsInside = inside;
-            if (!inside)
-            {
-                t.ObjectsPosition = side.ToString();
-                t.ObjectListOffset = gap;
-            }
+            t.ObjectsPosition = side.ToString();
+            if (!inside) t.ObjectListOffset = gap;
         });
     }
 

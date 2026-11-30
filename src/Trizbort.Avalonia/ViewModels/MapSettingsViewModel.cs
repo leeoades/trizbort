@@ -229,6 +229,12 @@ public partial class MapSettingsViewModel : ViewModelBase
     private bool _wrapTextAtDashes;
 
     [ObservableProperty]
+    private bool _objectsGrowRooms;
+
+    [ObservableProperty]
+    private bool _objectsInColumns;
+
+    [ObservableProperty]
     private bool _documentSpecificMargins;
 
     [ObservableProperty]
@@ -282,6 +288,8 @@ public partial class MapSettingsViewModel : ViewModelBase
         LabelUpDownExits = Settings.LabelUpDownExits;
         LabelDirectionWords = Settings.LabelDirectionWords;
         WrapTextAtDashes = Settings.WrapTextAtDashes;
+        ObjectsGrowRooms = Settings.ObjectsGrowRooms;
+        ObjectsInColumns = Settings.ObjectsInColumns;
         DocumentSpecificMargins = Settings.DocumentSpecificMargins;
         DocHorizontalMargin = Settings.DocHorizontalMargin;
         DocVerticalMargin = Settings.DocVerticalMargin;
@@ -320,6 +328,8 @@ public partial class MapSettingsViewModel : ViewModelBase
         Settings.LabelUpDownExits = LabelUpDownExits;
         Settings.LabelDirectionWords = LabelDirectionWords;
         Settings.WrapTextAtDashes = WrapTextAtDashes;
+        Settings.ObjectsGrowRooms = ObjectsGrowRooms;
+        Settings.ObjectsInColumns = ObjectsInColumns;
         Settings.DocumentSpecificMargins = DocumentSpecificMargins;
         Settings.DocHorizontalMargin = DocHorizontalMargin;
         Settings.DocVerticalMargin = DocVerticalMargin;

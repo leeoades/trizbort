@@ -245,9 +245,9 @@ public class MapThemeViewModelTests
         try
         {
             var sample = dialog.FindControl<MapThemePreview>("Sample")!;
-            var spots = Trizbort.Domain.Elements.ObjectListPlacement.Sides
-                .Select(side => new Trizbort.Domain.Elements.ObjectListSpot(side, false))
-                .Append(new Trizbort.Domain.Elements.ObjectListSpot(Trizbort.Domain.Misc.CompassPoint.South, true));
+            // the twelve beside the room and three inside (Lee, 30 Nov 2026)
+            var spots = Trizbort.Domain.Elements.ObjectListPlacement.AllSpots.ToList();
+            spots.Count.ShouldBe(15);
             foreach (var spot in spots)
             {
                 vm.Designer!.PlaceObjects(spot.Side, spot.Inside, 8);

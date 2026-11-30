@@ -391,6 +391,41 @@ public class Room : Element, ISizeable
     }
   }
 
+  /// <summary>
+  ///   This room is drawn tall enough for an object list inside it (its saved size stays): true, false, or null for the
+  ///   map's choice (<see cref="Settings.ObjectsGrowRooms" />). Lee, 30 Nov 2026.
+  /// </summary>
+  public bool? ObjectsGrowRoom {
+    get { return _objectsGrowRoom; }
+    set {
+      if (_objectsGrowRoom == value) return;
+      _objectsGrowRoom = value;
+      RaiseChanged();
+    }
+  }
+
+  /// <summary>
+  ///   An object list inside this room is split into columns (up to three, as the width allows) when it's long: true,
+  ///   false, or null for the map's choice (<see cref="Settings.ObjectsInColumns" />).
+  /// </summary>
+  public bool? ObjectsInColumns {
+    get { return _objectsInColumns; }
+    set {
+      if (_objectsInColumns == value) return;
+      _objectsInColumns = value;
+      RaiseChanged();
+    }
+  }
+
+  private bool? _objectsGrowRoom;
+  private bool? _objectsInColumns;
+
+  /// <summary>Whether this room grows to fit an object list inside it: its own choice, else the map's.</summary>
+  public bool GrowsForObjects => ObjectsGrowRoom ?? Settings.ObjectsGrowRooms;
+
+  /// <summary>Whether a long object list inside this room goes in columns: its own choice, else the map's.</summary>
+  public bool ObjectsUseColumns => ObjectsInColumns ?? Settings.ObjectsInColumns;
+
   /// <summary>Reset Object List Position: back to automatic, at the map's default spot unless that's in the way.</summary>
   public void ResetObjectListPosition()
   {
@@ -1136,7 +1171,18 @@ public class Room : Element, ISizeable
       ? placed.ToBool()
       : ObjectsCustomPosition || ObjectsPosition != DefaultObjectsPosition;
     ObjectsInside = element["objects"].Attribute("inside").ToBool();
+    // the place, lined up with the room (this version); an older map's is read as the nearest place, and a list it put
+    // inside went bottom left
+    var spot = element["objects"].Attribute("spot");
+    ObjectsPosition = spot.Text != ""
+      ? spot.ToCompassPoint(ObjectsPosition)
+      : ObjectsInside ? CompassPoint.SouthSouthWest : ObjectListPlacement.Normalise(ObjectsPosition, false);
+    ObjectsGrowRoom = NullableBool(element["objects"].Attribute("grow").Text);
+    ObjectsInColumns = NullableBool(element["objects"].Attribute("columns").Text);
   }
+
+  private static bool? NullableBool(string text) =>
+    bool.TryParse(text, out var value) ? value : null;
 
   public bool MatchDescription(string description)
   {
@@ -1263,16 +1309,28 @@ public class Room : Element, ISizeable
 
     scribe.Attribute("ZOrder", ZOrder);
 
-    if (!string.IsNullOrEmpty(Objects) || ObjectsPosition != DefaultObjectsPosition || ObjectsPlaced)
+    if (!string.IsNullOrEmpty(Objects) || ObjectsPosition != DefaultObjectsPosition || ObjectsPlaced ||
+        ObjectsGrowRoom != null || ObjectsInColumns != null)
     {
       scribe.StartElement("objects");
 
+      // older versions know the old eight only: the nearest of those, and the place itself for this one
       if (ObjectsPosition != DefaultObjectsPosition)
-        scribe.Attribute("at", ObjectsPosition);
+      {
+        scribe.Attribute("at", ObjectListPlacement.OldSide(ObjectsPosition));
+        scribe.Attribute("spot", ObjectsPosition);
+      }
 
       // older versions ignore these: a list placed inside the room shows at "at" (south) there
       if (ObjectsPlaced) scribe.Attribute("placed", true);
-      if (ObjectsPlaced && ObjectsInside) scribe.Attribute("inside", true);
+      if (ObjectsPlaced && ObjectsInside)
+      {
+        scribe.Attribute("inside", true);
+        if (ObjectsPosition == DefaultObjectsPosition) scribe.Attribute("spot", ObjectsPosition);
+      }
+
+      if (ObjectsGrowRoom is { } grow) scribe.Attribute("grow", grow);
+      if (ObjectsInColumns is { } columns) scribe.Attribute("columns", columns);
 
       if (ObjectsCustomPosition)
       {

@@ -98,6 +98,20 @@ public partial class RoomPropertiesViewModel : ViewModelBase
     [ObservableProperty]
     private int _customPositionRight;
 
+    /// <summary>The choices for a room's own object list options: as the map, yes, no.</summary>
+    public IReadOnlyList<string> MapChoices { get; } = ["As the map", "Yes", "No"];
+
+    /// <summary>Whether this room grows to fit an object list inside it: 0 as the map, 1 yes, 2 no.</summary>
+    [ObservableProperty]
+    private int _objectsGrowChoice;
+
+    /// <summary>Whether a long object list inside this room goes in columns: 0 as the map, 1 yes, 2 no.</summary>
+    [ObservableProperty]
+    private int _objectsColumnsChoice;
+
+    private static int ChoiceOf(bool? value) => value switch { true => 1, false => 2, _ => 0 };
+    private static bool? ValueOf(int choice) => choice switch { 1 => true, 2 => false, _ => null };
+
     /// <summary>The object list was put where it is by hand (dragged on the map); otherwise it's automatic.</summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(ObjectListPositionText))]
@@ -318,16 +332,7 @@ public partial class RoomPropertiesViewModel : ViewModelBase
         HandDrawnStyle.HandDrawn,
         HandDrawnStyle.Straight
     ];
-    public IReadOnlyList<CompassPoint> AvailableObjectPositions { get; } = [
-        CompassPoint.North,
-        CompassPoint.NorthEast,
-        CompassPoint.East,
-        CompassPoint.SouthEast,
-        CompassPoint.South,
-        CompassPoint.SouthWest,
-        CompassPoint.West,
-        CompassPoint.NorthWest
-    ];
+    public IReadOnlyList<CompassPoint> AvailableObjectPositions { get; } = [.. ObjectListPlacement.Sides];
     public IReadOnlyList<string> AvailableSecondFillLocations { get; } = [
         "Bottom",
         "BottomRight",
@@ -379,6 +384,8 @@ public partial class RoomPropertiesViewModel : ViewModelBase
         CustomPositionDown = room.ObjectsCustomPositionDown;
         CustomPositionRight = room.ObjectsCustomPositionRight;
         ObjectListPlaced = room.ObjectsPlaced;
+        ObjectsGrowChoice = ChoiceOf(room.ObjectsGrowRoom);
+        ObjectsColumnsChoice = ChoiceOf(room.ObjectsInColumns);
         IsDark = room.IsDark;
         OtherProperties.Clear();
         foreach (var property in Settings.RoomProperties.Where(p => !p.IsDark))
@@ -448,6 +455,8 @@ public partial class RoomPropertiesViewModel : ViewModelBase
         // anywhere but the plain default spot is a place of its own
         if (ObjectListPlaced || UseCustomPosition || ObjectsPosition != CompassPoint.South) room.ObjectsPlaced = true;
         else room.ResetObjectListPosition();
+        room.ObjectsGrowRoom = ValueOf(ObjectsGrowChoice);
+        room.ObjectsInColumns = ValueOf(ObjectsColumnsChoice);
         room.IsDark = IsDark;
         room.Properties = OtherProperties.Where(p => p.IsChecked).Select(p => p.Name).ToList();
         room.AutomapPause = AutomapPause;

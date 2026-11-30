@@ -63,6 +63,13 @@ public class MapThemePreview : Control
     private const double CompactWidth = 440;
     private const double CompactHeight = 150;
     private const double SampleLeftRoom = 80;
+    private const double SampleTopRoom = 40;
+
+    // the Lighthouse's objects: enough to show columns inside it (Lee, 30 Nov 2026)
+    private static readonly string[] SampleObjects = ["lamp", "brass key", "sword", "leaflet"];
+
+    /// <summary>The Lighthouse as drawn: taller when its objects are inside and rooms grow to fit them.</summary>
+    private CoreRect _lighthouse = Lighthouse;
 
     private static readonly CoreRect Lighthouse = new(40, 50, 130, 70);
     private static readonly CoreRect Cellar = new(300, 100, 130, 70);
@@ -174,14 +181,16 @@ public class MapThemePreview : Control
         context.DrawRectangle(Named("canvas", CoreColor.White).ToBrush(), null, new Rect(Bounds.Size));
 
         var (width, height) = Compact ? (CompactWidth, CompactHeight) : (SampleWidth, SampleHeight);
-        // the full sample leaves room left of the Lighthouse, so its object list can go there
+        // the full sample leaves room left of and above the Lighthouse, so its object list can go there
         var left = Compact ? 0 : SampleLeftRoom;
+        var top = Compact ? 0 : SampleTopRoom;
         width += left;
+        height += top;
         var scale = Math.Min(Bounds.Width / width, Bounds.Height / height);
         Scale = scale;
         // thumbnails show only the top of the sample: the two rooms and their join
         var offset = new Vector((Bounds.Width - width * scale) / 2 + left * scale,
-            (Bounds.Height - height * scale) / 2 - (Compact ? 30 * scale : 0));
+            (Bounds.Height - height * scale) / 2 + top * scale - (Compact ? 30 * scale : 0));
         _offset = offset;
         Rect ToControl(Rect r) => new(r.X * scale + offset.X, r.Y * scale + offset.Y, r.Width * scale, r.Height * scale);
 
@@ -233,7 +242,13 @@ public class MapThemePreview : Control
             context.DrawGeometry(line.ToBrush(), null, head);
             _bounds[ThemeSampleElement.Join] = ToControl(new Rect(from, to).Inflate(new Thickness(0, 6)));
 
-            var lighthouse = DrawRoom(context, theme, Lighthouse, fill, border, lineWidth, false, 3);
+            // the Lighthouse's object list, laid out as a map does it: beside the room, or inside under its name
+            var smallText = Named("smallText", border);
+            var list = Compact ? null : LayList(theme, smallText);
+            _lighthouse = list is { Inside: true } && Settings.ObjectsGrowRooms && list.Needed > Lighthouse.Height
+                ? new CoreRect(Lighthouse.X, Lighthouse.Y, Lighthouse.Width, (float)list.Needed)
+                : Lighthouse;
+            var lighthouse = DrawRoom(context, theme, _lighthouse, fill, border, lineWidth, false, 3);
             DrawRoom(context, theme, Cellar, fill, border, lineWidth, true, 5);
             _bounds[ThemeSampleElement.Room] = ToControl(lighthouse);
             _bounds[ThemeSampleElement.DarkCorner] = ToControl(new Rect(Cellar.Right - 26, Cellar.Y, 26, 26));
@@ -244,9 +259,17 @@ public class MapThemePreview : Control
 
             if (!Compact)
             {
-                _bounds[ThemeSampleElement.RoomName] = ToControl(DrawText(context, "Lighthouse", theme.RoomFont, roomText, Lighthouse, 0.35));
-                _bounds[ThemeSampleElement.Subtitle] =
-                    ToControl(DrawText(context, "top of the stairs", theme.SubtitleFont, Named("subTitle", roomText), Lighthouse, 0.75));
+                // the name and subtitle, centred in the room or above an object list inside it
+                var nameText = Format("Lighthouse", theme.RoomFont, roomText);
+                var subText = Format("top of the stairs", theme.SubtitleFont, Named("subTitle", roomText));
+                var listAt = ListBounds(list!.Spot, theme.ObjectListOffset, list.Size);
+                var nameBottom = list.Inside ? listAt.Y - 2 : _lighthouse.Bottom - 5;
+                var stackTop = _lighthouse.Y + 5 + Math.Max(0, (nameBottom - _lighthouse.Y - 5 - nameText.Height - subText.Height) / 2);
+                _bounds[ThemeSampleElement.RoomName] = ToControl(DrawText(context, "Lighthouse", theme.RoomFont, roomText,
+                    new CoreRect(_lighthouse.X, (float)stackTop, _lighthouse.Width, (float)nameText.Height), 0));
+                _bounds[ThemeSampleElement.Subtitle] = ToControl(DrawText(context, "top of the stairs", theme.SubtitleFont,
+                    Named("subTitle", roomText), new CoreRect(_lighthouse.X, (float)(stackTop + nameText.Height), _lighthouse.Width,
+                        (float)subText.Height), 0));
                 _also[ThemeSampleElement.RoomName] = ToControl(DrawText(context, "Cellar", theme.RoomFont, roomText, Cellar, 0.5));
                 var mid = new Point((from.X + to.X) / 2, (from.Y + to.Y) / 2);
                 var label = Format("east", theme.LineFont, Named("lineText", line));
@@ -254,11 +277,15 @@ public class MapThemePreview : Control
                 context.DrawText(label, labelAt);
                 _bounds[ThemeSampleElement.JoinLabel] = ToControl(new Rect(labelAt, new Size(label.Width, label.Height)));
 
-                var objects = Format("lamp\nbrass key", theme.ObjectFont, Named("smallText", border));
-                var objectsAt = ObjectsAt(theme, new Size(objects.Width, objects.Height));
-                if (ShowsObjectSpots) DrawObjectSpots(context, theme, new Size(objects.Width, objects.Height));
-                context.DrawText(objects, objectsAt);
-                _bounds[ThemeSampleElement.Objects] = ToControl(new Rect(objectsAt, new Size(objects.Width, objects.Height)));
+                if (ShowsObjectSpots) DrawObjectSpots(context, theme, list.Size);
+                var x = (double)listAt.X;
+                foreach (var column in list.Columns)
+                {
+                    context.DrawText(column, new Point(x, listAt.Y));
+                    x += list.ColumnWidth + ObjectListPlacement.ColumnGap;
+                }
+
+                _bounds[ThemeSampleElement.Objects] = ToControl(new Rect(listAt.X, listAt.Y, listAt.Width, listAt.Height));
 
                 // an end room, a selected room and one under the mouse, each in its colour and labelled
                 var endColor = Named("endRoom", CoreColor.Red);
@@ -303,12 +330,61 @@ public class MapThemePreview : Control
         Drawn?.Invoke(this, EventArgs.Empty);
     }
 
-    /// <summary>The spots an object list can go: the eight round the room, and inside it.</summary>
-    private static IEnumerable<ObjectListSpot> ObjectSpots =>
-        ObjectListPlacement.Sides.Select(side => new ObjectListSpot(side, false)).Append(new ObjectListSpot(CompassPoint.South, true));
+    /// <summary>The places an object list can go: the twelve round the room, and three inside it.</summary>
+    private static IEnumerable<ObjectListSpot> ObjectSpots => ObjectListPlacement.AllSpots;
 
-    /// <summary>A light box at every spot the object list can go, while it's dragged.</summary>
-    private static void DrawObjectSpots(DrawingContext context, MapTheme theme, Size size)
+    /// <summary>The sample object list, laid out: its place, its columns and how tall the Lighthouse must be for it.</summary>
+    private sealed record SampleList(ObjectListSpot Spot, IReadOnlyList<FormattedText> Columns, double ColumnWidth, Size Size, double Needed)
+    {
+        public bool Inside => Spot.Inside;
+    }
+
+    /// <summary>
+    ///   Lays out the Lighthouse's objects for the theme's place: one column beside the room, lined up with it; inside it,
+    ///   under the name, in columns when the map uses them, as a map does.
+    /// </summary>
+    private static SampleList LayList(MapTheme theme, CoreColor color)
+    {
+        var side = Enum.TryParse<CompassPoint>(theme.ObjectsPosition, true, out var at) ? at : CompassPoint.South;
+        var spot = new ObjectListSpot(side, theme.ObjectsInside).Normalised;
+        var align = ObjectListPlacement.TextAlignment(spot) switch
+        {
+            0 => TextAlignment.Center,
+            1 => TextAlignment.Right,
+            _ => TextAlignment.Left
+        };
+        FormattedText Text(IEnumerable<string> lines) => Format(string.Join("\n", lines), theme.ObjectFont, color);
+        var whole = Text(SampleObjects);
+        var columnWidth = whole.WidthIncludingTrailingWhitespace;
+        var lineHeight = whole.Height / SampleObjects.Length;
+        var count = 1;
+        double needed = 0;
+        if (spot.Inside)
+        {
+            var nameHeight = Format("Lighthouse", theme.RoomFont, color).Height + Format("top", theme.SubtitleFont, color).Height;
+            var gap = Math.Max(5, theme.ObjectListOffset);
+            var free = Lighthouse.Height - 5 - gap - nameHeight - 4;
+            count = ObjectListPlacement.ColumnsFor(SampleObjects.Length, columnWidth, lineHeight, Lighthouse.Width - 10, free,
+                Settings.ObjectsInColumns);
+            var listRows = (int)Math.Ceiling(SampleObjects.Length / (double)count);
+            needed = 5 + nameHeight + 4 + listRows * lineHeight + gap;
+        }
+
+        var rows = (int)Math.Ceiling(SampleObjects.Length / (double)count);
+        var columns = Enumerable.Range(0, count).Select(c => SampleObjects.Skip(c * rows).Take(rows)).Where(c => c.Any())
+            .Select(Text).ToList();
+        if (columns.Count == 1)
+        {
+            columns[0].MaxTextWidth = columnWidth + 1;
+            columns[0].TextAlignment = align;
+        }
+
+        var width = columnWidth * columns.Count + ObjectListPlacement.ColumnGap * (columns.Count - 1);
+        return new SampleList(spot, columns, columnWidth, new Size(width, rows * lineHeight), needed);
+    }
+
+    /// <summary>A light box at every place the object list can go, while it's dragged.</summary>
+    private void DrawObjectSpots(DrawingContext context, MapTheme theme, Size size)
     {
         var fill = new SolidColorBrush(Color.FromArgb(40, 0x80, 0x80, 0x80));
         var pen = new Pen(new SolidColorBrush(Color.FromArgb(140, 0x80, 0x80, 0x80)), 1, new DashStyle(new double[] { 3, 2 }, 0));
@@ -348,16 +424,8 @@ public class MapThemePreview : Control
         return new Rect(left - 2, KeyTop - 2, x - left - 14, 24);
     }
 
-    /// <summary>Where the sample object list goes for the theme's spot and gap: where a map puts it.</summary>
-    private static Point ObjectsAt(MapTheme theme, Size text)
-    {
-        var side = Enum.TryParse<CompassPoint>(theme.ObjectsPosition, true, out var at) ? at : CompassPoint.South;
-        var r = ListBounds(new ObjectListSpot(side, theme.ObjectsInside), theme.ObjectListOffset, text);
-        return new Point(r.X, r.Y);
-    }
-
-    private static CoreRect ListBounds(ObjectListSpot spot, float gap, Size size) =>
-        ObjectListPlacement.Bounds(Lighthouse, spot, (float)size.Width, (float)size.Height, gap, 0, 0);
+    private CoreRect ListBounds(ObjectListSpot spot, float gap, Size size) =>
+        ObjectListPlacement.Bounds(_lighthouse, spot, (float)size.Width, (float)size.Height, gap, 0, 0);
 
     private static CoreRect Inflate(CoreRect r, float by) => new(r.X - by, r.Y - by, r.Width + by * 2, r.Height + by * 2);
 

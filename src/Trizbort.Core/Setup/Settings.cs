@@ -364,6 +364,31 @@ public static class Settings
 
   private static CompassPoint _defaultObjectsPosition = CompassPoint.South;
   private static bool _defaultObjectsInside;
+  private static bool _objectsGrowRooms;
+  private static bool _objectsInColumns = true;
+
+  /// <summary>
+  ///   Rooms are drawn tall enough for an object list inside them (their saved size stays), unless a room says
+  ///   otherwise. Lee, 30 Nov 2026.
+  /// </summary>
+  public static bool ObjectsGrowRooms {
+    get { return _objectsGrowRooms; }
+    set {
+      if (_objectsGrowRooms == value) return;
+      _objectsGrowRooms = value;
+      RaiseChanged();
+    }
+  }
+
+  /// <summary>A long object list inside a room goes in columns (up to three, as the width allows), unless a room says otherwise.</summary>
+  public static bool ObjectsInColumns {
+    get { return _objectsInColumns; }
+    set {
+      if (_objectsInColumns == value) return;
+      _objectsInColumns = value;
+      RaiseChanged();
+    }
+  }
 
   public static float ObjectListOffsetFromRoom {
     get { return _objectListOffsetFromRoom; }
@@ -570,6 +595,13 @@ public static class Settings
     ObjectListOffsetFromRoom = element["rooms"]["objectListOffset"].ToFloat(_objectListOffsetFromRoom);
     DefaultObjectsPosition = element["rooms"]["defaultObjectsAt"].ToCompassPoint(CompassPoint.South);
     DefaultObjectsInside = element["rooms"]["defaultObjectsInside"].ToBool(false);
+    // the place, lined up with the room (this version); an older map's is read as the nearest place
+    var defaultSpot = element["rooms"]["defaultObjectsSpot"];
+    DefaultObjectsPosition = defaultSpot.Text != ""
+      ? defaultSpot.ToCompassPoint(CompassPoint.South)
+      : DefaultObjectsInside ? CompassPoint.SouthSouthWest : ObjectListPlacement.Normalise(DefaultObjectsPosition, false);
+    ObjectsGrowRooms = element["rooms"]["objectsGrowRooms"].ToBool(false);
+    ObjectsInColumns = element["rooms"]["objectsInColumns"].ToBool(true);
     ConnectionStalkLength = element["rooms"]["connectionStalkLength"].ToFloat(_connectionStalkLength);
     PreferredDistanceBetweenRooms =
       element["rooms"]["preferredDistanceBetweenRooms"]
@@ -658,6 +690,8 @@ public static class Settings
     ObjectListOffsetFromRoom = 4.0f;
     DefaultObjectsPosition = CompassPoint.South;
     DefaultObjectsInside = false;
+    ObjectsGrowRooms = false;
+    ObjectsInColumns = true;
 
     ConnectionStalkLength = 32.0f;
     PreferredDistanceBetweenRooms = ConnectionStalkLength * 2;
@@ -741,8 +775,11 @@ public static class Settings
     scribe.Element("darknessStripeSize", _darknessStripeSize);
     if (_markProminence != 0) scribe.Element("markProminence", _markProminence);
     scribe.Element("objectListOffset", _objectListOffsetFromRoom);
-    scribe.Element("defaultObjectsAt", _defaultObjectsPosition);
+    scribe.Element("defaultObjectsAt", ObjectListPlacement.OldSide(_defaultObjectsPosition));
     scribe.Element("defaultObjectsInside", _defaultObjectsInside);
+    scribe.Element("defaultObjectsSpot", _defaultObjectsPosition);
+    scribe.Element("objectsGrowRooms", _objectsGrowRooms);
+    scribe.Element("objectsInColumns", _objectsInColumns);
     scribe.Element("connectionStalkLength", _connectionStalkLength);
     scribe.Element("preferredDistanceBetweenRooms", _preferredDistanceBetweenRooms);
     scribe.Element("defaultRoomName", DefaultRoomName);
