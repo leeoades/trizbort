@@ -48,8 +48,8 @@ Recast version numbers start again at 0.9 and follow [semantic versioning](https
 
 ### Fixed
 
-- **Map Statistics** and **Map Theme** fit a small window (a tiling desktop's quarter of the screen): their buttons
-  were out of reach below or beside it.
+- **Map Statistics** fits a small window (a tiling desktop's quarter of the screen): its buttons were out of reach
+  below it.
 - **Reset View** (Home) goes to the middle of the whole map, at 100%, as in the original Trizbort, and **Reset Zoom**
   (Ctrl+0) zooms to 100% where you are. Both used to jump to the map's starting point, usually its top-left corner.
 
