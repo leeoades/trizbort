@@ -87,15 +87,14 @@ public static class ObjectListPlacement
     _ => side is CompassPoint.NorthEast or CompassPoint.NorthWest ? CompassPoint.North : CompassPoint.South
   };
 
-  /// <summary>How a list's lines line up at <paramref name="spot" />: -1 left, 0 centred, 1 right.</summary>
-  public static int TextAlignment(ObjectListSpot spot)
-  {
-    var side = Normalise(spot.Side, spot.Inside);
-    if (side is CompassPoint.North or CompassPoint.South) return 0;
-    if (side is CompassPoint.NorthNorthEast or CompassPoint.SouthSouthEast) return 1;
-    if (!spot.Inside && side is CompassPoint.WestNorthWest or CompassPoint.West or CompassPoint.WestSouthWest) return 1;
-    return -1;
-  }
+  /// <summary>
+  ///   How a list's lines line up at <paramref name="spot" />: -1 left, 1 right (a list left of the room, against it).
+  ///   The list as a whole is lined up with the room; its lines stay left-aligned so nested objects keep their indent.
+  /// </summary>
+  public static int TextAlignment(ObjectListSpot spot) =>
+    !spot.Inside && Normalise(spot.Side, false) is CompassPoint.WestNorthWest or CompassPoint.West or CompassPoint.WestSouthWest
+      ? 1
+      : -1;
 
   /// <summary>Whether the list is above the room (for joins keeping their labels clear of it).</summary>
   public static bool IsAbove(ObjectListSpot spot) =>
