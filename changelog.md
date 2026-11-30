@@ -21,7 +21,7 @@ Recast version numbers start again at 0.9 and follow [semantic versioning](https
 - **Change a theme by clicking it**: in **Map Theme**, click a part of the sample map (a room name, subtitle, object
   list, join, its label, a room, the dark corner, the end room, a selected room, the room under the mouse, the map)
   and a small toolbar appears beside it, off the rooms, with its font, size (− and +), colours, line thickness, arrow
-  size, how far joins go straight out of rooms, and room shape. Drag the object list round the room: a light box shows
+  size, how far joins go straight out of rooms, and room shape. Drag the object list round the room: a grey dot marks
   each place it can go. Undo and Redo work as you go.
 - **Duplicate** a theme in Map Theme to make your own copy to change and rename; it's how you change a built-in theme.
 - **Room properties**: as well as Dark, a room can be **Underwater**, a **Light source** or **Dangerous**, or have
@@ -48,6 +48,8 @@ Recast version numbers start again at 0.9 and follow [semantic versioning](https
 
 ### Fixed
 
+- **Map Statistics** and **Map Theme** fit a small window (a tiling desktop's quarter of the screen): their buttons
+  were out of reach below or beside it.
 - **Reset View** (Home) goes to the middle of the whole map, at 100%, as in the original Trizbort, and **Reset Zoom**
   (Ctrl+0) zooms to 100% where you are. Both used to jump to the map's starting point, usually its top-left corner.
 

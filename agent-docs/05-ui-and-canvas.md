@@ -45,7 +45,7 @@ from its theme; built-ins are read-only (`IsEditable` false). The right side
 is **Map style** (a large `MapThemePreview`: clicking uses `HitTest`/`BoundsOf` (`ThemeSampleElement`) to
 choose a part, and a toolbar in an overlay `Canvas` is placed after each `Drawn` at the candidate spot covering least of
 `RoomBounds`; dragging the object list uses `ObjectSpotFor`, the spot whose list is nearest the one held, the gap unchanged; while
-held, `ShowsObjectSpots` draws a box at each place).
+held, `ShowsObjectSpots` draws a grey dot at the middle of each place).
 
 Object list places (`ObjectListPlacement`, Lee 30 Nov 2026) are compass points lined up with the room: NNW/N/NNE above,
 SSW/S/SSE below (left edge, middle, right edge), WNW/W/WSW and ENE/E/ESE beside (top, middle, bottom), and SSW/S/SSE

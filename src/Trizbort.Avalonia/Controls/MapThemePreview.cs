@@ -383,15 +383,18 @@ public class MapThemePreview : Control
         return new SampleList(spot, columns, columnWidth, new Size(width, rows * lineHeight), needed);
     }
 
-    /// <summary>A light box at every place the object list can go, while it's dragged.</summary>
+    /// <summary>
+    ///   A grey dot at every place the object list can go, while it's dragged: at the middle of where the list would be
+    ///   (Lee, 30 Nov 2026: boxes overlapped each other and looked messy).
+    /// </summary>
     private void DrawObjectSpots(DrawingContext context, MapTheme theme, Size size)
     {
-        var fill = new SolidColorBrush(Color.FromArgb(40, 0x80, 0x80, 0x80));
-        var pen = new Pen(new SolidColorBrush(Color.FromArgb(140, 0x80, 0x80, 0x80)), 1, new DashStyle(new double[] { 3, 2 }, 0));
+        var dot = new SolidColorBrush(Color.FromArgb(170, 0x80, 0x80, 0x80));
+        var ring = new Pen(new SolidColorBrush(Color.FromArgb(200, 0xFF, 0xFF, 0xFF)), 1);
         foreach (var spot in ObjectSpots)
         {
             var r = ListBounds(spot, theme.ObjectListOffset, size);
-            context.DrawRectangle(fill, pen, new Rect(r.X - 2, r.Y - 1, r.Width + 4, r.Height + 2), 3, 3);
+            context.DrawEllipse(dot, ring, new Point(r.X + r.Width / 2, r.Y + r.Height / 2), 3.5, 3.5);
         }
     }
 

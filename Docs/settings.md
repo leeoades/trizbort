@@ -165,7 +165,7 @@ room's, so clicking the Cellar's chooses them too, and both rooms show what you'
 
 - **Text:** the font, **−** and **+** for its size, bold, italic and colour. Room names take their colour from the
   map's default region.
-- **Object list:** drag it round the room. While you hold it, a light box shows every place it can go: above
+- **Object list:** drag it round the room. While you hold it, a grey dot marks every place it can go: above
   and below the room, lined up with its left edge, middle or right edge; either side, lined up with its top, middle or
   bottom; and inside it along the bottom. The sample's objects go in columns, and its room grows to fit them, as your
   map's settings say. It snaps to the one nearest where you hold it, and sits there as it will on
