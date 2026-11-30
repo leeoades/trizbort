@@ -125,9 +125,10 @@
                                      ToolTip.Tip="One object per line. Type '-' bullets to show containment; Enter continues the list at the same level." />
                             <ToggleButton Grid.Row="1" x:Name="SyntaxToggle" Content="Object syntax" HorizontalAlignment="Left"
                                           Padding="8,2" IsCheckedChanged="OnSyntaxToggleChanged" />
-                            <!-- Overlay popup so showing the hint never moves the Objects box. Esc closes it first. -->
+                            <!-- Overlay popup so showing the hint never moves the Objects box. Esc closes it first.
+                                 Drawn in the dialog's own overlay, so it never shows over other apps (Lee, 30 Nov 2026). -->
                             <Popup Grid.Row="1" x:Name="SyntaxPopup" PlacementTarget="{Binding #SyntaxToggle}"
-                                   Placement="TopEdgeAlignedLeft" IsLightDismissEnabled="False">
+                                   Placement="TopEdgeAlignedLeft" IsLightDismissEnabled="False" ShouldUseOverlayLayer="True">
                                 <Border Padding="10" BorderThickness="1" CornerRadius="4"
                                         Background="{DynamicResource SystemControlBackgroundAltHighBrush}"
                                         BorderBrush="{DynamicResource SystemControlForegroundBaseMediumBrush}">

@@ -48,6 +48,8 @@ Recast version numbers start again at 0.9 and follow [semantic versioning](https
 
 ### Fixed
 
+- **Room Properties:** the **Object syntax** hint stayed on screen over other apps when you switched away from
+  Trizbort. It's now part of the dialog.
 - **Map Statistics** fits a small window (a tiling desktop's quarter of the screen): its buttons were out of reach
   below it.
 - **Reset View** (Home) goes to the middle of the whole map, at 100%, as in the original Trizbort, and **Reset Zoom**
