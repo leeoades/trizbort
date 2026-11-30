@@ -156,14 +156,15 @@ sample map; **Apply Theme** puts it on your map, as one undo step.
 ### Changing a theme
 
 Your themes and **Custom** can be changed on the sample map (**Map style**). Click a room's name, its subtitle, the
-object list, a join, its label, a room, the dark room's corner, the end room, the selected room, the room under the
-mouse, or the map itself, and a small toolbar appears beside it, off the rooms. A room's name and border are every
+object list, a join, its label, a room, the dark room's corner (or the key under the rooms, which says what the
+Cellar's marks mean), the room under the mouse, the selected room, the end room, or the map itself, and a small toolbar appears beside it, off the rooms. A room's name and border are every
 room's, so clicking the Cellar's chooses them too, and both rooms show what you're changing:
 
 - **Text:** the font, **−** and **+** for its size, bold, italic and colour. Room names take their colour from the
   map's default region.
-- **Object list:** drag it round the room. It snaps to whichever side or corner, or inside the room, is nearest where
-  you hold it, and sits there as it will on your map. **−** and **+** set its gap from the room.
+- **Object list:** drag it round the room. While you hold it, a light box shows every place it can go: each
+  side and corner, and inside the room. It snaps to the one nearest where you hold it, and sits there as it will on
+  your map. **−** and **+** set its gap from the room.
 - **Join:** thickness, arrow size, how far it goes straight out of a room before turning, and its colour. A join's
   label has its gap from the join.
 - **Room:** the shape, **Hand-drawn** (rooms and joins), its fill and its border colour.
