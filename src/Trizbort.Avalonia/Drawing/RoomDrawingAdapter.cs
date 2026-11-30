@@ -656,10 +656,11 @@ public static class RoomDrawingAdapter
     /// </summary>
     private static InsideList? LayInside(Room room, CoreRect bounds)
     {
-        var display = ObjectList.FormatForDisplay(room.Objects);
-        if (string.IsNullOrWhiteSpace(display)) return null;
+        if (string.IsNullOrWhiteSpace(room.Objects)) return null;
         var spot = room.ObjectsPlaced ? new ObjectListSpot(room.ObjectsPosition, room.ObjectsInside) : ObjectListSpot.Default;
         if (!spot.Inside) return null;
+        var display = ObjectList.FormatForDisplay(room.Objects);
+        if (string.IsNullOrWhiteSpace(display)) return null;
         spot = spot.Normalised;
 
         var look = Look(room);

@@ -598,6 +598,7 @@ public class MapThemeTests
 
     plain.Shape.ShouldBe(RoomShape.RoundedCorners);
     oval.Shape.ShouldBe(RoomShape.Ellipse);
-    Settings.DefaultObjectsPosition.ShouldBe(CompassPoint.NorthEast);
+    // the old corner, read as the nearest place (Lee, 30 Nov 2026)
+    Settings.DefaultObjectsPosition.ShouldBe(CompassPoint.NorthNorthEast);
   }
 }

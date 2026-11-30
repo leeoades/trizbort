@@ -1181,8 +1181,12 @@ public class Room : Element, ISizeable
     ObjectsInColumns = NullableBool(element["objects"].Attribute("columns").Text);
   }
 
-  private static bool? NullableBool(string text) =>
-    bool.TryParse(text, out var value) ? value : null;
+  private static bool? NullableBool(string text) => text.Trim().ToLowerInvariant() switch
+  {
+    "yes" or "true" => true,
+    "no" or "false" => false,
+    _ => null
+  };
 
   public bool MatchDescription(string description)
   {
