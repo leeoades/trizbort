@@ -279,7 +279,8 @@ public class MapThemePreview : Control
                 DrawText(context, "Jetty", theme.RoomFont, roomText, Jetty, 0.5);
                 Caption(context, "under the mouse", Jetty);
 
-                DrawKey(context, theme, fill, border);
+                // the key explains the marks: clicking it chooses them
+                _also[ThemeSampleElement.DarkCorner] = ToControl(DrawKey(context, theme, fill, border));
 
                 foreach (var (element, room) in new[]
                          {
@@ -325,7 +326,7 @@ public class MapThemePreview : Control
             .DefaultIfEmpty(RoomProperties.Defaults()[0]).ToList();
 
     /// <summary>A key to the Cellar's marks (Lee, 30 Nov 2026): what the dark corner and the waves mean.</summary>
-    private void DrawKey(DrawingContext context, MapTheme theme, CoreColor fill, CoreColor border)
+    private static Rect DrawKey(DrawingContext context, MapTheme theme, CoreColor fill, CoreColor border)
     {
         var grey = new SolidColorBrush(Color.FromRgb(0x6b, 0x72, 0x80));
         var title = new FormattedText("Key:", CultureInfo.CurrentCulture, FlowDirection.LeftToRight, Typeface.Default, 11, grey);
@@ -344,8 +345,7 @@ public class MapThemePreview : Control
             x += 36 + name.Width + 18;
         }
 
-        // the key explains the marks: clicking it chooses them
-        _also[ThemeSampleElement.DarkCorner] = ToControl(new Rect(left - 2, KeyTop - 2, x - left - 14, 24));
+        return new Rect(left - 2, KeyTop - 2, x - left - 14, 24);
     }
 
     /// <summary>Where the sample object list goes for the theme's spot and gap: where a map puts it.</summary>
