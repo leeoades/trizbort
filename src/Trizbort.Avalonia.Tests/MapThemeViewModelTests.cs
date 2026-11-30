@@ -300,6 +300,11 @@ public class MapThemeViewModelTests
                 var point = part == ThemeSampleElement.Room ? new Point(cellar.X + 4, cellar.Bottom - 6) : cellar.Center;
                 sample.HitTest(point).ShouldBe(part);
             }
+
+            // Lee, 30 Nov 2026: a key says what the Cellar's marks mean, and clicking it chooses the marks
+            var marks = sample.PartsOf(ThemeSampleElement.DarkCorner);
+            marks.Count.ShouldBe(2, "the dark corner and the key");
+            sample.HitTest(marks[1].Center).ShouldBe(ThemeSampleElement.DarkCorner);
         }
         finally
         {

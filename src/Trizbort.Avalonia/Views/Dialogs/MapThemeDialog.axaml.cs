@@ -37,7 +37,9 @@ public partial class MapThemeDialog : Window
         {
             _dragStart = null;
             _dragging = false;
+            Sample.ShowsObjectSpots = false;
         };
+        Sample.PointerCaptureLost += (_, _) => Sample.ShowsObjectSpots = false;
         Sample.Drawn += (_, _) => Dispatcher.UIThread.Post(PlaceToolbar, DispatcherPriority.Background);
         Toolbar.SizeChanged += (_, _) => PlaceToolbar();
         Overlay.SizeChanged += (_, _) => PlaceToolbar();
@@ -179,6 +181,8 @@ public partial class MapThemeDialog : Window
             if (Math.Abs(point.X - start.X) + Math.Abs(point.Y - start.Y) < 4) return;
             _dragging = true;
             _designer.BeginDrag();
+            // show every spot it can go while it's held
+            Sample.ShowsObjectSpots = true;
         }
 
         var held = _dragFrom.Translate(point - start);

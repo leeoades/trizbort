@@ -44,21 +44,35 @@ public class MapThemePreview : Control
     public static readonly StyledProperty<bool> CompactProperty =
         AvaloniaProperty.Register<MapThemePreview, bool>(nameof(Compact));
 
+    /// <summary>While the object list is dragged: a light box at every spot it can go (Lee, 30 Nov 2026).</summary>
+    public static readonly StyledProperty<bool> ShowsObjectSpotsProperty =
+        AvaloniaProperty.Register<MapThemePreview, bool>(nameof(ShowsObjectSpots));
+
+    public bool ShowsObjectSpots
+    {
+        get => GetValue(ShowsObjectSpotsProperty);
+        set => SetValue(ShowsObjectSpotsProperty, value);
+    }
+
     public static readonly StyledProperty<ThemeSampleElement> SelectedProperty =
         AvaloniaProperty.Register<MapThemePreview, ThemeSampleElement>(nameof(Selected));
 
     // the sample, in map units; scaled to fit
     private const double SampleWidth = 470;
-    private const double SampleHeight = 290;
+    private const double SampleHeight = 325;
     private const double CompactWidth = 440;
     private const double CompactHeight = 150;
     private const double SampleLeftRoom = 80;
 
     private static readonly CoreRect Lighthouse = new(40, 50, 130, 70);
     private static readonly CoreRect Cellar = new(300, 100, 130, 70);
-    private static readonly CoreRect Beach = new(40, 205, 110, 50);
+    // under the mouse, selected, then the end room (Lee, 30 Nov 2026)
+    private static readonly CoreRect Jetty = new(40, 205, 110, 50);
     private static readonly CoreRect Pier = new(185, 205, 110, 50);
-    private static readonly CoreRect Jetty = new(330, 205, 110, 50);
+    private static readonly CoreRect Beach = new(330, 205, 110, 50);
+
+    // the key to the Cellar's marks, under the rooms
+    private const double KeyTop = 292;
 
     private readonly Dictionary<ThemeSampleElement, Rect> _bounds = new();
     private readonly Dictionary<ThemeSampleElement, Rect> _also = new();
@@ -67,7 +81,7 @@ public class MapThemePreview : Control
 
     static MapThemePreview()
     {
-        AffectsRender<MapThemePreview>(LookProperty, CompactProperty, SelectedProperty);
+        AffectsRender<MapThemePreview>(LookProperty, CompactProperty, SelectedProperty, ShowsObjectSpotsProperty);
     }
 
     public MapTheme? Look
@@ -132,10 +146,6 @@ public class MapThemePreview : Control
     }
 
     /// <summary>
-    ///   Where an object list dropped at <paramref name="point" /> (control coordinates) would go: inside the room, or
-    ///   beside it at the nearest of eight points, with its gap from the room in map units.
-    /// </summary>
-    /// <summary>
     ///   The spot for an object list being dragged to <paramref name="dragged" /> (in this control): whichever of the
     ///   eight spots beside the room, or inside it, puts the list nearest where it's held. The gap stays as it is.
     /// </summary>
@@ -144,9 +154,7 @@ public class MapThemePreview : Control
         var at = new Point((dragged.Center.X - _offset.X) / Scale, (dragged.Center.Y - _offset.Y) / Scale);
         var size = new Size(dragged.Width / Scale, dragged.Height / Scale);
         var gap = Look?.ObjectListOffset ?? 0;
-        var spots = ObjectListPlacement.Sides.Select(side => new ObjectListSpot(side, false))
-            .Append(new ObjectListSpot(CompassPoint.South, true));
-        return spots.MinBy(spot =>
+        return ObjectSpots.MinBy(spot =>
         {
             var r = ListBounds(spot, gap, size);
             var dx = r.X + r.Width / 2 - at.X;
@@ -248,6 +256,7 @@ public class MapThemePreview : Control
 
                 var objects = Format("lamp\nbrass key", theme.ObjectFont, Named("smallText", border));
                 var objectsAt = ObjectsAt(theme, new Size(objects.Width, objects.Height));
+                if (ShowsObjectSpots) DrawObjectSpots(context, theme, new Size(objects.Width, objects.Height));
                 context.DrawText(objects, objectsAt);
                 _bounds[ThemeSampleElement.Objects] = ToControl(new Rect(objectsAt, new Size(objects.Width, objects.Height)));
 
@@ -270,6 +279,8 @@ public class MapThemePreview : Control
                 DrawText(context, "Jetty", theme.RoomFont, roomText, Jetty, 0.5);
                 Caption(context, "under the mouse", Jetty);
 
+                DrawKey(context, theme, fill, border);
+
                 foreach (var (element, room) in new[]
                          {
                              (ThemeSampleElement.EndRoom, Beach), (ThemeSampleElement.SelectedRoom, Pier), (ThemeSampleElement.HoverRoom, Jetty)
@@ -289,6 +300,52 @@ public class MapThemePreview : Control
         }
 
         Drawn?.Invoke(this, EventArgs.Empty);
+    }
+
+    /// <summary>The spots an object list can go: the eight round the room, and inside it.</summary>
+    private static IEnumerable<ObjectListSpot> ObjectSpots =>
+        ObjectListPlacement.Sides.Select(side => new ObjectListSpot(side, false)).Append(new ObjectListSpot(CompassPoint.South, true));
+
+    /// <summary>A light box at every spot the object list can go, while it's dragged.</summary>
+    private static void DrawObjectSpots(DrawingContext context, MapTheme theme, Size size)
+    {
+        var fill = new SolidColorBrush(Color.FromArgb(40, 0x80, 0x80, 0x80));
+        var pen = new Pen(new SolidColorBrush(Color.FromArgb(140, 0x80, 0x80, 0x80)), 1, new DashStyle(new double[] { 3, 2 }, 0));
+        foreach (var spot in ObjectSpots)
+        {
+            var r = ListBounds(spot, theme.ObjectListOffset, size);
+            context.DrawRectangle(fill, pen, new Rect(r.X - 2, r.Y - 1, r.Width + 4, r.Height + 2), 3, 3);
+        }
+    }
+
+    /// <summary>The map's marks the Cellar shows, each with a little room and its property's name.</summary>
+    private static IReadOnlyList<RoomProperty> CellarMarks() =>
+        Settings.RoomProperties.Where(p => p.IsDark).Take(1)
+            .Concat(Settings.RoomProperties.Where(p => !p.IsDark).Take(1))
+            .DefaultIfEmpty(RoomProperties.Defaults()[0]).ToList();
+
+    /// <summary>A key to the Cellar's marks (Lee, 30 Nov 2026): what the dark corner and the waves mean.</summary>
+    private void DrawKey(DrawingContext context, MapTheme theme, CoreColor fill, CoreColor border)
+    {
+        var grey = new SolidColorBrush(Color.FromRgb(0x6b, 0x72, 0x80));
+        var title = new FormattedText("Key:", CultureInfo.CurrentCulture, FlowDirection.LeftToRight, Typeface.Default, 11, grey);
+        context.DrawText(title, new Point(40, KeyTop + 2));
+        var x = 40 + title.Width + 10;
+        var left = x;
+        foreach (var mark in CellarMarks())
+        {
+            var swatch = new CoreRect((float)x, (float)KeyTop, 30, 20);
+            var geometry = new RectangleGeometry(new Rect(swatch.X, swatch.Y, swatch.Width, swatch.Height));
+            context.DrawGeometry(fill.ToBrush(), new Pen(border.ToBrush(), 1), geometry);
+            RoomPropertyMarks.Draw(context, mark, swatch, geometry, border, RoomShape.SquareCorners, null,
+                Math.Min(theme.DarknessStripeSize, 12), theme.MarkProminence);
+            var name = new FormattedText(mark.Name, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, Typeface.Default, 11, grey);
+            context.DrawText(name, new Point(x + 36, KeyTop + 2));
+            x += 36 + name.Width + 18;
+        }
+
+        // the key explains the marks: clicking it chooses them
+        _also[ThemeSampleElement.DarkCorner] = ToControl(new Rect(left - 2, KeyTop - 2, x - left - 14, 24));
     }
 
     /// <summary>Where the sample object list goes for the theme's spot and gap: where a map puts it.</summary>
@@ -325,9 +382,7 @@ public class MapThemePreview : Control
         {
             // the map's marks, as prominent as the theme makes them: the dark corner, and the map's next property (Underwater
             // unless changed) so bolder and fainter show
-            var marks = Settings.RoomProperties.Where(p => p.IsDark).Take(1)
-                .Concat(Settings.RoomProperties.Where(p => !p.IsDark).Take(1)).DefaultIfEmpty(RoomProperties.Defaults()[0]);
-            foreach (var mark in marks)
+            foreach (var mark in CellarMarks())
                 RoomPropertyMarks.Draw(context, mark, bounds, geometry, border, theme.DefaultRoomShape, null,
                     theme.DarknessStripeSize, theme.MarkProminence);
         }
