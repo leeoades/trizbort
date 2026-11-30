@@ -45,7 +45,7 @@ public class InsideObjectListRenderTests
         MapCanvasControl.RenderMap(ctx, Project.Current, new CoreVector(0, 0), 1.0, 400, 300);
     }
 
-    private static Room Dangerous(bool grows)
+    private static Room Dangerous(bool grows, string objects = "sword\nshield")
     {
         // Dangerous is a badge in the bottom right corner unless the map says otherwise
         var badge = Settings.FindRoomProperty("Dangerous")!;
@@ -53,7 +53,7 @@ public class InsideObjectListRenderTests
         badge.Corner = MarkCorner.BottomRight;
         var room = new Room(Project.Current)
         {
-            Name = "Guardroom", Objects = "sword\nshield", Properties = new[] { "Dangerous" },
+            Name = "Guardroom", Objects = objects, Properties = new[] { "Dangerous" },
             ObjectsPlaced = true, ObjectsInside = true, ObjectsPosition = CompassPoint.SouthSouthEast,
             ObjectsGrowRoom = grows
         };
@@ -71,6 +71,23 @@ public class InsideObjectListRenderTests
     public void AListInTheCornerOfABadge_GoesAboveIt()
     {
         var room = Dangerous(grows: false);
+
+        Render();
+
+        var badge = RoomPropertyMarks.Footprint(Settings.FindRoomProperty("Dangerous")!, room.InnerBounds,
+            Settings.DarknessStripeSize, Settings.MarkProminence)!.Value;
+        var list = room.ObjectListBounds!.Value;
+        (list.Bottom <= badge.Top).ShouldBeTrue($"the list ({list}) clears the badge ({badge})");
+    }
+
+    /// <summary>
+    ///   Lee, 30 Nov 2026 (In Anteroom, Colossal Cave): one object, shorter than the badge, so the badge started above
+    ///   the list and wasn't counted.
+    /// </summary>
+    [AvaloniaTest]
+    public void AOneLineList_ShorterThanTheBadge_GoesAboveItToo()
+    {
+        var room = Dangerous(grows: false, objects: "magazine");
 
         Render();
 

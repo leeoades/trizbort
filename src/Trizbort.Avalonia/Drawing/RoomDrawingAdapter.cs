@@ -705,7 +705,8 @@ public static class RoomDrawingAdapter
         float lift = 0;
         foreach (var mark in RoomPropertyMarks.Of(room))
             if (RoomPropertyMarks.Footprint(mark, drawn, Settings.DarknessStripeSize, Settings.MarkProminence) is { } footprint &&
-                footprint.Intersects(list) && footprint.Top > list.Top)
+                // a mark in the bottom half of the room (one taller than the list starts above it: Lee, 30 Nov 2026)
+                footprint.Intersects(list) && footprint.Center.Y > drawn.Y + drawn.Height / 2)
                 lift = Math.Max(lift, (float)(list.Bottom - footprint.Top + 2));
 
         return new InsideList(spot, columns, columnWidth, listWidth, listHeight, needed + lift, lift);
