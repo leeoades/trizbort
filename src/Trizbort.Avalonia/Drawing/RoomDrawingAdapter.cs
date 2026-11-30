@@ -617,7 +617,7 @@ public static class RoomDrawingAdapter
 
         // centred in the room, or above an object list inside it
         var inBottom = inside != null
-            ? ObjectListPlacement.Bounds(bounds, inside.Spot, inside.Width, inside.Height, ListRight(room), ListDown(room)).Top - 2
+            ? ObjectListPlacement.Bounds(bounds, inside.Spot, inside.Width, inside.Height, ListRight(room), ListDown(room) - inside.Lift).Top - 2
             : textBounds.Bottom;
         var startY = textBounds.Top + Math.Max(0, (inBottom - textBounds.Top - cache.CachedTextHeight) / 2.0);
         using (context.PushClip(new global::Avalonia.Rect(textBounds.Left, textBounds.Top, textBounds.Width, textBounds.Height)))
@@ -644,7 +644,7 @@ public static class RoomDrawingAdapter
 
     /// <summary>An object list inside a room, laid out: its place, its columns, and how tall the room must be for it.</summary>
     private sealed record InsideList(ObjectListSpot Spot, IReadOnlyList<FormattedText> Columns, float ColumnWidth,
-        float Width, float Height, float Needed);
+        float Width, float Height, float Needed, float Lift);
 
     private static float ListRight(Room room) => room.ObjectsPlaced && room.ObjectsCustomPosition ? room.ObjectsCustomPositionRight : 0;
     private static float ListDown(Room room) => room.ObjectsPlaced && room.ObjectsCustomPosition ? room.ObjectsCustomPositionDown : 0;
@@ -696,12 +696,25 @@ public static class RoomDrawingAdapter
         var listWidth = columnWidth * columns.Count + ObjectListPlacement.ColumnGap * (columns.Count - 1);
         var listHeight = (float)(rows * lineHeight);
         var needed = (float)(pad + nameHeight + 4 + listHeight + gap);
-        return new InsideList(spot, columns, columnWidth, listWidth, listHeight, needed);
+
+        // a mark at the bottom of the room (a badge in the corner the list is in, a band along the bottom): the list
+        // goes above it, and a room that grows grows by that much more (Lee, 30 Nov 2026)
+        var drawn = room.GrowsForObjects && needed > bounds.Height ? new CoreRect(bounds.X, bounds.Y, bounds.Width, needed) : bounds;
+        var at = ObjectListPlacement.Bounds(drawn, spot, listWidth, listHeight, ListRight(room), ListDown(room));
+        var list = new Rect(at.X, at.Y, at.Width, at.Height);
+        float lift = 0;
+        foreach (var mark in RoomPropertyMarks.Of(room))
+            if (RoomPropertyMarks.Footprint(mark, drawn, Settings.DarknessStripeSize, Settings.MarkProminence) is { } footprint &&
+                footprint.Intersects(list) && footprint.Top > list.Top)
+                lift = Math.Max(lift, (float)(list.Bottom - footprint.Top + 2));
+
+        return new InsideList(spot, columns, columnWidth, listWidth, listHeight, needed + lift, lift);
     }
 
     private static void DrawInsideList(Room room, AvaloniaDrawingContext context, CoreRect bounds, InsideList inside)
     {
-        var at = ObjectListPlacement.Bounds(bounds, inside.Spot, inside.Width, inside.Height, ListRight(room), ListDown(room));
+        var at = ObjectListPlacement.Bounds(bounds, inside.Spot, inside.Width, inside.Height, ListRight(room),
+            ListDown(room) - inside.Lift);
         room.ObjectListBounds = at;
         room.ObjectsDrawnAt = inside.Spot.Side;
         room.ObjectsDrawnInside = true;

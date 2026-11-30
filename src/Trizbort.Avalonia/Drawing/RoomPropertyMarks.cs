@@ -69,6 +69,46 @@ public static class RoomPropertyMarks
         }
     }
 
+    /// <summary>
+    ///   Where <paramref name="property" />'s mark sits solidly on a room drawn at <paramref name="bounds" />: a badge's
+    ///   box, a corner's square, an edge band's strip. A pattern covers the whole room lightly, so it has none (null).
+    ///   An object list inside the room keeps clear of these (Lee, 30 Nov 2026).
+    /// </summary>
+    public static Rect? Footprint(RoomProperty property, CoreRect bounds, float darkCornerSize, int prominence)
+    {
+        var r = new Rect(bounds.X, bounds.Y, bounds.Width, bounds.Height);
+        var size = Math.Clamp(property.Size * Weight(prominence), 2, Math.Max(2, Math.Min(r.Width, r.Height) / 2));
+        Rect AtCorner(double s, double inset) => property.Corner switch
+        {
+            MarkCorner.TopLeft => new Rect(r.X + inset, r.Y + inset, s, s),
+            MarkCorner.TopRight => new Rect(r.Right - inset - s, r.Y + inset, s, s),
+            MarkCorner.BottomLeft => new Rect(r.X + inset, r.Bottom - inset - s, s, s),
+            _ => new Rect(r.Right - inset - s, r.Bottom - inset - s, s, s)
+        };
+        return property.Mark switch
+        {
+            PropertyMark.Badge => AtCorner(size, 4),
+            PropertyMark.Corner => AtCorner(property.IsDark ? Math.Clamp(darkCornerSize, 2, Math.Min(r.Width, r.Height) / 2) : size, 0),
+            PropertyMark.EdgeBand => property.Edge switch
+            {
+                MarkEdge.Top => new Rect(r.X, r.Y, r.Width, size),
+                MarkEdge.Left => new Rect(r.X, r.Y, size, r.Height),
+                MarkEdge.Right => new Rect(r.Right - size, r.Y, size, r.Height),
+                _ => new Rect(r.X, r.Bottom - size, r.Width, size)
+            },
+            _ => null
+        };
+    }
+
+    /// <summary>The marks a room shows: Dark's (when it's dark), then each of its properties the map lists.</summary>
+    public static IEnumerable<RoomProperty> Of(Room room)
+    {
+        if (room.IsDark) yield return Settings.FindRoomProperty(RoomProperty.Dark) ?? RoomProperties.Defaults()[0];
+        foreach (var name in room.Properties)
+            if (Settings.FindRoomProperty(name) is { IsDark: false } property)
+                yield return property;
+    }
+
     public static Geometry CornerTriangle(Rect r, MarkCorner corner, double size)
     {
         return corner switch
