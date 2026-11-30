@@ -75,7 +75,7 @@ public sealed partial class ThemeEntry : ObservableObject
         {
             if (!CanRename || string.IsNullOrWhiteSpace(value) || value.Trim() == Theme.Name) return;
             var name = value.Trim();
-            EnsureDesigner(null).Change(theme => theme.Name = name);
+            EnsureDesigner().Change(theme => theme.Name = name);
             OnPropertyChanged();
         }
     }
