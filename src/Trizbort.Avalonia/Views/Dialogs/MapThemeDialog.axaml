@@ -85,8 +85,8 @@
                 </Grid>
                 <TextBlock Grid.Row="1" Text="{Binding SelectedNote}" Classes="hint" TextWrapping="Wrap" />
 
-                <TabControl Grid.Row="2" x:Name="Pages" Padding="0,8,0,0">
-                    <TabItem Header="Map style">
+                <!-- the sample: click a part to change it -->
+                <Panel Grid.Row="2" Margin="0,4,0,0">
                         <Border BorderBrush="#40808080" BorderThickness="1" CornerRadius="6" ClipToBounds="True">
                             <Panel>
                                 <controls:MapThemePreview x:Name="Sample" Margin="16" Cursor="Hand" />
@@ -210,9 +210,7 @@
                                 </Canvas>
                             </Panel>
                         </Border>
-                    </TabItem>
-
-                </TabControl>
+                </Panel>
             </Grid>
         </Grid>
 

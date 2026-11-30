@@ -165,8 +165,9 @@ public partial class MapThemeViewModel : ViewModelBase
     {
         CurrentTheme = MapTheme.Capture(CustomName);
         Themes.Clear();
-        foreach (var theme in MapTheme.BuiltInThemes()) Themes.Add(new ThemeEntry(theme, ThemeGroup.BuiltIn));
+        // your themes first, then the built-in ones (Lee, 30 Nov 2026)
         foreach (var saved in Library.LoadAll()) Themes.Add(new ThemeEntry(saved.Theme, ThemeGroup.Mine, saved));
+        foreach (var theme in MapTheme.BuiltInThemes()) Themes.Add(new ThemeEntry(theme, ThemeGroup.BuiltIn));
         var match = Themes.FirstOrDefault(entry => MapTheme.SameLook(entry.Theme, CurrentTheme));
         // the map's own look is listed when it matches no theme, and stays listed so you can go back to it
         if (match == null) Themes.Insert(0, new ThemeEntry(CurrentTheme, ThemeGroup.Custom));
@@ -232,7 +233,11 @@ public partial class MapThemeViewModel : ViewModelBase
         var entry = new ThemeEntry(saved.Theme, ThemeGroup.Mine, saved);
         var mine = Themes.Where(e => e.IsMine).ToList();
         var before = mine.FirstOrDefault(e => string.Compare(e.Name, entry.Name, StringComparison.CurrentCultureIgnoreCase) > 0);
-        Themes.Insert(before != null ? Themes.IndexOf(before) : Themes.Count, entry);
+        // in order among your themes, which come after the map's own look and before the built-in ones
+        var at = before != null ? Themes.IndexOf(before)
+            : mine.Count > 0 ? Themes.IndexOf(mine[^1]) + 1
+            : Themes.Count(e => e.IsCustom);
+        Themes.Insert(at, entry);
         UpdateHeadings();
         SelectedEntry = entry;
         return entry;

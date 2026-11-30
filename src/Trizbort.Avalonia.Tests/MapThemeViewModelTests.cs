@@ -269,6 +269,23 @@ public class MapThemeViewModelTests
         }
     }
 
+    /// <summary>Lee, 30 Nov 2026: your themes come first, then the built-in ones.</summary>
+    [AvaloniaTest]
+    public void MyThemes_ComeBeforeTheBuiltInOnes()
+    {
+        var vm = NewViewModel();
+        vm.Duplicate(vm.Themes.First(entry => entry.Name == Classic));
+        vm.Duplicate(vm.Themes.First(entry => entry.Name == Classic));
+
+        var groups = vm.Themes.Where(entry => !entry.IsCustom).Select(entry => entry.IsMine).ToList();
+        groups.ShouldBe(groups.OrderByDescending(mine => mine).ToList());
+        vm.Themes.Count(entry => entry.IsMine).ShouldBe(2);
+
+        var reopened = NewViewModel();
+        var order = reopened.Themes.Where(entry => !entry.IsCustom).Select(entry => entry.IsMine).ToList();
+        order.ShouldBe(order.OrderByDescending(mine => mine).ToList());
+    }
+
     /// <summary>
     ///   Lee, 30 Nov 2026: on a Linux tiling desktop the window was a quarter of the screen and its buttons were out of
     ///   reach. At its smallest the dialog still shows Apply Theme and Cancel.

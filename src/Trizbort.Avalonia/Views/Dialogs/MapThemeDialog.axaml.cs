@@ -44,6 +44,8 @@ public partial class MapThemeDialog : Window
         Toolbar.SizeChanged += (_, _) => PlaceToolbar();
         Overlay.SizeChanged += (_, _) => PlaceToolbar();
         KeyDown += OnKeyDown;
+        // the chosen theme in view when the dialog opens (Lee, 30 Nov 2026)
+        Opened += (_, _) => Dispatcher.UIThread.Post(ShowChosenTheme, DispatcherPriority.Background);
         DataContextChanged += (_, _) =>
         {
             if (_vm != null) _vm.PropertyChanged -= OnViewModelChanged;
@@ -58,6 +60,13 @@ public partial class MapThemeDialog : Window
     {
         if (e.PropertyName is nameof(MapThemeViewModel.Designer) or nameof(MapThemeViewModel.SelectedEntry))
             UseDesigner(_vm?.Designer);
+        if (e.PropertyName is nameof(MapThemeViewModel.SelectedEntry)) ShowChosenTheme();
+    }
+
+    /// <summary>Scrolls the theme list to the chosen theme.</summary>
+    private void ShowChosenTheme()
+    {
+        if (_vm?.SelectedEntry is { } entry) ThemeList.ScrollIntoView(entry);
     }
 
     private void UseDesigner(ThemeDesignerViewModel? designer)

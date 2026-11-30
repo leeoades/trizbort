@@ -137,8 +137,8 @@ delete one and its rooms lose it (on **OK**). Dark can't be renamed or deleted. 
 ## Themes
 
 A theme is the whole look of a map: its colours, fonts, lines, room shape and the marks on rooms' properties. Choose
-**Edit > Map Theme...**. On the left are the **Built-in** themes (Classic, Parchment, Dark, High contrast and Sketch)
-and **My themes**, with the one your map uses chosen. If you've changed the map's look since, it's listed first as
+**Edit > Map Theme...**. On the left are **My themes**, then the **Built-in** themes (Classic, Parchment, Dark, High
+contrast and Sketch), with the one your map uses chosen and in view. If you've changed the map's look since, it's listed first as
 **Custom**, and stays there while the dialog is open so you can go back to it. On the right is the chosen theme on a
 sample map; **Apply Theme** puts it on your map, as one undo step.
 
@@ -158,7 +158,7 @@ sample map; **Apply Theme** puts it on your map, as one undo step.
 
 ### Changing a theme
 
-Your themes and **Custom** can be changed on the sample map (**Map style**). Click a room's name, its subtitle, the
+Your themes and **Custom** can be changed on the sample map. Click a room's name, its subtitle, the
 object list, a join, its label, a room, the dark room's corner (or the key under the rooms, which says what the
 Cellar's marks mean), **Hover over** (the room under the mouse), **Selected Room**, **End Room**, or the map itself, and a small toolbar appears beside it, off the rooms. A room's name and border are every
 room's, so clicking the Cellar's chooses them too, and both rooms show what you're changing:

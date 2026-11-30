@@ -37,12 +37,12 @@ label colours. Otherwise, application asks whether to replace individual styles 
 preserve them (No, the default), or cancel. Detection uses `MapTheme.HasIndividualStyles`;
 errors are displayed without silently falling back to another font.
 The Avalonia `MapThemeDialog` (Edit > Map Theme) is chooser and designer in one. The left list has `ThemeEntry` rows:
-Custom (the map's look, only when it matched no theme as the dialog opened, and kept for the session), Built-in, and
-My themes (`.trizbort-theme` files in `ThemeLibrary.Default`, `<config folder>/Themes`), each with a compact
+Custom (the map's look, only when it matched no theme as the dialog opened, and kept for the session), My themes,
+then Built-in (Lee, 30 Nov 2026; the chosen one is scrolled into view); My themes (`.trizbort-theme` files in `ThemeLibrary.Default`, `<config folder>/Themes`), each with a compact
 `MapThemePreview`. Duplicate copies any entry into My themes (how built-ins are changed); Import copies a file in;
 Export writes the chosen entry. Each entry gets a `ThemeDesignerViewModel` when chosen (`EnsureDesigner`), started
 from its theme; built-ins are read-only (`IsEditable` false). The right side
-is **Map style** (a large `MapThemePreview`: clicking uses `HitTest`/`BoundsOf` (`ThemeSampleElement`) to
+is the sample (a large `MapThemePreview`, no tabs: clicking uses `HitTest`/`BoundsOf` (`ThemeSampleElement`) to
 choose a part, and a toolbar in an overlay `Canvas` is placed after each `Drawn` at the candidate spot covering least of
 `RoomBounds`; dragging the object list uses `ObjectSpotFor`, the spot whose list is nearest the one held, the gap unchanged; while
 held, `ShowsObjectSpots` draws a grey dot at the middle of each place).
