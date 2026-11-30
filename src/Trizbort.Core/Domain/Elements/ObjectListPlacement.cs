@@ -18,7 +18,7 @@ public readonly record struct ObjectListSpot(CompassPoint Side, bool Inside)
   public static ObjectListSpot Default => new(Settings.DefaultObjectsPosition, Settings.DefaultObjectsInside);
 
   /// <summary>This place as one of the twelve beside the room or three inside: the old corners moved to the nearest.</summary>
-  public ObjectListSpot Normalised => new(ObjectListPlacement.Normalise(Side, Inside), Inside);
+  public ObjectListSpot Normalised() => new(ObjectListPlacement.Normalise(Side, Inside), Inside);
 }
 
 /// <summary>

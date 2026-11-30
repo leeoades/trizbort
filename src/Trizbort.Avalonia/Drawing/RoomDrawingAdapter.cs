@@ -661,7 +661,7 @@ public static class RoomDrawingAdapter
         if (!spot.Inside) return null;
         var display = ObjectList.FormatForDisplay(room.Objects);
         if (string.IsNullOrWhiteSpace(display)) return null;
-        spot = spot.Normalised;
+        spot = spot.Normalised();
 
         var look = Look(room);
         var pad = look.Shape == RoomShape.Ellipse ? 11.5f : 5f;
@@ -793,12 +793,14 @@ public static class RoomDrawingAdapter
         }
 
         var at = ObjectListPlacement.Bounds(bounds, spot, width, height, right, down);
-        text.TextAlignment = ObjectListPlacement.TextAlignment(spot) switch
+        var alignment = ObjectListPlacement.TextAlignment(spot) switch
         {
             0 => TextAlignment.Center,
             1 => TextAlignment.Right,
             _ => TextAlignment.Left
         };
+        // set only when it changes: setting it lays the text out again
+        if (text.TextAlignment != alignment) text.TextAlignment = alignment;
         room.ObjectListBounds = at;
         room.ObjectsDrawnAt = spot.Side;
         room.ObjectsDrawnInside = spot.Inside;

@@ -346,7 +346,7 @@ public class MapThemePreview : Control
     private static SampleList LayList(MapTheme theme, CoreColor color)
     {
         var side = Enum.TryParse<CompassPoint>(theme.ObjectsPosition, true, out var at) ? at : CompassPoint.South;
-        var spot = new ObjectListSpot(side, theme.ObjectsInside).Normalised;
+        var spot = new ObjectListSpot(side, theme.ObjectsInside).Normalised();
         var align = ObjectListPlacement.TextAlignment(spot) switch
         {
             0 => TextAlignment.Center,
