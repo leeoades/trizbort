@@ -76,7 +76,7 @@ public class InsideObjectListRenderTests
 
         var badge = RoomPropertyMarks.Footprint(Settings.FindRoomProperty("Dangerous")!, room.InnerBounds,
             Settings.DarknessStripeSize, Settings.MarkProminence)!.Value;
-        var list = room.ObjectListBounds;
+        var list = room.ObjectListBounds!.Value;
         (list.Bottom <= badge.Top).ShouldBeTrue($"the list ({list}) clears the badge ({badge})");
     }
 
@@ -88,7 +88,7 @@ public class InsideObjectListRenderTests
 
         Render();
 
-        var list = room.ObjectListBounds;
+        var list = room.ObjectListBounds!.Value;
         // the room was drawn taller: the list and the badge under it both inside
         var size = Settings.FindRoomProperty("Dangerous")!.Size;
         (list.Top > room.InnerBounds.Top).ShouldBeTrue();
