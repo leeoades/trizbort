@@ -270,6 +270,39 @@ public class MapThemeViewModelTests
     }
 
     /// <summary>
+    ///   Lee, 30 Nov 2026: on a Linux tiling desktop the window was a quarter of the screen and its buttons were out of
+    ///   reach. At its smallest the dialog still shows Apply Theme and Cancel.
+    /// </summary>
+    [AvaloniaTest]
+    public void AtItsSmallest_TheButtonsAreInReach()
+    {
+        var vm = NewViewModel();
+        UseFluentTheme();
+        var dialog = new MapThemeDialog { DataContext = vm };
+        dialog.Width = dialog.MinWidth;
+        dialog.Height = dialog.MinHeight;
+        dialog.Show();
+        try
+        {
+            Dispatcher.UIThread.RunJobs();
+            dialog.UpdateLayout();
+            var buttons = global::Avalonia.VisualTree.VisualExtensions.GetVisualDescendants(dialog).OfType<Button>()
+                .Where(b => b.Content is string text && (text.Contains("Apply Theme") || text.Contains("Cancel"))).ToList();
+            buttons.Count.ShouldBe(2);
+            foreach (var button in buttons)
+            {
+                var at = button.TranslatePoint(new Point(button.Bounds.Width, button.Bounds.Height), dialog)!.Value;
+                at.X.ShouldBeLessThanOrEqualTo(dialog.Width, $"{button.Content} is off the right");
+                at.Y.ShouldBeLessThanOrEqualTo(dialog.Height, $"{button.Content} is off the bottom");
+            }
+        }
+        finally
+        {
+            dialog.Close();
+        }
+    }
+
+    /// <summary>
     ///   Lee, 29 Nov 2026: the room's name and border are every room's, so the Cellar's choose them as the Lighthouse's
     ///   do, and both are outlined.
     /// </summary>
