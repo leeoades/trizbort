@@ -71,7 +71,7 @@
                         <TextBlock Text="{Binding Name}" IsVisible="{Binding CannotRename}"
                                    FontSize="18" FontWeight="SemiBold" VerticalAlignment="Center" />
                         <TextBox x:Name="NameBox" Text="{Binding Name, UpdateSourceTrigger=LostFocus}" IsVisible="{Binding CanRename}"
-                                 FontSize="16" MaxWidth="320" HorizontalAlignment="Stretch" MinWidth="120" Margin="0,0,8,0"
+                                 FontSize="16" MaxWidth="320" HorizontalAlignment="Left" MinWidth="160" Margin="0,0,8,0"
                                  AutomationProperties.Name="Theme name" />
                     </StackPanel>
                     <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
