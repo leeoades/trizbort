@@ -36,6 +36,13 @@ public static class ObjectListPlacement
     CompassPoint.EastNorthEast, CompassPoint.EastSouthEast, CompassPoint.WestNorthWest, CompassPoint.WestSouthWest
   };
 
+  /// <summary>
+  ///   Where an automatic list may move to, in order of preference after the default: the middle of each side, then
+  ///   lined up above and below. (The places lined up down either side are for lists placed by hand: trying them too made
+  ///   drawing a busy map much slower.)
+  /// </summary>
+  public static readonly IReadOnlyList<CompassPoint> AutomaticSides = Sides.Take(8).ToList();
+
   /// <summary>The three places inside a room, along its bottom: left, middle, right.</summary>
   public static readonly IReadOnlyList<CompassPoint> InsideSides = new[]
   {
@@ -184,7 +191,7 @@ public static class ObjectListPlacement
     var best = preferred;
     var bestCount = Crossings(Bounds(room, preferred, width, height), segments, obstacles);
     if (bestCount == 0) return preferred;
-    foreach (var side in Sides)
+    foreach (var side in AutomaticSides)
     {
       var spot = new ObjectListSpot(side, false);
       if (spot == preferred) continue;
