@@ -20,7 +20,7 @@ public sealed partial class EditorSession
   public void ApplyDesign(MapTheme theme, bool replaceIndividualStyles = false)
   {
     if (theme == null) throw new ArgumentNullException(nameof(theme));
-    Execute("Apply theme", () =>
+    Execute(new UiText("undo.applyTheme"), () =>
     {
       theme.Apply(replaceIndividualStyles);
       Settings.NotifyThemeApplied();
@@ -33,7 +33,7 @@ public sealed partial class EditorSession
   {
     if (inference == null) throw new ArgumentNullException(nameof(inference));
     if (!inference.HasChanges) return;
-    Execute(new UiText("undo.inferDefaultRoomStyle"), inference.Apply);
+    Execute(new UiText("undo.inferDefaultRoomStyle"), () => inference.Apply());
     RaiseChanged(EditorChange.Model);
   }
 }
