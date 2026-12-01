@@ -957,6 +957,8 @@ mapSettings.bottom,Bottom,Map Settings > Room properties tab,RadioButton label
 mapSettings.colour,Colour,Map Settings > Room properties tab,TextBlock text
 mapSettings.corner,Corner,Map Settings > Room properties tab,RadioButton label
 mapSettings.darksCornerIsSizedIn,"Dark's corner is sized in Map Theme, with the rest of the map's look.",Map Settings > Room properties tab,TextBlock text
+mapSettings.defaultRoomNameEmpty,The default room name can't be empty. Please put something in there.,Map Settings > Rooms & Editing,Shown under Default Room Text when it is empty
+mapSettings.defaultRoomNameNoLetter,The default room name must contain one letter. Please include a letter.,Map Settings > Rooms & Editing,Shown under Default Room Text when it has no letter
 mapSettings.defaultRoomText,Default Room _Text:,Map Settings > Rooms &amp; Editing tab > Room group,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
 mapSettings.delete,Delete,Map Settings > Styles tab,Button label
 mapSettings.deleteProperty,Delete Propert_y,Map Settings > Room properties tab,"Button label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
@@ -993,9 +995,13 @@ mapSettings.map,Map,Map Settings > Map Details tab,HeaderedContentControl headin
 mapSettings.mapDetails,Map Details,Map Settings,TabItem heading
 mapSettings.mapSettings,Map Settings,Map Settings,Window window title
 mapSettings.margins,Margins,Map Settings > Rooms &amp; Editing tab,HeaderedContentControl heading
+mapSettings.markSize,Size,Map Settings > Room properties,Beside − and +: the size of a property's corner or badge
+mapSettings.markSpacing,Spacing,Map Settings > Room properties,Beside − and +: the spacing of a property's pattern
+mapSettings.markThickness,Thickness,Map Settings > Room properties,Beside − and +: the thickness of a property's band
 mapSettings.name,_Name:,Map Settings > Regions tab > Region Properties group,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
 mapSettings.name2,_Name,Map Settings > Room properties tab,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 mapSettings.newProperty,+ _New property,Map Settings > Room properties tab,"Button label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+mapSettings.newPropertyName,New property,Map Settings > Room properties,The name a new room property starts with; a number is added after it when it is taken
 mapSettings.newStyle,New St_yle,Map Settings > Styles tab,"Button label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 mapSettings.noneLitWhereLabelsUsually,"None lit: where labels usually have it, centered (or top left for Markdown)",Map Settings > Styles tab,Label tooltip
 mapSettings.outline,_Outline:,Map Settings > Styles tab,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
@@ -1058,36 +1064,64 @@ mapTheme.bold,Bold,Map Theme,ToggleButton tooltip
 mapTheme.border,Border,Map Theme,TextBlock text
 mapTheme.builtInThemesCantBe,Built-in themes can't be changed.,Map Theme,TextBlock text
 mapTheme.canvas,Canvas,Map Theme,TextBlock text
+mapTheme.changeThem,_Change Them,Map Theme: asked on Apply,Button: change rooms and lines with their own styling too; _ marks the access key
 mapTheme.changed,Changed,Map Theme,TextBlock tooltip
 mapTheme.colour,Colour,Map Theme,TextBlock text
 mapTheme.copiesTheChosenThemeInto,"Copies the chosen theme into My themes, where you can change it and rename it.",Map Theme,Button tooltip
+mapTheme.copyOf,{0} copy,Map Theme > Duplicate,The name of a duplicated theme; {0} is the theme's name
 mapTheme.darkCorner,Dark corner,Map Theme,TextBlock text
 mapTheme.delete,De_lete,Map Theme,"Button label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+mapTheme.deleteError,Delete Theme Error,Map Theme > Delete,Window title of the error message
+mapTheme.deleteFailed,"Failed to delete theme:
+{0}",Map Theme > Delete,{0} is what went wrong
+mapTheme.deleteQuestion,Delete the theme '{0}'? Maps that use its look keep it; it just leaves this list.,Map Theme > Delete,{0} is the theme's name
+mapTheme.deleteTitle,Delete Theme,Map Theme > Delete,Window title of the question
 mapTheme.dragTheListRoundThe,"Drag the list round the room, or into it. Gap",Map Theme,TextBlock text
 mapTheme.duplicate,_Duplicate,Map Theme,"Button label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+mapTheme.duplicateError,Duplicate Theme Error,Map Theme > Duplicate,Window title of the error message
+mapTheme.duplicateFailed,"Failed to copy the theme:
+{0}",Map Theme > Duplicate,{0} is what went wrong
 mapTheme.duplicateToChangeIt,Duplicate to change it,Map Theme,Button label
 mapTheme.ellipse,Ellipse,Map Theme,RadioButton label
 mapTheme.everyRoomPropertysMarkBolder,Every room property's mark bolder: bigger and heavier,Map Theme,Button tooltip
 mapTheme.everyRoomPropertysMarkFainter,Every room property's mark fainter: smaller and lighter,Map Theme,Button tooltip
+mapTheme.exportError,Export Theme Error,Map Theme > Export,Window title of the error message
+mapTheme.exportFailed,"Failed to export theme:
+{0}",Map Theme > Export,{0} is what went wrong
 mapTheme.exportTheme,_Export Theme...,Map Theme,"Button label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 mapTheme.fill,Fill,Map Theme,TextBlock text
 mapTheme.font,Font,Map Theme,ComboBox name read out by screen readers
 mapTheme.gapFromTheJoin,Gap from the join,Map Theme,TextBlock text
 mapTheme.glowRoundTheEndRoom,Glow round the end room,Map Theme,TextBlock text
 mapTheme.grid,Grid,Map Theme,TextBlock text
+mapTheme.group.builtIn,Built-in,Map Theme: the list of themes,Heading over the themes that come with Recast
+mapTheme.group.mine,My themes,Map Theme: the list of themes,Heading over the user's own themes
 mapTheme.handDrawn,Hand-_drawn,Map Theme,"CheckBox label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 mapTheme.handDrawn2,_Hand-drawn,Map Theme,"CheckBox label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 mapTheme.i,I,Map Theme,ToggleButton label
+mapTheme.importError,Import Theme Error,Map Theme > Import,Window title of the error message
+mapTheme.importFailed,"Failed to import theme:
+{0}",Map Theme > Import,{0} is what went wrong
 mapTheme.importTheme,_Import Theme...,Map Theme,"Button label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 mapTheme.italic,Italic,Map Theme,ToggleButton tooltip
+mapTheme.keepEditing,_Keep Editing,Map Theme: asked on Cancel,Button; _ marks the access key
+mapTheme.keepThem,_Keep Them,Map Theme: asked on Apply,Button: leave rooms and lines with their own styling; _ marks the access key
 mapTheme.larger,Larger,Map Theme,Button tooltip
 mapTheme.mapTheme,Map Theme,Map Theme,Window window title
+mapTheme.myTheme,My theme,Map Theme > Duplicate and Export Theme,The name for a copy of the map's own look
+mapTheme.note.builtIn,Built-in themes can't be changed. Duplicate one to make your own copy to change.,Map Theme: under the sample,When a built-in theme is chosen
+mapTheme.note.custom,"This map's own look. Click the sample to change it, or Duplicate to keep it as one of your themes.",Map Theme: under the sample,When Custom (the map's own look) is chosen
+mapTheme.note.mine,"Your theme, for every map. Click the sample to change it; changes are kept when you apply.",Map Theme: under the sample,When one of the user's themes is chosen
 mapTheme.octagon,Octagon,Map Theme,RadioButton label
 mapTheme.redo,Redo,Map Theme,Button label
 mapTheme.removesThisThemeFromMy,Removes this theme from My themes.,Map Theme,Button tooltip
+mapTheme.replaceQuestion,"Some rooms and lines have their own colours or shapes. Change them to the theme's as well, or keep them as they are?",Map Theme: asked on Apply,Asked only when some rooms or lines have their own colours or shapes
 mapTheme.roomsAndJoinsLookDrawn,Rooms and joins look drawn by hand,Map Theme,CheckBox tooltip
 mapTheme.roomsLabelsAndJoinsYouve,"Rooms, labels and joins you've selected",Map Theme,TextBlock text
 mapTheme.rounded,Rounded,Map Theme,RadioButton label
+mapTheme.sample.east,east,Map Theme: the sample map,A join's label: a direction
+mapTheme.sample.key,Key:,Map Theme: the sample map,Before the key to the room properties' marks
+mapTheme.sample.objects,lamp|brass key|sword|leaflet,Map Theme: the sample map,"The Lighthouse's objects, separated by | (keep the |s)"
 mapTheme.savesTheChosenThemeTo,Saves the chosen theme to a file to share.,Map Theme,Button tooltip
 mapTheme.smaller,Smaller,Map Theme,Button tooltip
 mapTheme.square,Square,Map Theme,RadioButton label
@@ -1095,6 +1129,8 @@ mapTheme.straightOutOfARoom,Straight out of a room,Map Theme,TextBlock text
 mapTheme.themeName,Theme name,Map Theme,TextBox name read out by screen readers
 mapTheme.themes,_Themes:,Map Theme,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
 mapTheme.thickness,Thickness,Map Theme,TextBlock text
+mapTheme.throwAway,_Throw Away,Map Theme: asked on Cancel,Button; _ marks the access key
+mapTheme.throwAwayQuestion,Throw away the changes you've made to these themes?,Map Theme: asked on Cancel,Asked when themes have changes that have not been applied
 mapTheme.undo,Undo,Map Theme,Button label
 mapTheme.undoTheLastChangeTo,Undo the last change to this theme (Ctrl+Z),Map Theme,Button tooltip
 mapTheme.whatsUnderTheMouse,What's under the mouse,Map Theme,TextBlock text
@@ -1157,6 +1193,8 @@ regionChoices.addNew,Add New Region...,Lists of regions to choose from,The last 
 room.withObjects,{0} ({1}),Edit > Rooms > Split Room: the ways in and out of the room,"A room told apart from others with its name: {0} is its name, {1} its objects"
 roomProperties.aLiftACarA,"A lift, a car, a train: the room takes you with it. Automap shows it at each stop as a copy with its name, and works out which stop you're at from the way you go out",Room Properties,CheckBox tooltip
 roomProperties.alsoDescribedAs,Also described as:,Room Properties > Description &amp; Objects tab,TextBlock text; beside the box it names
+roomProperties.asMapSettingsNo,As Map Settings (no),Room Properties > Objects,"The first choice for growing the room or columns: as Map Settings says, which is no"
+roomProperties.asMapSettingsYes,As Map Settings (yes),Room Properties > Objects,"The first choice for growing the room or columns: as Map Settings says, which is yes"
 roomProperties.borderStyle,Border St_yle:,Room Properties > Shapes &amp; Lines tab,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
 roomProperties.bottomLeft,Bottom-Left:,Room Properties > Shapes &amp; Lines tab > Rounded Corners group,Label label; beside the box it names
 roomProperties.bottomRight,Bottom-Right:,Room Properties > Shapes &amp; Lines tab > Rounded Corners group,Label label; beside the box it names
@@ -1174,6 +1212,7 @@ roomProperties.forAMazeOrA,"For a maze, or a room that moves (a lift): automap s
 roomProperties.forgetThisDescriptionAutomapWont,Forget this description: automap won't know the room by it any more,Room Properties > Description &amp; Objects tab,Button tooltip
 roomProperties.growToFitInside,_Grow to fit inside:,Room Properties > Description &amp; Objects tab > Object List Position group,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
 roomProperties.lines,_Lines:,Room Properties > Shapes &amp; Lines tab,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
+roomProperties.lockTip,This room was automapped: automap knows it again by its name and description. Changing them could stop it recognising the room. Click to unlock.,Room Properties,Tooltip on the padlock beside the name and description of an automapped room
 roomProperties.mMalePersonFFemale,"[m] = male person
 [f] = female person
 [p] = neuter person
@@ -1188,11 +1227,16 @@ roomProperties.mMalePersonFFemale,"[m] = male person
 roomProperties.makeAllCornersEqual,Make all corners _equal,Room Properties > Shapes &amp; Lines tab > Rounded Corners group,"CheckBox label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 roomProperties.moves,_Moves,Room Properties,"CheckBox label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 roomProperties.name,_Name:,Room Properties,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
+roomProperties.nameEmpty,The room name can't be empty,Room Properties,Shown when the name box is empty
+roomProperties.nameNoLetter,The room name must contain at least one letter,Room Properties,Shown when the name has no letter
+roomProperties.no,No,Room Properties > Objects,A choice for growing the room or columns
 roomProperties.objectListPosition,Object List Position,Room Properties > Description &amp; Objects tab,HeaderedContentControl heading
 roomProperties.objectSyntax,Object syntax,Room Properties > Description &amp; Objects tab > Objects group,ToggleButton label
 roomProperties.objectText,Ob_ject Text:,Room Properties > Colours tab,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
 roomProperties.objects,Objects,Room Properties > Description &amp; Objects tab,HeaderedContentControl heading
 roomProperties.oneObjectPerLineType,One object per line. Type '-' bullets to show containment; Enter continues the list at the same level.,Room Properties > Description &amp; Objects tab > Objects group,TextBox tooltip
+roomProperties.placedAutomatically,"Automatic: at the map's default spot, or out of the way of joins and other rooms.",Room Properties > Objects,Where the object list is
+roomProperties.placedByHand,Placed by hand (drag it on the map to move it).,Room Properties > Objects,Where the object list is
 roomProperties.preview,Preview,Room Properties > Shapes &amp; Lines tab,HeaderedContentControl heading
 roomProperties.putTheObjectListBack,Put the object list back at the default spot (or out of the way of joins),Room Properties > Description &amp; Objects tab > Object List Position group,Button tooltip
 roomProperties.reference,_Reference:,Room Properties,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
@@ -1223,6 +1267,7 @@ roomProperties.unlock,"This room was automapped. Automap recognises it again by 
 roomProperties.unlockDescription,Unlock description,Room Properties > Description &amp; Objects tab,Button name read out by screen readers
 roomProperties.unlockName,Unlock name,Room Properties,Button name read out by screen readers
 roomProperties.unlockTitle,Unlock automapped room,Room Properties,The question's title
+roomProperties.yes,Yes,Room Properties > Objects,A choice for growing the room or columns
 roomsProperties.aLiftACarA,"A lift, a car, a train: the room takes you with it. Automap shows it at each stop as a copy with its name, and works out which stop you're at from the way you go out",Properties of several rooms,CheckBox tooltip
 roomsProperties.anythingShownAsMixedStays,Anything shown as mixed stays as each room has it unless you change it.,Properties of several rooms,
 roomsProperties.automaticAtTheMapsDefault,"Automatic: at the map's default spot, or out of the way of joins and other rooms.",Properties of several rooms,
