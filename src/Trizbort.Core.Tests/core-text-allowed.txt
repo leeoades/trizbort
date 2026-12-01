@@ -304,6 +304,8 @@ Setup/MapTheme.cs: High contrast
 Setup/MapTheme.cs: Segoe Print
 Setup/MapTheme.cs: Segoe UI
 Setup/MapTheme.cs: trizbort-theme
+Setup/RoomProperties.cs: Light source
+Setup/ThemeLibrary.cs: .trizbort-theme
 UiText.cs: , Args ?? System.Array.Empty<object>())})
 UiText.cs: {Key}({string.Join(
 Util/PathHelper.cs: AS IS

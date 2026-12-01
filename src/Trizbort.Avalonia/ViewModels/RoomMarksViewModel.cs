@@ -79,7 +79,7 @@ public partial class RoomMarksViewModel : ObservableObject
             if (SelectedProperty is not { } property || property.IsDark || value == property.Name) return;
             var problem = RoomProperties.NameProblem(value,
                 Properties.Where(p => !ReferenceEquals(p, property)).Select(p => p.Name));
-            PropertyNameError = problem ?? string.Empty;
+            PropertyNameError = problem == null ? string.Empty : Strings.Format(problem);
             if (problem == null) ChangeProperty(p => p.Name = value.Trim());
             else OnPropertyChanged(nameof(PropertyNameError));
             OnPropertyChanged(nameof(HasPropertyNameError));

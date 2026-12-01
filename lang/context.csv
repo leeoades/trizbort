@@ -1268,6 +1268,9 @@ roomProperties.unlockDescription,Unlock description,Room Properties > Descriptio
 roomProperties.unlockName,Unlock name,Room Properties,Button name read out by screen readers
 roomProperties.unlockTitle,Unlock automapped room,Room Properties,The question's title
 roomProperties.yes,Yes,Room Properties > Objects,A choice for growing the room or columns
+roomProperty.error.noName,A property needs a name.,Map Settings > Room properties,Shown when a property's name is empty
+roomProperty.error.separator,A property's name can't have '{0}' in it.,Map Settings > Room properties,{0} is the character a name can't have
+roomProperty.error.taken,There's a property with that name already.,Map Settings > Room properties,Shown when another property has the name
 roomsProperties.aLiftACarA,"A lift, a car, a train: the room takes you with it. Automap shows it at each stop as a copy with its name, and works out which stop you're at from the way you go out",Properties of several rooms,CheckBox tooltip
 roomsProperties.anythingShownAsMixedStays,Anything shown as mixed stays as each room has it unless you change it.,Properties of several rooms,
 roomsProperties.automaticAtTheMapsDefault,"Automatic: at the map's default spot, or out of the way of joins and other rooms.",Properties of several rooms,
