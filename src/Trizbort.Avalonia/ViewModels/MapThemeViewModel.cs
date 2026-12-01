@@ -64,8 +64,8 @@ public sealed partial class ThemeEntry : ObservableObject
 
     public string GroupTitle => Group switch
     {
-        ThemeGroup.BuiltIn => "Built-in",
-        ThemeGroup.Mine => "My themes",
+        ThemeGroup.BuiltIn => Strings.Text("mapTheme.group.builtIn", "Built-in"),
+        ThemeGroup.Mine => Strings.Text("mapTheme.group.mine", "My themes"),
         _ => string.Empty
     };
 
@@ -152,9 +152,9 @@ public partial class MapThemeViewModel : ViewModelBase
     /// <summary>A line about the selected theme.</summary>
     public string SelectedNote => SelectedEntry?.Group switch
     {
-        ThemeGroup.Custom => "This map's own look. Click the sample to change it, or Duplicate to keep it as one of your themes.",
-        ThemeGroup.BuiltIn => "Built-in themes can't be changed. Duplicate one to make your own copy to change.",
-        ThemeGroup.Mine => "Your theme, for every map. Click the sample to change it; changes are kept when you apply.",
+        ThemeGroup.Custom => Strings.Text("mapTheme.note.custom", "This map's own look. Click the sample to change it, or Duplicate to keep it as one of your themes."),
+        ThemeGroup.BuiltIn => Strings.Text("mapTheme.note.builtIn", "Built-in themes can't be changed. Duplicate one to make your own copy to change."),
+        ThemeGroup.Mine => Strings.Text("mapTheme.note.mine", "Your theme, for every map. Click the sample to change it; changes are kept when you apply."),
         _ => string.Empty
     };
 
@@ -189,7 +189,7 @@ public partial class MapThemeViewModel : ViewModelBase
     {
         var theme = entry.ToSave();
         var names = Themes.Select(e => e.Name).ToHashSet(StringComparer.CurrentCultureIgnoreCase);
-        var stem = entry.IsCustom ? "My theme" : $"{entry.Name} copy";
+        var stem = entry.IsCustom ? Strings.Text("mapTheme.myTheme", "My theme") : Strings.Text("mapTheme.copyOf", "{0} copy", entry.Name);
         var name = stem;
         for (var n = 2; names.Contains(name); n++) name = $"{stem} {n}";
         theme.Name = name;
@@ -205,7 +205,7 @@ public partial class MapThemeViewModel : ViewModelBase
     }
 
     /// <summary>The name an exported theme's file starts with.</summary>
-    public string SuggestedExportName => SelectedEntry is { IsCustom: false } entry ? entry.Name : "My theme";
+    public string SuggestedExportName => SelectedEntry is { IsCustom: false } entry ? entry.Name : Strings.Text("mapTheme.myTheme", "My theme");
 
     /// <summary>Removes one of the user's themes from the list and deletes its file.</summary>
     public void DeleteTheme(ThemeEntry entry)

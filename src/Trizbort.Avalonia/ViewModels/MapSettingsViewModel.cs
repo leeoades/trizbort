@@ -75,8 +75,8 @@ public partial class RegionItemViewModel : ViewModelBase
 
 public partial class MapSettingsViewModel : ViewModelBase
 {
-    public const string EmptyRoomNameMessage = "The default room name can't be empty. Please put something in there.";
-    public const string NoLetterRoomNameMessage = "The default room name must contain one letter. Please include a letter.";
+    public static string EmptyRoomNameMessage => Strings.Text("mapSettings.defaultRoomNameEmpty", "The default room name can't be empty. Please put something in there.");
+    public static string NoLetterRoomNameMessage => Strings.Text("mapSettings.defaultRoomNameNoLetter", "The default room name must contain one letter. Please include a letter.");
 
     [ObservableProperty]
     private int _selectedTabIndex;

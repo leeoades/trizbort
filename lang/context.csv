@@ -936,10 +936,168 @@ map.duplicateStartRoomTitle,Duplicate start room warning,Message when a map is o
 map.notAMap,Not a Trizbort map file.,Message when a map can't be opened,
 map.unknownFile,'{0}' is not a known Trizbort file.,Message when a map can't be opened,{0} is the file's path
 map.untitled,Untitled,"The window's title, and elsewhere",A map that hasn't been saved yet
+mapSettings.aNewStyleBasedOn,A new style based on the one selected,Map Settings > Styles tab,Button tooltip
+mapSettings.aRoomIsDrawnTaller,A room is drawn taller when its object list is inside it and doesn't fit; its size stays as you set it,Map Settings > Rooms &amp; Editing tab > Room group,CheckBox tooltip
+mapSettings.aStyleTakesEverythingIt,A style takes everything it doesn't set from the style it's based on. Change a value to set it here; Reset takes it from the base again.,Map Settings > Styles tab,TextBlock text
+mapSettings.abbreviatedNU,"Abbreviated (n, u)",Map Settings > Lines &amp; Grid tab > Join labels group,ComboBoxItem label
+mapSettings.addRegion,_Add Region,Map Settings > Regions tab,"Button label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+mapSettings.advanced,Advanced,Map Settings > Rooms &amp; Editing tab,HeaderedContentControl heading
+mapSettings.alwaysLabelNES,"Always _label N, E, S, W",Map Settings > Lines &amp; Grid tab > Join labels group,"CheckBox label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+mapSettings.alwaysLabelNeSeSw,"Always label N_E, SE, SW, NW",Map Settings > Lines &amp; Grid tab > Join labels group,"CheckBox label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+mapSettings.alwaysLabelUpDown,"Always label _Up, Down",Map Settings > Lines &amp; Grid tab > Join labels group,"CheckBox label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+mapSettings.asWritten,As written,Map Settings > Lines &amp; Grid tab > Join labels group,ComboBoxItem label
+mapSettings.author,_Author:,Map Settings > Map Details tab > Map group,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
+mapSettings.background,_Background:,Map Settings > Styles tab,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
+mapSettings.backgroundColour,Background colo_ur:,Map Settings > Styles tab,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
+mapSettings.backgroundFill,Background Fill:,Map Settings > Regions tab > Region Properties group,Label label; beside the box it names
+mapSettings.badge,Badge,Map Settings > Room properties tab,RadioButton label
+mapSettings.band,Band,Map Settings > Room properties tab,TextBlock text
+mapSettings.basedOn,Based o_n:,Map Settings > Styles tab,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
+mapSettings.bottom,Bottom,Map Settings > Room properties tab,RadioButton label
+mapSettings.colour,Colour,Map Settings > Room properties tab,TextBlock text
+mapSettings.corner,Corner,Map Settings > Room properties tab,RadioButton label
+mapSettings.darksCornerIsSizedIn,"Dark's corner is sized in Map Theme, with the rest of the map's look.",Map Settings > Room properties tab,TextBlock text
+mapSettings.defaultRoomText,Default Room _Text:,Map Settings > Rooms &amp; Editing tab > Room group,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
+mapSettings.delete,Delete,Map Settings > Styles tab,Button label
+mapSettings.deleteProperty,Delete Propert_y,Map Settings > Room properties tab,"Button label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+mapSettings.deleteRegion,_Delete Region,Map Settings > Regions tab,"Button label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+mapSettings.description,_Description:,Map Settings > Map Details tab > Map group,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
+mapSettings.directionWords,Direction wor_ds:,Map Settings > Lines &amp; Grid tab > Join labels group,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
+mapSettings.documentSpecificMargins,Document-Specific _Margins,Map Settings > Rooms &amp; Editing tab > Margins group,"CheckBox label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+mapSettings.dots,Dots,Map Settings > Room properties tab,RadioButton label
+mapSettings.dotted,Dotted,Map Settings > Room properties tab,RadioButton label
+mapSettings.edge,Edge,Map Settings > Room properties tab,TextBlock text
+mapSettings.edgeBand,Edge band,Map Settings > Room properties tab,RadioButton label
+mapSettings.font,_Font:,Map Settings > Styles tab,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
+mapSettings.fullWordsNorthUp,"Full words (north, up)",Map Settings > Lines &amp; Grid tab > Join labels group,ComboBoxItem label
+mapSettings.grid,Grid,Map Settings > Lines &amp; Grid tab,HeaderedContentControl heading
+mapSettings.hatch,Hatch,Map Settings > Room properties tab,RadioButton label
+mapSettings.history,_History:,Map Settings > Map Details tab > Map group,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
+mapSettings.horizontalMargins,Hori_zontal margins:,Map Settings > Rooms &amp; Editing tab > Margins group,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
+mapSettings.howDirectionsAreWrittenIn,How directions are written in join labels. Only the drawing changes: the labels themselves are kept as they were written,Map Settings > Lines &amp; Grid tab > Join labels group,ComboBox tooltip
+mapSettings.howItShows,How it shows,Map Settings > Room properties tab,TextBlock text
+mapSettings.itsLabelsAndTheStyles,"Its labels, and the styles based on it, take the style it's based on",Map Settings > Styles tab,Button tooltip
+mapSettings.itsRoomsLoseItWhen,Its rooms lose it when you choose OK,Map Settings > Room properties tab,Button tooltip
+mapSettings.joinLabels,Join labels,Map Settings > Lines &amp; Grid tab,HeaderedContentControl heading
+mapSettings.joinLabelsPreview,Join labels preview,Map Settings > Lines &amp; Grid tab > Join labels group,controls:JoinLabelsPreview name read out by screen readers
+mapSettings.labelStylePreview,Label style preview,Map Settings > Styles tab > Preview group,controls:LabelStylePreview name read out by screen readers
+mapSettings.labelStyles,Label styles,Map Settings > Styles tab,TextBlock text
+mapSettings.larger,Larger,Map Settings > Room properties tab,Button name read out by screen readers
+mapSettings.left,Left,Map Settings > Room properties tab,RadioButton label
+mapSettings.letterOrSymbol,_Letter or symbol,Map Settings > Room properties tab,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+mapSettings.lineThicknessArrowsColoursFonts,"Line thickness, arrows, colours, fonts and the hand-drawn style are in Edit > Map Theme.",Map Settings > Lines &amp; Grid tab > Lines group,TextBlock text
+mapSettings.lines,Lines,Map Settings > Lines &amp; Grid tab,HeaderedContentControl heading
+mapSettings.linesGrid,Lines & Grid,Map Settings,TabItem heading
+mapSettings.longObjectListsInsideRooms,Long object lists inside rooms go in _columns,Map Settings > Rooms &amp; Editing tab > Room group,"CheckBox label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+mapSettings.map,Map,Map Settings > Map Details tab,HeaderedContentControl heading
+mapSettings.mapDetails,Map Details,Map Settings,TabItem heading
+mapSettings.mapSettings,Map Settings,Map Settings,Window window title
+mapSettings.margins,Margins,Map Settings > Rooms &amp; Editing tab,HeaderedContentControl heading
+mapSettings.name,_Name:,Map Settings > Regions tab > Region Properties group,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
+mapSettings.name2,_Name,Map Settings > Room properties tab,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+mapSettings.newProperty,+ _New property,Map Settings > Room properties tab,"Button label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+mapSettings.newStyle,New St_yle,Map Settings > Styles tab,"Button label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+mapSettings.noneLitWhereLabelsUsually,"None lit: where labels usually have it, centered (or top left for Markdown)",Map Settings > Styles tab,Label tooltip
+mapSettings.outline,_Outline:,Map Settings > Styles tab,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
+mapSettings.outlineColour,Outline co_lour:,Map Settings > Styles tab,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
+mapSettings.outlineLineStyle,Outline line style,Map Settings > Styles tab,ComboBox name read out by screen readers
+mapSettings.pattern,Pattern,Map Settings > Room properties tab,RadioButton label
+mapSettings.preferredDistanceBetweenRooms,_Preferred Distance Between Rooms:,Map Settings > Lines &amp; Grid tab > Lines group,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
+mapSettings.preview,Preview,Map Settings > Styles tab,HeaderedContentControl heading
+mapSettings.regionProperties,Region Properties,Map Settings > Regions tab,HeaderedContentControl heading
+mapSettings.regions,Regions,Map Settings,TabItem heading
+mapSettings.reset,Reset,Map Settings > Styles tab,Button label
+mapSettings.resizeDragHandleSize,Resize/Drag _Handle Size:,Map Settings > Rooms &amp; Editing tab > Advanced group,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
 mapSettings.restoreDefaults,"Restore default settings?
 
 This will revert any changes to settings in this project.",Asked by Edit > Restore Default Map Settings,Asked with Yes and No
 mapSettings.restoreDefaultsTitle,Restore Default Settings,Asked by Edit > Restore Default Map Settings,The question's title
+mapSettings.right,Right,Map Settings > Room properties tab,RadioButton label
+mapSettings.room,Room,Map Settings > Rooms &amp; Editing tab,HeaderedContentControl heading
+mapSettings.roomProperties,Room properties,Map Settings,TabItem heading
+mapSettings.roomsEditing,Rooms & Editing,Map Settings,TabItem heading
+mapSettings.roomsGrowToFitObjects,Rooms _grow to fit objects inside them,Map Settings > Rooms &amp; Editing tab > Room group,"CheckBox label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+mapSettings.round,Round,Map Settings > Room properties tab,RadioButton label
+mapSettings.sample,Sample,Map Settings > Regions tab > Region Properties group,TextBlock text
+mapSettings.shape,S_hape:,Map Settings > Styles tab,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
+mapSettings.showOrigin,Show _Origin,Map Settings > Lines &amp; Grid tab > Grid group,"CheckBox label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+mapSettings.showUpAndDownIn,"Show up and down in join labels. The side of a room can't show them, so automap writes them on the join; untick to leave them off the map",Map Settings > Lines &amp; Grid tab > Join labels group,CheckBox tooltip
+mapSettings.size,_Size:,Map Settings > Lines &amp; Grid tab > Grid group,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
+mapSettings.smaller,Smaller,Map Settings > Room properties tab,Button name read out by screen readers
+mapSettings.snapTo,S_nap To,Map Settings > Lines &amp; Grid tab > Grid group,"CheckBox label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+mapSettings.snapToElementDistance,S_nap to Element Distance:,Map Settings > Rooms &amp; Editing tab > Advanced group,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
+mapSettings.solid,Solid,Map Settings > Room properties tab,RadioButton label
+mapSettings.square,Square,Map Settings > Room properties tab,RadioButton label
+mapSettings.stars,Stars,Map Settings > Room properties tab,RadioButton label
+mapSettings.styles,Styles,Map Settings,TabItem heading
+mapSettings.takeThisFromTheStyle,Take this from the style it's based on again,Map Settings > Styles tab,Button tooltip
+mapSettings.textAlign,Text _Align:,Map Settings > Styles tab,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
+mapSettings.textColour,Text Colour:,Map Settings > Regions tab > Region Properties group,Label label; beside the box it names
+mapSettings.textColour2,_Text colour:,Map Settings > Styles tab,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
+mapSettings.theRoomShapeTheDark,"The room shape, the dark-room corner and where object lists go are in Edit > Map Theme.",Map Settings > Rooms &amp; Editing tab > Room group,TextBlock text
+mapSettings.theseDetailsHelpIdentifyYour,These details help identify your map to others.,Map Settings > Map Details tab > Map group,TextBlock text
+mapSettings.theseSettingsAdjustTheEase,These settings adjust the ease of clicking and dragging.,Map Settings > Rooms &amp; Editing tab > Advanced group,TextBlock text
+mapSettings.thisMapsRoomPropertiesEach,"This map's room properties. Each one's mark is drawn over its rooms, never changing their fill or border. Click one to change how it shows. Tick properties for a room in its Room Properties.",Map Settings > Room properties tab,TextBlock text
+mapSettings.title,_Title:,Map Settings > Map Details tab > Map group,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
+mapSettings.top,Top,Map Settings > Room properties tab,RadioButton label
+mapSettings.upToThreeColumnsAs,"Up to three columns, as the room's width allows",Map Settings > Rooms &amp; Editing tab > Room group,CheckBox tooltip
+mapSettings.verticalMargins,_Vertical margins:,Map Settings > Rooms &amp; Editing tab > Margins group,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
+mapSettings.visible,_Visible,Map Settings > Lines &amp; Grid tab > Grid group,"CheckBox label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+mapSettings.waves,Waves,Map Settings > Room properties tab,RadioButton label
+mapSettings.wrapTextAtDashes,_Wrap Text at Dashes,Map Settings > Rooms &amp; Editing tab > Margins group,"CheckBox label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+mapSettings.writeTheDirectionAtEach,"Write the direction at each end of a join that leaves a room from its north, east, south or west side, unless the end has a label already",Map Settings > Lines &amp; Grid tab > Join labels group,CheckBox tooltip
+mapSettings.writeTheDirectionAtEach2,"Write the direction at each end of a join that leaves a room from a corner, unless the end has a label already",Map Settings > Lines &amp; Grid tab > Join labels group,CheckBox tooltip
+mapTheme.aBiggerCornerOnDark,A bigger corner on dark rooms,Map Theme,Button tooltip
+mapTheme.aSmallerCornerOnDark,A smaller corner on dark rooms,Map Theme,Button tooltip
+mapTheme.addsATrizbortThemeFile,"Adds a .trizbort-theme file to My themes, for every map.",Map Theme,Button tooltip
+mapTheme.allMarks,All marks,Map Theme,TextBlock text
+mapTheme.applyTheme,_Apply Theme,Map Theme,"Button label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+mapTheme.arrow,Arrow,Map Theme,TextBlock text
+mapTheme.b,B,Map Theme,ToggleButton label
+mapTheme.bold,Bold,Map Theme,ToggleButton tooltip
+mapTheme.border,Border,Map Theme,TextBlock text
+mapTheme.builtInThemesCantBe,Built-in themes can't be changed.,Map Theme,TextBlock text
+mapTheme.canvas,Canvas,Map Theme,TextBlock text
+mapTheme.changed,Changed,Map Theme,TextBlock tooltip
+mapTheme.colour,Colour,Map Theme,TextBlock text
+mapTheme.copiesTheChosenThemeInto,"Copies the chosen theme into My themes, where you can change it and rename it.",Map Theme,Button tooltip
+mapTheme.darkCorner,Dark corner,Map Theme,TextBlock text
+mapTheme.delete,De_lete,Map Theme,"Button label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+mapTheme.dragTheListRoundThe,"Drag the list round the room, or into it. Gap",Map Theme,TextBlock text
+mapTheme.duplicate,_Duplicate,Map Theme,"Button label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+mapTheme.duplicateToChangeIt,Duplicate to change it,Map Theme,Button label
+mapTheme.ellipse,Ellipse,Map Theme,RadioButton label
+mapTheme.everyRoomPropertysMarkBolder,Every room property's mark bolder: bigger and heavier,Map Theme,Button tooltip
+mapTheme.everyRoomPropertysMarkFainter,Every room property's mark fainter: smaller and lighter,Map Theme,Button tooltip
+mapTheme.exportTheme,_Export Theme...,Map Theme,"Button label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+mapTheme.fill,Fill,Map Theme,TextBlock text
+mapTheme.font,Font,Map Theme,ComboBox name read out by screen readers
+mapTheme.gapFromTheJoin,Gap from the join,Map Theme,TextBlock text
+mapTheme.glowRoundTheEndRoom,Glow round the end room,Map Theme,TextBlock text
+mapTheme.grid,Grid,Map Theme,TextBlock text
+mapTheme.handDrawn,Hand-_drawn,Map Theme,"CheckBox label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+mapTheme.handDrawn2,_Hand-drawn,Map Theme,"CheckBox label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+mapTheme.i,I,Map Theme,ToggleButton label
+mapTheme.importTheme,_Import Theme...,Map Theme,"Button label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+mapTheme.italic,Italic,Map Theme,ToggleButton tooltip
+mapTheme.larger,Larger,Map Theme,Button tooltip
+mapTheme.mapTheme,Map Theme,Map Theme,Window window title
+mapTheme.octagon,Octagon,Map Theme,RadioButton label
+mapTheme.redo,Redo,Map Theme,Button label
+mapTheme.removesThisThemeFromMy,Removes this theme from My themes.,Map Theme,Button tooltip
+mapTheme.roomsAndJoinsLookDrawn,Rooms and joins look drawn by hand,Map Theme,CheckBox tooltip
+mapTheme.roomsLabelsAndJoinsYouve,"Rooms, labels and joins you've selected",Map Theme,TextBlock text
+mapTheme.rounded,Rounded,Map Theme,RadioButton label
+mapTheme.savesTheChosenThemeTo,Saves the chosen theme to a file to share.,Map Theme,Button tooltip
+mapTheme.smaller,Smaller,Map Theme,Button tooltip
+mapTheme.square,Square,Map Theme,RadioButton label
+mapTheme.straightOutOfARoom,Straight out of a room,Map Theme,TextBlock text
+mapTheme.themeName,Theme name,Map Theme,TextBox name read out by screen readers
+mapTheme.themes,_Themes:,Map Theme,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
+mapTheme.thickness,Thickness,Map Theme,TextBlock text
+mapTheme.undo,Undo,Map Theme,Button label
+mapTheme.undoTheLastChangeTo,Undo the last change to this theme (Ctrl+Z),Map Theme,Button tooltip
+mapTheme.whatsUnderTheMouse,What's under the mouse,Map Theme,TextBlock text
 markdown.sampleTable,"| Item | Where |
 |---|---|
 | Brass lantern | Inside Building |
@@ -997,9 +1155,73 @@ region.exists,A region already exists with the name '{0}'.,"Map Settings > Regio
 region.none,No Region,Menu: Edit > Rooms > Region (the list of regions),"The default region, for rooms in no region"
 regionChoices.addNew,Add New Region...,Lists of regions to choose from,The last choice: makes a new region
 room.withObjects,{0} ({1}),Edit > Rooms > Split Room: the ways in and out of the room,"A room told apart from others with its name: {0} is its name, {1} its objects"
+roomProperties.aLiftACarA,"A lift, a car, a train: the room takes you with it. Automap shows it at each stop as a copy with its name, and works out which stop you're at from the way you go out",Room Properties,CheckBox tooltip
+roomProperties.alsoDescribedAs,Also described as:,Room Properties > Description &amp; Objects tab,TextBlock text; beside the box it names
+roomProperties.borderStyle,Border St_yle:,Room Properties > Shapes &amp; Lines tab,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
+roomProperties.bottomLeft,Bottom-Left:,Room Properties > Shapes &amp; Lines tab > Rounded Corners group,Label label; beside the box it names
+roomProperties.bottomRight,Bottom-Right:,Room Properties > Shapes &amp; Lines tab > Rounded Corners group,Label label; beside the box it names
 roomProperties.changeStartRoom,The room '{0}' is set as the starting room.  Do you want to change it to this room?,Room Properties,Asked when you make a room the start room; {0} is the other room's name
 roomProperties.changeStartRoomTitle,Change Starting Room,Room Properties,The question's title
+roomProperties.colours,Colours,Room Properties,TabItem heading
+roomProperties.columnsInside,Co_lumns inside:,Room Properties > Description &amp; Objects tab > Object List Position group,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
+roomProperties.dark,_Dark,Room Properties,"CheckBox label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+roomProperties.description,Description,Room Properties > Description &amp; Objects tab,TextBlock text
+roomProperties.descriptionObjects,Description & Objects,Room Properties,TabItem heading
+roomProperties.dontAutomapFromHere,Don't _automap from here,Room Properties,"CheckBox label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+roomProperties.drawThisRoomTallerWhen,"Draw this room taller when its object list is inside it and doesn't fit (its size stays). The map's choice is in Map Settings, Rooms & Editing",Room Properties > Description &amp; Objects tab > Object List Position group,ComboBox tooltip
+roomProperties.endRoom,_End Room,Room Properties,"CheckBox label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+roomProperties.forAMazeOrA,"For a maze, or a room that moves (a lift): automap stops mapping while you're in it, and carries on from wherever you come out, with a dotted ? join for the way through",Room Properties,CheckBox tooltip
+roomProperties.forgetThisDescriptionAutomapWont,Forget this description: automap won't know the room by it any more,Room Properties > Description &amp; Objects tab,Button tooltip
+roomProperties.growToFitInside,_Grow to fit inside:,Room Properties > Description &amp; Objects tab > Object List Position group,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
+roomProperties.lines,_Lines:,Room Properties > Shapes &amp; Lines tab,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
+roomProperties.mMalePersonFFemale,"[m] = male person
+[f] = female person
+[p] = neuter person
+[!] = proper-named
+[s] = scenery
+[u] = supporter
+[c] = container
+[h] = has / part of
+[w] = worn by
+[1] = singular-named
+[2] = plural-named",Room Properties > Description &amp; Objects tab > Objects group,TextBlock text
+roomProperties.makeAllCornersEqual,Make all corners _equal,Room Properties > Shapes &amp; Lines tab > Rounded Corners group,"CheckBox label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+roomProperties.moves,_Moves,Room Properties,"CheckBox label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+roomProperties.name,_Name:,Room Properties,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
+roomProperties.objectListPosition,Object List Position,Room Properties > Description &amp; Objects tab,HeaderedContentControl heading
+roomProperties.objectSyntax,Object syntax,Room Properties > Description &amp; Objects tab > Objects group,ToggleButton label
+roomProperties.objectText,Ob_ject Text:,Room Properties > Colours tab,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
+roomProperties.objects,Objects,Room Properties > Description &amp; Objects tab,HeaderedContentControl heading
+roomProperties.oneObjectPerLineType,One object per line. Type '-' bullets to show containment; Enter continues the list at the same level.,Room Properties > Description &amp; Objects tab > Objects group,TextBox tooltip
+roomProperties.preview,Preview,Room Properties > Shapes &amp; Lines tab,HeaderedContentControl heading
+roomProperties.putTheObjectListBack,Put the object list back at the default spot (or out of the way of joins),Room Properties > Description &amp; Objects tab > Object List Position group,Button tooltip
+roomProperties.reference,_Reference:,Room Properties,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
+roomProperties.region,Region,Room Properties,TabItem heading
+roomProperties.region2,Regio_n:,Room Properties > Region tab,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
+roomProperties.remove,Remove,Room Properties > Description &amp; Objects tab,Button label
+roomProperties.removeDescription,Remove description,Room Properties > Description &amp; Objects tab,Button name read out by screen readers
+roomProperties.reset,_Reset,Room Properties > Description &amp; Objects tab > Object List Position group,"Button label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+roomProperties.roomBorder,Room _Border:,Room Properties > Colours tab,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
+roomProperties.roomFill,Room _Fill:,Room Properties > Colours tab,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
+roomProperties.roomProperties,Room Properties,Room Properties,Window window title
+roomProperties.roomShapePreview,Room shape preview,Room Properties > Shapes &amp; Lines tab > Preview group,controls:RoomShapePreview name read out by screen readers
+roomProperties.roomText,Room _Text:,Room Properties > Colours tab,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
+roomProperties.roundedCorners,Rounded Corners,Room Properties > Shapes &amp; Lines tab,HeaderedContentControl heading
+roomProperties.secondFill,Second Fi_ll:,Room Properties > Colours tab,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
+roomProperties.secondFillLocation,Second Fill location,Room Properties > Colours tab,ComboBox name read out by screen readers
+roomProperties.setCustomColoursForThis,"Set custom colours for this room, or leave as Default to use the map settings.",Room Properties > Colours tab,TextBlock text
+roomProperties.shape,S_hape:,Room Properties > Shapes &amp; Lines tab,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
+roomProperties.shapesLines,Shapes & Lines,Room Properties,TabItem heading
+roomProperties.splitALongObjectList,"Split a long object list inside this room into columns, up to three as the width allows. The map's choice is in Map Settings, Rooms & Editing",Room Properties > Description &amp; Objects tab > Object List Position group,ComboBox tooltip
+roomProperties.startRoom,_Start Room,Room Properties,"CheckBox label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+roomProperties.subtitle,S_ubtitle:,Room Properties,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
+roomProperties.subtitleText,Subtitle Te_xt:,Room Properties > Colours tab,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
+roomProperties.theGameDescribedThisRoom,The game described this room differently at other times (after something changed in it). Automap recognises the room by these too.,Room Properties > Description &amp; Objects tab,TextBlock tooltip
+roomProperties.topLeft,Top-Left:,Room Properties > Shapes &amp; Lines tab > Rounded Corners group,Label label; beside the box it names
+roomProperties.topRight,Top-Right:,Room Properties > Shapes &amp; Lines tab > Rounded Corners group,Label label; beside the box it names
 roomProperties.unlock,"This room was automapped. Automap recognises it again by its name and description, so changing them could stop it knowing the room when you come back. Unlock them for editing?",Room Properties,Asked when you edit an automapped room's name
+roomProperties.unlockDescription,Unlock description,Room Properties > Description &amp; Objects tab,Button name read out by screen readers
+roomProperties.unlockName,Unlock name,Room Properties,Button name read out by screen readers
 roomProperties.unlockTitle,Unlock automapped room,Room Properties,The question's title
 roomsProperties.aLiftACarA,"A lift, a car, a train: the room takes you with it. Automap shows it at each stop as a copy with its name, and works out which stop you're at from the way you go out",Properties of several rooms,CheckBox tooltip
 roomsProperties.anythingShownAsMixedStays,Anything shown as mixed stays as each room has it unless you change it.,Properties of several rooms,
@@ -1269,8 +1491,8 @@ tidyMap.tidy,_Tidy,Tidy Map,"Button label; _ marks the access key (Alt + the let
 tidyMap.tidyMap,Tidy Map,Tidy Map,Window window title
 tidyMap.worksTheWholeLayoutOut,"Works the whole layout out again in one go with a constraint solver, then polishes it step by step. Can untangle layouts the quick tidy gets stuck on, but may move rooms a long way. Takes about six seconds.",Tidy Map > Method group,TextBlock text
 tooltip.joinDoor,{0} (Door),Map: the tooltip when the pointer rests on a room or join,{0} is the join's name
-tooltip.roomProperties,{0} ({1}),Map: the tooltip when the pointer rests on a room with properties (Dark and others),"{0} is the room's name, {1} its properties' names, as the map names them"
 tooltip.roomProblems,{0} - Room validation issues:,Map: a room's tooltip when Edit > Validation finds a problem with it,"{0} is the room's name, or tooltip.roomProperties"
+tooltip.roomProperties,{0} ({1}),Map: the tooltip when the pointer rests on a room with properties (Dark and others),"{0} is the room's name, {1} its properties' names, as the map names them"
 tooltip.splitJoin,Split join between {0} and {1}: Ctrl-click a stub to go to the room at its other end.,Map: the tooltip when the pointer rests on a room or join,{0} and {1} are rooms' names
 transcript.currentRoom,Current Room,Transcript window,Button label
 transcript.goBackAMoveIn,"Go back a move in the transcript, leaving the map as it is; Next Move plays it again (F9)",Transcript window,Button tooltip
