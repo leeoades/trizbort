@@ -70,13 +70,13 @@ public class MapThemePreview : Control
     private static string[] SampleObjects => Strings.Text("mapTheme.sample.objects", "lamp|brass key|sword|leaflet").Split('|');
 
     // the sample's words, in the app's language
-    private static string Lighthouse_ => Strings.Text("mapTheme.sample.lighthouse", Lighthouse_);
-    private static string Subtitle_ => Strings.Text("mapTheme.sample.subtitle", Subtitle_);
-    private static string Cellar_ => Strings.Text("mapTheme.sample.cellar", Cellar_);
+    private static string Lighthouse_ => Strings.Text("mapTheme.sample.lighthouse", "Lighthouse");
+    private static string Subtitle_ => Strings.Text("mapTheme.sample.subtitle", "top of the stairs");
+    private static string Cellar_ => Strings.Text("mapTheme.sample.cellar", "Cellar");
     private static string East_ => Strings.Text("mapTheme.sample.east", "east");
-    private static string EndRoom_ => Strings.Text("mapTheme.sample.endRoom", EndRoom_);
-    private static string SelectedRoom_ => Strings.Text("mapTheme.sample.selectedRoom", SelectedRoom_);
-    private static string HoverOver_ => Strings.Text("mapTheme.sample.hoverOver", HoverOver_);
+    private static string EndRoom_ => Strings.Text("mapTheme.sample.endRoom", "End Room");
+    private static string SelectedRoom_ => Strings.Text("mapTheme.sample.selectedRoom", "Selected Room");
+    private static string HoverOver_ => Strings.Text("mapTheme.sample.hoverOver", "Hover over");
     private static string Key_ => Strings.Text("mapTheme.sample.key", "Key:");
 
     /// <summary>The Lighthouse as drawn: taller when its objects are inside and rooms grow to fit them.</summary>

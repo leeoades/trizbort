@@ -1119,9 +1119,15 @@ mapTheme.replaceQuestion,"Some rooms and lines have their own colours or shapes.
 mapTheme.roomsAndJoinsLookDrawn,Rooms and joins look drawn by hand,Map Theme,CheckBox tooltip
 mapTheme.roomsLabelsAndJoinsYouve,"Rooms, labels and joins you've selected",Map Theme,TextBlock text
 mapTheme.rounded,Rounded,Map Theme,RadioButton label
+mapTheme.sample.cellar,Cellar,Map Theme: the sample map,A room's name
 mapTheme.sample.east,east,Map Theme: the sample map,A join's label: a direction
+mapTheme.sample.endRoom,End Room,Map Theme: the sample map,A room's name: it shows how an end room looks
+mapTheme.sample.hoverOver,Hover over,Map Theme: the sample map,A room's name: it shows how a room looks with the mouse over it
 mapTheme.sample.key,Key:,Map Theme: the sample map,Before the key to the room properties' marks
+mapTheme.sample.lighthouse,Lighthouse,Map Theme: the sample map,A room's name
 mapTheme.sample.objects,lamp|brass key|sword|leaflet,Map Theme: the sample map,"The Lighthouse's objects, separated by | (keep the |s)"
+mapTheme.sample.selectedRoom,Selected Room,Map Theme: the sample map,A room's name: it shows how a selected room looks
+mapTheme.sample.subtitle,top of the stairs,Map Theme: the sample map,"A room's subtitle, under its name"
 mapTheme.savesTheChosenThemeTo,Saves the chosen theme to a file to share.,Map Theme,Button tooltip
 mapTheme.smaller,Smaller,Map Theme,Button tooltip
 mapTheme.square,Square,Map Theme,RadioButton label
