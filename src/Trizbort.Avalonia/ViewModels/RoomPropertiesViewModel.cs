@@ -98,8 +98,17 @@ public partial class RoomPropertiesViewModel : ViewModelBase
     [ObservableProperty]
     private int _customPositionRight;
 
-    /// <summary>The choices for a room's own object list options: as the map, yes, no.</summary>
-    public IReadOnlyList<string> MapChoices { get; } = ["As the map", "Yes", "No"];
+    /// <summary>
+    ///   The choices for growing to fit objects inside: as Map Settings says (and what it says), yes, no. Lee, 1 Dec 2026:
+    ///   "As the map" didn't say where the map's setting is or what it is.
+    /// </summary>
+    public IReadOnlyList<string> GrowChoices { get; } = Choices(Settings.ObjectsGrowRooms);
+
+    /// <summary>The choices for columns inside: as Map Settings says (and what it says), yes, no.</summary>
+    public IReadOnlyList<string> ColumnsChoices { get; } = Choices(Settings.ObjectsInColumns);
+
+    private static IReadOnlyList<string> Choices(bool mapSays) =>
+        [$"As Map Settings ({(mapSays ? "yes" : "no")})", "Yes", "No"];
 
     /// <summary>Whether this room grows to fit an object list inside it: 0 as the map, 1 yes, 2 no.</summary>
     [ObservableProperty]

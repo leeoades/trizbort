@@ -150,13 +150,13 @@
                                     ToolTip.Tip="Put the object list back at the default spot (or out of the way of joins)" />
                             <!-- a list inside the room (Lee, 30 Nov 2026) -->
                             <Label Grid.Row="1" Classes="field-label" Content="_Grow to fit inside:" Target="{Binding #ObjectsGrowCombo}" />
-                            <ComboBox Grid.Row="1" Grid.Column="2" x:Name="ObjectsGrowCombo" ItemsSource="{Binding MapChoices}"
+                            <ComboBox Grid.Row="1" Grid.Column="2" x:Name="ObjectsGrowCombo" ItemsSource="{Binding GrowChoices}"
                                       SelectedIndex="{Binding ObjectsGrowChoice}" MinWidth="140"
-                                      ToolTip.Tip="Draw this room taller when its object list is inside it and doesn't fit (its size stays)" />
+                                      ToolTip.Tip="Draw this room taller when its object list is inside it and doesn't fit (its size stays). The map's choice is in Map Settings, Rooms &amp; Editing" />
                             <Label Grid.Row="2" Classes="field-label" Content="Co_lumns inside:" Target="{Binding #ObjectsColumnsCombo}" />
-                            <ComboBox Grid.Row="2" Grid.Column="2" x:Name="ObjectsColumnsCombo" ItemsSource="{Binding MapChoices}"
+                            <ComboBox Grid.Row="2" Grid.Column="2" x:Name="ObjectsColumnsCombo" ItemsSource="{Binding ColumnsChoices}"
                                       SelectedIndex="{Binding ObjectsColumnsChoice}" MinWidth="140"
-                                      ToolTip.Tip="Split a long object list inside this room into columns, up to three as the width allows" />
+                                      ToolTip.Tip="Split a long object list inside this room into columns, up to three as the width allows. The map's choice is in Map Settings, Rooms &amp; Editing" />
                         </Grid>
                     </HeaderedContentControl>
                 </Grid>
