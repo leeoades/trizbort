@@ -24,6 +24,7 @@ backgrounds.png                     backgrounds.png
 quick-map.png                       quick-map.png
 rooms-and-joins.png                 rooms-and-joins.png
 objects-inside.png                  objects-inside.png
+loops.png                           loops.png
 background-properties.png           background-properties.png
 rooms-properties.png                rooms-properties.png
 room-ports.png                      room-ports.png

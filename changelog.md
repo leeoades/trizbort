@@ -36,7 +36,6 @@ Recast version numbers start again at 0.9 and follow [semantic versioning](https
   dark-corner, object list position and hand-drawn settings: they're all in Map Theme.
 - **Applying a theme reshapes rooms that had the map's usual shape**, so a theme's room shape shows on the map.
 - **The selection's glow** uses the theme's selected colour (it was always yellow).
-
 - **Map Theme** shows a picture of each theme, in the list and larger beside it, so you can see a theme before you
   apply it. The theme the map uses is chosen; a map changed since its theme is listed first as Custom.
 - **Imported themes stay**: **Import Theme...** adds the theme to a My themes list for every map. **Export Theme...**
@@ -45,6 +44,10 @@ Recast version numbers start again at 0.9 and follow [semantic versioning](https
   map has some. The checkbox for this has gone.
 - **Infer Default Room Style has gone**: it now happens as a map opens. Styling most rooms share becomes the map's
   default, so the map looks the same and themes and Map Settings changes reach those rooms.
+- **Automap:** each way that leads straight back into the room you're in gets a loop of its own on its own side. Going
+  west and then south in a maze room used to give one loop on the left labelled "w / s".
+
+  ![A maze room where west, south and up each loop back.](https://raw.githubusercontent.com/leeoades/trizbort/master/Docs/images/loops.png)
 
 ### Fixed
 
