@@ -284,6 +284,7 @@ public class MapThemeTests
     project.Elements.Add(room);
     MapTheme.BuiltInThemes()[2].Apply(true);
     var before = JsonConvert.SerializeObject(MapTheme.Capture("Dark"));
+    var shape = room.Shape;
     var fileName = Path.GetTempFileName();
     var loaded = new Project();
     try
@@ -296,7 +297,7 @@ public class MapThemeTests
       var loadedRoom = loaded.Elements.OfType<Room>().Single();
       loadedRoom.Name.ShouldBe("Library");
       loadedRoom.Position.ShouldBe(room.Position);
-      loadedRoom.Shape.ShouldBe(room.Shape);
+      loadedRoom.Shape.ShouldBe(shape);
       loadedRoom.RoomFillColor.ShouldBe(Color.Transparent);
     }
     finally
@@ -376,6 +377,64 @@ public class MapThemeTests
     }
 
     MapTheme.HasIndividualStyles(project).ShouldBeTrue();
+  }
+
+  [TestCase("fill")]
+  [TestCase("borderColor")]
+  [TestCase("nameColor")]
+  [TestCase("subtitleColor")]
+  [TestCase("objectColor")]
+  [TestCase("secondFill")]
+  [TestCase("shape")]
+  [TestCase("borderStyle")]
+  [TestCase("handDrawn")]
+  [TestCase("corners")]
+  [TestCase("unequalCorners")]
+  [TestCase("connectionColor")]
+  [TestCase("labelText")]
+  [TestCase("labelBorder")]
+  [TestCase("labelBackground")]
+  [TestCase("labelStyle")]
+  public void ChangingThem_LeavesNothingToAskAboutNextTime(string style)
+  {
+    var project = Project.Current;
+    var room = new Room(project) { HandDrawnStyle = HandDrawnStyle.MapDefault };
+    project.Elements.Add(room);
+    var label = new MapLabel(project);
+    project.Elements.Add(label);
+    var connection = new Connection(project);
+    project.Elements.Add(connection);
+    switch (style)
+    {
+      case "fill": room.RoomFillColor = Color.Red; break;
+      case "borderColor": room.RoomBorderColor = Color.Red; break;
+      case "nameColor": room.RoomNameColor = Color.Red; break;
+      case "subtitleColor": room.RoomSubtitleColor = Color.Red; break;
+      case "objectColor": room.RoomObjectTextColor = Color.Red; break;
+      case "secondFill": room.SecondFillColor = Color.Red; break;
+      case "shape": room.Shape = RoomShape.Ellipse; break;
+      case "borderStyle": room.BorderStyle = BorderDashStyle.None; break;
+      case "handDrawn": room.HandDrawnStyle = HandDrawnStyle.HandDrawn; break;
+      case "corners": room.Corners.TopLeft = 20; break;
+      case "unequalCorners": room.AllCornersEqual = false; break;
+      case "connectionColor": connection.ConnectionColor = Color.Red; break;
+      case "labelText": label.TextColor = Color.Red; break;
+      case "labelBorder": label.BorderColor = Color.Red; break;
+      case "labelBackground": label.BackgroundColor = Color.Red; break;
+      case "labelStyle":
+        // a label on a coloured style of the map's own
+        LabelStyles.Current.Styles.Add(new LabelStyle {
+          Id = "warning", Name = "Warning", TextColor = Color.Red, BackgroundColor = Color.Yellow
+        });
+        label.StyleId = "warning";
+        break;
+    }
+
+    foreach (var theme in MapTheme.BuiltInThemes())
+    {
+      theme.Apply(true);
+      MapTheme.HasIndividualStyles(project).ShouldBeFalse(theme.Name);
+    }
   }
 
   private static Room AddRoom(
@@ -521,5 +580,25 @@ public class MapThemeTests
     {
       if (Directory.Exists(folder)) Directory.Delete(folder, true);
     }
+  }
+
+  [Test]
+  public void Apply_RoomsWithTheDefaultShape_FollowTheNewDefault_OthersKeepTheirs()
+  {
+    Settings.DefaultRoomShape = RoomShape.SquareCorners;
+    var plain = new Room(Project.Current) { Shape = RoomShape.SquareCorners };
+    var oval = new Room(Project.Current) { Shape = RoomShape.Ellipse };
+    Project.Current.Elements.Add(plain);
+    Project.Current.Elements.Add(oval);
+    var theme = MapTheme.Capture("Round");
+    theme.DefaultRoomShape = RoomShape.RoundedCorners;
+    theme.ObjectsPosition = "NorthEast";
+
+    theme.Apply(false);
+
+    plain.Shape.ShouldBe(RoomShape.RoundedCorners);
+    oval.Shape.ShouldBe(RoomShape.Ellipse);
+    // the old corner, read as the nearest place (Lee, 30 Nov 2026)
+    Settings.DefaultObjectsPosition.ShouldBe(CompassPoint.NorthNorthEast);
   }
 }
