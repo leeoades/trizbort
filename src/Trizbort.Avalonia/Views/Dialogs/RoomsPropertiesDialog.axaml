@@ -29,6 +29,18 @@
                     </Style>
                 </WrapPanel.Styles>
                 <CheckBox x:Name="DarkCheck" Content="{l:T roomsProperties.dark}" IsChecked="{Binding IsDark}" />
+                <ItemsControl ItemsSource="{Binding OtherProperties}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:RoomsPropertyChoice">
+                            <CheckBox Content="{Binding Name}" IsChecked="{Binding IsChecked}" Margin="0,0,16,4" />
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
                 <CheckBox Content="{l:T roomsProperties.moves}" IsChecked="{Binding Moves}"
                           ToolTip.Tip="{l:T roomsProperties.aLiftACarA}" />
                 <CheckBox Content="{l:T roomsProperties.dontAutomapFromHere}" IsChecked="{Binding AutomapPause}"

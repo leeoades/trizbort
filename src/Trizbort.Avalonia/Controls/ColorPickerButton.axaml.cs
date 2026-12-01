@@ -18,6 +18,16 @@ public partial class ColorPickerButton : UserControl
             defaultValue: Color.Transparent,
             defaultBindingMode: global::Avalonia.Data.BindingMode.TwoWay);
 
+    /// <summary>Whether the × that sets no colour shows. Off where a colour is required (the theme designer).</summary>
+    public static readonly StyledProperty<bool> AllowNoColorProperty =
+        AvaloniaProperty.Register<ColorPickerButton, bool>(nameof(AllowNoColor), defaultValue: true);
+
+    public bool AllowNoColor
+    {
+        get => GetValue(AllowNoColorProperty);
+        set => SetValue(AllowNoColorProperty, value);
+    }
+
     public static readonly StyledProperty<string> NoColorTextProperty =
         AvaloniaProperty.Register<ColorPickerButton, string>(nameof(NoColorText), defaultValue: "No Color Set");
 
@@ -56,7 +66,7 @@ public partial class ColorPickerButton : UserControl
     protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
     {
         base.OnPropertyChanged(change);
-        if (change.Property == SelectedColorProperty || change.Property == NoColorTextProperty)
+        if (change.Property == SelectedColorProperty || change.Property == NoColorTextProperty || change.Property == AllowNoColorProperty)
         {
             UpdateVisuals();
         }
@@ -73,7 +83,7 @@ public partial class ColorPickerButton : UserControl
             ? CoreColorToNameOrHexConverter.Instance.Convert(SelectedColor, typeof(string), null, System.Globalization.CultureInfo.CurrentCulture) as string
             : NoColorText;
         NoColorHatch.IsVisible = !isSet;
-        ClearButton.IsVisible = isSet || mixed;
+        ClearButton.IsVisible = AllowNoColor && (isSet || mixed);
         AutomationProperties.SetName(PickerButton, Strings.Text("colourPicker.named", "Colour: {0}", ColorLabel.Text));
 
         if (isSet)

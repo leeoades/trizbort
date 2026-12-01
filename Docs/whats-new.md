@@ -6,6 +6,14 @@ The highlights of each release, newest first. Every change is listed in the [cha
 
 ## Coming next
 
+- **Change a theme by clicking it**: in **Edit > Map Theme...**, click a room name, join or room in the sample map and
+  change its font, size, colours or line thickness right there. **Duplicate** a theme to make your own. See
+  [Changing a theme](settings.md#changing-a-theme).
+- **Room properties**: rooms can be underwater, a light source, dangerous, or anything you add, each with its own mark
+  on the map.
+- **Map Theme** shows each theme as a picture, highlights the one your map uses, and keeps the themes you import or
+  export in a **My themes** list for every map. See [Themes](settings.md#themes).
+- Styling most rooms share becomes the map's default as a map opens, so themes reach rooms that were styled one by one.
 - **Languages.** Choose the language Recast is in, in [App settings](settings.md#languages). English (UK) is built
   in; English (US) is the first to download, and more can follow: each is a small download, so Recast doesn't carry
   them all.

@@ -1250,6 +1250,7 @@ theme.field.fontSize,font size,Map Theme: why a theme file can't be imported,"Wh
 theme.field.gridSize,grid size,Map Theme: why a theme file can't be imported,"What's out of range, inside theme.error.range"
 theme.field.horizontalMargin,horizontal margin,Map Theme: why a theme file can't be imported,"What's out of range, inside theme.error.range"
 theme.field.lineWidth,line width,Map Theme: why a theme file can't be imported,"What's out of range, inside theme.error.range"
+theme.field.markProminence,mark prominence,Map Theme: why a theme file can't be imported,"What's out of range, inside theme.error.range"
 theme.field.objectListOffset,object list offset,Map Theme: why a theme file can't be imported,"What's out of range, inside theme.error.range"
 theme.field.textOffset,text offset,Map Theme: why a theme file can't be imported,"What's out of range, inside theme.error.range"
 theme.field.verticalMargin,vertical margin,Map Theme: why a theme file can't be imported,"What's out of range, inside theme.error.range"
@@ -1268,8 +1269,8 @@ tidyMap.tidy,_Tidy,Tidy Map,"Button label; _ marks the access key (Alt + the let
 tidyMap.tidyMap,Tidy Map,Tidy Map,Window window title
 tidyMap.worksTheWholeLayoutOut,"Works the whole layout out again in one go with a constraint solver, then polishes it step by step. Can untangle layouts the quick tidy gets stuck on, but may move rooms a long way. Takes about six seconds.",Tidy Map > Method group,TextBlock text
 tooltip.joinDoor,{0} (Door),Map: the tooltip when the pointer rests on a room or join,{0} is the join's name
-tooltip.roomDark,{0} (Dark),Map: the tooltip when the pointer rests on a room or join,{0} is the room's name
-tooltip.roomProblems,{0} - Room validation issues:,Map: a room's tooltip when Edit > Validation finds a problem with it,"{0} is the room's name, or tooltip.roomDark"
+tooltip.roomProperties,{0} ({1}),Map: the tooltip when the pointer rests on a room with properties (Dark and others),"{0} is the room's name, {1} its properties' names, as the map names them"
+tooltip.roomProblems,{0} - Room validation issues:,Map: a room's tooltip when Edit > Validation finds a problem with it,"{0} is the room's name, or tooltip.roomProperties"
 tooltip.splitJoin,Split join between {0} and {1}: Ctrl-click a stub to go to the room at its other end.,Map: the tooltip when the pointer rests on a room or join,{0} and {1} are rooms' names
 transcript.currentRoom,Current Room,Transcript window,Button label
 transcript.goBackAMoveIn,"Go back a move in the transcript, leaving the map as it is; Next Move plays it again (F9)",Transcript window,Button tooltip

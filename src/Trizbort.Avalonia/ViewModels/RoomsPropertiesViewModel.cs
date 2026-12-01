@@ -33,6 +33,9 @@ public partial class RoomsPropertiesViewModel : ViewModelBase
     [ObservableProperty] private bool? _automapPause;
     [ObservableProperty] private bool? _moves;
 
+    /// <summary>The map's room properties, each ticked, unticked or mixed (half-ticked) across the rooms.</summary>
+    public ObservableCollection<RoomsPropertyChoice> OtherProperties { get; } = [];
+
     /// <summary>How the rooms' object lists are placed, and whether Reset will put them all back.</summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(ObjectListText))]
@@ -116,6 +119,8 @@ public partial class RoomsPropertiesViewModel : ViewModelBase
         IsDark = shared.IsDark;
         AutomapPause = shared.AutomapPause;
         Moves = shared.Moves;
+        OtherProperties.Clear();
+        foreach (var (name, on) in shared.Properties) OtherProperties.Add(new RoomsPropertyChoice(name, on));
         Shape = shared.Shape;
         BorderStyle = shared.BorderStyle;
         HandDrawnStyle = shared.HandDrawnStyle;
@@ -136,6 +141,7 @@ public partial class RoomsPropertiesViewModel : ViewModelBase
         IsDark = IsDark,
         AutomapPause = AutomapPause,
         Moves = Moves,
+        Properties = OtherProperties.ToDictionary(choice => choice.Name, choice => choice.IsChecked, StringComparer.OrdinalIgnoreCase),
         ResetObjectLists = ResetObjectLists,
         Shape = Shape,
         BorderStyle = BorderStyle,
@@ -151,4 +157,19 @@ public partial class RoomsPropertiesViewModel : ViewModelBase
     };
 
     private static Color? Or(Color color) => color == Mixed ? null : color;
+}
+
+/// <summary>One of the map's room properties across several rooms: every room has it, none do, or (null) some do.</summary>
+public sealed partial class RoomsPropertyChoice : ObservableObject
+{
+    public RoomsPropertyChoice(string name, bool? isChecked)
+    {
+        Name = name;
+        _isChecked = isChecked;
+    }
+
+    public string Name { get; }
+
+    [ObservableProperty]
+    private bool? _isChecked;
 }
