@@ -36,6 +36,7 @@ public class AutomapRunSettingsTests
             dialog.Title.ShouldBe("Automap Settings");
             // the transcript can't change part way through
             dialog.FindControl<TextBox>("FileNameBox")!.IsEffectivelyVisible.ShouldBeFalse();
+            dialog.FindControl<ComboBox>("GameLanguageBox")!.IsEffectivelyVisible.ShouldBeFalse();
             var ok = dialog.FindControl<Button>("OkButton")!;
             ok.Content.ShouldBe("OK");
             ok.IsEnabled.ShouldBeTrue();
@@ -113,6 +114,10 @@ public class AutomapRunSettingsTests
             Dispatcher.UIThread.RunJobs();
             dialog.Title.ShouldBe("Automapping");
             dialog.FindControl<TextBox>("FileNameBox")!.IsEffectivelyVisible.ShouldBeTrue();
+            var gameLanguage = dialog.FindControl<ComboBox>("GameLanguageBox")!;
+            gameLanguage.IsEffectivelyVisible.ShouldBeTrue();
+            vm.SelectedGameLanguage!.Code.ShouldBe("en");
+            vm.GetSettings().GameLanguage.ShouldBe("en");
             dialog.FindControl<Button>("OkButton")!.Content.ShouldBe("Start Auto_mapping");
         }
         finally

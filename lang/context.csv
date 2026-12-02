@@ -227,6 +227,10 @@ automapSettings.commandTypedInTheGame2,"Command typed in the game to put the cur
 automapSettings.commands,_Commands,Automap settings (Start Automap),"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 automapSettings.followedByAnObjectName,followed by an object name adds it to the map.,Automap settings (Start Automap),TextBlock text
 automapSettings.followedByRegionNameTo,followed by region name to add room to region.,Automap settings (Start Automap),TextBlock text
+automapSettings.gameLanguage,Game language,Automap Settings,Label label
+automapSettings.gameLanguageDownloadFailed,"Couldn't download the {0} game language ({1}). Check you're online, then try again.",Automap settings (Start Automap),"TextBlock text; {0} is the language name and {1} is the download error"
+automapSettings.gameLanguageDownloading,Downloading {0} game language…,Automap settings (Start Automap),TextBlock text; {0} is the language name
+automapSettings.gameLanguageReady,The {0} game language is ready.,Automap settings (Start Automap),TextBlock text; {0} is the language name
 automapSettings.goingNorthFromOneRoom,"Going north from one room to another, automap also maps south as the way back, before you've tried it. If the way back turns out to lead somewhere else, automap moves it. Off: a join goes one way until you've gone back along it, which suits mazes and twisty passages.",Automap settings (Start Automap),controls:InfoTip text
 automapSettings.guessPossibleExitsFromA,_Guess possible exits from a room by reading its initial description.,Automap settings (Start Automap),"CheckBox label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 automapSettings.options,_Options,Automap settings (Start Automap),"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"

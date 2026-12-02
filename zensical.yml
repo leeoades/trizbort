@@ -18,6 +18,8 @@ nav:
   - Drawing the map: map.md
   - Labels: labels.md
   - Automap: automap.md
+  - Translating Recast: translating.md
+  - Game languages: game-languages.md
   - Settings: settings.md
   - Exporting: exporting.md
   - Keyboard shortcuts: keyboard.md

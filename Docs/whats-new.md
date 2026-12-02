@@ -4,6 +4,13 @@
 
 The highlights of each release, newest first. Every change is listed in the [changelog](../changelog.md).
 
+## Coming next
+
+- **Automap game language:** choose the language used by the game, independently of Recast's interface language.
+  English is built in; the initial Spanish pack is available to download, and more languages can follow.
+
+    ![The Automapping dialog with its Game language choice.](images/automap-dialog.png)
+
 ## 0.17 (1 December 2026)
 
 - **Change a theme by clicking it**: in **Edit > Map Theme...**, click a room name, join or room in the sample map and

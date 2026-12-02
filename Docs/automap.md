@@ -38,6 +38,10 @@ but you can open a map you automapped before and carry on: handy for a game you 
 
 ![The automapping dialog: the transcript file, options and commands.](images/automap-dialog.png)
 
+- **Game language** tells Automap what language the game uses for movement commands and directions in room
+  descriptions. It is independent of Recast's interface language. English is built in; other available game languages
+  download when you choose them. See [Supporting games in other languages](game-languages.md) to help translate a
+  game-language pack.
 - **Guess possible exits** reads "To the east..." in a room's description and draws a short stub for each way out
   you haven't tried yet. It takes them away if you find you can't go that way, and puts the real join in their
   place when you go that way. It can guess wrong ("To the east is an impassable pile of rubble"), so turn it off if you'd
@@ -209,8 +213,8 @@ Automap works things out from the text, and can be wrong. If it gets something w
 - **Room names** are headings: short lines of words with capitals ("West of House"), grid references ("Y2"), or names
   with a part after a comma ("Garden, north"). It leaves off endings such as " (on the bed)" or ", under the table".
   Sometimes it takes the game's title for a room: delete it.
-- **Moving:** compass directions, up, down, in and out, with or without `go` or `walk`, and `port`, `starboard`, `fore`
-  and `aft` (and their short forms). Up, down, in and out label their joins.
+- **Moving:** compass directions, up, down, in and out, `enter` and `exit`, with or without `go` or `walk`, and `port`,
+  `starboard`, `fore` and `aft` (and their short forms). Up, down, in and out label their joins.
 - **Ways that lead straight back** into the room you're in (west in a maze room, and you're still there) are each
   drawn as a loop of their own, leaving the room on that side.
 

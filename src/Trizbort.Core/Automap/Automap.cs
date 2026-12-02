@@ -1158,11 +1158,9 @@ public sealed class Automap : IAutomapController
     description = description.ToLowerInvariant();
 
     // search it for the names of compass directions
-    foreach (var pair in _namesForExitsInRoomDescriptions)
+    foreach (var group in _languagePack.ExitWords)
     {
-      var directions = pair.Key;
-      var namesOfExits = pair.Value;
-      foreach (var directionName in namesOfExits)
+      foreach (var directionName in group.Words)
       {
         var index = description.IndexOf(directionName);
         if (index != -1)
@@ -1173,7 +1171,7 @@ public sealed class Automap : IAutomapController
                 !char.IsLetterOrDigit(description[index + directionName.Length]))
               // it's not the middle/start of a longer word
               // add all relevant exits
-              foreach (var direction in directions)
+              foreach (var direction in group.Directions)
                 _canvas.AddExitStub(room, direction);
       }
     }
@@ -2594,14 +2592,6 @@ public sealed class Automap : IAutomapController
     return first.Count > 0 && first.SequenceEqual(Words(b));
   }
 
-  private static readonly string[] _notJourneys =
-  {
-    "undo", "restore", "load", "restart", "quit", "q", "save", "look", "l", "again", "g", "oops", "script", "unscript",
-    "transcript",
-    // answers to the game's questions ("Do you want to be reincarnated?", "Are you sure you want to quit?")
-    "yes", "y", "no"
-  };
-
   /// <summary>
   ///   The game says the player died, or the game is over ("You have died", "You are dead", "*** You have won ***").
   ///   What follows (a reincarnation, a restart) is no journey from the room they were in.
@@ -2628,7 +2618,7 @@ public sealed class Automap : IAutomapController
         trimmed.StartsWith(_settings.AddObjectCommand, StringComparison.OrdinalIgnoreCase))
       return false;
     var firstWord = trimmed.Split(_wordSeparators, StringSplitOptions.RemoveEmptyEntries)[0];
-    return !_notJourneys.Contains(firstWord, StringComparer.OrdinalIgnoreCase);
+    return !_languagePack.NonJourneyCommands.Contains(firstWord, StringComparer.OrdinalIgnoreCase);
   }
 
   private void ProcessPromptCommandCore(string command)
@@ -2699,7 +2689,7 @@ public sealed class Automap : IAutomapController
     foreach (var word in parts)
     {
       var stripWord = false;
-      foreach (var strippable in _wordsToStripFromCommands)
+      foreach (var strippable in _languagePack.WordsToStripFromCommands)
         if (StringComparer.InvariantCultureIgnoreCase.Compare(word, strippable) == 0)
         {
           stripWord = true;
@@ -2725,7 +2715,7 @@ public sealed class Automap : IAutomapController
 
     // if the command starts with a word meaning "go", remove it.
     if (words.Count > 0)
-      foreach (var wordMeaningGo in _wordsMeaningGo)
+      foreach (var wordMeaningGo in _languagePack.WordsMeaningGo)
         if (StringComparer.InvariantCultureIgnoreCase.Compare(words[0], wordMeaningGo) == 0)
         {
           words.RemoveAt(0);
@@ -2733,7 +2723,7 @@ public sealed class Automap : IAutomapController
         }
 
     if (words.Count == 2 && words[0].Equals("trypush"))
-      foreach (var pair in _namesForMovementCommands)
+      foreach (var pair in _languagePack.MovementCommands)
       {
         var direction = pair.Key;
         var wordsForDirection = pair.Value;
@@ -2784,7 +2774,7 @@ public sealed class Automap : IAutomapController
     var possibleDirection = words[0];
 
     // work out which direction it is, if any
-    foreach (var pair in _namesForMovementCommands)
+    foreach (var pair in _languagePack.MovementCommands)
     {
       var direction = pair.Key;
       var wordsForDirection = pair.Value;
@@ -2807,7 +2797,7 @@ public sealed class Automap : IAutomapController
 
   private MappableDirection GetDirection(string possibleDirection)
   {
-    foreach (var pair in _namesForMovementCommands)
+    foreach (var pair in _languagePack.MovementCommands)
     {
       var direction = pair.Key;
       var wordsForDirection = pair.Value;
@@ -2842,6 +2832,7 @@ public sealed class Automap : IAutomapController
   private IAutomapCanvas _canvas;
 
   private AutomapSettings _settings;
+  private AutomapLanguagePack _languagePack = AutomapLanguagePack.English;
   private volatile bool _stepNow;
   private volatile bool _moveByMove;
   private int _movesToPlay;
@@ -2854,65 +2845,6 @@ public sealed class Automap : IAutomapController
   private static readonly string[] _roomDecorativeSuffixMarkers = { ",", "(", "[", "{", " - " };
   private static readonly string[] _promptMarkers = { ">" };
   private const int MaxCharactersBeforePrompt = 42;
-
-  //static readonly string[] s_commandSeparators = { ".", " then " };
-  private static readonly string[] _wordsToStripFromCommands = { "the", "a", "to", "on" };
-  private static readonly string[] _wordsMeaningGo = { "go", "walk", "move" };
-
-  private static readonly Dictionary<MappableDirection, List<string>> _namesForMovementCommands = new() {
-    { MappableDirection.North, new List<string> { "north", "n", "fore", "f" } },
-    { MappableDirection.South, new List<string> { "south", "s", "aft", "a" } },
-    { MappableDirection.East, new List<string> { "east", "e", "starboard", "sb" } },
-    { MappableDirection.West, new List<string> { "west", "w", "port", "p" } },
-    { MappableDirection.NorthEast, new List<string> { "northeast", "ne" } },
-    { MappableDirection.SouthEast, new List<string> { "southeast", "se" } },
-    { MappableDirection.SouthWest, new List<string> { "southwest", "sw" } },
-    { MappableDirection.NorthWest, new List<string> { "northwest", "nw" } },
-    { MappableDirection.Up, new List<string> { "up", "u" } },
-    { MappableDirection.Down, new List<string> { "down", "d" } },
-    { MappableDirection.In, new List<string> { "in", "inside" } },
-    { MappableDirection.Out, new List<string> { "out", "outside" } }
-  };
-
-  private static readonly Dictionary<List<MappableDirection>, List<string>> _namesForExitsInRoomDescriptions = new() {
-    {
-      new List<MappableDirection> { MappableDirection.North },
-      new List<string> { "north", "northward", "fore", "northern" }
-    }, {
-      new List<MappableDirection> { MappableDirection.South },
-      new List<string> { "south", "southward", "aft", "southern" }
-    }, {
-      new List<MappableDirection> { MappableDirection.East },
-      new List<string> { "east", "eastward", "starboard", "eastern" }
-    }, {
-      new List<MappableDirection> { MappableDirection.West }, new List<string> { "west", "westward", "port", "western" }
-    }, {
-      new List<MappableDirection> { MappableDirection.NorthEast },
-      new List<string> { "northeast", "northeastward", "northeastern" }
-    }, {
-      new List<MappableDirection> { MappableDirection.SouthEast },
-      new List<string> { "southeast", "southeastward", "southeastern" }
-    }, {
-      new List<MappableDirection> { MappableDirection.SouthWest },
-      new List<string> { "southwest", "southwestward", "southwestern" }
-    }, {
-      new List<MappableDirection> { MappableDirection.NorthWest },
-      new List<string> { "northwest", "northwest", "northwestern" }
-    }, {
-      new List<MappableDirection> { MappableDirection.Up },
-      new List<string> { "up", "upward", "upwards", "ascend", "above" }
-    }, {
-      new List<MappableDirection> { MappableDirection.Down },
-      new List<string> { "down", "downward", "downwards", "descend", "below" }
-    }, {
-      new List<MappableDirection> {
-        MappableDirection.North, MappableDirection.South, MappableDirection.East, MappableDirection.West,
-        MappableDirection.NorthEast, MappableDirection.NorthWest, MappableDirection.SouthEast,
-        MappableDirection.SouthWest
-      },
-      new List<string> { "all directions", "every direction" }
-    }
-  };
 
   #endregion
 
@@ -2940,10 +2872,11 @@ public sealed class Automap : IAutomapController
     Status = new UiText("automap.status.notRunning");
   }
 
-  private void InitializeRun(IAutomapCanvas canvas, AutomapSettings settings)
+  private void InitializeRun(IAutomapCanvas canvas, AutomapSettings settings, AutomapLanguagePack languagePack = null)
   {
     _canvas = canvas;
     _settings = settings;
+    _languagePack = languagePack ?? AutomapLanguagePack.English;
     _canvas.BeginRun();
     _canvas.MakeSpaceForNewRooms = settings.AutoTidy;
     _canvas.AbbreviateDirections = settings.AbbreviateDirections;
@@ -3358,10 +3291,10 @@ public sealed class Automap : IAutomapController
     }
   }
 
-  internal async Task StartCl(IAutomapCanvas canvas, AutomapSettings settings)
+  internal async Task StartCl(IAutomapCanvas canvas, AutomapSettings settings, AutomapLanguagePack languagePack = null)
   {
     if (Running) Stop();
-    InitializeRun(canvas, settings);
+    InitializeRun(canvas, settings, languagePack);
     using var tokenSource = new CancellationTokenSource();
     _tokenSource = tokenSource;
     Status = new UiText("automap.status.started");
@@ -3466,11 +3399,11 @@ public sealed class Automap : IAutomapController
   }
 
 
-  public async Task Start(IAutomapCanvas canvas, AutomapSettings settings)
+  public async Task Start(IAutomapCanvas canvas, AutomapSettings settings, AutomapLanguagePack languagePack = null)
   {
     if (Running) Stop();
 
-    InitializeRun(canvas, settings);
+    InitializeRun(canvas, settings, languagePack);
     using var tokenSource = new CancellationTokenSource();
     _tokenSource = tokenSource;
     Status = new UiText("automap.status.started");

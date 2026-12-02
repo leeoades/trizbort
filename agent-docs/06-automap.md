@@ -13,6 +13,9 @@ commands) and infers rooms, descriptions, and connections between them, populati
 
 - `Automap\Automap.cs` — the parser/state machine. All the actual heuristics live here.
 - `Automap\AutomapSettings.cs` — configuration (see table below).
+- `Automap\AutomapLanguagePack.cs` and root `game-languages/` — game-language catalog and independent vocabularies
+  for movement commands, description exits and command parsing. English is embedded in Core; Avalonia downloads other
+  catalogued packs to the `GameLanguages` settings folder and passes the selected pack to `Automap.Start`.
 - `Automap\IAutomapCanvas.cs` — abstraction the parser uses to find/create/connect/select/
   remove rooms, implemented by `UI\Controls\Canvas.Automap.cs`. It keeps most map-mutation calls
   independent of WinForms. Production `Automap.cs` still shows
@@ -96,6 +99,17 @@ ignored so transcript "undo" noise doesn't get treated as content.
 
 Recognized movement words (with common abbreviations), handled by `ProcessPromptCommand`:
 
+The movement words, the words used to infer exits from descriptions, command filler words, leading movement verbs,
+and non-journey commands are data in `game-languages/<code>.json`, not application UI translations. The choice is
+persisted as `AutomapSettings.GameLanguage` and defaults to `en`.
+
+Each pack names its language and contains `movementCommands` (direction enum names mapped to game command aliases),
+`exitWords` (phrases and the directions they imply), `wordsToStripFromCommands`, `wordsMeaningGo`, and
+`nonJourneyCommands`. `game-languages/languages.json` lists downloadable choices. Add the pack as
+`game-languages/<code>.json` and add its metadata to that catalog;
+the release workflow publishes each pack as `game-language-<code>.json`. At runtime Avalonia tries that versioned asset
+first, then `game-languages/<code>.json` on `master`. English is embedded in Core and never needs downloading.
+
 | Direction | Words |
 |---|---|
 | North/South/East/West | `north`/`n`, `south`/`s`, `east`/`e`, `west`/`w` (nautical: `fore`/`f`, `aft`/`a`, `starboard`/`sb`, `port`/`p`) |
@@ -157,6 +171,7 @@ candidates still needs disambiguation.
 | `SingleStep` | Diagnostic mode: pause between each processing step. |
 | `AddObjectCommand` | Custom in-transcript command (default `tb see`) that adds an object to the current room. |
 | `AddRegionCommand` | Custom in-transcript command (default `tb region`) that assigns/creates a region for the current room. |
+| `GameLanguage` | Game-language pack code used for direction and command recognition; defaults to English (`en`). |
 
 These (transcript filename, verbosity, same-name matching, exit guessing, the two custom
 commands, **and** `SingleStep`/`ContinueTranscript`/`AssumeTwoWayConnections`) are all persisted:

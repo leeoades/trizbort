@@ -1,5 +1,8 @@
 # Translating Recast
 
+For a contributor-friendly guide, see the user guide's [Translating Recast](../Docs/translating.md) page. This file
+keeps the fuller pack-format and developer workflow notes.
+
 Recast's text is kept here, one file per language. English (UK) is built into the app. Every other language is a
 download: when someone chooses it in **Application Settings > General > Language**, Recast fetches that language's file
 from the release they're running, and uses it from the next start. So adding a language doesn't make Recast bigger.

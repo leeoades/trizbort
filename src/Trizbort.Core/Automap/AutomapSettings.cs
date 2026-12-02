@@ -11,6 +11,7 @@ public struct AutomapSettings
         GuessExits = true,
         AddObjectCommand = "tb see",
         AddRegionCommand = "tb region",
+        GameLanguage = "en",
         ContinueTranscript = false,
         AssumeTwoWayConnections = true,
         AutoTidy = true,
@@ -27,6 +28,7 @@ public struct AutomapSettings
   public bool GuessExits;
   public string AddObjectCommand;
   public string AddRegionCommand;
+  public string GameLanguage;
   public bool ContinueTranscript;
   public bool AssumeTwoWayConnections;
 

@@ -1,0 +1,47 @@
+{
+  "language": "es",
+  "name": "Español",
+  "englishName": "Spanish",
+  "movementCommands": {
+    "North": [ "norte", "n" ],
+    "South": [ "sur", "s" ],
+    "East": [ "este", "e" ],
+    "West": [ "oeste", "o", "w" ],
+    "NorthEast": [ "noreste", "ne" ],
+    "SouthEast": [ "sureste", "sudeste", "se" ],
+    "SouthWest": [ "suroeste", "sudoeste", "so", "sw" ],
+    "NorthWest": [ "noroeste", "nw" ],
+    "Up": [ "arriba", "subir", "sube", "u" ],
+    "Down": [ "abajo", "bajar", "baja", "d" ],
+    "In": [ "dentro", "adentro", "entrar" ],
+    "Out": [ "fuera", "afuera", "salir" ]
+  },
+  "exitWords": [
+    { "directions": [ "North" ], "words": [ "norte", "al norte", "hacia el norte", "septentrional" ] },
+    { "directions": [ "South" ], "words": [ "sur", "al sur", "hacia el sur", "meridional" ] },
+    { "directions": [ "East" ], "words": [ "al este", "hacia el este", "al oriente", "hacia el oriente" ] },
+    { "directions": [ "West" ], "words": [ "oeste", "al oeste", "hacia el oeste", "al occidente", "hacia el occidente" ] },
+    { "directions": [ "NorthEast" ], "words": [ "noreste", "al noreste", "hacia el noreste", "nororiental" ] },
+    { "directions": [ "SouthEast" ], "words": [ "sureste", "sudeste", "al sureste", "al sudeste", "hacia el sureste", "hacia el sudeste" ] },
+    { "directions": [ "SouthWest" ], "words": [ "suroeste", "sudoeste", "al suroeste", "al sudoeste", "hacia el suroeste", "hacia el sudoeste" ] },
+    { "directions": [ "NorthWest" ], "words": [ "noroeste", "al noroeste", "hacia el noroeste", "noroccidental" ] },
+    { "directions": [ "Up" ], "words": [ "arriba", "hacia arriba", "ascendente" ] },
+    { "directions": [ "Down" ], "words": [ "abajo", "hacia abajo", "descendente" ] },
+    { "directions": [ "In" ], "words": [ "dentro", "adentro", "hacia dentro", "hacia adentro", "interior" ] },
+    { "directions": [ "Out" ], "words": [ "fuera", "afuera", "hacia fuera", "hacia afuera", "exterior" ] },
+    {
+      "directions": [ "North", "South", "East", "West", "NorthEast", "NorthWest", "SouthEast", "SouthWest" ],
+      "words": [ "en todas direcciones", "en todas las direcciones", "en cualquier dirección", "en cualquier direccion" ]
+    }
+  ],
+  "wordsToStripFromCommands": [ "el", "la", "los", "las", "a", "al", "hacia", "para" ],
+  "wordsMeaningGo": [ "ir", "ve", "vaya", "anda", "camina", "caminar", "vete", "marcha", "avanza", "avanzar" ],
+  "nonJourneyCommands": [
+    "undo", "deshacer", "restore", "restaurar", "load", "cargar", "reiniciar", "restart",
+    "quit", "q", "abandonar", "terminar", "save", "guardar", "grabar", "salvar",
+    "look", "mirar", "ver", "l", "again", "repetir", "g", "oops", "ups",
+    "script", "unscript", "transcript", "transcripción", "transcripcion",
+    "inventario", "inv", "i", "puntuación", "puntuacion", "puntos", "score",
+    "esperar", "wait", "z", "yes", "y", "sí", "si", "no"
+  ]
+}
