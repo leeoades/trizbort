@@ -29,6 +29,11 @@ Recast version numbers start again at 0.9 and follow [semantic versioning](https
 
   ![The Application Settings language choice.](https://raw.githubusercontent.com/leeoades/trizbort/master/Docs/images/language.png)
 
+- **Language flags:** country flags appear beside choices in both Application Settings and the Automapping dialog.
+
+  ![Application Settings language choice with a flag.](https://raw.githubusercontent.com/leeoades/trizbort/master/Docs/images/language.png)
+  ![Game language choice with a flag.](https://raw.githubusercontent.com/leeoades/trizbort/master/Docs/images/automap-dialog.png)
+
 ### Fixed
 
 - Closing a map now clears and closes the Directions panel, so an old route cannot remain when a new or closed map is open.

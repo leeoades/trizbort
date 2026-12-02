@@ -143,11 +143,14 @@ public sealed class AutomapLanguagePack
         var code = (string)language["code"];
         if (!IsLanguageCode(code)) continue;
         var name = (string)language["name"] ?? code;
-        list.Add(new AutomapLanguageInfo(code, name, (string)language["englishName"] ?? name));
+        list.Add(new AutomapLanguageInfo(code, name, (string)language["englishName"] ?? name)
+        {
+          CountryCode = (string)language["countryCode"] ?? string.Empty
+        });
       }
     }
     if (!list.Any(language => language.Code == English.Language))
-      list.Insert(0, new AutomapLanguageInfo(English.Language, English.Name, English.EnglishName));
+      list.Insert(0, new AutomapLanguageInfo(English.Language, English.Name, English.EnglishName) { CountryCode = "GB" });
     return list;
   }
 
@@ -167,5 +170,7 @@ public sealed record AutomapExitWords(IReadOnlyList<MappableDirection> Direction
 
 public sealed record AutomapLanguageInfo(string Code, string Name, string EnglishName)
 {
+  public string CountryCode { get; init; } = string.Empty;
+
   public string Display => Name == EnglishName ? Name : $"{Name} ({EnglishName})";
 }

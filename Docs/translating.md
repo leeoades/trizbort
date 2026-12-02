@@ -54,7 +54,9 @@ If a string's purpose isn't clear from the notes, ask in the pull request rather
 1. Copy `lang/en-GB.json` to `lang/<code>.json`, using the language's usual code (for example `fr` or `pt-BR`).
 2. Set `language`, `name` and `englishName`, then translate as many values in `strings` as you can. Leave keys and
    JSON structure intact.
-3. Add the language's `code`, `name` and `englishName` to `lang/languages.json`.
+3. Add the language's `code`, `name`, `englishName` and two-letter ISO `countryCode` to `lang/languages.json`. The
+   country code selects the flag shown beside the language; add a drawing to the Avalonia `CountryFlag` control for a
+   new country.
 4. Open a pull request with the translated pack and catalog entry. Include any questions or choices that would help a
    reviewer continue the translation.
 

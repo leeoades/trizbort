@@ -29,9 +29,20 @@
                                               HorizontalAlignment="Left" MinWidth="200">
                                         <ComboBox.ItemTemplate>
                                             <DataTemplate x:DataType="loc:LanguageInfo">
-                                                <TextBlock Text="{Binding Display}" />
+                                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                                    <controls:CountryFlag CountryCode="{Binding CountryCode}" VerticalAlignment="Center" />
+                                                    <TextBlock Text="{Binding Display}" VerticalAlignment="Center" />
+                                                </StackPanel>
                                             </DataTemplate>
                                         </ComboBox.ItemTemplate>
+                                        <ComboBox.SelectionBoxItemTemplate>
+                                            <DataTemplate x:DataType="loc:LanguageInfo">
+                                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                                    <controls:CountryFlag CountryCode="{Binding CountryCode}" VerticalAlignment="Center" />
+                                                    <TextBlock Text="{Binding Display}" VerticalAlignment="Center" />
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </ComboBox.SelectionBoxItemTemplate>
                                     </ComboBox>
                                 </Grid>
                                 <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding HasLanguageStatus}">

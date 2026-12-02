@@ -12,7 +12,7 @@ from the release they're running, and uses it from the next start. So adding a l
 | `en-GB.json` | The English (UK) text, built in. This is what you translate from. |
 | `en-US.json`, ... | A language pack: the same keys, with the text in that language. |
 | `context.csv` | What each piece of text is and where it's shown, for translators. Open it in a spreadsheet. |
-| `languages.json` | The languages App Settings lists. |
+| `languages.json` | The languages App Settings lists, with an ISO `countryCode` for its flag. |
 
 ## A language pack
 
@@ -50,7 +50,8 @@ English, **where** it's shown (a menu, a dialog's tab and group) and **notes**.
 
 1. Copy `en-GB.json` to your language's code, such as `fr.json`, and set `language`, `name` and `englishName`.
 2. Translate the `strings`, with `context.csv` beside you. Delete any you haven't translated yet.
-3. Add the language to `languages.json`.
+3. Add the language to `languages.json`, including a two-letter ISO `countryCode` for its flag. Add a drawing to the
+   Avalonia `CountryFlag` control for a new country.
 4. Open a pull request. The tests check that the keys exist, that each `{0}` is kept and that there's one access key
    at most.
 

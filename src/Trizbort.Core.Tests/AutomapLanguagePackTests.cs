@@ -32,6 +32,9 @@ public sealed class AutomapLanguagePackTests : IsolatedProjectTests
     AutomapLanguagePack.AvailableLanguages.Select(language => language.Code).ShouldContain("en");
     AutomapLanguagePack.AvailableLanguages.Select(language => language.Code).ShouldContain("de");
     AutomapLanguagePack.AvailableLanguages.Select(language => language.Code).ShouldContain("es");
+    AutomapLanguagePack.AvailableLanguages.Single(language => language.Code == "en").CountryCode.ShouldBe("GB");
+    AutomapLanguagePack.AvailableLanguages.Single(language => language.Code == "de").CountryCode.ShouldBe("DE");
+    AutomapLanguagePack.AvailableLanguages.Single(language => language.Code == "es").CountryCode.ShouldBe("ES");
     AutomapSettings.Default.GameLanguage.ShouldBe("en");
   }
 

@@ -16,6 +16,11 @@ The highlights of each release, newest first. Every change is listed in the [cha
 
     ![The Application Settings language choice.](images/language.png)
 
+- **Language flags:** country flags appear beside choices in both Application Settings and the Automapping dialog.
+
+    ![Application Settings language choice with a flag.](images/language.png)
+    ![Game language choice with a flag.](images/automap-dialog.png)
+
 ## 0.17 (1 December 2026)
 
 - **Change a theme by clicking it**: in **Edit > Map Theme...**, click a room name, join or room in the sample map and
