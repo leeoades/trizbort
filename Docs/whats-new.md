@@ -7,7 +7,7 @@ The highlights of each release, newest first. Every change is listed in the [cha
 ## Coming next
 
 - **Automap game language:** choose the language used by the game, independently of Recast's interface language.
-  English is built in; other available game-language packs download when selected.
+  English is built in; the initial Spanish pack is available to download, and more languages can follow.
 
     ![The Automapping dialog with its Game language choice.](images/automap-dialog.png)
 

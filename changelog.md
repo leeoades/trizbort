@@ -20,7 +20,7 @@ Recast version numbers start again at 0.9 and follow [semantic versioning](https
 
 - **Automap game language:** choose the language used by the game, independently of Recast's interface language. English
   is built in; other game-language packs download when selected. In English, `enter` and `exit` work as synonyms for
-  `in` and `out`.
+  `in` and `out`. An initial Spanish pack is now available.
 
   ![The Automapping dialog with its Game language choice.](https://raw.githubusercontent.com/leeoades/trizbort/master/Docs/images/automap-dialog.png)
 

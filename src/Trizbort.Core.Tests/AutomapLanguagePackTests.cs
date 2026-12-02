@@ -18,20 +18,7 @@ namespace Trizbort.Core.Tests;
 public sealed class AutomapLanguagePackTests : IsolatedProjectTests
 {
   private static AutomapLanguagePack SpanishPack() => AutomapLanguagePack.Parse(
-    """
-    {
-      "language": "es",
-      "name": "Español",
-      "englishName": "Spanish",
-      "movementCommands": { "North": [ "norte" ] },
-      "exitWords": [
-        { "directions": [ "East" ], "words": [ "este" ] }
-      ],
-      "wordsToStripFromCommands": [ "al" ],
-      "wordsMeaningGo": [ "ir" ],
-      "nonJourneyCommands": [ "mirar" ]
-    }
-    """);
+    File.ReadAllText(Path.Combine(TestContext.CurrentContext.TestDirectory, "GameLanguages", "es.json")));
 
   [Test]
   public void BuiltInEnglish_IsSeparateFromTheInterfaceLanguageCatalog()
@@ -39,8 +26,8 @@ public sealed class AutomapLanguagePackTests : IsolatedProjectTests
     AutomapLanguagePack.English.Language.ShouldBe("en");
     AutomapLanguagePack.English.MovementCommands[MappableDirection.North]
       .ShouldContain("north");
-    AutomapLanguagePack.AvailableLanguages.Select(language => language.Code)
-      .ShouldContain("en");
+    AutomapLanguagePack.AvailableLanguages.Select(language => language.Code).ShouldContain("en");
+    AutomapLanguagePack.AvailableLanguages.Select(language => language.Code).ShouldContain("es");
     AutomapSettings.Default.GameLanguage.ShouldBe("en");
   }
 
@@ -53,7 +40,7 @@ public sealed class AutomapLanguagePackTests : IsolatedProjectTests
 
     loaded.Language.ShouldBe("es");
     loaded.MovementCommands[MappableDirection.North].ShouldContain("norte");
-    loaded.ExitWords.Single().Words.ShouldContain("este");
+    loaded.ExitWords.First(group => group.Directions.Contains(MappableDirection.East)).Words.ShouldContain("al este");
     loaded.WordsToStripFromCommands.ShouldContain("al");
     loaded.WordsMeaningGo.ShouldContain("ir");
     loaded.NonJourneyCommands.ShouldContain("mirar");

@@ -26,6 +26,8 @@ Use `game-languages/en.json` as the working example. Translate the words and phr
 property names. Use common abbreviations that players actually type, and include variations the game uses in its
 descriptions. Don't add words that are likely to match ordinary prose or another direction.
 
+The Spanish pack is an initial starter vocabulary and has not yet been reviewed by a fluent Spanish speaker.
+
 Game-language packs only provide vocabulary; Automap's transcript format and parsing rules still apply. For example,
 it looks for the usual `>` prompt and currently recognizes a single movement direction per prompt. A pack can't change
 those rules or translate Recast's interface.
