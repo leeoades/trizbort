@@ -1,6 +1,7 @@
 {
   "languages": [
-    { "code": "en", "name": "English", "englishName": "English" },
-    { "code": "es", "name": "Español", "englishName": "Spanish" }
+    { "code": "en", "name": "English", "englishName": "English", "countryCode": "GB" },
+    { "code": "de", "name": "Deutsch", "englishName": "German", "countryCode": "DE" },
+    { "code": "es", "name": "Español", "englishName": "Spanish", "countryCode": "ES" }
   ]
 }

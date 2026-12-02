@@ -20,6 +20,9 @@ public sealed class AutomapLanguagePackTests : IsolatedProjectTests
   private static AutomapLanguagePack SpanishPack() => AutomapLanguagePack.Parse(
     File.ReadAllText(Path.Combine(TestContext.CurrentContext.TestDirectory, "GameLanguages", "es.json")));
 
+  private static AutomapLanguagePack GermanPack() => AutomapLanguagePack.Parse(
+    File.ReadAllText(Path.Combine(TestContext.CurrentContext.TestDirectory, "GameLanguages", "de.json")));
+
   [Test]
   public void BuiltInEnglish_IsSeparateFromTheInterfaceLanguageCatalog()
   {
@@ -27,7 +30,11 @@ public sealed class AutomapLanguagePackTests : IsolatedProjectTests
     AutomapLanguagePack.English.MovementCommands[MappableDirection.North]
       .ShouldContain("north");
     AutomapLanguagePack.AvailableLanguages.Select(language => language.Code).ShouldContain("en");
+    AutomapLanguagePack.AvailableLanguages.Select(language => language.Code).ShouldContain("de");
     AutomapLanguagePack.AvailableLanguages.Select(language => language.Code).ShouldContain("es");
+    AutomapLanguagePack.AvailableLanguages.Single(language => language.Code == "en").CountryCode.ShouldBe("GB");
+    AutomapLanguagePack.AvailableLanguages.Single(language => language.Code == "de").CountryCode.ShouldBe("DE");
+    AutomapLanguagePack.AvailableLanguages.Single(language => language.Code == "es").CountryCode.ShouldBe("ES");
     AutomapSettings.Default.GameLanguage.ShouldBe("en");
   }
 
@@ -70,5 +77,37 @@ public sealed class AutomapLanguagePackTests : IsolatedProjectTests
       .Single(connection => connection.GetSourceRoom() == first && connection.GetTargetRoom().Name == "Segunda Sala");
     moved.GetSourceRoom(out var movedPort);
     movedPort.ShouldBe(CompassPoint.North);
+  }
+
+  [Test]
+  public async Task GermanGameLanguage_RecognizesMovementAndDescriptionExits()
+  {
+    var transcript = Files.File("german-transcript.txt");
+    File.WriteAllText(transcript,
+      "Beispielspiel\n\nErster Raum\nEin Weg führt nach Osten.\n\nZweiter Raum\nEin weiterer Raum.\n\n>gehe nach Norden\n\nDritter Raum\nNoch ein Raum.\n\n>NO\n\nVierter Raum\nEin weiterer Raum.\n");
+    var settings = AutomapSettings.Default;
+    settings.FileName = transcript;
+    settings.GuessExits = true;
+    var parser = new AutomapEngine((_, _) => { }, NonInteractiveEditorPrompts.Instance);
+
+    await parser.StartCl(new AutomapCanvas(), settings, GermanPack());
+
+    var rooms = Project.Current.Elements.OfType<Room>().ToArray();
+    rooms.Length.ShouldBe(4);
+    var first = rooms.Single(room => room.Name == "Erster Raum");
+    var second = rooms.Single(room => room.Name == "Zweiter Raum");
+    var guessedExit = Project.Current.Elements.OfType<Connection>()
+      .Single(connection => connection.GetSourceRoom() == first && connection.GetTargetRoom() == first);
+    guessedExit.GetSourceRoom(out var guessedExitPort);
+    guessedExitPort.ShouldBe(CompassPoint.East);
+    var moved = Project.Current.Elements.OfType<Connection>()
+      .Single(connection => connection.GetSourceRoom() == second && connection.GetTargetRoom().Name == "Dritter Raum");
+    moved.GetSourceRoom(out var movedPort);
+    movedPort.ShouldBe(CompassPoint.North);
+    var third = rooms.Single(room => room.Name == "Dritter Raum");
+    var abbreviation = Project.Current.Elements.OfType<Connection>()
+      .Single(connection => connection.GetSourceRoom() == third && connection.GetTargetRoom().Name == "Vierter Raum");
+    abbreviation.GetSourceRoom(out var abbreviationPort);
+    abbreviationPort.ShouldBe(CompassPoint.NorthEast);
   }
 }

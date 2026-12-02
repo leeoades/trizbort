@@ -80,6 +80,8 @@ public sealed class LanguagePack
 /// <summary>A language there's a pack for, as App Settings lists it.</summary>
 public sealed record LanguageInfo(string Code, string Name, string EnglishName)
 {
+  public string CountryCode { get; init; } = string.Empty;
+
   /// <summary>"English (US)", or "Français (French)" when the names differ.</summary>
   public string Display => Name == EnglishName ? Name : $"{Name} ({EnglishName})";
 
@@ -95,12 +97,15 @@ public sealed record LanguageInfo(string Code, string Name, string EnglishName)
         var code = (string)language["code"];
         if (string.IsNullOrWhiteSpace(code)) continue;
         var name = (string)language["name"] ?? code;
-        list.Add(new LanguageInfo(code, name, (string)language["englishName"] ?? name));
+        list.Add(new LanguageInfo(code, name, (string)language["englishName"] ?? name)
+        {
+          CountryCode = (string)language["countryCode"] ?? string.Empty
+        });
       }
     }
     if (!list.Any(l => l.Code == Strings.SourceLanguage))
     {
-      list.Insert(0, new LanguageInfo(Strings.SourceLanguage, "English (UK)", "English (UK)"));
+      list.Insert(0, new LanguageInfo(Strings.SourceLanguage, "English (UK)", "English (UK)") { CountryCode = "GB" });
     }
     return list;
   }

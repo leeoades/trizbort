@@ -2,6 +2,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using NUnit.Framework;
 using Shouldly;
+using Trizbort.Automap;
 using Trizbort.Avalonia.Services;
 using Trizbort.Avalonia.ViewModels;
 using Trizbort.Domain.AppSettings;
@@ -235,6 +236,20 @@ public class LanguagePackTests
         }
 
         static string Blanks(string text) => string.Join(",", Regex.Matches(text, @"\{\d+\}").Select(m => m.Value).Order());
+    }
+
+    [Test]
+    public void LanguageChoices_ShowTheirCatalogCountryFlags()
+    {
+        var applicationLanguages = LanguagePacks.Choices();
+        applicationLanguages.Single(language => language.Code == "en-GB").CountryCode.ShouldBe("GB");
+        applicationLanguages.Single(language => language.Code == "en-US").CountryCode.ShouldBe("US");
+        applicationLanguages.Single(language => language.Code == "de").CountryCode.ShouldBe("DE");
+
+        var gameLanguages = AutomapLanguagePack.AvailableLanguages;
+        gameLanguages.Single(language => language.Code == "en").CountryCode.ShouldBe("GB");
+        gameLanguages.Single(language => language.Code == "de").CountryCode.ShouldBe("DE");
+        gameLanguages.Single(language => language.Code == "es").CountryCode.ShouldBe("ES");
     }
 
     [Test]

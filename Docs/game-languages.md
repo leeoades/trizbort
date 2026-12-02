@@ -8,7 +8,7 @@ example, you can use Recast in English while mapping a game in French.
 
 English is built in. Other game languages are downloaded when selected. The catalog currently lists the languages
 available in `game-languages/languages.json`; you can help by adding a pack for another language or improving one
-already there.
+already there. Each choice shows the flag for its catalog country.
 
 ## What a pack contains
 
@@ -26,7 +26,8 @@ Use `game-languages/en.json` as the working example. Translate the words and phr
 property names. Use common abbreviations that players actually type, and include variations the game uses in its
 descriptions. Don't add words that are likely to match ordinary prose or another direction.
 
-The Spanish pack is an initial starter vocabulary and has not yet been reviewed by a fluent Spanish speaker.
+The Spanish and German packs are initial starter vocabularies and have not yet been reviewed by fluent speakers of
+those languages.
 
 Game-language packs only provide vocabulary; Automap's transcript format and parsing rules still apply. For example,
 it looks for the usual `>` prompt and currently recognizes a single movement direction per prompt. A pack can't change
@@ -37,7 +38,9 @@ those rules or translate Recast's interface.
 1. Copy `game-languages/en.json` to `game-languages/<code>.json`, using a short language code such as `fr` or `pt-BR`.
 2. Set `language`, `name` and `englishName`. Translate the vocabulary arrays, keeping the JSON shape and direction
    names unchanged.
-3. Add the pack's `code`, `name` and `englishName` to `game-languages/languages.json`.
+3. Add the pack's `code`, `name`, `englishName` and two-letter ISO `countryCode` to `game-languages/languages.json`.
+   Choose a representative country for languages used in more than one country. For a new country, add its drawing to
+   the Avalonia `CountryFlag` control.
 4. Open a pull request. Include examples of the words from real games or transcripts where possible, and note
    ambiguous words that could point in more than one direction.
 

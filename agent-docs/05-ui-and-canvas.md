@@ -324,6 +324,8 @@ the app's code gives (`Strings.Get("key", "English")`). `LanguagePacks` keeps do
 by `release.yml`), else the repository's master; a pack with no version was put there by hand and is left alone. The
 language is fixed at start-up (`App.UseChosenLanguage`, before any window or menu); a pack for another version is
 re-fetched in the background. App Settings > General > Language picks it (`AppSettingsViewModel.Language.cs`).
+Both language catalogs can include a two-letter ISO `countryCode`, which the language selectors show as a country flag.
+The Avalonia `CountryFlag` control draws the supported country flags.
 
 - Commands (Core): `EditorCommand.TitleKey` ("command.&lt;id&gt;" unless set, as for Exit/Quit),
   `ContextTitleKey`, `ContextSubmenu` (an id: "contextMenu.&lt;id&gt;"), `MenuPath` of menu ids ("edit/rooms": the
