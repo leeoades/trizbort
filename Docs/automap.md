@@ -212,8 +212,8 @@ Automap works things out from the text, and can be wrong. If it gets something w
 - **Room names** are headings: short lines of words with capitals ("West of House"), grid references ("Y2"), or names
   with a part after a comma ("Garden, north"). It leaves off endings such as " (on the bed)" or ", under the table".
   Sometimes it takes the game's title for a room: delete it.
-- **Moving:** compass directions, up, down, in and out, with or without `go` or `walk`, and `port`, `starboard`, `fore`
-  and `aft` (and their short forms). Up, down, in and out label their joins.
+- **Moving:** compass directions, up, down, in and out, `enter` and `exit`, with or without `go` or `walk`, and `port`,
+  `starboard`, `fore` and `aft` (and their short forms). Up, down, in and out label their joins.
 - **Ways that lead straight back** into the room you're in (west in a maze room, and you're still there) are each
   drawn as a loop of their own, leaving the room on that side.
 

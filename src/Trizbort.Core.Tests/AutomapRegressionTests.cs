@@ -314,7 +314,9 @@ public class AutomapRegressionTests : IsolatedProjectTests
   [TestCase("up", MappableDirection.Up)]
   [TestCase("down", MappableDirection.Down)]
   [TestCase("inside", MappableDirection.In)]
+  [TestCase("enter", MappableDirection.In)]
   [TestCase("outside", MappableDirection.Out)]
+  [TestCase("exit", MappableDirection.Out)]
   public async Task MovementAliases_CreateRealDockedGraph_AndProcessFinalRoomAtEOF(
     string command,
     MappableDirection direction)

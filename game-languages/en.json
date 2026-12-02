@@ -13,8 +13,8 @@
     "NorthWest": [ "northwest", "nw" ],
     "Up": [ "up", "u" ],
     "Down": [ "down", "d" ],
-    "In": [ "in", "inside" ],
-    "Out": [ "out", "outside" ]
+    "In": [ "in", "inside", "enter" ],
+    "Out": [ "out", "outside", "exit" ]
   },
   "exitWords": [
     { "directions": [ "North" ], "words": [ "north", "northward", "fore", "northern" ] },
