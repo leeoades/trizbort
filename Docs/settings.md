@@ -16,7 +16,7 @@ There are two kinds of settings:
 **General:**
 
 - **Language**: the language Recast is in. English (UK) is built in; choose another, such as English (US), and Recast
-  downloads it (see [Languages](#languages)).
+  downloads it (see [Languages](#languages)). To help translate the interface, see [Translating Recast](translating.md).
 - **Save images at 100%**: export pictures at full size, whatever the zoom.
 - **Open .trizbort files with Recast** (on by default, Windows and Linux): double-clicking a map opens it in Recast.
   On a Mac, Finder does this once Recast is in Applications.
