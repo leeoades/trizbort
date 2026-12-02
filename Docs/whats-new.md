@@ -4,7 +4,7 @@
 
 The highlights of each release, newest first. Every change is listed in the [changelog](../changelog.md).
 
-## Coming next
+## 0.18 (2 December 2026)
 
 - **Automap game language:** choose the language used by the game, independently of Recast's interface language.
   English is built in; initial Spanish and German packs are available to download, and more languages can follow.
