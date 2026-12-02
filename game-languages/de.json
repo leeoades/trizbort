@@ -1,0 +1,48 @@
+{
+  "language": "de",
+  "name": "Deutsch",
+  "englishName": "German",
+  "movementCommands": {
+    "North": [ "norden", "nord", "n" ],
+    "South": [ "süden", "sueden", "süd", "sued", "s" ],
+    "East": [ "osten", "ost", "o" ],
+    "West": [ "westen", "west", "w" ],
+    "NorthEast": [ "nordosten", "nordost", "no", "ne" ],
+    "SouthEast": [ "südosten", "suedosten", "so" ],
+    "SouthWest": [ "südwesten", "suedwesten", "sw" ],
+    "NorthWest": [ "nordwesten", "nordwest", "nw" ],
+    "Up": [ "oben", "hoch", "hinauf", "aufwärts", "aufwaerts", "u" ],
+    "Down": [ "unten", "hinunter", "herunter", "abwärts", "abwaerts", "d" ],
+    "In": [ "hinein", "rein", "innen", "eintreten" ],
+    "Out": [ "hinaus", "heraus", "raus", "draußen", "draussen", "verlassen" ]
+  },
+  "exitWords": [
+    { "directions": [ "North" ], "words": [ "norden", "nordwärts", "nordwaerts", "nördlich", "noerdlich" ] },
+    { "directions": [ "South" ], "words": [ "süden", "sueden", "südwärts", "suedwaerts", "südlich", "suedlich" ] },
+    { "directions": [ "East" ], "words": [ "osten", "ostwärts", "ostwaerts", "östlich", "oestlich" ] },
+    { "directions": [ "West" ], "words": [ "westen", "westwärts", "westwaerts", "westlich" ] },
+    { "directions": [ "NorthEast" ], "words": [ "nordosten", "nordostwärts", "nordostwaerts", "nordöstlich", "nordoestlich" ] },
+    { "directions": [ "SouthEast" ], "words": [ "südosten", "suedosten", "südostwärts", "suedostwaerts", "südöstlich", "suedoestlich" ] },
+    { "directions": [ "SouthWest" ], "words": [ "südwesten", "suedwesten", "südwestwärts", "suedwestwaerts", "südwestlich", "suedwestlich" ] },
+    { "directions": [ "NorthWest" ], "words": [ "nordwesten", "nordwestwärts", "nordwestwaerts", "nordwestlich" ] },
+    { "directions": [ "Up" ], "words": [ "oben", "hinauf", "aufwärts", "aufwaerts" ] },
+    { "directions": [ "Down" ], "words": [ "unten", "hinunter", "herunter", "abwärts", "abwaerts" ] },
+    { "directions": [ "In" ], "words": [ "hinein", "drinnen", "innen", "im inneren", "innerhalb" ] },
+    { "directions": [ "Out" ], "words": [ "hinaus", "heraus", "draußen", "draussen", "außerhalb", "ausserhalb" ] },
+    {
+      "directions": [ "North", "South", "East", "West", "NorthEast", "NorthWest", "SouthEast", "SouthWest" ],
+      "words": [ "in alle richtungen", "in jeder richtung", "in jede richtung", "in alle himmelsrichtungen" ]
+    }
+  ],
+  "wordsToStripFromCommands": [ "der", "die", "das", "den", "dem", "des", "ein", "eine", "einen", "einem", "einer", "nach", "zum", "zur", "zu", "im", "in", "ins", "auf", "über", "ueber", "unter" ],
+  "wordsMeaningGo": [ "geh", "gehe", "gehen", "lauf", "laufe", "laufen", "wandere", "wandern", "reise", "reisen" ],
+  "nonJourneyCommands": [
+    "undo", "rückgängig", "rueckgaengig", "restore", "wiederherstellen", "load", "laden",
+    "restart", "neustart", "quit", "q", "beenden", "abbrechen",
+    "save", "speichern", "sichern", "look", "schauen", "sehen", "ansehen", "betrachten", "l",
+    "again", "wiederholen", "nochmal", "g", "oops", "hoppla",
+    "script", "unscript", "transcript", "transkript", "protokoll",
+    "inventory", "inventar", "i", "score", "punkte", "punktestand",
+    "wait", "warten", "z", "yes", "ja", "nein"
+  ]
+}

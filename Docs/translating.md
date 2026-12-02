@@ -65,6 +65,8 @@ The developer notes in [`lang/README.md`](../lang/README.md) cover the pack form
 the application strings. Once accepted, a release publishes the pack, and Recast downloads the version that matches
 the running release.
 
+The initial German interface pack is a machine-translated draft and needs review by a fluent German speaker.
+
 ## Game language is separate
 
 Automap's game language tells it which words in the *game transcript* mean movement and exits. It is not the language
