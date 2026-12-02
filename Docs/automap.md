@@ -38,6 +38,9 @@ but you can open a map you automapped before and carry on: handy for a game you 
 
 ![The automapping dialog: the transcript file, options and commands.](images/automap-dialog.png)
 
+- **Game language** tells Automap what language the game uses for movement commands and directions in room
+  descriptions. It is independent of Recast's interface language. English is built in; other available game languages
+  download when you choose them.
 - **Guess possible exits** reads "To the east..." in a room's description and draws a short stub for each way out
   you haven't tried yet. It takes them away if you find you can't go that way, and puts the real join in their
   place when you go that way. It can guess wrong ("To the east is an impassable pile of rubble"), so turn it off if you'd

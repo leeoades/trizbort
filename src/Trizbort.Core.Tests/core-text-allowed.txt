@@ -72,6 +72,25 @@ Automap/Automap.cs: {0}: {1} still leads to {2}; not joined.
 Automap/Automap.cs: {0}: {1}, described differently now; the description is kept with it.
 Automap/Automap.cs: {0}: {1}, joined to nothing.
 Automap/Automap.cs: {0}: {1}, reached from {2} by a way automap didn't map.
+Automap/AutomapLanguagePack.cs: An exit-word group doesn't list its directions.
+Automap/AutomapLanguagePack.cs: Missing embedded automap language resource {resource}.
+Automap/AutomapLanguagePack.cs: This automap language pack doesn't contain exit words.
+Automap/AutomapLanguagePack.cs: This automap language pack doesn't contain movement commands.
+Automap/AutomapLanguagePack.cs: This automap language pack doesn't contain {description}.
+Automap/AutomapLanguagePack.cs: This automap language pack doesn't say its language.
+Automap/AutomapLanguagePack.cs: This automap language pack has no exit words.
+Automap/AutomapLanguagePack.cs: This automap language pack has no movement commands.
+Automap/AutomapLanguagePack.cs: This isn't an automap language list:
+Automap/AutomapLanguagePack.cs: This isn't an automap language pack:
+Automap/AutomapLanguagePack.cs: Trizbort.Automap.Languages.en.json
+Automap/AutomapLanguagePack.cs: Trizbort.Automap.Languages.languages.json
+Automap/AutomapLanguagePack.cs: Unknown exit direction '{name}'.
+Automap/AutomapLanguagePack.cs: Unknown movement direction '{property.Name}'.
+Automap/AutomapLanguagePack.cs: exit words
+Automap/AutomapLanguagePack.cs: movement commands for {property.Name}
+Automap/AutomapLanguagePack.cs: non-journey commands
+Automap/AutomapLanguagePack.cs: words meaning go
+Automap/AutomapLanguagePack.cs: words to ignore in commands
 Automap/AutomapSettings.cs: tb region
 Automap/AutomapSettings.cs: tb see
 Automap/LayoutTidy.Solver.cs: sym{r}_{one.Other}_{other.Other}

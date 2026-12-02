@@ -1,0 +1,41 @@
+{
+  "language": "en",
+  "name": "English",
+  "englishName": "English",
+  "movementCommands": {
+    "North": [ "north", "n", "fore", "f" ],
+    "South": [ "south", "s", "aft", "a" ],
+    "East": [ "east", "e", "starboard", "sb" ],
+    "West": [ "west", "w", "port", "p" ],
+    "NorthEast": [ "northeast", "ne" ],
+    "SouthEast": [ "southeast", "se" ],
+    "SouthWest": [ "southwest", "sw" ],
+    "NorthWest": [ "northwest", "nw" ],
+    "Up": [ "up", "u" ],
+    "Down": [ "down", "d" ],
+    "In": [ "in", "inside" ],
+    "Out": [ "out", "outside" ]
+  },
+  "exitWords": [
+    { "directions": [ "North" ], "words": [ "north", "northward", "fore", "northern" ] },
+    { "directions": [ "South" ], "words": [ "south", "southward", "aft", "southern" ] },
+    { "directions": [ "East" ], "words": [ "east", "eastward", "starboard", "eastern" ] },
+    { "directions": [ "West" ], "words": [ "west", "westward", "port", "western" ] },
+    { "directions": [ "NorthEast" ], "words": [ "northeast", "northeastward", "northeastern" ] },
+    { "directions": [ "SouthEast" ], "words": [ "southeast", "southeastward", "southeastern" ] },
+    { "directions": [ "SouthWest" ], "words": [ "southwest", "southwestward", "southwestern" ] },
+    { "directions": [ "NorthWest" ], "words": [ "northwest", "northwestern" ] },
+    { "directions": [ "Up" ], "words": [ "up", "upward", "upwards", "ascend", "above" ] },
+    { "directions": [ "Down" ], "words": [ "down", "downward", "downwards", "descend", "below" ] },
+    {
+      "directions": [ "North", "South", "East", "West", "NorthEast", "NorthWest", "SouthEast", "SouthWest" ],
+      "words": [ "all directions", "every direction" ]
+    }
+  ],
+  "wordsToStripFromCommands": [ "the", "a", "to", "on" ],
+  "wordsMeaningGo": [ "go", "walk", "move" ],
+  "nonJourneyCommands": [
+    "undo", "restore", "load", "restart", "quit", "q", "save", "look", "l", "again", "g", "oops",
+    "script", "unscript", "transcript", "yes", "y", "no"
+  ]
+}

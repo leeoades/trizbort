@@ -1,4 +1,5 @@
 using Trizbort.Avalonia.Localisation;
+using Trizbort.Avalonia.GameLanguages;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
@@ -978,7 +979,8 @@ public partial class MainWindowViewModel : ViewModelBase
     {
         try
         {
-            await AutomapEngine.Instance.Start(_automapCanvas, settings);
+            var languagePack = GameLanguagePacks.Installed(settings.GameLanguage) ?? AutomapLanguagePack.English;
+            await AutomapEngine.Instance.Start(_automapCanvas, settings, languagePack);
         }
         catch (OperationCanceledException)
         {
