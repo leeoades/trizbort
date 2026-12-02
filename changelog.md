@@ -12,6 +12,10 @@ Recast version numbers start again at 0.9 and follow [semantic versioning](https
 
 ## [Unreleased]
 
+### Fixed
+
+- Closing a map now clears and closes the Directions panel, so an old route cannot remain when a new or closed map is open.
+
 ### Added
 
 - **Automap game language:** choose the language used by the game, independently of Recast's interface language. English
