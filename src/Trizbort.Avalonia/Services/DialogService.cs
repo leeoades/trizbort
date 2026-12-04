@@ -588,6 +588,11 @@ public class DialogService(IServiceScopeFactory serviceScopeFactory, ICommandSer
         if (result)
         {
             viewModel.ApplyToSettings();
+            // a new language is used from the next start: offer to restart now or later, as for an update (Lee, 4 Dec 2026)
+            if (viewModel.LanguageToRestartFor is { } language)
+                UpdateBarViewModel.Current?.OfferRestartForLanguage(language.Display);
+            else if (viewModel.InRunningLanguage)
+                UpdateBarViewModel.Current?.OfferRestartForLanguage(null);
             if (viewModel.TurnedOffTestVersions && Trizbort.Updates.UpdateCoordinator.Current is { CanUpdate: true, OnTestVersion: true } updates)
                 await OfferGoingBackAsync(owner, updates);
         }

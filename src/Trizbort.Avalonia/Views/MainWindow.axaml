@@ -47,7 +47,7 @@
                                 Command="{Binding DownloadCommand}" Classes="accent" />
                         <Button x:Name="UpdateRestartButton" Content="{Binding RestartText}" IsVisible="{Binding ShowRestart}"
                                 Command="{Binding RestartCommand}" Classes="accent"
-                                ToolTip.Tip="{l:T mainWindow.closeRecastInstallTheNew}" />
+                                ToolTip.Tip="{Binding RestartTip}" />
                         <Button Content="{l:T mainWindow.tryAgain}" IsVisible="{Binding ShowTryAgain}" Command="{Binding TryAgainCommand}" />
                         <Button Content="{l:T mainWindow.releasesPage}" IsVisible="{Binding ShowReleases}" Command="{Binding ReleasesCommand}" />
                         <Button Content="{l:T mainWindow.whatsNew}" IsVisible="{Binding ShowWhatsNew}" Command="{Binding WhatsNewCommand}" />

@@ -110,9 +110,12 @@ public partial class App : Application
                 () => Trizbort.Domain.AppSettings.ApplicationSettingsController.AppSettings.Updates,
                 () => Trizbort.Domain.AppSettings.ApplicationSettingsController.AppSettings.TestVersions);
             Trizbort.Updates.UpdateCoordinator.Current = updates;
-            viewModel.Updates = new UpdateBarViewModel(updates, uri => prompts.OpenUriAsync(uri),
+            var bar = new UpdateBarViewModel(updates, uri => prompts.OpenUriAsync(uri),
                 () => desktop.MainWindow?.Close());
-            desktop.Exit += (_, _) => updates.OnClosing();
+            viewModel.Updates = bar;
+            UpdateBarViewModel.Current = bar;
+            // installs an update if it should; reopens Recast after Restart Now for a new language
+            desktop.Exit += (_, _) => bar.OnClosing(AppRestart.Relaunch);
             if (desktop.MainWindow != null)
                 desktop.MainWindow.Opened += async (_, _) =>
                 {

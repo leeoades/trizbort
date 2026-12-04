@@ -47,9 +47,12 @@ many letters of a description).
 ### Languages
 
 Recast is written in English (UK), and that's all it comes with. Choose another language under **General > Language**
-and Recast downloads it, a small file for this version of Recast, and uses it from the next time it starts. If you're
-offline, it says so: choose **Try Again** when you're back. Each new version of Recast fetches the language again, in
+and Recast downloads it, a small file for this version of Recast, and uses it from the next time it starts. When you
+choose **OK**, the bar under the toolbar offers to **Restart Now** in the new language (you're asked about unsaved
+changes first), or **Later**. If you're offline, it says so: choose **Try Again** when you're back. Each new version of Recast fetches the language again, in
 the background, so its words match.
+
+![The bar offering to restart in German.](images/language-restart.png)
 
 English (UK) and English (US) are available, along with an initial German translation. The German pack is a draft and
 needs review by a fluent speaker. Each language is shown with its country's flag. Want Recast in your language?

@@ -93,6 +93,84 @@ public class UpdateBarTests
     }
 
     [AvaloniaTest]
+    public void NewLanguage_OffersRestartNowOrLater_AndReopensAsItCloses()
+    {
+        _mode = UpdateMode.DownloadAndAsk;
+        var bar = Bar();
+        bar.IsVisible.ShouldBeFalse();
+        bar.OfferRestartForLanguage("Deutsch (German)");
+
+        bar.IsVisible.ShouldBeTrue();
+        bar.Message.ShouldBe("Recast will be in Deutsch (German) after it restarts.");
+        bar.ShowRestart.ShouldBeTrue();
+        bar.RestartText.ShouldBe("Restart Now");
+        bar.RestartTip.ShouldContain("new language");
+        bar.DismissText.ShouldBe("Later");
+        bar.ShowDownload.ShouldBeFalse();
+        bar.ShowWhatsNew.ShouldBeFalse();
+
+        var relaunched = 0;
+        bar.RestartCommand.Execute(null);
+        _closed.ShouldBe(1);
+        bar.OnClosing(() => relaunched++).ShouldBeTrue();
+        relaunched.ShouldBe(1);
+        _updater.Reopened.ShouldBeNull("there's nothing to install");
+    }
+
+    [AvaloniaTest]
+    public void NewLanguage_Later_OrStayingOpen_DoesntReopen()
+    {
+        var bar = Bar();
+        var relaunched = 0;
+        bar.OfferRestartForLanguage("Deutsch (German)");
+        bar.DismissCommand.Execute(null);
+        bar.IsVisible.ShouldBeFalse();
+        bar.OnClosing(() => relaunched++).ShouldBeFalse();
+
+        // Restart Now, but the user stays to keep unsaved changes: closing later just closes
+        bar.OfferRestartForLanguage("Deutsch (German)");
+        bar.IsVisible.ShouldBeTrue();
+        bar.RestartCommand.Execute(null);
+        bar.CloseCancelled();
+        bar.OnClosing(() => relaunched++).ShouldBeFalse();
+        relaunched.ShouldBe(0);
+
+        // changed back to the language Recast is in: nothing to restart for
+        bar.OfferRestartForLanguage(null);
+        bar.IsVisible.ShouldBeFalse();
+    }
+
+    [AvaloniaTest]
+    public async Task NewLanguage_WithAnUpdateReady_InstallsItTooAndReopensFromThat()
+    {
+        _mode = UpdateMode.DownloadAndAsk;
+        var bar = Bar();
+        await bar.Updates.StartAsync();
+        bar.OfferRestartForLanguage("Deutsch (German)");
+
+        bar.Message.ShouldBe("Recast will be in Deutsch (German) after it restarts. Recast 0.16.0-beta will be installed too.");
+        var relaunched = 0;
+        bar.RestartCommand.Execute(null);
+        bar.OnClosing(() => relaunched++).ShouldBeTrue();
+        _updater.Reopened.ShouldBe(true);
+        relaunched.ShouldBe(0, "the installer opens Recast again");
+    }
+
+    [AvaloniaTest]
+    public async Task NewLanguage_Later_ShowsTheUpdateAgain()
+    {
+        _mode = UpdateMode.DownloadAndAsk;
+        var bar = Bar();
+        await bar.Updates.StartAsync();
+        bar.OfferRestartForLanguage("Deutsch (German)");
+        bar.DismissCommand.Execute(null);
+
+        bar.IsVisible.ShouldBeTrue();
+        bar.Message.ShouldBe("Recast 0.16.0-beta is ready to install.");
+        bar.RestartText.ShouldBe("Restart to Update");
+    }
+
+    [AvaloniaTest]
     public async Task UpdateForMe_SaysItsInstalledOnClose()
     {
         _mode = UpdateMode.Automatic;

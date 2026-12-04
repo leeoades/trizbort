@@ -4,6 +4,13 @@
 
 The highlights of each release, newest first. Every change is listed in the [changelog](../changelog.md).
 
+## Coming next
+
+- **Restart for a new language:** after choosing another language in Application Settings, Recast offers to restart in
+  it now, or later.
+
+    ![The bar offering to restart in German.](images/language-restart.png)
+
 ## 0.18 (2 December 2026)
 
 - **Automap game language:** choose the language used by the game, independently of Recast's interface language.
