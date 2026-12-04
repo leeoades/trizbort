@@ -1641,6 +1641,7 @@ undo.tidyMap,Tidy map,Edit menu: Undo / Redo (named after what they undo),"An un
 undo.tidySelectedRooms,Tidy selected rooms,Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo"
 undo.tidyTheMap,Tidy the map,Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo"
 undo.toggleDarkness,Toggle darkness,Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo"
+updateBar.closeRecastAndOpenIt,Close Recast and open it again in the new language. You're asked about unsaved changes first.,"The update bar, under the toolbar","The Restart Now button's tooltip, after choosing a new language in App Settings"
 updateBar.couldntCheckForUpdates,Couldn't check for updates.,"The update bar, under the toolbar",
 updateBar.downloadingRecast,Downloading Recast {0}...,"The update bar, under the toolbar",{0} is a version number
 updateBar.hide,Hide,"The update bar, under the toolbar",
@@ -1653,6 +1654,8 @@ updateBar.recastIsOut,Recast {0} is out.,"The update bar, under the toolbar",{0}
 updateBar.recastIsReadyItWill,Recast {0} is ready. It will be installed when you close Recast.,"The update bar, under the toolbar",{0} is a version number
 updateBar.recastIsReadyToInstall,Recast {0} is ready to install.,"The update bar, under the toolbar",{0} is a version number
 updateBar.recastTheLastFullRelease,"Recast {0}, the last full release, is ready to go back to.","The update bar, under the toolbar",{0} is a version number
+updateBar.recastWillBeInLanguage,Recast will be in {0} after it restarts.,"The update bar, under the toolbar","After choosing a new language in App Settings; {0} is the language's name"
+updateBar.recastWillBeInstalledToo, Recast {0} will be installed too.,"The update bar, under the toolbar","Follows 'Recast will be in ... after it restarts.' when an update is ready too; starts with a space; {0} is a version number"
 updateBar.restartNow,Restart Now,"The update bar, under the toolbar",
 updateBar.restartToGoBack,Restart to Go Back,"The update bar, under the toolbar",
 updateBar.restartToUpdate,Restart to Update,"The update bar, under the toolbar",

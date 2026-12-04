@@ -302,7 +302,8 @@ copy keeps to its own channel. Turning test versions off on a beta offers `GoBac
 the last full release.
 `UpdateCoordinator` (Core) holds the state and the user's `ApplicationSettings.Updates` (`UpdateMode`: Notify,
 DownloadAndAsk, Automatic) and is unit-tested with a fake updater; `UpdateBarViewModel` drives the bar under the
-toolbar. Restart to Update closes the main window normally, and `desktop.Exit` calls `OnClosing`, which hands the
+toolbar (and also offers the restart after a new language is chosen). Restart to Update closes the main window
+normally, and `desktop.Exit` calls the bar's `OnClosing`, which calls the coordinator's `OnClosing`, which hands the
 downloaded package to `WaitExitThenApplyUpdates` (reopening only after Restart to Update). Copies not installed by
 Velopack (`IsInstalled` false: builds, the plain zips) don't update.
 

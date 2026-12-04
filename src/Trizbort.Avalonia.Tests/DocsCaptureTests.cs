@@ -485,6 +485,57 @@ public class DocsCaptureTests
     }
 
     /// <summary>
+    ///   After choosing German in App Settings: the bar under the toolbar offers to restart in it now, or later
+    ///   (Lee, 4 Dec 2026).
+    /// </summary>
+    [AvaloniaTest]
+    public async Task TheUpdateBar_OffersToRestartInANewLanguage()
+    {
+        var root = Output();
+        var project = await LighthouseAsync();
+        var services = App.ConfigureServices();
+        var vm = services.GetRequiredService<MainWindowViewModel>();
+        var bar = new UpdateBarViewModel(new Trizbort.Updates.UpdateCoordinator(new NoUpdates(), () => UpdateMode.Notify),
+            _ => Task.CompletedTask, () => { });
+        vm.Updates = bar;
+        var window = new MainWindow { DataContext = vm, Width = 1000, Height = 360 };
+        try
+        {
+            window.Show();
+            Settle(window);
+            bar.OfferRestartForLanguage("Deutsch (German)");
+            vm.UpdateState();
+            Settle(window);
+            vm.CommandService.Session.Viewport.FitToMap(project.Elements);
+            Save(window, Path.Combine(root, "language-restart.png"));
+        }
+        finally
+        {
+            // closing asks about unsaved changes otherwise
+            project.IsDirty = false;
+            window.Close();
+        }
+    }
+
+    /// <summary>Nothing to update: the bar only offers the restart for a new language.</summary>
+    private sealed class NoUpdates : Trizbort.Updates.IAppUpdater
+    {
+        public bool CanUpdate => true;
+        public string? CurrentVersion => null;
+        public Trizbort.Updates.AppUpdate? Downloaded => null;
+
+        public Task<Trizbort.Updates.AppUpdate?> CheckAsync(bool betas, bool goBack = false, CancellationToken cancel = default) =>
+            Task.FromResult<Trizbort.Updates.AppUpdate?>(null);
+
+        public Task DownloadAsync(Trizbort.Updates.AppUpdate update, Action<int> progress, CancellationToken cancel = default) =>
+            Task.CompletedTask;
+
+        public void InstallWhenClosed(Trizbort.Updates.AppUpdate update, bool reopen)
+        {
+        }
+    }
+
+    /// <summary>
     ///   The original guide's sample quick map (a city, a river, a forest, lava pits, gold mines and a palace), opened
     ///   in Recast: the finished map the quick map page builds. Lee, 26 Nov 2026.
     /// </summary>

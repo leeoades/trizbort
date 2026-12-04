@@ -324,6 +324,10 @@ the app's code gives (`Strings.Get("key", "English")`). `LanguagePacks` keeps do
 by `release.yml`), else the repository's master; a pack with no version was put there by hand and is left alone. The
 language is fixed at start-up (`App.UseChosenLanguage`, before any window or menu); a pack for another version is
 re-fetched in the background. App Settings > General > Language picks it (`AppSettingsViewModel.Language.cs`).
+After OK with a new language, `DialogService.ShowAppSettingsAsync` asks the update bar (`UpdateBarViewModel.Current`)
+to offer **Restart Now** / **Later** (`OfferRestartForLanguage`). Restart Now closes the window (asking about unsaved
+changes; `CloseCancelled` if the user stays) and, as Recast exits, `UpdateBarViewModel.OnClosing` reopens it with
+`AppRestart.Relaunch`, or through Velopack when an update is ready (installed at the same time).
 Both language catalogs can include a two-letter ISO `countryCode`, which the language selectors show as a country flag.
 The Avalonia `CountryFlag` control draws the supported country flags.
 

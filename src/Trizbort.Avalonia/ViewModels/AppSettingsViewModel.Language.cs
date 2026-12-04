@@ -21,6 +21,7 @@ public partial class AppSettingsViewModel
 
     private bool _loadingLanguage;
     private int _download;
+    private string? _languageAsShown;
 
     /// <summary>The languages there are packs for, and any put in the Languages folder by hand.</summary>
     public IReadOnlyList<LanguageInfo> Languages { get; } = LanguagePacks.Choices();
@@ -49,6 +50,19 @@ public partial class AppSettingsViewModel
     /// <summary>The chosen language is ready to use (built in, or downloaded): OK saves it.</summary>
     public bool LanguageReady => SelectedLanguage is { } language && LanguagePacks.Installed(language.Code) != null;
 
+    /// <summary>
+    ///   A language chosen this time that Recast isn't in yet: after OK, the bar offers to restart in it now or later.
+    ///   Null when the language wasn't changed, or was changed back to the one Recast is in.
+    /// </summary>
+    public LanguageInfo? LanguageToRestartFor =>
+        SelectedLanguage is { } language && LanguageReady && language.Code != _languageAsShown &&
+        language.Code != Strings.Language
+            ? language
+            : null;
+
+    /// <summary>The language chosen is the one Recast is in now: nothing to restart for.</summary>
+    public bool InRunningLanguage => SelectedLanguage?.Code == Strings.Language;
+
     private static string AppVersion =>
         (typeof(AppSettingsViewModel).Assembly
              .GetCustomAttributes(typeof(System.Reflection.AssemblyInformationalVersionAttribute), false)
@@ -58,6 +72,7 @@ public partial class AppSettingsViewModel
     private void InitializeLanguage(ApplicationSettings settings)
     {
         _loadingLanguage = true;
+        _languageAsShown = settings.Language;
         SelectedLanguage = Languages.FirstOrDefault(l => l.Code == settings.Language)
                            ?? Languages.FirstOrDefault(l => l.Code == Strings.SourceLanguage);
         LanguageStatus = string.Empty;

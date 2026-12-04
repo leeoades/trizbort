@@ -362,12 +362,16 @@ public class LanguagePackTests
             viewModel.SelectedLanguage = viewModel.Languages[0];
             await viewModel.LanguageDownload;
             viewModel.LanguageStatus.ShouldBeEmpty("English (UK) is what's in use");
+            viewModel.LanguageToRestartFor.ShouldBeNull();
+            viewModel.InRunningLanguage.ShouldBeTrue();
             viewModel.SelectedLanguage = us;
             await viewModel.LanguageDownload;
             asked.Count.ShouldBe(2);
 
             viewModel.ApplyToSettings();
             ApplicationSettingsController.AppSettings.Language.ShouldBe("en-US");
+            viewModel.LanguageToRestartFor!.Code.ShouldBe("en-US", "OK offers to restart in it");
+            viewModel.InRunningLanguage.ShouldBeFalse();
 
             // at the next start
             LanguagePacks.UseChosen("en-US", "0.0.0", out var used).ShouldBeTrue("a pack for another version is fetched again");

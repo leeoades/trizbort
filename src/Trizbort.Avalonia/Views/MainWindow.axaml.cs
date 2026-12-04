@@ -294,6 +294,7 @@ public partial class MainWindow : Window
             {
                 e.Cancel = true;
                 var canClose = await vm.CanLoseProjectAsync();
+                if (!canClose) vm.Updates?.CloseCancelled();
                 if (canClose)
                 {
                     if (vm.IsAutomapActive)
