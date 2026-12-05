@@ -354,118 +354,37 @@ public class DialogViewModelTests
     }
 
     [AvaloniaTest]
-    public void MapLabelPropertiesViewModel_InitializeAndApplyTo_RoundTripsValuesCorrectly()
+    public void MapLabelPropertiesViewModel_InitializeAndApplyTo_RoundTripsTextAndStyle()
     {
-        var label = new MapLabel(Project.Current)
-        {
-            Text = "Danger Zone",
-            TextColor = Color.Red,
-            Shape = RoomShape.SquareCorners,
-            BorderStyle = BorderDashStyle.Solid,
-            BorderColor = Color.DarkRed,
-            HasBackground = true,
-            BackgroundColor = Color.LightYellow
-        };
+        // Lee, 4 Dec 2026: a label's look is its style's; the dialog chooses the style
+        var danger = Trizbort.Setup.LabelStyles.Current.Add(LabelKind.Label, "Danger");
+        danger.TextColor = Color.Red;
+        var label = new MapLabel(Project.Current) { Text = "Danger Zone", StyleId = danger.Id };
         Project.Current.Elements.Add(label);
 
         var vm = new MapLabelPropertiesViewModel();
         vm.Initialize(label);
 
         vm.Text.ShouldBe("Danger Zone");
-        vm.TextColor.ShouldBe(Color.Red);
-        vm.Shape.ShouldBe(RoomShape.SquareCorners);
-        vm.HasOutline.ShouldBeTrue();
-        vm.BorderStyle.ShouldBe(BorderDashStyle.Solid);
-        vm.BorderColor.ShouldBe(Color.DarkRed);
-        vm.HasBackground.ShouldBeTrue();
-        vm.BackgroundColor.ShouldBe(Color.LightYellow);
+        vm.SelectedStyle!.Id.ShouldBe(danger.Id);
+        vm.Look!.TextColor.ToArgb().ShouldBe(Color.Red.ToArgb());
 
-        // Edit via ViewModel
         vm.Text = "Safe Haven";
-        vm.TextColor = Color.Green;
-        vm.Shape = RoomShape.RoundedCorners;
-        vm.HasOutline = false;
-        vm.HasBackground = false;
-
+        vm.SelectedStyle = vm.StyleOptions.First(option => option.Id != danger.Id);
         vm.ApplyTo(label);
 
         label.Text.ShouldBe("Safe Haven");
-        label.TextColor.ShouldBe(Color.Green);
-        label.Shape.ShouldBe(RoomShape.RoundedCorners);
-        label.BorderStyle.ShouldBe(BorderDashStyle.None);
-        label.HasBackground.ShouldBeFalse();
-    }
-
-    [AvaloniaTest]
-    public void MapLabelPropertiesViewModel_ShapeEnabled_WhenOutlineOrBackgroundIsOn()
-    {
-        var label = new MapLabel(Project.Current) { BorderStyle = BorderDashStyle.None, HasBackground = false };
-        Project.Current.Elements.Add(label);
-
-        var vm = new MapLabelPropertiesViewModel();
-        vm.Initialize(label);
-
-        vm.ShapeEnabled.ShouldBeFalse();
-
-        vm.HasBackground = true;
-        vm.ShapeEnabled.ShouldBeTrue();
-
-        vm.HasBackground = false;
-        vm.HasOutline = true;
-        vm.ShapeEnabled.ShouldBeTrue();
-
-        vm.HasOutline = false;
-        vm.ShapeEnabled.ShouldBeFalse();
-    }
-
-    [AvaloniaTest]
-    public void MapLabelPropertiesViewModel_ShapeEnabled_RaisesChangeNotification()
-    {
-        var vm = new MapLabelPropertiesViewModel();
-        var raised = new List<string>();
-        vm.PropertyChanged += (_, args) => raised.Add(args.PropertyName ?? string.Empty);
-
-        vm.HasBackground = true;
-
-        raised.ShouldContain(nameof(MapLabelPropertiesViewModel.ShapeEnabled));
-    }
-
-    [AvaloniaTest]
-    public void MapLabelPropertiesViewModel_EditEverySetting_RoundTripsThroughLabel()
-    {
-        var label = new MapLabel(Project.Current) { Text = "Old", BorderStyle = BorderDashStyle.None, HasBackground = false };
-        Project.Current.Elements.Add(label);
-
-        var vm = new MapLabelPropertiesViewModel();
-        vm.Initialize(label);
-        vm.Text = "Cellar";
-        vm.TextColor = Color.Green;
-        vm.HasOutline = true;
-        vm.Shape = RoomShape.Ellipse;
-        vm.BorderStyle = BorderDashStyle.DashDot;
-        vm.BorderColor = Color.Maroon;
-        vm.HasBackground = true;
-        vm.BackgroundColor = Color.Khaki;
-        vm.ApplyTo(label);
-
-        var reloaded = new MapLabelPropertiesViewModel();
-        reloaded.Initialize(label);
-
-        reloaded.Text.ShouldBe("Cellar");
-        reloaded.TextColor.ShouldBe(Color.Green);
-        reloaded.HasOutline.ShouldBeTrue();
-        reloaded.Shape.ShouldBe(RoomShape.Ellipse);
-        reloaded.BorderStyle.ShouldBe(BorderDashStyle.DashDot);
-        reloaded.BorderColor.ShouldBe(Color.Maroon);
-        reloaded.HasBackground.ShouldBeTrue();
-        reloaded.BackgroundColor.ShouldBe(Color.Khaki);
+        label.StyleId.ShouldNotBe(danger.Id);
+        label.Markdown.ShouldBeFalse();
+        Trizbort.Setup.LabelStyles.Current.Styles.Remove(danger);
     }
 
     [AvaloniaTest]
     public void MapLabelPropertiesDialog_DefaultSize_NothingIsClipped()
     {
         EnsureDialogStyles();
-        var label = new MapLabel(Project.Current) { Text = "Label", HasBackground = true };
+        // a note: its Markdown toolbar shows too
+        var label = new MapLabel(Project.Current) { Text = "## Label", Markdown = true };
         Project.Current.Elements.Add(label);
 
         var vm = new MapLabelPropertiesViewModel();
