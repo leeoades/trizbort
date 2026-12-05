@@ -113,7 +113,7 @@ public class MarkdownLabelTests
         project.Elements.Add(giant);
         project.Elements.Add(new Room(project) { Name = "Hall" });
 
-        var label = new MapLabel(project) { Text = "Find the eggs, then the way out." };
+        var label = new MapLabel(project) { Text = "Find the eggs, then the way out.", Markdown = true };
         var vm = new MapLabelPropertiesViewModel();
         vm.Initialize(label);
         var dialog = new Trizbort.Avalonia.Views.Dialogs.MapLabelPropertiesDialog { DataContext = vm };
