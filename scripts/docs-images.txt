@@ -11,15 +11,15 @@ automap-dialog.png                  AutomapSettings__main__default.png
 which-room.png                      DisambiguateRooms__main__default.png
 split-room.png                      SplitRoom-moved__main__default.png
 label-style.png                     MapLabelProperties__Style__default.png
-label-own-look.png                  MapLabelProperties-own__Style__default.png
 app-settings-general.png            AppSettings__General__default.png
 app-settings-map.png                AppSettings__Map__default.png
 language.png                        AppSettings-language__General__default.png
 language-restart.png                language-restart.png
 map-settings-lines.png              MapSettings__Lines-Grid__default.png
 map-settings-rooms.png              MapSettings__Rooms-Editing__default.png
-map-settings-styles.png             MapSettings__Styles__default.png
 map-themes.png                      MapTheme__main__default.png
+map-theme-notes.png                 MapTheme-notes__main__default.png
+map-theme-labels.png                MapTheme-labels__main__default.png
 map-settings-properties.png         MapSettings__Room-properties__default.png
 token-zoomed-out.png                here-token-zoomed-out.png
 backgrounds.png                     backgrounds.png

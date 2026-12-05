@@ -12,7 +12,24 @@ Recast version numbers start again at 0.9 and follow [semantic versioning](https
 
 ## [Unreleased]
 
+### Added
+
+- **Labels and notes:** a label is now one line of plain text, and a note is written in Markdown, with headings,
+  lists, tables and room links. Press **L** for a label or **N** for a note (or right-click, **Add**). There's no
+  Markdown tick box: a note is Markdown because it's a note.
+- **Label and note styles in Map Theme:** the **Notes** and **Labels** tabs, beside Map style, list the theme's styles,
+  each drawn with a sample. Click one to change its font, colours, outline, fill, shape and alignment, and a note's
+  headings, links and table lines. **Duplicate** makes one like it; deleting a style the map uses asks where its labels
+  go. Themes carry their styles: built-in themes have Note, Puzzle and To do, and Label, Title, Subtitle and Small print.
+
+  ![Map Theme's Notes tab: each note style with a sample.](https://raw.githubusercontent.com/leeoades/trizbort/master/Docs/images/map-theme-notes.png)
+
 ### Changed
+
+- **Label styles moved to Map Theme:** Map Settings no longer has a Styles tab, and a label's Style tab opens Map Theme
+  at its style. A style no longer takes values from another ("based on"), and a single label no longer has a look of
+  its own. Maps from older versions look the same: a Markdown label, or a plain one with several lines, becomes a
+  note, and a label with a look of its own gets a style with that look.
 
 - **Restart for a new language:** after choosing another language in Application Settings, a bar under the toolbar
   offers to **Restart Now** in it, or **Later**, as it does for an update. Recast asks about unsaved changes first, and

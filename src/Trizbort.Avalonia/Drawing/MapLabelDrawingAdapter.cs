@@ -249,9 +249,10 @@ public static class MapLabelDrawingAdapter
         if (label.Markdown)
         {
             var rule = Settings.Color[CoreColors.Border].ToPen(1);
+            var look = label.Look;
             MarkdownLabelRenderer Lay(float across) => MarkdownLabelRenderer.Lay(label.Text,
                 new global::Avalonia.Rect(0, 0, Math.Max(1, across - inset * 2), 100000), font.ToTypeface(), font.Size,
-                Brushes.Black, _linkBrush, rule);
+                Brushes.Black, _linkBrush, rule, headingSize: look.HeadingSize);
             natural = Lay(width).NaturalWidth;
             heightAt = across => Lay(across).Height;
         }
@@ -277,14 +278,21 @@ public static class MapLabelDrawingAdapter
         var font = FontOf(label);
         var textColor = label.TextColor != CoreColor.Transparent ? label.TextColor : Settings.Color[CoreColors.SmallText];
         var (across, down) = PlaceOf(label.Look, true);
+        var look = label.Look;
+        // a note style's colours for headings, links and lines (Lee, 4 Dec 2026)
+        var rule = look.RuleColor.IsEmpty ? Settings.Color[CoreColors.Border] : look.RuleColor;
+        var link = look.LinkColor.IsEmpty ? null : look.LinkColor.ToBrush();
+        var heading = look.HeadingColor.IsEmpty ? null : look.HeadingColor.ToBrush();
+        var headingSize = look.HeadingSize;
         var key = string.Join("\u0001", label.Text, font.Name, (int)font.Style, font.Size, textColor.ToArgb(),
-            textBounds.Left, textBounds.Top, textBounds.Width, textBounds.Height, across, down);
+            textBounds.Left, textBounds.Top, textBounds.Width, textBounds.Height, across, down, rule.ToArgb(),
+            look.LinkColor.ToArgb(), look.HeadingColor.ToArgb(), headingSize);
         if (cache.Markdown == null || cache.MarkdownKey != key)
         {
-            var rule = Settings.Color[CoreColors.Border];
             var area = new global::Avalonia.Rect(textBounds.Left, textBounds.Top, textBounds.Width, textBounds.Height);
             MarkdownLabelRenderer Lay(global::Avalonia.Rect where) => MarkdownLabelRenderer.Lay(label.Text, where,
-                font.ToTypeface(), font.Size, textColor.ToBrush(), _linkBrush, rule.ToPen(1), across);
+                font.ToTypeface(), font.Size, textColor.ToBrush(), link ?? _linkBrush, rule.ToPen(1), across, heading,
+                headingSize);
             cache.Markdown = Lay(area);
             // lower down: laid out again where it goes, so its links are where they're drawn
             var spare = textBounds.Height - cache.Markdown.Height;

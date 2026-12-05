@@ -2,12 +2,18 @@
 
 [Back to the guide](index.md)
 
-Labels are notes on the map: a title, a list of treasures, a reminder of a puzzle. Press **L** to add one where the
-mouse is, or right-click and choose **Add Label**. Double-click a label to edit it.
+There are two kinds, each with styles of its own:
 
-## Formatting with Markdown
+- **A label** is one line of plain text: a title, a region's name, a short mark. Press **L** to add one where the
+  mouse is, or right-click and choose **Add > Map Label**.
+- **A note** is written in Markdown, with headings, lists, tables and links to rooms: a list of treasures, how a puzzle
+  goes. Press **N**, or right-click and choose **Add > Note**.
 
-Tick **Markdown** to format the text. You don't need to remember the marks: the toolbar puts them in for you.
+Double-click either to edit it.
+
+## Formatting a note with Markdown
+
+A note's text is Markdown. You don't need to remember the marks: the toolbar puts them in for you.
 
 ![The label editor, with a table of treasures and the Add a Link panel open.](images/label-editor.png)
 
@@ -35,30 +41,18 @@ If you'd rather type the marks:
 Rooms with the same name ("Maze") have their number in the link: `[[Maze#42]]`. Right-click a room and choose **Copy
 Room Link** to get its link, then paste it into the label.
 
-A Markdown label's text starts at its top left. Older versions of Trizbort show the text as written.
+A note's text starts at its top left. Older versions of Trizbort show the text as written.
 
 ## Styles
 
-A label's look comes from a **style**: "Title", "Note", whatever the map needs. The label's **Style** tab shows the
-label's text in each of the map's styles: click the one you want. Change a style and every label using it changes
-with it.
+A label's or a note's look comes from a **style**: "Title", "Puzzle", whatever the map needs. The **Style** tab shows
+the text in each of the map's styles of its kind: click the one you want. Change a style and everything using it
+changes with it.
 
-![The label's Style tab: the label shown in each style.](images/label-style.png)
+![The label's Style tab: the label shown in each label style.](images/label-style.png)
 
-**Manage Styles...** opens the styles in Map Settings (see [Settings](settings.md#styles)). A style sets the font
-and size, bold and italic, the text colour, the outline, the background, the shape (straight edges, rounded,
-ellipse or octagon), and where the text sits: **Text Align** has buttons for left, center or right, and below them
-top, middle or bottom. With none lit, the text sits as labels always have: centered, or top left for Markdown. Click a
-lit button again to go back to that.
-
-If one label really must be different, choose **Modify this label's appearance...**. The list of styles gives way to
-**Based on**, the style it starts from, with a preview of the label as it will look and the settings to change.
-
-![A label changed from its style: Based on, a preview, and its own settings.](images/label-own-look.png)
-
-OK keeps the changes and Cancel throws them away. It's better to make a style, so labels stay alike: **Save as a New
-Style...** opens Manage Styles at a new style with the label's look. Name it and press OK, and the label uses it.
-**Reset to Style** takes the label back to its style and lists the styles again. A label that's been changed this way opens at its own settings.
+Styles are part of the map's look, so they're made and changed in **Map Theme**, on its **Notes** and **Labels** tabs
+(see [Settings](settings.md#label-and-note-styles)). **Edit Styles in Map Theme...** opens it at this style.
 
 ## Size
 

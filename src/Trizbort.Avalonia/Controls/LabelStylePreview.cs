@@ -22,9 +22,49 @@ public sealed class LabelStylePreview : Control
     public static readonly StyledProperty<string> SampleProperty =
         AvaloniaProperty.Register<LabelStylePreview, string>(nameof(Sample), "The Lighthouse\nA label in this style");
 
+    /// <summary>The sample is a note's Markdown, drawn as the map draws notes (Lee, 4 Dec 2026).</summary>
+    public static readonly StyledProperty<bool> MarkdownProperty =
+        AvaloniaProperty.Register<LabelStylePreview, bool>(nameof(Markdown));
+
+    /// <summary>The canvas and grid colours to draw on (a theme's, in the designer); unset: the map's.</summary>
+    public static readonly StyledProperty<System.Drawing.Color?> CanvasColorProperty =
+        AvaloniaProperty.Register<LabelStylePreview, System.Drawing.Color?>(nameof(CanvasColor));
+
+    public static readonly StyledProperty<System.Drawing.Color?> GridColorProperty =
+        AvaloniaProperty.Register<LabelStylePreview, System.Drawing.Color?>(nameof(GridColor));
+
+    /// <summary>The colour of table lines where the style doesn't say (a theme's border colour, in the designer).</summary>
+    public static readonly StyledProperty<System.Drawing.Color?> RuleColorProperty =
+        AvaloniaProperty.Register<LabelStylePreview, System.Drawing.Color?>(nameof(RuleColor));
+
     static LabelStylePreview()
     {
-        AffectsRender<LabelStylePreview>(LookProperty, SampleProperty);
+        AffectsRender<LabelStylePreview>(LookProperty, SampleProperty, MarkdownProperty, CanvasColorProperty,
+            GridColorProperty, RuleColorProperty);
+    }
+
+    public bool Markdown
+    {
+        get => GetValue(MarkdownProperty);
+        set => SetValue(MarkdownProperty, value);
+    }
+
+    public System.Drawing.Color? CanvasColor
+    {
+        get => GetValue(CanvasColorProperty);
+        set => SetValue(CanvasColorProperty, value);
+    }
+
+    public System.Drawing.Color? GridColor
+    {
+        get => GetValue(GridColorProperty);
+        set => SetValue(GridColorProperty, value);
+    }
+
+    public System.Drawing.Color? RuleColor
+    {
+        get => GetValue(RuleColorProperty);
+        set => SetValue(RuleColorProperty, value);
     }
 
     public ResolvedLabelStyle? Look
@@ -41,10 +81,10 @@ public sealed class LabelStylePreview : Control
 
     public override void Render(DrawingContext context)
     {
-        context.DrawRectangle(Settings.Color[Domain.Misc.Colors.Canvas].ToBrush(), null, new Rect(Bounds.Size));
+        context.DrawRectangle((CanvasColor ?? Settings.Color[Domain.Misc.Colors.Canvas]).ToBrush(), null, new Rect(Bounds.Size));
         // the map's grid behind, so a label without a background is plainly see-through (Lee, 25 Nov 2026)
         var step = Math.Max(8, (double)Settings.GridSize);
-        var gridPen = new Pen(Settings.Color[Domain.Misc.Colors.Grid].ToBrush(), 1);
+        var gridPen = new Pen((GridColor ?? Settings.Color[Domain.Misc.Colors.Grid]).ToBrush(), 1);
         for (var x = step / 2; x < Bounds.Width; x += step)
             context.DrawLine(gridPen, new Point(Math.Round(x) + 0.5, 0), new Point(Math.Round(x) + 0.5, Bounds.Height));
         for (var y = step / 2; y < Bounds.Height; y += step)
@@ -66,7 +106,19 @@ public sealed class LabelStylePreview : Control
         if (fill != null || pen != null) context.DrawGeometry(fill, pen, geometry);
 
         var font = new ThemeFont { Name = look.FontName, Size = look.FontSize, Style = look.FontStyle };
-        var (across, down) = MapLabelDrawingAdapter.PlaceOf(look, false);
+        var (across, down) = MapLabelDrawingAdapter.PlaceOf(look, Markdown);
+        if (Markdown)
+        {
+            var rule = look.RuleColor.IsEmpty ? RuleColor ?? Settings.Color[Domain.Misc.Colors.Border] : look.RuleColor;
+            var area = new Rect(bounds.Left + 5, bounds.Top + 5, Math.Max(1, bounds.Width - 10), Math.Max(1, bounds.Height - 10));
+            var note = MarkdownLabelRenderer.Lay(Sample, area, font.ToTypeface(), look.FontSize, look.TextColor.ToBrush(),
+                (look.LinkColor.IsEmpty ? ResolvedLabelStyle.UsualLinkColor : look.LinkColor).ToBrush(), rule.ToPen(1), across,
+                look.HeadingColor.IsEmpty ? null : look.HeadingColor.ToBrush(), look.HeadingSize);
+            using (context.PushClip(new Rect(bounds.Left, bounds.Top, bounds.Width, bounds.Height)))
+                note.Draw(context);
+            return;
+        }
+
         var text = new FormattedText(Sample, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, font.ToTypeface(),
             look.FontSize, look.TextColor.ToBrush())
         {

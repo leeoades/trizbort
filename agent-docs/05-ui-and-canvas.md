@@ -59,7 +59,12 @@ Room properties are edited in Map Settings (tab 5, `RoomMarksViewModel`: sample 
 `BeginDrag`). Apply calls `SaveChangedThemes` then `EditorSession.ApplyDesign(designer.Working, replace)` as one undo
 step; it asks Change/Keep/Cancel for individually styled rooms only when `MapTheme.HasIndividualStyles`. Cancel asks
 before throwing changes away. Map Settings no longer has Colours/Fonts tabs or the line, arrow, stalk, label-gap,
-shape, dark-corner, object position/gap and hand-drawn settings (Regions is tab 3, Styles tab 4, Room properties tab 5).
+shape, dark-corner, object position/gap and hand-drawn settings (Regions is tab 3, Room properties tab 4). Label and
+note styles moved from Map Settings to the designer (Lee, 4 Dec 2026): a `TabStrip` (Map style, Notes, Labels,
+`ThemeDesignerViewModel.Tab`); the Notes and Labels tabs list `StyleRows` (a `LabelStylePreview` each, on the theme's
+canvas colours) with a toolbar beside the chosen one, all changes to `MapTheme.LabelStyles` through `Change`. Deleting
+a style records a `LabelStyleMove` in the theme, done to the map's labels on Apply (`ToSave` drops the moves). The
+label's Style tab lists the styles of its kind and opens Map Theme at one (`ShowMapThemeAsync(owner, kind, id)`).
 `MapTheme.Apply` also reshapes rooms that had the old default shape (and default corners), and sets
 `DefaultObjectsPosition/Inside` from `ObjectsPosition/ObjectsInside`. The selection halo uses the SelectedLine colour. There is no Infer button: `LegacyMapFileEngine.Load(path)` runs
 `RoomStyleInference` (`Apply(whileLoading: true)`, not dirty, no undo step) as a file opens.

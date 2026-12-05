@@ -38,8 +38,9 @@ public class MarkdownLabelTests
     public void ANewLook_KeepsTheLabelsWidth_AndItsLines_GrowingTallerIfNeedBe()
     {
         var size = new Trizbort.Domain.Misc.Vector(100, 40);
-        var label = new MapLabel(Project.Current) { Text = "This is a little sticky note" };
-        label.Own = new Trizbort.Setup.LabelStyle { FontSize = 18 };
+        var big = Trizbort.Setup.LabelStyles.Current.Add(Trizbort.Domain.Enums.LabelKind.Label, "Big");
+        big.FontSize = 18;
+        var label = new MapLabel(Project.Current) { Text = "This is a little sticky note", StyleId = big.Id };
 
         MapLabelDrawingAdapter.FitText(label, size).X.ShouldBeGreaterThan(size.X); // typed: widened to fit
         var kept = MapLabelDrawingAdapter.FitText(label, size, keepWidth: true);
@@ -48,6 +49,7 @@ public class MarkdownLabelTests
 
         var roomy = new Trizbort.Domain.Misc.Vector(100, 400);
         MapLabelDrawingAdapter.FitText(label, roomy, keepWidth: true).ShouldBe(roomy);
+        Trizbort.Setup.LabelStyles.Current.Styles.Remove(big);
     }
 
     /// <summary>Lee, 22 Nov 2026: the label grows as its text does.</summary>

@@ -123,17 +123,6 @@ its [theme](#themes).
 Region** can't be renamed, but you can change its colours. Region names can't differ only in capitals. A dark fill
 needs a light text colour: Recast leaves that to you.
 
-### Styles
-
-![Map Settings, Styles: Subtitle is based on Title.](images/map-settings-styles.png)
-
-The map's label styles. Every map has **Default**. **New Style** makes one **based on** the
-style that's selected: it looks the same until you change something. What it doesn't set comes from the style it's
-based on, and the tab says where ("from Title"). **Reset** takes a value from there again. Delete a style and its
-labels take the style it was based on.
-
-Styles are saved in the map. Older versions draw each label as it looks now.
-
 ### Room properties
 
 A map's room properties belong to the map: spores only make sense in a game with spores. The page shows a sample room
@@ -152,7 +141,8 @@ delete one and its rooms lose it (on **OK**). Dark can't be renamed or deleted. 
 
 ## Themes
 
-A theme is the whole look of a map: its colours, fonts, lines, room shape and the marks on rooms' properties. Choose
+A theme is the whole look of a map: its colours, fonts, lines, room shape, the marks on rooms' properties and its
+label and note styles. Choose
 **Edit > Map Theme...**. On the left are **My themes**, then the **Built-in** themes (Classic, Parchment, Dark, High
 contrast and Sketch), with the one your map uses chosen and in view. If you've changed the map's look since, it's listed first as
 **Custom**, and stays there while the dialog is open so you can go back to it. On the right is the chosen theme on a
@@ -162,9 +152,10 @@ sample map; **Apply Theme** puts it on your map, as one undo step.
 
 - **A theme** sets the map's look. It never changes your rooms, joins, names or layout. Regions are matched by name.
   Rooms with the map's usual shape take the theme's.
-- **If some rooms, lines or labels have their own colours or shapes**, Apply asks whether to change them to the
-  theme's too or keep them. Once changed, it doesn't ask again. Labels keep their label style, so a label on a
-  coloured style isn't asked about.
+- **If some rooms or lines have their own colours or shapes**, Apply asks whether to change them to the theme's too or
+  keep them. Once changed, it doesn't ask again.
+- **Label and note styles** are matched by name: the map's style takes the theme's look, and styles the map doesn't
+  have are added. Styles only the map has stay as they are.
 - **Duplicate** copies the chosen theme into My themes, ready to change and rename. It's how you change a built-in
   theme. **Delete** takes one of your themes out of the list.
 - **Import Theme...** adds a `.trizbort-theme` file to My themes, for every map. **Export Theme...** saves the chosen
@@ -197,5 +188,32 @@ room's, so clicking the Cellar's chooses them too, and both rooms show what you'
 
 **Undo** and **Redo** (Ctrl+Z, Ctrl+Y) step through the changes to the chosen theme. Changes to your themes are saved
 when you apply; **Cancel** throws them all away (it asks first).
+
+### Label and note styles
+
+The **Notes** and **Labels** tabs, beside **Map style**, list the theme's note styles and label styles, each drawn
+with a sample on the theme's canvas. The first of each is what new notes and labels use. Built-in themes come with
+**Note**, **Puzzle** and **To do** for notes, and **Label**, **Title**, **Subtitle** and **Small print** for labels.
+
+![Map Theme, Notes: each note style showing the sample, with the toolbar beside the one chosen.](images/map-theme-notes.png)
+
+Click a style and its toolbar appears beside it:
+
+- **Text:** the font, **−** and **+** for its size, and its colour. Labels have bold and italic too; a note's Markdown
+  says which words are bold or italic.
+- **Box:** the outline (none, solid, dashed or dotted) and its colour, **Fill** and its colour, and the shape.
+- **Align:** where the text sits, across and up and down. With none lit, labels are centred and notes start at the
+  top left.
+- **Notes only:** the size and colour of **Headings** (**auto** keeps them in proportion to the text), the colour of
+  **Links**, and of **Lines**: table lines and lines across.
+- **Duplicate** makes a copy straight after it, to change into a style like it. **Delete style** takes it out; if the
+  map has labels or notes in it, you choose which style they move to. The last style of each kind can't be deleted.
+
+Type over the chosen style's name to rename it. **+ New style** adds one at the end, and **Sample text...** changes
+the text every style shows. The bar along the bottom says how many of the map's labels or notes use the chosen style.
+
+Maps from older versions keep their look: a label with Markdown ticked becomes a note, and so does a plain label with
+more than one line, its text written so it reads as it did. A label that had a look of its own gets a style with that
+look ("Title 2"). Styles are saved in the map; older versions draw each label as it looks now.
 
 Next: [Exporting](exporting.md)

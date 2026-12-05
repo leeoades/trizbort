@@ -92,7 +92,7 @@ public class CopyController
             OldId = label.Id, Text = label.Text, Position = label.Position, Size = label.Size,
             Shape = label.Shape, BorderStyle = label.BorderStyle, HasBackground = label.HasBackground,
             TextColor = label.TextColor, BorderColor = label.BorderColor, BackgroundColor = label.BackgroundColor,
-            ZOrder = label.ZOrder, Markdown = label.Markdown, StyleId = label.StyleId, Own = label.Own.Clone()
+            ZOrder = label.ZOrder, Markdown = label.Markdown, StyleId = label.StyleId, Style = label.Style.Clone()
           });
       }
       else if (element is Background background)
@@ -130,20 +130,26 @@ public class CopyController
     label.Size = copy.Size;
     label.ZOrder = copy.ZOrder;
     label.Markdown = copy.Markdown;
-    // its style, where this map has it; otherwise the look it had, as its own
-    if (copy.StyleId != null && LabelStyles.Has(copy.StyleId))
+    var kind = label.Kind;
+    var styles = LabelStyles.Current;
+    // its style, where this map has it; else this map's style of that name; else its style, added to this map
+    var style = styles.Styles.FirstOrDefault(s => s.Id == copy.StyleId && s.Kind == kind);
+    if (style == null && copy.Style != null)
     {
-      label.StyleId = copy.StyleId;
-      label.Own = copy.Own ?? new LabelStyle();
-      return;
+      style = styles.Styles.FirstOrDefault(s => s.Kind == kind &&
+                                                string.Equals(s.Name, copy.Style.Name, StringComparison.CurrentCultureIgnoreCase));
+      if (style == null)
+      {
+        style = copy.Style.Clone();
+        style.Kind = kind;
+        style.BasedOn = null;
+        style.Id = styles.Has(style.Id) || string.IsNullOrEmpty(style.Id) ? LabelStyleSet.NewId() : style.Id;
+        style.Name = styles.UniqueName(kind, style.Name ?? string.Empty);
+        styles.Styles.Add(style);
+      }
     }
 
-    label.Shape = copy.Shape;
-    label.BorderStyle = copy.BorderStyle;
-    label.HasBackground = copy.HasBackground;
-    label.TextColor = copy.TextColor;
-    label.BorderColor = copy.BorderColor;
-    label.BackgroundColor = copy.BackgroundColor;
+    label.StyleId = (style ?? styles.First(kind)).Id;
   }
 
   public ICopyObj PasteElements()
@@ -395,7 +401,9 @@ public class CopyController
     public int ZOrder { get; set; }
     public bool Markdown { get; set; }
     public string StyleId { get; set; }
-    public LabelStyle Own { get; set; }
+
+    /// <summary>Its style, so a map without it can have it.</summary>
+    public LabelStyle Style { get; set; }
   }
 
   public class CopyConnectionObj

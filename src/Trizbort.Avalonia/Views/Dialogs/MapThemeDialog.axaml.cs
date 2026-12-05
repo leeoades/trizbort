@@ -222,7 +222,97 @@ public partial class MapThemeDialog : Window
             case "biggerArrow": d.BiggerArrow(); break;
             case "shorterStalk": d.ShorterStalk(); break;
             case "longerStalk": d.LongerStalk(); break;
+            case "styleSmaller": d.StyleSmaller(); break;
+            case "styleLarger": d.StyleLarger(); break;
+            case "headingSmaller": d.HeadingSmaller(); break;
+            case "headingLarger": d.HeadingLarger(); break;
         }
+    }
+
+    // ---- the Notes and Labels tabs (Lee, 4 Dec 2026)
+
+    private void OnNewStyleClick(object? sender, RoutedEventArgs e) => _designer?.NewStyle();
+
+    private void OnDuplicateStyleClick(object? sender, RoutedEventArgs e) => _designer?.DuplicateStyle();
+
+    private void OnSampleDoneClick(object? sender, RoutedEventArgs e)
+    {
+        if (_designer != null) _designer.SampleOpen = false;
+    }
+
+    /// <summary>
+    ///   Deletes the chosen style; when the map has labels or notes in it, asks which style they move to (they move when
+    ///   the theme is applied).
+    /// </summary>
+    private async void OnDeleteStyleClick(object? sender, RoutedEventArgs e)
+    {
+        if (_designer is not { CanDeleteStyle: true } designer) return;
+        var uses = designer.SelectedStyleUses;
+        if (uses == 0)
+        {
+            designer.DeleteStyle(null);
+            return;
+        }
+
+        var others = designer.OtherStyles;
+        var choice = new ComboBox
+        {
+            ItemsSource = others.Select(other => other.Name).ToList(),
+            SelectedIndex = 0,
+            MinWidth = 200
+        };
+        string? target = null;
+        var ask = new Window
+        {
+            Title = Strings.Text("mapTheme.deleteStyleTitle", "Delete Style"),
+            Width = 420,
+            SizeToContent = SizeToContent.Height,
+            CanResize = false,
+            WindowStartupLocation = WindowStartupLocation.CenterOwner,
+            ShowInTaskbar = false
+        };
+        var move = new Button { Content = Strings.Text("mapTheme.moveAndDelete", "_Move and Delete"), IsDefault = true };
+        var cancel = new Button { Content = Strings.Text("common.cancel", "Cancel"), IsCancel = true };
+        var confirmed = false;
+        move.Click += (_, _) =>
+        {
+            confirmed = true;
+            target = choice.SelectedIndex >= 0 && choice.SelectedIndex < others.Count ? others[choice.SelectedIndex].Id : null;
+            ask.Close();
+        };
+        cancel.Click += (_, _) => ask.Close();
+        var question = designer.IsNotesTab
+            ? uses == 1
+                ? Strings.Text("mapTheme.oneNoteUsesThisStyle", "Delete \"{0}\"? 1 note uses this style. Move it to:", designer.StatusName)
+                : Strings.Text("mapTheme.notesUseThisStyle", "Delete \"{0}\"? {1} notes use this style. Move them to:", designer.StatusName, uses)
+            : uses == 1
+                ? Strings.Text("mapTheme.oneLabelUsesThisStyle", "Delete \"{0}\"? 1 label uses this style. Move it to:", designer.StatusName)
+                : Strings.Text("mapTheme.labelsUseThisStyle", "Delete \"{0}\"? {1} labels use this style. Move them to:", designer.StatusName, uses);
+        ask.Content = new StackPanel
+        {
+            Margin = new Thickness(20),
+            Spacing = 12,
+            Children =
+            {
+                new TextBlock { Text = question, TextWrapping = TextWrapping.Wrap },
+                choice,
+                new StackPanel
+                {
+                    Orientation = Orientation.Horizontal,
+                    HorizontalAlignment = HorizontalAlignment.Right,
+                    Spacing = 8,
+                    Children = { move, cancel }
+                }
+            }
+        };
+        await ask.ShowDialog(this);
+        if (confirmed) designer.DeleteStyle(target);
+    }
+
+    /// <summary>Opens at the Notes or Labels tab with a style chosen (from a label's Style tab).</summary>
+    public void ShowStyle(Trizbort.Domain.Enums.LabelKind kind, string? styleId)
+    {
+        if (_vm?.SelectedEntry?.EnsureDesigner() is { } designer) designer.ShowStyle(kind, styleId);
     }
 
     private void OnKeyDown(object? sender, KeyEventArgs e)

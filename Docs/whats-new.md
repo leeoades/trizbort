@@ -6,6 +6,14 @@ The highlights of each release, newest first. Every change is listed in the [cha
 
 ## Coming next
 
+- **Labels and notes:** labels are one line of plain text; notes are Markdown, with headings, lists, tables and room
+  links. **L** adds a label, **N** a note.
+- **Label and note styles in Map Theme:** change them on the theme's Notes and Labels tabs, each style drawn with a
+  sample. Themes carry their styles, and the built-in ones come with Puzzle and To do notes and Title, Subtitle and
+  Small print labels.
+
+    ![Map Theme's Notes tab: each note style with a sample.](images/map-theme-notes.png)
+
 - **Restart for a new language:** after choosing another language in Application Settings, Recast offers to restart in
   it now, or later.
 

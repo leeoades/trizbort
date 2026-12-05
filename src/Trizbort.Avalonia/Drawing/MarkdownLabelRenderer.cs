@@ -37,15 +37,20 @@ public sealed class MarkdownLabelRenderer
     public string? LinkAt(Point point) => _links.FirstOrDefault(link => link.Bounds.Contains(point)).Link;
 
     /// <param name="align">Paragraphs and headings across the label (lists and tables stay on the left).</param>
+    /// <param name="headingBrush">Headings' colour (a note style's); null: the text's.</param>
+    /// <param name="headingSize">A top heading's size (a note style's), smaller ones in proportion; 0: from the text's.</param>
     public static MarkdownLabelRenderer Lay(string text, Rect bounds, Typeface typeface, double fontSize, IBrush brush,
-        IBrush linkBrush, IPen rulePen, TextAlignment align = TextAlignment.Left)
+        IBrush linkBrush, IPen rulePen, TextAlignment align = TextAlignment.Left, IBrush? headingBrush = null,
+        double headingSize = 0)
     {
-        var renderer = new MarkdownLabelRenderer { _align = align };
+        var renderer = new MarkdownLabelRenderer { _align = align, _headingBrush = headingBrush, _headingSize = headingSize };
         renderer.Layout(LabelMarkdown.Parse(text), bounds, typeface, fontSize, brush, linkBrush, rulePen);
         return renderer;
     }
 
     private TextAlignment _align = TextAlignment.Left;
+    private IBrush? _headingBrush;
+    private double _headingSize;
 
     public void Draw(AvaloniaDrawingContext context)
     {
@@ -72,8 +77,9 @@ public sealed class MarkdownLabelRenderer
                 }
                 case MarkdownBlockKind.Heading:
                 {
-                    var size = fontSize * block.Level switch { 1 => 1.6, 2 => 1.3, _ => 1.12 };
-                    var text = Text(block.Spans, typeface, size, brush, linkBrush, width, true, _align);
+                    var scale = block.Level switch { 1 => 1.6, 2 => 1.3, _ => 1.12 };
+                    var size = _headingSize > 0 ? _headingSize * scale / 1.6 : fontSize * scale;
+                    var text = Text(block.Spans, typeface, size, _headingBrush ?? brush, linkBrush, width, true, _align);
                     Place(text, block.Spans, bounds.Left, y);
                     y += text.Height + fontSize * 0.25;
                     break;
