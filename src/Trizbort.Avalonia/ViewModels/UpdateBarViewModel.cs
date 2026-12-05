@@ -20,7 +20,7 @@ public sealed partial class UpdateBarViewModel : ObservableObject
     private readonly UpdateCoordinator _updates;
     private readonly Func<string, Task> _openLink;
     private readonly Action _closeWindow;
-    private readonly Func<Task>? _showFeedback;
+    private readonly Func<Task>? _openFeedback;
 
     /// <summary>The note that a test version is running was put away (Hide): it's back next time Recast starts.</summary>
     private bool _testNoteDismissed;
@@ -40,7 +40,7 @@ public sealed partial class UpdateBarViewModel : ObservableObject
         _updates = updates;
         _openLink = openLink;
         _closeWindow = closeWindow;
-        _showFeedback = showFeedback;
+        _openFeedback = showFeedback;
         _updates.Changed += (_, _) =>
         {
             if (Dispatcher.UIThread.CheckAccess()) Refresh();
@@ -131,7 +131,7 @@ public sealed partial class UpdateBarViewModel : ObservableObject
     }
 
     [RelayCommand]
-    private Task Feedback() => _showFeedback?.Invoke() ?? Task.CompletedTask;
+    private Task Feedback() => _openFeedback?.Invoke() ?? Task.CompletedTask;
 
     /// <summary>Back to the Normal Version: the newest release, downloaded, then Restart to Go Back.</summary>
     [RelayCommand]
@@ -203,7 +203,7 @@ public sealed partial class UpdateBarViewModel : ObservableObject
             Message = _updates.TestBuild is { } running
                 ? Strings.Text("updateBar.youreTryingATest", "You're trying a test version: {0}.", TestBuildName(running))
                 : Strings.Text("updateBar.youreTryingATest2", "You're trying a test version of Recast ({0}).", _updates.CurrentVersion);
-            ShowFeedback = _showFeedback != null;
+            ShowFeedback = _openFeedback != null;
             ShowLeaveTest = _updates.CanUpdate;
             DismissText = Strings.Get("updateBar.hide", "Hide");
             IsVisible = true;
@@ -289,7 +289,7 @@ public sealed partial class UpdateBarViewModel : ObservableObject
             case UpdateState.Updated when _updates.TestBuild is { } running:
                 Message = Strings.Text("updateBar.recastIsNowTestBuild", "Recast is now {0}. Try it, then say how it went.", TestBuildName(running));
                 ShowWhatsNew = true;
-                ShowFeedback = _showFeedback != null;
+                ShowFeedback = _openFeedback != null;
                 break;
             case UpdateState.Updated:
                 Message = Strings.Text("updateBar.recastHasBeenUpdatedTo", "Recast has been updated to {0}.", version);
