@@ -1,3 +1,4 @@
+using Avalonia.Controls;
 using Avalonia.Headless.NUnit;
 using NUnit.Framework;
 using Shouldly;
@@ -176,12 +177,12 @@ public class TestVersionsTests
         await vm.LoadAsync();
         var dialog = new TestVersionsDialog { DataContext = vm };
         dialog.Show();
-        dialog.FindControl<global::Avalonia.Controls.ListBox>("BuildList")!.ItemCount.ShouldBe(1);
+        dialog.FindControl<ListBox>("BuildList")!.ItemCount.ShouldBe(1);
         dialog.Close();
 
         var feedback = new TestFeedbackDialog { DataContext = new TestFeedbackViewModel(Fix(123, 2), "0.18.0-beta.pr123.2", null) };
         feedback.Show();
-        feedback.FindControl<global::Avalonia.Controls.Button>("EmailButton")!.IsVisible.ShouldBeFalse();
+        feedback.FindControl<Button>("EmailButton")!.IsVisible.ShouldBeFalse();
         feedback.Close();
     }
 }
