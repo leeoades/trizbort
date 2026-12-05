@@ -51,7 +51,7 @@ changes with it.
 
 ![The label's Style tab: the label shown in each label style.](images/label-style.png)
 
-Styles are part of the map's look, so they're made and changed in **Map Theme**, on its **Notes** and **Labels** tabs
+Styles are part of the map's look, so they're made and changed in **Map Theme**, on its **Labels** and **Notes** tabs
 (see [Settings](settings.md#label-and-note-styles)). **Edit Styles in Map Theme...** opens it at this style.
 
 ## Size

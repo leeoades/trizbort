@@ -7,6 +7,8 @@ using Avalonia.Interactivity;
 using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Threading;
+using Avalonia.Controls.Primitives;
+using Avalonia.VisualTree;
 using Microsoft.Extensions.DependencyInjection;
 using Trizbort.Avalonia.Controls;
 using Trizbort.Avalonia.Services;
@@ -44,6 +46,11 @@ public partial class MapThemeDialog : Window
         Sample.Drawn += (_, _) => Dispatcher.UIThread.Post(PlaceToolbar, DispatcherPriority.Background);
         Toolbar.SizeChanged += (_, _) => PlaceToolbar();
         Overlay.SizeChanged += (_, _) => PlaceToolbar();
+        // the Labels and Notes tabs: click a style for its toolbar, click away from them to put it away
+        StyleToolbar.SizeChanged += (_, _) => PlaceStyleToolbar();
+        StylesOverlay.SizeChanged += (_, _) => PlaceStyleToolbar();
+        StyleList.AddHandler(PointerPressedEvent, OnStyleListPressed, RoutingStrategies.Tunnel);
+        StyleList.AddHandler(ScrollViewer.ScrollChangedEvent, (_, _) => PlaceStyleToolbar());
         KeyDown += OnKeyDown;
         // the chosen theme in view when the dialog opens (Lee, 30 Nov 2026)
         Opened += (_, _) => Dispatcher.UIThread.Post(ShowChosenTheme, DispatcherPriority.Background);
@@ -92,6 +99,51 @@ public partial class MapThemeDialog : Window
     private void OnDesignerPropertyChanged(object? sender, PropertyChangedEventArgs e)
     {
         if (e.PropertyName == nameof(ThemeDesignerViewModel.Selected)) OnDesignChanged(null, EventArgs.Empty);
+        if (e.PropertyName is nameof(ThemeDesignerViewModel.SelectedStyleRow) or nameof(ThemeDesignerViewModel.HasSelectedStyle))
+            Dispatcher.UIThread.Post(PlaceStyleToolbar, DispatcherPriority.Background);
+    }
+
+    /// <summary>A press on the list but not on a style: nothing chosen, so its toolbar goes.</summary>
+    private void OnStyleListPressed(object? sender, PointerPressedEventArgs e)
+    {
+        if (_designer == null || e.Source is not Visual source) return;
+        for (var v = source; v != null && !ReferenceEquals(v, StyleList); v = v.GetVisualParent())
+            if (v is ListBoxItem or ScrollBar) return;
+        _designer.ClearStyleSelection();
+    }
+
+    /// <summary>
+    ///   Puts the chosen style's toolbar beside it, as Map style's toolbar is put beside its part: under it if it fits,
+    ///   else above it, else over the end of the list away from it.
+    /// </summary>
+    private void PlaceStyleToolbar()
+    {
+        if (_designer?.SelectedStyleRow is not { } row || StyleList.ContainerFromItem(row) is not Control item ||
+            !item.IsEffectivelyVisible)
+            return;
+
+        var top = item.TranslatePoint(new Point(0, 0), StylesOverlay) ?? default;
+        var bounds = new Rect(top, item.Bounds.Size);
+        StyleToolbar.Measure(Size.Infinity);
+        var size = StyleToolbar.DesiredSize;
+        var area = new Rect(StylesOverlay.Bounds.Size).Deflate(4);
+        const double gap = 6;
+        // lined up with the sample, not the name
+        var x = Math.Clamp(bounds.X + 140, area.X, Math.Max(area.X, area.Right - size.Width));
+        double y;
+        if (bounds.Bottom + gap + size.Height <= area.Bottom) y = bounds.Bottom + gap;
+        else if (bounds.Y - gap - size.Height >= area.Y) y = bounds.Y - gap - size.Height;
+        else
+        {
+            // no room above or below (a tall note in a short window): beside it at the right, over as little as can be
+            x = Math.Max(area.X, area.Right - size.Width);
+            y = Math.Clamp(bounds.Y, area.Y, Math.Max(area.Y, area.Bottom - size.Height));
+        }
+
+        var left = Canvas.GetLeft(StyleToolbar);
+        var oldTop = Canvas.GetTop(StyleToolbar);
+        if (double.IsNaN(left) || Math.Abs(left - x) > 0.5) Canvas.SetLeft(StyleToolbar, x);
+        if (double.IsNaN(oldTop) || Math.Abs(oldTop - y) > 0.5) Canvas.SetTop(StyleToolbar, y);
     }
 
     private void OnDesignChanged(object? sender, EventArgs e)

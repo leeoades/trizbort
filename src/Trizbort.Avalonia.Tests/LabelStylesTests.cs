@@ -42,6 +42,8 @@ public class LabelStylesTests
         var designer = new ThemeDesignerViewModel { IsEditable = !builtIn };
         designer.Initialize(builtIn ? MapTheme.BuiltInThemes()[0] : MapTheme.Capture("Mine"));
         designer.Tab = tab;
+        // as clicking the first style does
+        if (designer.StyleRows.Count > 0) designer.SelectStyle(designer.StyleRows[0].Id);
         return designer;
     }
 
@@ -134,12 +136,21 @@ public class LabelStylesTests
     // ---- Map Theme: the Notes and Labels tabs
 
     [AvaloniaTest]
-    public void NotesAndLabelsTabs_ListTheirStyles_TheFirstChosen()
+    public void NotesAndLabelsTabs_ListTheirStyles_NoneChosenUntilClicked()
     {
-        var designer = Designer(ThemeDesignerViewModel.NotesTab, builtIn: true);
+        var designer = new ThemeDesignerViewModel { IsEditable = false };
+        designer.Initialize(MapTheme.BuiltInThemes()[0]);
+        designer.Tab = ThemeDesignerViewModel.NotesTab;
         designer.StyleRows.Select(row => row.Name).ShouldBe(new[] { "Note", "Puzzle", "To do" });
         designer.StyleRows.ShouldAllBe(row => row.Markdown);
-        designer.SelectedStyleRow!.Name.ShouldBe("Note");
+        designer.SelectedStyleRow.ShouldBeNull();
+        designer.HasSelectedStyle.ShouldBeFalse();
+
+        designer.SelectedStyleRow = designer.StyleRows[1];
+        designer.HasSelectedStyle.ShouldBeTrue();
+        designer.SelectedStyleRow!.Name.ShouldBe("Puzzle");
+        designer.ClearStyleSelection();
+        designer.HasSelectedStyle.ShouldBeFalse();
         designer.StatusNew.ShouldBe("New notes use \"Note\"");
 
         designer.Tab = ThemeDesignerViewModel.LabelsTab;

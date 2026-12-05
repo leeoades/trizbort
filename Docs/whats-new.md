@@ -8,8 +8,8 @@ The highlights of each release, newest first. Every change is listed in the [cha
 
 - **Labels and notes:** labels are one line of plain text; notes are Markdown, with headings, lists, tables and room
   links. **L** adds a label, **N** a note.
-- **Label and note styles in Map Theme:** change them on the theme's Notes and Labels tabs, each style drawn with a
-  sample. Themes carry their styles, and the built-in ones come with Puzzle and To do notes and Title, Subtitle and
+- **Label and note styles in Map Theme:** change them on the theme's Labels and Notes tabs, each style drawn with a
+  sample: click one for its toolbar, as on Map style. Themes carry their styles, and the built-in ones come with Puzzle and To do notes and Title, Subtitle and
   Small print labels.
 
     ![Map Theme's Notes tab: each note style with a sample.](images/map-theme-notes.png)

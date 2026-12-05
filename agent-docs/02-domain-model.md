@@ -97,7 +97,7 @@ new labels and notes take (`EditorSession.AddLabelAsync(…, kind)`, Add Note is
 of their own. `LabelStyleSet.Adopt` brings older maps' labels up to date when a map loads: styles from
 0.16–0.18 flattened (`BasedOn` read, then dropped), plain labels with several lines made notes
 (`LabelMarkdown.Escape`), notes in label styles given note styles, and a label's old own look
-(`LegacyOwn`) made a style ("Title 2"). Styles are edited in Map Theme's Notes and Labels tabs (themes
+(`LegacyOwn`) made a style ("Title 2"). Styles are edited in Map Theme's Labels and Notes tabs (themes
 carry them: `MapTheme.LabelStyles`).
 
 Room-only selection, validation, statistics and language exporters do not include labels.

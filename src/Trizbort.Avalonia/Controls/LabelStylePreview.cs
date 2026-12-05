@@ -110,11 +110,13 @@ public sealed class LabelStylePreview : Control
         if (Markdown)
         {
             var rule = look.RuleColor.IsEmpty ? RuleColor ?? Settings.Color[Domain.Misc.Colors.Border] : look.RuleColor;
-            var area = new Rect(bounds.Left + 5, bounds.Top + 5, Math.Max(1, bounds.Width - 10), Math.Max(1, bounds.Height - 10));
+            var noteInset = MapLabelDrawingAdapter.InsetOf(look.Shape, true);
+            var area = new Rect(bounds.Left + noteInset, bounds.Top + noteInset, Math.Max(1, bounds.Width - noteInset * 2),
+                Math.Max(1, bounds.Height - noteInset * 2));
             var note = MarkdownLabelRenderer.Lay(Sample, area, font.ToTypeface(), look.FontSize, look.TextColor.ToBrush(),
                 (look.LinkColor.IsEmpty ? ResolvedLabelStyle.UsualLinkColor : look.LinkColor).ToBrush(), rule.ToPen(1), across,
                 look.HeadingColor.IsEmpty ? null : look.HeadingColor.ToBrush(), look.HeadingSize);
-            using (context.PushClip(new Rect(bounds.Left, bounds.Top, bounds.Width, bounds.Height)))
+            using (context.PushClip(area))
                 note.Draw(context);
             return;
         }

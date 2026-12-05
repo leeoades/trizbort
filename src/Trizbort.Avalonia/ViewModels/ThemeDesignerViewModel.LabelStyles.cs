@@ -21,14 +21,14 @@ namespace Trizbort.Avalonia.ViewModels;
 /// </summary>
 public partial class ThemeDesignerViewModel
 {
-    /// <summary>The tab shown: 0 Map style, 1 Notes, 2 Labels.</summary>
+    /// <summary>The tab shown: 0 Map style, 1 Labels, 2 Notes.</summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(IsMapTab), nameof(IsStylesTab), nameof(IsNotesTab), nameof(IsLabelsTab), nameof(StyleKind))]
     private int _tab;
 
     public const int MapTab = 0;
-    public const int NotesTab = 1;
-    public const int LabelsTab = 2;
+    public const int LabelsTab = 1;
+    public const int NotesTab = 2;
 
     public bool IsMapTab => Tab == MapTab;
     public bool IsStylesTab => Tab != MapTab;
@@ -96,7 +96,8 @@ public partial class ThemeDesignerViewModel
         }
 
         var styles = Styles(Working).Where(style => style.LabelKind == StyleKind).ToList();
-        if (styles.All(style => style.Id != _selectedStyleId)) _selectedStyleId = styles.FirstOrDefault()?.Id;
+        // nothing chosen (no toolbar) until a style is clicked, as on Map style
+        if (styles.All(style => style.Id != _selectedStyleId)) _selectedStyleId = null;
         var canvas = Working.ColorOf("canvas", CoreColor.White);
         var grid = Working.ColorOf("grid", CoreColor.LightGray);
         var border = Working.ColorOf("border", CoreColor.Black);
@@ -126,7 +127,7 @@ public partial class ThemeDesignerViewModel
                    nameof(StyleFillColor), nameof(StyleIsSquare), nameof(StyleIsRounded), nameof(StyleIsEllipse),
                    nameof(StyleIsOctagonal), nameof(StyleAlign), nameof(StyleVerticalAlign), nameof(HeadingSize), nameof(HeadingColor),
                    nameof(LinkColor), nameof(RuleColor), nameof(CanDeleteStyle), nameof(StatusName), nameof(StatusUse),
-                   nameof(StatusNew), nameof(StylesTitle), nameof(StylesHint), nameof(ToolbarMargin), nameof(CanvasBrush)
+                   nameof(StatusNew), nameof(StylesTitle), nameof(StylesHint), nameof(CanvasBrush)
                  })
             OnPropertyChanged(name);
     }
@@ -181,15 +182,19 @@ public partial class ThemeDesignerViewModel
     /// <summary>The map's canvas colour, behind the styles.</summary>
     public IBrush CanvasBrush => Working.ColorOf("canvas", CoreColor.White).ToBrush();
 
-    /// <summary>The toolbar beside the selected style (rows are a fixed height, so it lines up with it).</summary>
-    public Thickness ToolbarMargin
+    /// <summary>No style chosen: its toolbar goes (a click away from the styles, as on Map style).</summary>
+    public void ClearStyleSelection()
     {
-        get
-        {
-            var index = Math.Max(0, StyleRows.ToList().FindIndex(row => row.IsSelected));
-            var rowHeight = IsNotesTab ? ThemeStyleRow.NoteHeight : ThemeStyleRow.LabelHeight;
-            return new Thickness(0, Math.Min(index * (rowHeight + 4), IsNotesTab ? 200 : 260), 0, 0);
-        }
+        if (_selectedStyleId == null) return;
+        _selectedStyleId = null;
+        RefreshStyles();
+    }
+
+    /// <summary>Chooses a style (by id), as clicking it does.</summary>
+    public void SelectStyle(string? id)
+    {
+        _selectedStyleId = id;
+        RefreshStyles();
     }
 
     // ---- the selected style's look

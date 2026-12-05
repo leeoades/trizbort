@@ -48,6 +48,13 @@ public static class MapLabelDrawingAdapter
     ///   Where the text goes in a label of this look: its alignment across, and how far down the spare height it sits
     ///   (0 top, 0.5 middle, 1 bottom). Usual: centred for plain text, top left for Markdown. Lee, 25 Nov 2026.
     /// </summary>
+    /// <summary>
+    ///   How far the text sits in from the label's edge: more for an ellipse, and more for a note, whose lines and
+    ///   tables need room from its outline (Lee, 5 Dec 2026).
+    /// </summary>
+    public static float InsetOf(RoomShape shape, bool markdown) =>
+        shape == RoomShape.Ellipse ? markdown ? 15f : 11.5f : markdown ? 10f : 5f;
+
     public static (TextAlignment Across, double Down) PlaceOf(ResolvedLabelStyle look, bool markdown)
     {
         var across = look.Align switch
@@ -163,10 +170,8 @@ public static class MapLabelDrawingAdapter
         if (!string.IsNullOrEmpty(label.Text))
         {
             var textBounds = bounds;
-            if (label.Shape == RoomShape.Ellipse)
-                textBounds.Inflate(-11.5f, -11.5f);
-            else
-                textBounds.Inflate(-5, -5);
+            var textInset = InsetOf(label.Shape, label.Markdown);
+            textBounds.Inflate(-textInset, -textInset);
 
             if (label.Markdown && textBounds.Width > 0 && textBounds.Height > 0)
             {
@@ -240,8 +245,8 @@ public static class MapLabelDrawingAdapter
     {
         if (string.IsNullOrEmpty(label.Text)) return atLeast;
         var font = FontOf(label);
-        // the text's inset, as drawn: more for an ellipse
-        var inset = label.Shape == RoomShape.Ellipse ? 11.5f : 5f;
+        // the text's inset, as drawn
+        var inset = InsetOf(label.Shape, label.Markdown);
         var width = atLeast.X;
         double natural;
         Func<float, double> heightAt;

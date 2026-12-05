@@ -17,8 +17,8 @@ Recast version numbers start again at 0.9 and follow [semantic versioning](https
 - **Labels and notes:** a label is now one line of plain text, and a note is written in Markdown, with headings,
   lists, tables and room links. Press **L** for a label or **N** for a note (or right-click, **Add**). There's no
   Markdown tick box: a note is Markdown because it's a note.
-- **Label and note styles in Map Theme:** the **Notes** and **Labels** tabs, beside Map style, list the theme's styles,
-  each drawn with a sample. Click one to change its font, colours, outline, fill, shape and alignment, and a note's
+- **Label and note styles in Map Theme:** the **Labels** and **Notes** tabs, after Map style, list the theme's
+  styles, each drawn with a sample. Click one and a toolbar beside it changes its font, colours, outline, fill, shape and alignment, and a note's
   headings, links and table lines. **Duplicate** makes one like it; deleting a style the map uses asks where its labels
   go. Themes carry their styles: built-in themes have Note, Puzzle and To do, and Label, Title, Subtitle and Small print.
 

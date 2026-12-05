@@ -191,13 +191,14 @@ when you apply; **Cancel** throws them all away (it asks first).
 
 ### Label and note styles
 
-The **Notes** and **Labels** tabs, beside **Map style**, list the theme's note styles and label styles, each drawn
+The **Labels** and **Notes** tabs, after **Map style**, list the theme's label styles and note styles, each drawn
 with a sample on the theme's canvas. The first of each is what new notes and labels use. Built-in themes come with
 **Note**, **Puzzle** and **To do** for notes, and **Label**, **Title**, **Subtitle** and **Small print** for labels.
 
 ![Map Theme, Notes: each note style showing the sample, with the toolbar beside the one chosen.](images/map-theme-notes.png)
 
-Click a style and its toolbar appears beside it:
+Click a style and it's outlined, with its toolbar beside it, as on **Map style**; click away from the styles to put
+the toolbar away:
 
 - **Text:** the font, **−** and **+** for its size, and its colour. Labels have bold and italic too; a note's Markdown
   says which words are bold or italic.
@@ -209,7 +210,7 @@ Click a style and its toolbar appears beside it:
 - **Duplicate** makes a copy straight after it, to change into a style like it. **Delete style** takes it out; if the
   map has labels or notes in it, you choose which style they move to. The last style of each kind can't be deleted.
 
-Type over the chosen style's name to rename it. **+ New style** adds one at the end, and **Sample text...** changes
+Type over the outlined style's name to rename it. **+ New style** adds one at the end, and **Sample text...** changes
 the text every style shows. The bar along the bottom says how many of the map's labels or notes use the chosen style.
 
 Maps from older versions keep their look: a label with Markdown ticked becomes a note, and so does a plain label with

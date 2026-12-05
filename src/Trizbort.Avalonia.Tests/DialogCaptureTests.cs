@@ -167,11 +167,13 @@ public class DialogCaptureTests
             themeVm.SelectedEntry = themeVm.Themes.First(entry => entry.Name == "Zork maps");
             themeVm.Designer!.Selected = Trizbort.Avalonia.Controls.ThemeSampleElement.RoomName;
             CaptureDialog(output, files, "MapTheme", new MapThemeDialog { DataContext = themeVm });
-            // its note styles, and its label styles (Lee, 4 Dec 2026)
-            themeVm.Designer!.Tab = ThemeDesignerViewModel.NotesTab;
-            CaptureDialog(output, files, "MapTheme__notes", new MapThemeDialog { DataContext = themeVm });
+            // its label styles, and its note styles (Lee, 4 Dec 2026), each with a style clicked (its toolbar showing)
             themeVm.Designer!.Tab = ThemeDesignerViewModel.LabelsTab;
+            themeVm.Designer.SelectStyle(themeVm.Designer.StyleRows[1].Id);
             CaptureDialog(output, files, "MapTheme__labels", new MapThemeDialog { DataContext = themeVm });
+            themeVm.Designer!.Tab = ThemeDesignerViewModel.NotesTab;
+            themeVm.Designer.SelectStyle(themeVm.Designer.StyleRows[0].Id);
+            CaptureDialog(output, files, "MapTheme__notes", new MapThemeDialog { DataContext = themeVm });
             themeVm.Designer!.Tab = ThemeDesignerViewModel.MapTab;
             Directory.Delete(themeFolder, true);
 
