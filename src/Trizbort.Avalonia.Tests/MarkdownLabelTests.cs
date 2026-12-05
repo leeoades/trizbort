@@ -33,6 +33,27 @@ public class MarkdownLabelTests
         renderer.LinkAt(new Point(bounds.Left + 1, bounds.Top + 1)).ShouldBeNull();
     }
 
+    /// <summary>Lee, 5 Dec 2026: aligning a note moved only its first line; lists and tables go across too.</summary>
+    [AvaloniaTest]
+    public void Aligning_MovesListsAndTables_AsWellAsParagraphs()
+    {
+        var bounds = new Rect(0, 0, 400, 300);
+        const string text = "Clues\n- [[Cellar]]\n\n| Item | Room |\n|---|---|\n| Lamp | [[Attic]] |";
+        Rect LinkTo(string room, TextAlignment align) => MarkdownLabelRenderer.Lay(text, bounds,
+            new Typeface(FontFamily.Default), 13, Brushes.Black, Brushes.Blue, new Pen(Brushes.Gray), align)
+            .Links.Single(link => link.Link == "room:" + room).Bounds;
+
+        foreach (var room in new[] { "Cellar", "Attic" })
+        {
+            var left = LinkTo(room, TextAlignment.Left);
+            var centre = LinkTo(room, TextAlignment.Center);
+            var right = LinkTo(room, TextAlignment.Right);
+            centre.Left.ShouldBeGreaterThan(left.Left + 50);
+            right.Left.ShouldBeGreaterThan(centre.Left + 50);
+            right.Right.ShouldBeLessThanOrEqualTo(bounds.Right + 1);
+        }
+    }
+
     /// <summary>Lee, 25 Nov 2026: a new style (a bigger font) doesn't widen a label to unwrap its sentence.</summary>
     [AvaloniaTest]
     public void ANewLook_KeepsTheLabelsWidth_AndItsLines_GrowingTallerIfNeedBe()
