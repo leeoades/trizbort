@@ -6,6 +6,11 @@ The highlights of each release, newest first. Every change is listed in the [cha
 
 ## Coming next
 
+- **Try a fix before it's released:** **Help > Test Versions...** lists fixes waiting to be released. Try one, say how
+  it went with **Send Feedback...**, and go back to the normal version whenever you like.
+
+    ![Help > Test Versions, with two fixes to try.](images/test-versions.png)
+
 - **Restart for a new language:** after choosing another language in Application Settings, Recast offers to restart in
   it now, or later.
 

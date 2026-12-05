@@ -327,4 +327,5 @@ Setup/RoomProperties.cs: Light source
 Setup/ThemeLibrary.cs: .trizbort-theme
 UiText.cs: , Args ?? System.Array.Empty<object>())})
 UiText.cs: {Key}({string.Join(
+Updates/TestBuilds.cs: https://github.com/leeoades/trizbort-test-builds/releases/download/index/test-builds.json
 Util/PathHelper.cs: AS IS

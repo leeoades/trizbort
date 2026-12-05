@@ -239,6 +239,14 @@ public static class AppCommands
             Group = "2-about",
             ExecuteAsyncFunc = s => vm?.Updates?.CheckNowAsync() ?? Task.CompletedTask
         });
+        // fixes waiting to be merged, to try before they're released (Lee, 5 Dec 2026)
+        c.Register(new EditorCommand
+        {
+            Id = "help.testVersions",
+            MenuPath = "help",
+            Group = "2-about",
+            ExecuteAsyncFunc = s => vm?.ShowTestVersionsAsync() ?? Task.CompletedTask
+        });
         c.Register(new EditorCommand
         {
             Id = "help.about",

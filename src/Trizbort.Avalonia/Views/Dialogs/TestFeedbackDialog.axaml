@@ -1,0 +1,38 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="using:Trizbort.Avalonia.Localisation"
+        xmlns:vm="using:Trizbort.Avalonia.ViewModels"
+        x:Class="Trizbort.Avalonia.Views.Dialogs.TestFeedbackDialog"
+        x:DataType="vm:TestFeedbackViewModel"
+        Title="{l:T testFeedback.howsThisTestVersion}"
+        Width="560" Height="500"
+        MinWidth="440" MinHeight="420"
+        ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner">
+
+    <!-- How's this test version? (Lee, 5 Dec 2026): sent by the tester's browser or email program, not by Recast -->
+    <Grid RowDefinitions="Auto,Auto,Auto,*,Auto,Auto" RowSpacing="10" Margin="16">
+        <TextBlock Grid.Row="0" Text="{Binding Title}" FontWeight="SemiBold" TextWrapping="Wrap" />
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="16">
+            <RadioButton x:Name="FixedChoice" GroupName="outcome" Content="{l:T testFeedback.itsFixed}" IsChecked="{Binding Fixed}" />
+            <RadioButton GroupName="outcome" Content="{l:T testFeedback.stillAProblem}" IsChecked="{Binding StillAProblem}" />
+            <RadioButton GroupName="outcome" Content="{l:T testFeedback.somethingElse}" IsChecked="{Binding SomethingElse}" />
+        </StackPanel>
+        <TextBlock Grid.Row="2" Classes="hint" Text="{l:T testFeedback.whatDidYouTry}" TextWrapping="Wrap" />
+        <TextBox Grid.Row="3" x:Name="WordsBox" Text="{Binding Words}" AcceptsReturn="True" TextWrapping="Wrap"
+                 AutomationProperties.Name="{l:T testFeedback.yourFeedback}" />
+        <Expander Grid.Row="4" Header="{l:T testFeedback.whatsSent}">
+            <SelectableTextBlock x:Name="ReportText" Text="{Binding Report}" TextWrapping="Wrap" FontSize="12" />
+        </Expander>
+        <Grid Grid.Row="5" ColumnDefinitions="*,Auto" ColumnSpacing="12">
+            <TextBlock x:Name="SentText" Classes="hint" TextWrapping="Wrap" VerticalAlignment="Center" />
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                <Button x:Name="PostButton" Classes="dialog-button" Content="{l:T testFeedback.postOnGithub}" IsDefault="True"
+                        IsVisible="{Binding CanPost}" Click="OnPostClick" ToolTip.Tip="{l:T testFeedback.copiesItAndOpensThe}" />
+                <Button x:Name="EmailButton" Classes="dialog-button" Content="{l:T testFeedback.email}"
+                        IsVisible="{Binding CanEmail}" Click="OnEmailClick" ToolTip.Tip="{l:T testFeedback.opensYourEmailProgram}" />
+                <Button Classes="dialog-button" Content="{l:T common.close}" IsCancel="True" Click="OnCloseClick" />
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

@@ -20,6 +20,10 @@ public sealed partial class UpdateBarViewModel : ObservableObject
     private readonly UpdateCoordinator _updates;
     private readonly Func<string, Task> _openLink;
     private readonly Action _closeWindow;
+    private readonly Func<Task>? _showFeedback;
+
+    /// <summary>The note that a test version is running was put away (Hide): it's back next time Recast starts.</summary>
+    private bool _testNoteDismissed;
 
     /// <summary>The language Recast will be in after it restarts (as App Settings lists it), or null.</summary>
     private string? _restartForLanguage;
@@ -29,11 +33,14 @@ public sealed partial class UpdateBarViewModel : ObservableObject
     /// <param name="updates">What's happening.</param>
     /// <param name="openLink">Opens a web page.</param>
     /// <param name="closeWindow">Closes Recast's window, asking about unsaved changes as usual.</param>
-    public UpdateBarViewModel(UpdateCoordinator updates, Func<string, Task> openLink, Action closeWindow)
+    /// <param name="showFeedback">Opens the test version's feedback form.</param>
+    public UpdateBarViewModel(UpdateCoordinator updates, Func<string, Task> openLink, Action closeWindow,
+        Func<Task>? showFeedback = null)
     {
         _updates = updates;
         _openLink = openLink;
         _closeWindow = closeWindow;
+        _showFeedback = showFeedback;
         _updates.Changed += (_, _) =>
         {
             if (Dispatcher.UIThread.CheckAccess()) Refresh();
@@ -65,6 +72,8 @@ public sealed partial class UpdateBarViewModel : ObservableObject
     [ObservableProperty] private bool _showProgress;
     [ObservableProperty] private int _progress;
     [ObservableProperty] private string _dismissText = "Not Now";
+    [ObservableProperty] private bool _showFeedback;
+    [ObservableProperty] private bool _showLeaveTest;
 
     /// <summary>Looks for a new version now (Help > Check for Updates), and says what it found.</summary>
     public Task CheckNowAsync() => _updates.CheckAsync(true);
@@ -111,8 +120,22 @@ public sealed partial class UpdateBarViewModel : ObservableObject
     }
 
     [RelayCommand]
-    private Task WhatsNew() =>
-        _openLink(_updates.Update is { } update ? $"{ReleasesPage}/tag/recast-v{update.Version}" : ReleasesPage);
+    private Task WhatsNew()
+    {
+        // a test build: its pull request's page, where what it changes is said
+        var build = _updates.Update?.Build ?? (_updates.State == UpdateState.Updated ? _updates.TestBuild : null);
+        if (!string.IsNullOrEmpty(build?.Page)) return _openLink(build.Page);
+        return _openLink(_updates.Update is { } update && !TestBuilds.PrOf(update.Version).HasValue
+            ? $"{ReleasesPage}/tag/recast-v{update.Version}"
+            : ReleasesPage);
+    }
+
+    [RelayCommand]
+    private Task Feedback() => _showFeedback?.Invoke() ?? Task.CompletedTask;
+
+    /// <summary>Back to the Normal Version: the newest release, downloaded, then Restart to Go Back.</summary>
+    [RelayCommand]
+    private Task LeaveTest() => _updates.LeaveTestBuildAsync();
 
     [RelayCommand]
     private Task Releases() => _openLink(ReleasesPage);
@@ -128,17 +151,32 @@ public sealed partial class UpdateBarViewModel : ObservableObject
             _languageRestartDismissed = true;
             Refresh();
         }
+        else if (ShowsTestNote)
+        {
+            _testNoteDismissed = true;
+            Refresh();
+        }
         else
         {
             _updates.Dismiss();
         }
     }
 
+    /// <summary>Nothing else to say, on a test version: says which, with Send Feedback and Back to the Normal Version.</summary>
+    private bool ShowsTestNote =>
+        _updates.OnTestBuild && !_testNoteDismissed && !OffersLanguageRestart &&
+        (_updates.State == UpdateState.None || _updates.Dismissed);
+
+    /// <summary>"Test build 2 of "Notes: align lists too"", or the version when the list doesn't have it.</summary>
+    private static string TestBuildName(TestBuild build) =>
+        Strings.Text("updateBar.testBuildOf", "test build {0} of “{1}”", build.Build, build.Title ?? $"#{build.Pr}");
+
     private void Refresh()
     {
         var version = _updates.Update?.Version ?? string.Empty;
         var automatic = _updates.Mode == UpdateMode.Automatic;
         ShowDownload = ShowRestart = ShowWhatsNew = ShowReleases = ShowTryAgain = ShowProgress = false;
+        ShowFeedback = ShowLeaveTest = false;
         DismissText = "OK";
         RestartText = Strings.Get("updateBar.restartToUpdate", "Restart to Update");
         RestartTip = Strings.Get("mainWindow.closeRecastInstallTheNew",
@@ -159,10 +197,37 @@ public sealed partial class UpdateBarViewModel : ObservableObject
             return;
         }
 
+        if (ShowsTestNote)
+        {
+            // a test version is running: which, and how to say how it went or leave it (Lee, 5 Dec 2026)
+            Message = _updates.TestBuild is { } running
+                ? Strings.Text("updateBar.youreTryingATest", "You're trying a test version: {0}.", TestBuildName(running))
+                : Strings.Text("updateBar.youreTryingATest2", "You're trying a test version of Recast ({0}).", _updates.CurrentVersion);
+            ShowFeedback = _showFeedback != null;
+            ShowLeaveTest = _updates.CanUpdate;
+            DismissText = Strings.Get("updateBar.hide", "Hide");
+            IsVisible = true;
+            return;
+        }
+
+        // a test build's own words for what's ready, downloading or out
+        var test = _updates.Update?.Build;
+        var leaving = _updates.Update?.GoesBack == true && _updates.OnTestBuild;
         switch (_updates.State)
         {
             case UpdateState.Checking:
                 Message = Strings.Get("updateBar.lookingForANewVersion", "Looking for a new version of Recast...");
+                break;
+            case UpdateState.Available when leaving:
+                Message = Strings.Text("updateBar.thisTestVersionHasFinished",
+                    "This test version has finished. Go back to the normal version, Recast {0}?", version);
+                ShowDownload = true;
+                DismissText = Strings.Get("updateBar.notNow", "Not Now");
+                break;
+            case UpdateState.Available when test != null:
+                Message = Strings.Text("updateBar.testBuildIsOut", "A new {0} is out.", TestBuildName(test)) + Changed(test);
+                ShowDownload = ShowWhatsNew = true;
+                DismissText = Strings.Get("updateBar.notNow", "Not Now");
                 break;
             case UpdateState.Available:
                 Message = Strings.Text("updateBar.recastIsOut", "Recast {0} is out.", version);
@@ -170,9 +235,25 @@ public sealed partial class UpdateBarViewModel : ObservableObject
                 DismissText = Strings.Get("updateBar.notNow", "Not Now");
                 break;
             case UpdateState.Downloading:
-                Message = Strings.Text("updateBar.downloadingRecast", "Downloading Recast {0}...", version);
+                Message = test != null
+                    ? Strings.Text("updateBar.downloadingTestBuild", "Downloading {0}...", TestBuildName(test))
+                    : Strings.Text("updateBar.downloadingRecast", "Downloading Recast {0}...", version);
                 ShowProgress = true;
                 DismissText = Strings.Get("updateBar.hide", "Hide");
+                break;
+            case UpdateState.Ready when leaving:
+                Message = Strings.Text("updateBar.recastIsReadyToGoBack", "Recast {0}, the normal version, is ready to go back to.", version)
+                          + (automatic ? Strings.Get("updateBar.itWillBeInstalledWhen", " It will be installed when you close Recast.") : string.Empty);
+                ShowRestart = true;
+                RestartText = Strings.Get("updateBar.restartToGoBack", "Restart to Go Back");
+                DismissText = Strings.Get("updateBar.later", "Later");
+                break;
+            case UpdateState.Ready when test != null:
+                Message = Strings.Text("updateBar.testBuildIsReady", "{0} is ready to try.", Capitalised(TestBuildName(test)))
+                          + Changed(test)
+                          + (automatic ? Strings.Get("updateBar.itWillBeInstalledWhen", " It will be installed when you close Recast.") : string.Empty);
+                ShowRestart = ShowWhatsNew = true;
+                DismissText = Strings.Get("updateBar.later", "Later");
                 break;
             case UpdateState.Ready when _updates.Update?.GoesBack == true:
                 // going back from a test version, after turning off Get test versions
@@ -205,6 +286,11 @@ public sealed partial class UpdateBarViewModel : ObservableObject
                 Message = _updates.Error ?? Strings.Get("updateBar.couldntCheckForUpdates", "Couldn't check for updates.");
                 ShowTryAgain = true;
                 break;
+            case UpdateState.Updated when _updates.TestBuild is { } running:
+                Message = Strings.Text("updateBar.recastIsNowTestBuild", "Recast is now {0}. Try it, then say how it went.", TestBuildName(running));
+                ShowWhatsNew = true;
+                ShowFeedback = _showFeedback != null;
+                break;
             case UpdateState.Updated:
                 Message = Strings.Text("updateBar.recastHasBeenUpdatedTo", "Recast has been updated to {0}.", version);
                 ShowWhatsNew = true;
@@ -216,4 +302,11 @@ public sealed partial class UpdateBarViewModel : ObservableObject
 
         IsVisible = _updates.State != UpdateState.None && !_updates.Dismissed;
     }
+
+    /// <summary>" What's changed: ..." from a test build's note, or nothing.</summary>
+    private static string Changed(TestBuild build) =>
+        string.IsNullOrWhiteSpace(build.Note) ? string.Empty : Strings.Text("updateBar.whatsChanged", " What's changed: {0}", build.Note);
+
+    private static string Capitalised(string text) =>
+        string.IsNullOrEmpty(text) ? text : char.ToUpper(text[0], System.Globalization.CultureInfo.CurrentCulture) + text[1..];
 }
