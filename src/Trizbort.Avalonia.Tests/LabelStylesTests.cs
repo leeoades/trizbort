@@ -262,6 +262,7 @@ public class LabelStylesTests
         var entry = new ThemeEntry(MapTheme.Capture("Mine"), ThemeGroup.Mine);
         var designer = entry.EnsureDesigner();
         designer.Tab = ThemeDesignerViewModel.NotesTab;
+        designer.SelectStyle(designer.StyleRows[0].Id);
         designer.DuplicateStyle();
         designer.DeleteStyle(null);
         designer.Working.LabelStyleMoves.ShouldNotBeNull();

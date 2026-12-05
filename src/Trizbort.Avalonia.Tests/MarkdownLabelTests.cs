@@ -56,7 +56,8 @@ public class MarkdownLabelTests
     [AvaloniaTest]
     public void ALabel_GrowsToFitItsText_AndItsTables_ButNoSmallerThanItWas()
     {
-        var small = new Trizbort.Domain.Misc.Vector(120, 40);
+        // tall enough for a heading inside a note's wider margin
+        var small = new Trizbort.Domain.Misc.Vector(120, 50);
         var label = new MapLabel(Project.Current) { Markdown = true, Text = "## Treasures" };
         // fits already: as it was
         MapLabelDrawingAdapter.FitText(label, small).ShouldBe(small);
