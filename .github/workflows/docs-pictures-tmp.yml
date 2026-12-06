@@ -1,0 +1,25 @@
+name: Draw docs pictures (temporary)
+on:
+  push:
+    branches: [docs-pictures-labels]
+permissions:
+  contents: write
+jobs:
+  draw:
+    if: "!contains(github.event.head_commit.message, '[drawn]')"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+      - run: bash scripts/update-docs-images.sh
+        env:
+          DOTNET_ROLL_FORWARD: Major
+      - name: Commit the label and note pictures to this branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Docs/images/label-editor.png Docs/images/label-style.png Docs/images/map-themes.png Docs/images/map-theme-notes.png Docs/images/map-theme-labels.png
+          git commit -m "Drawn [drawn]"
+          git push
