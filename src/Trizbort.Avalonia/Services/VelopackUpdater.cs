@@ -1,3 +1,5 @@
+using System.Net.Http;
+using System.Runtime.InteropServices;
 using Trizbort.Updates;
 using Velopack;
 using Velopack.Sources;
@@ -50,10 +52,57 @@ public sealed class VelopackUpdater : IAppUpdater
             : new SimpleFileSource(new DirectoryInfo(folder));
     }
 
+    /// <summary>
+    ///   This computer, as the release channels name it. Only used for test builds: a normal copy keeps to the channel
+    ///   it was installed from, as before.
+    /// </summary>
+    public string? Platform
+    {
+        get
+        {
+            var arch = RuntimeInformation.ProcessArchitecture switch
+            {
+                Architecture.X64 => "x64",
+                Architecture.Arm64 => "arm64",
+                _ => null
+            };
+            if (arch == null) return null;
+            if (OperatingSystem.IsWindows()) return "win-" + arch;
+            if (OperatingSystem.IsMacOS()) return "osx-" + arch;
+            return OperatingSystem.IsLinux() ? "linux-" + arch : null;
+        }
+    }
+
+    // a test build's channel is its pull request's: its normal channel is named to go back to, or on to the release
+    private string? NormalChannel => TestBuilds.PrOf(CurrentVersion) != null ? Platform : null;
+
+    private static readonly HttpClient _http = new() { Timeout = TimeSpan.FromSeconds(30) };
+
+    public async Task<TestBuildIndex> TestBuildsAsync(CancellationToken cancel = default)
+    {
+        var json = await _http.GetStringAsync(TestBuilds.IndexUrl, cancel).ConfigureAwait(false);
+        return TestBuilds.Parse(json);
+    }
+
+    public async Task<AppUpdate?> CheckTestBuildAsync(TestBuild build, CancellationToken cancel = default)
+    {
+        if (!CanUpdate || Platform is not { } platform || string.IsNullOrEmpty(build.Feed)) return null;
+        var feed = build.Feed.EndsWith('/') ? build.Feed : build.Feed + "/";
+        // its own channel, so only those who chose it get it; downgrade allowed, as choosing it is going to it
+        var manager = new UpdateManager(new SimpleWebSource(feed),
+            new UpdateOptions { ExplicitChannel = build.Channel(platform), AllowVersionDowngrade = true });
+        var info = await manager.CheckForUpdatesAsync().ConfigureAwait(false);
+        cancel.ThrowIfCancellationRequested();
+        if (info == null) return null;
+        _checked = manager;
+        return new AppUpdate(info.TargetFullRelease.Version.ToString(), info, info.IsDowngrade, build);
+    }
+
     public async Task<AppUpdate?> CheckAsync(bool betas, bool goBack = false, CancellationToken cancel = default)
     {
         if (!CanUpdate) return null;
-        var manager = new UpdateManager(Source(betas), new UpdateOptions { AllowVersionDowngrade = goBack });
+        var manager = new UpdateManager(Source(betas),
+            new UpdateOptions { AllowVersionDowngrade = goBack, ExplicitChannel = NormalChannel });
         var info = await manager.CheckForUpdatesAsync().ConfigureAwait(false);
         cancel.ThrowIfCancellationRequested();
         if (info == null) return null;

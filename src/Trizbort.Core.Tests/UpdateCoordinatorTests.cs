@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using NUnit.Framework;
@@ -53,6 +54,18 @@ public class UpdateCoordinatorTests
     }
 
     public void InstallWhenClosed(AppUpdate update, bool reopen) => Installed.Add((update, reopen));
+
+    // test builds (Lee, 5 Dec 2026)
+    public string Platform { get; set; } = "win-x64";
+    public TestBuildIndex Index { get; set; } = new();
+
+    /// <summary>The newest build of each pull request online, by its number.</summary>
+    public Dictionary<int, AppUpdate> TestBuildsOnline { get; } = new();
+
+    public Task<TestBuildIndex> TestBuildsAsync(CancellationToken cancel = default) => Task.FromResult(Index);
+
+    public Task<AppUpdate> CheckTestBuildAsync(TestBuild build, CancellationToken cancel = default) =>
+      Task.FromResult(TestBuildsOnline.TryGetValue(build.Pr, out var found) && found.Version != CurrentVersion ? found : null);
   }
 
   private FakeUpdater _updater;
@@ -297,5 +310,154 @@ public class UpdateCoordinatorTests
     (await _updates.GoBackAsync()).ShouldBeFalse();
     _updates.State.ShouldBe(UpdateState.None);
     _updater.DownloadedUpdates.ShouldBeEmpty();
+  }
+
+  // ---- test builds of fixes (Lee, 5 Dec 2026)
+
+  private static TestBuild Fix(int pr, int build, string state = TestBuilds.Testing, params string[] platforms) => new()
+  {
+    Pr = pr, Build = build, Title = "Lamp", Base = "0.18.0-beta", State = state,
+    Version = TestBuilds.VersionOf("0.18.0-beta", pr, build),
+    Platforms = platforms.Length > 0 ? platforms.ToList() : new List<string> { "win-x64", "linux-x64" }
+  };
+
+  [Test]
+  public void TestBuildVersions_SayTheirPullRequestBuildAndRelease_AndSortAfterIt()
+  {
+    TestBuilds.VersionOf("0.18.0-beta", 123, 2).ShouldBe("0.18.0-beta.pr123.2");
+    TestBuilds.VersionOf("1.0.0", 7, 1).ShouldBe("1.0.0-pr7.1");
+    TestBuilds.PrOf("0.18.0-beta.pr123.2").ShouldBe(123);
+    TestBuilds.BuildOf("0.18.0-beta.pr123.2").ShouldBe(2);
+    TestBuilds.BaseOf("0.18.0-beta.pr123.2").ShouldBe("0.18.0-beta");
+    TestBuilds.BaseOf("1.0.0-pr7.1").ShouldBe("1.0.0");
+    TestBuilds.PrOf("0.18.0-beta").ShouldBeNull();
+    TestBuilds.PrOf("0.18.0-beta.2").ShouldBeNull();
+
+    TestBuilds.Compare("0.18.0-beta", "0.18.0-beta.pr123.1").ShouldBeLessThan(0);
+    TestBuilds.Compare("0.18.0-beta.pr123.1", "0.18.0-beta.pr123.2").ShouldBeLessThan(0);
+    TestBuilds.Compare("0.18.0-beta.pr123.9", "0.18.0-beta.pr123.10").ShouldBeLessThan(0);
+    TestBuilds.Compare("0.18.0-beta.pr123.2", "0.18.1-beta").ShouldBeLessThan(0);
+    TestBuilds.Compare("0.18.0-beta", "0.18.0").ShouldBeLessThan(0);
+    TestBuilds.Compare("0.18.0", "0.18.0").ShouldBe(0);
+    TestBuilds.Compare("0.19.0-beta", "0.18.0-beta.pr123.2").ShouldBeGreaterThan(0);
+  }
+
+  [Test]
+  public void TheList_IsRead_AndABadOneIsEmpty()
+  {
+    var index = TestBuilds.Parse("""
+      {"feedbackEmail": "lee@example.com", "builds": [
+        {"pr": 123, "title": "Lamp", "build": 2, "version": "0.18.0-beta.pr123.2", "state": "testing",
+         "feed": "https://example.com/pr-123/", "platforms": ["win-x64"], "built": "2026-12-05T10:00:00Z"}]}
+      """);
+    index.FeedbackEmail.ShouldBe("lee@example.com");
+    var build = index.Builds.ShouldHaveSingleItem();
+    build.IsTesting.ShouldBeTrue();
+    build.RunsOn("win-x64").ShouldBeTrue();
+    build.RunsOn("osx-arm64").ShouldBeFalse();
+    build.Channel("win-x64").ShouldBe("pr123-win-x64");
+
+    TestBuilds.Parse("not json").Builds.ShouldBeEmpty();
+    TestBuilds.Parse(null).Builds.ShouldBeEmpty();
+  }
+
+  [Test]
+  public async Task TheTestVersionsList_IsThoseBeingTestedOnThisComputer()
+  {
+    _updater.Index.Builds.Add(Fix(1, 1));
+    _updater.Index.Builds.Add(Fix(2, 1, TestBuilds.Merged));
+    _updater.Index.Builds.Add(Fix(3, 1, TestBuilds.Testing, "osx-arm64"));
+    (await _updates.ListTestBuildsAsync()).Select(build => build.Pr).ShouldBe(new[] { 1 });
+  }
+
+  [Test]
+  public async Task TryingATestBuild_DownloadsIt_ForRestartToUpdate()
+  {
+    var fix = Fix(123, 2);
+    _updater.TestBuildsOnline[123] = new AppUpdate(fix.Version);
+
+    (await _updates.TryTestBuildAsync(fix)).ShouldBeTrue();
+    _updates.State.ShouldBe(UpdateState.Ready);
+    _updates.Update!.Build.ShouldBe(fix);
+    _updates.Update.GoesBack.ShouldBeFalse();
+
+    _updates.RestartToUpdate();
+    _updates.OnClosing().ShouldBeTrue();
+    _updater.Installed.ShouldHaveSingleItem().Update.Version.ShouldBe("0.18.0-beta.pr123.2");
+  }
+
+  [Test]
+  public async Task OnATestBuild_ANewerBuildOfIt_IsOffered_AsAnyUpdateIs()
+  {
+    _updater.CurrentVersion = "0.18.0-beta.pr123.1";
+    _updater.Index.Builds.Add(Fix(123, 2));
+    _updater.TestBuildsOnline[123] = new AppUpdate("0.18.0-beta.pr123.2");
+    _updater.Online = new AppUpdate("0.19.0-beta"); // the normal version isn't looked at
+
+    await _updates.StartAsync();
+    _updates.OnTestBuild.ShouldBeTrue();
+    _updates.TestBuild!.Pr.ShouldBe(123);
+    _updates.State.ShouldBe(UpdateState.Ready);
+    _updates.Update!.Version.ShouldBe("0.18.0-beta.pr123.2");
+    _updates.Update.Build!.Build.ShouldBe(2);
+    _updater.Checks.ShouldBeEmpty();
+  }
+
+  [Test]
+  public async Task OnATestBuild_ThatsTheNewest_NothingIsOffered()
+  {
+    _updater.CurrentVersion = "0.18.0-beta.pr123.2";
+    _updater.Index.Builds.Add(Fix(123, 2));
+    _updater.TestBuildsOnline[123] = new AppUpdate("0.18.0-beta.pr123.2");
+    await _updates.CheckAsync(true);
+    _updates.State.ShouldBe(UpdateState.UpToDate);
+  }
+
+  [Test]
+  public async Task OnceItsMerged_TheReleaseWithTheFix_IsOffered_NotTheOneItWasBuiltOn()
+  {
+    _updater.CurrentVersion = "0.18.0-beta.pr123.2";
+    _updater.Index.Builds.Add(Fix(123, 2, TestBuilds.Merged));
+
+    // the release it was built on (older): not offered, it hasn't the fix
+    _updater.LastFullRelease = new AppUpdate("0.18.0-beta", null, true);
+    await _updates.CheckAsync(true);
+    _updates.State.ShouldBe(UpdateState.UpToDate);
+    _updater.Checks.ShouldBe(new[] { (true, true) });
+
+    // the next release: offered as any update
+    _updater.LastFullRelease = new AppUpdate("0.19.0-beta");
+    await _updates.CheckAsync(false);
+    _updates.State.ShouldBe(UpdateState.Ready);
+    _updates.Update!.Version.ShouldBe("0.19.0-beta");
+    _updates.Update.GoesBack.ShouldBeFalse();
+  }
+
+  [Test]
+  public async Task OnceItsClosed_GoingBackToTheNormalVersion_IsAskedFirst()
+  {
+    _mode = UpdateMode.Automatic;
+    _updater.CurrentVersion = "0.18.0-beta.pr123.2";
+    _updater.Index.Builds.Add(Fix(123, 2, TestBuilds.Closed));
+    _updater.LastFullRelease = new AppUpdate("0.18.0-beta", null, true);
+
+    await _updates.CheckAsync(false);
+    _updates.State.ShouldBe(UpdateState.Available);
+    _updates.Update!.GoesBack.ShouldBeTrue();
+    _updater.DownloadedUpdates.ShouldBeEmpty();
+  }
+
+  [Test]
+  public async Task BackToTheNormalVersion_DownloadsTheNewestRelease_ForRestartToGoBack()
+  {
+    _updater.CurrentVersion = "0.18.0-beta.pr123.2";
+    _updater.LastFullRelease = new AppUpdate("0.18.0-beta", null, true);
+    (await _updates.LeaveTestBuildAsync()).ShouldBeTrue();
+    _updates.State.ShouldBe(UpdateState.Ready);
+    _updates.Update!.GoesBack.ShouldBeTrue();
+    _updater.Checks.ShouldBe(new[] { (true, true) });
+
+    _updater.CurrentVersion = "0.18.0-beta";
+    (await _updates.LeaveTestBuildAsync()).ShouldBeFalse(); // not on one
   }
 }

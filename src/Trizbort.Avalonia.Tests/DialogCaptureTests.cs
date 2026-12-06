@@ -178,6 +178,13 @@ public class DialogCaptureTests
             CaptureDialog(output, files, "MapTheme", new MapThemeDialog { DataContext = themeVm });
             Directory.Delete(themeFolder, true);
 
+            // Help > Test Versions, on a test version, with two fixes to try (Lee, 5 Dec 2026)
+            var testUpdates = new Trizbort.Updates.UpdateCoordinator(new TestBuildsShown(), () => Trizbort.Domain.AppSettings.UpdateMode.DownloadAndAsk);
+            var testVersions = new TestVersionsViewModel(testUpdates);
+            testVersions.LoadAsync().GetAwaiter().GetResult();
+            testVersions.Selected = testVersions.Builds.FirstOrDefault();
+            CaptureDialog(output, files, "TestVersions", new TestVersionsDialog { DataContext = testVersions, Width = 640, Height = 460 });
+
             var appSettingsVm = sp.GetRequiredService<AppSettingsViewModel>();
             appSettingsVm.Initialize();
             // the guide's picture shows an installed copy, not the note a plain copy gets
@@ -365,5 +372,43 @@ public class DialogCaptureTests
             _ => { },
             (_, _) => { }).Load(path);
         loaded.ShouldBeTrue(failure?.ToString());
+    }
+
+    /// <summary>Two fixes to try, the second one running (the guide's picture of Help > Test Versions).</summary>
+    private sealed class TestBuildsShown : Trizbort.Updates.IAppUpdater
+    {
+        private static Trizbort.Updates.TestBuild Fix(int pr, int build, string title, string note, int day) => new()
+        {
+            Pr = pr, Build = build, Title = title, Note = note, Base = "0.18.0-beta",
+            Version = Trizbort.Updates.TestBuilds.VersionOf("0.18.0-beta", pr, build),
+            Platforms = new List<string> { "win-x64", "linux-x64", "osx-arm64", "osx-x64" },
+            Issue = "https://github.com/leeoades/trizbort/issues/" + (pr - 40),
+            Built = new DateTime(2026, 12, day, 12, 0, 0, DateTimeKind.Utc)
+        };
+
+        public bool CanUpdate => true;
+        public string? CurrentVersion => "0.18.0-beta.pr131.2";
+        public Trizbort.Updates.AppUpdate? Downloaded => null;
+        public string? Platform => "win-x64";
+
+        public Task<Trizbort.Updates.TestBuildIndex> TestBuildsAsync(CancellationToken cancel = default) =>
+            Task.FromResult(new Trizbort.Updates.TestBuildIndex
+            {
+                Builds =
+                {
+                    Fix(133, 1, "Notes: align moves lists and tables too", "Tables move with the alignment", 6),
+                    Fix(131, 2, "Automap: a door's name no longer becomes a room", "Doors named after a direction too", 5)
+                }
+            });
+
+        public Task<Trizbort.Updates.AppUpdate?> CheckAsync(bool betas, bool goBack = false, CancellationToken cancel = default) =>
+            Task.FromResult<Trizbort.Updates.AppUpdate?>(null);
+
+        public Task DownloadAsync(Trizbort.Updates.AppUpdate update, Action<int> progress, CancellationToken cancel = default) =>
+            Task.CompletedTask;
+
+        public void InstallWhenClosed(Trizbort.Updates.AppUpdate update, bool reopen)
+        {
+        }
     }
 }
