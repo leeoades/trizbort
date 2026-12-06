@@ -356,9 +356,11 @@ this repository only, never forks): each push builds the next test build of that
 - **Deltas:** releases and test builds are packed without delta packages. If deltas are ever turned on, a copy on a
   test build would be offered a release's delta made from a different version: check that first.
 
-Setting up, once (Lee): create the public repository `leeoades/Trizbort-Recast-test-builds` with a README (its releases need a
-commit to tag); make a fine-grained personal access token with **Contents: read and write** on that repository only;
-add it to this repository as the Actions secret `TEST_BUILDS_TOKEN`; create the label `test-build`. To give testers an
+Setting up, once (Lee, done 6 Dec 2026): the public repository `leeoades/Trizbort-Recast-test-builds` with a README
+(its releases need a commit to tag); a GitHub App (Lee's account settings > Developer settings > GitHub Apps, no
+webhook, Repository permissions Contents: read and write) installed on that repository only; its App ID and private
+key (the whole .pem) as the Actions secrets `TEST_BUILDS_APP_ID` and `TEST_BUILDS_APP_KEY` here, which
+`actions/create-github-app-token` turns into an hour's token each run; the label `test-build`. To give testers an
 email address, edit `feedbackEmail` in the `index` release's `test-builds.json` (download, edit, `gh release upload
 index --clobber`). Not yet tried end to end.
 
