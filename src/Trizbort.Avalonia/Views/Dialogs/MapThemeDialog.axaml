@@ -235,10 +235,12 @@
                                 BorderBrush="#40808080" BorderThickness="1" CornerRadius="6" ClipToBounds="True">
                             <Grid RowDefinitions="Auto,*,Auto">
                                 <Grid Grid.Row="0" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8" Margin="12,10,12,8">
-                                    <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                                    <!-- a Grid, not a StackPanel, so a long hint is cut short instead of running under the buttons -->
+                                    <Grid Grid.Column="0" ColumnDefinitions="Auto,*" ColumnSpacing="10" VerticalAlignment="Center">
                                         <TextBlock Text="{Binding StylesTitle}" FontWeight="SemiBold" />
-                                        <TextBlock Text="{Binding StylesHint}" Classes="caption" TextTrimming="CharacterEllipsis" />
-                                    </StackPanel>
+                                        <TextBlock Grid.Column="1" Text="{Binding StylesHint}" Classes="caption" TextTrimming="CharacterEllipsis"
+                                                   ToolTip.Tip="{Binding StylesHint}" />
+                                    </Grid>
                                     <ToggleButton Grid.Column="1" x:Name="SampleTextButton" Content="{l:T mapTheme.sampleText}"
                                                   IsChecked="{Binding SampleOpen}" ToolTip.Tip="{l:T mapTheme.theTextEveryStyleShows}" />
                                     <Button Grid.Column="2" x:Name="NewStyleButton" Content="{l:T mapTheme.newStyle}" Click="OnNewStyleClick"
