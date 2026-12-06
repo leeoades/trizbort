@@ -6,6 +6,8 @@ The highlights of each release, newest first. Every change is listed in the [cha
 
 ## Coming next
 
+## 0.19 (6 December 2026)
+
 - **Try a fix before it's released:** **Help > Test Versions...** lists fixes waiting to be released. Try one, say how
   it went with **Send Feedback...**, and go back to the normal version whenever you like.
 
