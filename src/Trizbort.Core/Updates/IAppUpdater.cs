@@ -8,7 +8,8 @@ namespace Trizbort.Updates;
 /// <param name="Version">"0.16.0-beta"</param>
 /// <param name="Handle">What the updater needs to download or install it.</param>
 /// <param name="GoesBack">An older version: going back from a test version to the last full release.</param>
-public sealed record AppUpdate(string Version, object Handle = null, bool GoesBack = false);
+/// <param name="Build">The test build it is, when it's one (Help > Test Versions, or a newer build of the one running).</param>
+public sealed record AppUpdate(string Version, object Handle = null, bool GoesBack = false, TestBuild Build = null);
 
 /// <summary>
 ///   Finds, downloads and installs new versions of Recast (Velopack in the app, a fake in tests). Only an installed
@@ -40,4 +41,17 @@ public interface IAppUpdater
   ///   <paramref name="reopen" />.
   /// </summary>
   void InstallWhenClosed(AppUpdate update, bool reopen);
+
+  /// <summary>This computer, as the update channels name it: win-x64, linux-x64, osx-arm64 or osx-x64 (null: unknown).</summary>
+  string Platform => null;
+
+  /// <summary>The test builds' list (<see cref="TestBuilds.IndexUrl" />).</summary>
+  Task<TestBuildIndex> TestBuildsAsync(CancellationToken cancel = default) => Task.FromResult(new TestBuildIndex());
+
+  /// <summary>
+  ///   The newest build of <paramref name="build" />'s pull request for this computer, from its own feed and channel,
+  ///   even when it's older than the version running (choosing a test version is going to it, whatever its number);
+  ///   null when this is it.
+  /// </summary>
+  Task<AppUpdate> CheckTestBuildAsync(TestBuild build, CancellationToken cancel = default) => Task.FromResult<AppUpdate>(null);
 }

@@ -440,6 +440,7 @@ command.file.smartSave,Sma_rt Save,Menu: File,"Menu item; _ marks the access key
 command.help.about,_About Trizbort...,Menu: Help,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 command.help.checkUpdates,Check for _Updates...,Menu: Help,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 command.help.online,Online _Help (User Guide),Menu: Help,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.help.testVersions,_Test Versions...,Menu: Help,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 command.map.tidy,_Tidy Map...,Menu: Edit > Rooms,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 command.nav.addOrConnect.east,Select or Add Room east,"Not on a menu: a key's name, shown in tooltips and lists of keys",Menu item
 command.nav.addOrConnect.north,Select or Add Room north,"Not on a menu: a key's name, shown in tooltips and lists of keys",Menu item
@@ -864,6 +865,7 @@ mainWindow.appliedMapTheme,Applied map theme,"Main window (status bar, automap p
 mainWindow.automapError,Automap Error,"Main window (status bar, automap panel, messages)",
 mainWindow.automapIsNotRunning,Automap is not running.,"Main window (status bar, automap panel, messages)",
 mainWindow.automapRunning,Automap Running,Main window > status bar,TextBlock text
+mainWindow.backToTheNormalVersion,Back to the Normal Version,Main window > the update bar under the toolbar,Button label
 mainWindow.closeRecastInstallTheNew,"Close Recast, install the new version and open it again. You're asked about unsaved changes first.",Main window > the update bar under the toolbar,Button tooltip
 mainWindow.deletedElementS,Deleted {0} element(s),"Main window (status bar, automap panel, messages)",{0} is how many
 mainWindow.download,Download,Main window > the update bar under the toolbar,Button label
@@ -904,6 +906,7 @@ mainWindow.select,Select,"Main window (status bar, automap panel, messages)",
 mainWindow.selected,Selected: {0} '{1}',"Main window (status bar, automap panel, messages)",{0} is a name; {1} is a name
 mainWindow.selectedAllElements,Selected all {0} elements,"Main window (status bar, automap panel, messages)",{0} is how many
 mainWindow.selectedElements,Selected {0} elements,"Main window (status bar, automap panel, messages)",{0} is how many
+mainWindow.sendFeedback,Send Feedback...,Main window > the update bar under the toolbar,Button label
 mainWindow.somewhereAutomapDoesntKnow,Somewhere automap doesn't know,"Main window (status bar, automap panel, messages)",
 mainWindow.theGameHasGoneOn,The game has gone on: paused before its next move.,"Main window (status bar, automap panel, messages)",
 mainWindow.theGameHasGoneOn2,"The game has gone on: paused before ""{0}"".","Main window (status bar, automap panel, messages)",{0} is engine.NextCommand
@@ -1522,6 +1525,35 @@ tells.nowhere,nowhere,Automap: telling apart rooms with the same name (when it a
 tells.objects,objects: {0},Automap: telling apart rooms with the same name (when it asks which room you mean),{0} is the room's objects
 tells.wayTo,{0} to {1},Automap: telling apart rooms with the same name (when it asks which room you mean),"{0} is a way out (a direction or command), {1} the room it leads to"
 tells.ways,ways: {0},Automap: telling apart rooms with the same name (when it asks which room you mean),"{0} is the ways out (tells.wayTo, separated by commas)"
+testFeedback.copiedPasteItInto,"Copied. Paste it into a comment on the page that's opened, then press Comment.",How's this test version?,“Comment” is GitHub's button: keep it in English
+testFeedback.copiesItAndOpensThe,"Copies it and opens the bug's page on GitHub, to paste into a comment.",How's this test version?,Tooltip
+testFeedback.email,Email,How's this test version?,Button label
+testFeedback.howsThisTestVersion,How's This Test Version?,How's this test version?,Window title
+testFeedback.itsFixed,It's fixed,How's this test version?,Choice
+testFeedback.opensYourEmailProgram,Opens your email program with it written.,How's this test version?,Tooltip
+testFeedback.postOnGithub,Post on GitHub,How's this test version?,Button label
+testFeedback.sendItFromYourEmail,Send it from your email program.,How's this test version?,
+testFeedback.somethingElse,Something else,How's this test version?,Choice
+testFeedback.stillAProblem,Still a problem,How's this test version?,Choice
+testFeedback.whatDidYouTry,"What did you try, and what happened? The version and your computer's system are added for you.",How's this test version?,TextBlock text
+testFeedback.whatsSent,What's sent,How's this test version?,"Expander header; what's sent is in English, for the developer"
+testFeedback.yourFeedback,Your feedback,How's this test version?,Screen reader name of the text box
+testVersions.backToTheNormalVersion,Back to the Normal Version,Help > Test Versions,Button label
+testVersions.buildOn,"Build {0}, {1}","Help > Test Versions, the list","{0} is the build number, {1} the date it was built"
+testVersions.couldntRead,Couldn't read the list of test versions: {0},Help > Test Versions,{0} is the system's error
+testVersions.downloadsTheNewestRelease,"Downloads the newest release, then offers Restart to Go Back.","Help > Test Versions, and the update bar",Tooltip
+testVersions.looking,Looking for test versions...,Help > Test Versions,
+testVersions.noneJustNow,There are no test versions for this computer just now.,Help > Test Versions,
+testVersions.readAboutIt,Read about it,"Help > Test Versions, the list",Link to the bug report
+testVersions.running, (the one you have),"Help > Test Versions, the list","After “Build 2, 5 Dec 2026” (keep the space before it)"
+testVersions.sendFeedback,Send Feedback...,Help > Test Versions,Button label
+testVersions.testVersions,Test Versions,Help > Test Versions,"Window title, and the list's screen reader name"
+testVersions.theseAreFixesWaiting,"These are fixes waiting to be released. Try one if you've been asked to, or to help test it: Recast changes to it, and you can say how it went.",Help > Test Versions,TextBlock text
+testVersions.thisCopyWasntInstalled,"This copy of Recast wasn't installed, so it can't change to a test version. To try them, {0}.",Help > Test Versions,{0} is how to install Recast
+testVersions.tryIt,Try It,Help > Test Versions,Button label
+testVersions.youCanAlwaysGoBack,You can always go back to the normal version.,Help > Test Versions,TextBlock text
+testVersions.youreTrying,You're trying build {0} of “{1}”.,Help > Test Versions,"{0} is the build number, {1} what it fixes"
+testVersions.youreTryingVersion,You're trying a test version ({0}).,Help > Test Versions,{0} is the version
 theme.error.emptyThemeColour,Empty theme colour.,Map Theme: why a theme file can't be imported,
 theme.error.emptyThemeFontName,Empty theme font name.,Map Theme: why a theme file can't be imported,
 theme.error.fontNotInstalled,The theme font '{0}' is not installed on this computer.,Map Theme: why a theme file can't be imported,{0} is the font's name
@@ -1661,14 +1693,17 @@ undo.toggleDarkness,Toggle darkness,Edit menu: Undo / Redo (named after what the
 updateBar.closeRecastAndOpenIt,Close Recast and open it again in the new language. You're asked about unsaved changes first.,"The update bar, under the toolbar","The Restart Now button's tooltip, after choosing a new language in App Settings"
 updateBar.couldntCheckForUpdates,Couldn't check for updates.,"The update bar, under the toolbar",
 updateBar.downloadingRecast,Downloading Recast {0}...,"The update bar, under the toolbar",{0} is a version number
+updateBar.downloadingTestBuild,Downloading {0}...,"The update bar, under the toolbar",{0} is “test build 2 of …”
 updateBar.hide,Hide,"The update bar, under the toolbar",
 updateBar.itWillBeInstalledWhen, It will be installed when you close Recast.,"The update bar, under the toolbar",
 updateBar.later,Later,"The update bar, under the toolbar",
 updateBar.lookingForANewVersion,Looking for a new version of Recast...,"The update bar, under the toolbar",
 updateBar.notNow,Not Now,"The update bar, under the toolbar",
 updateBar.recastHasBeenUpdatedTo,Recast has been updated to {0}.,"The update bar, under the toolbar",{0} is a version number
+updateBar.recastIsNowTestBuild,"Recast is now {0}. Try it, then say how it went.","The update bar, under the toolbar",{0} is “test build 2 of …”
 updateBar.recastIsOut,Recast {0} is out.,"The update bar, under the toolbar",{0} is a version number
 updateBar.recastIsReadyItWill,Recast {0} is ready. It will be installed when you close Recast.,"The update bar, under the toolbar",{0} is a version number
+updateBar.recastIsReadyToGoBack,"Recast {0}, the normal version, is ready to go back to.","The update bar, under the toolbar",{0} is the version
 updateBar.recastIsReadyToInstall,Recast {0} is ready to install.,"The update bar, under the toolbar",{0} is a version number
 updateBar.recastTheLastFullRelease,"Recast {0}, the last full release, is ready to go back to.","The update bar, under the toolbar",{0} is a version number
 updateBar.recastWillBeInLanguage,Recast will be in {0} after it restarts.,"The update bar, under the toolbar","After choosing a new language in App Settings; {0} is the language's name"
@@ -1676,12 +1711,20 @@ updateBar.recastWillBeInstalledToo, Recast {0} will be installed too.,"The updat
 updateBar.restartNow,Restart Now,"The update bar, under the toolbar",
 updateBar.restartToGoBack,Restart to Go Back,"The update bar, under the toolbar",
 updateBar.restartToUpdate,Restart to Update,"The update bar, under the toolbar",
+updateBar.testBuildIsOut,A new {0} is out.,"The update bar, under the toolbar",{0} is “test build 2 of …”
+updateBar.testBuildIsReady,{0} is ready to try.,"The update bar, under the toolbar",{0} is “Test build 2 of …”
+updateBar.testBuildOf,test build {0} of “{1}”,"The update bar, under the toolbar","Used in the update bar's messages about test versions; {0} is the build number, {1} what the test version fixes"
 updateBar.thisCopyOfRecastWasnt,"This copy of Recast wasn't installed, so it can't update itself. To get updates, {0}.","The update bar, under the toolbar",{0} is UpdateDownload.HowToInstall()
+updateBar.thisTestVersionHasFinished,"This test version has finished. Go back to the normal version, Recast {0}?","The update bar, under the toolbar",{0} is the version
+updateBar.whatsChanged, What's changed: {0},"The update bar, under the toolbar","Follows a message about a test version (keep the space before it); {0} is the developer's note, in English"
 updateBar.youHaveTheNewestVersion,You have the newest version of Recast.,"The update bar, under the toolbar",
 updateBar.youHaveTheNewestVersion2,You have the newest version of Recast ({0}).,"The update bar, under the toolbar",{0} is a version number
+updateBar.youreTryingATest,You're trying a test version: {0}.,"The update bar, under the toolbar",{0} is “test build 2 of …”
+updateBar.youreTryingATest2,You're trying a test version of Recast ({0}).,"The update bar, under the toolbar",{0} is the version
 updates.couldntCheck,Couldn't check for updates: {0},"The update bar, under the toolbar",{0} is the system's error
 updates.couldntDownload,Couldn't download Recast {0}: {1},"The update bar, under the toolbar","{0} is the version, {1} the system's error"
 updates.couldntFindRelease,Couldn't look for the last full release: {0},"The update bar, under the toolbar",{0} is the system's error
+updates.couldntFindTestBuild,Couldn't find the test version: {0},"The update bar, under the toolbar",{0} is the system's error
 updates.downloadTheAppimageFromThe,"download the .AppImage from the Releases page, make it executable and run it","The update bar, and App Settings > Updates (how to get updates by hand)",
 updates.downloadTrizbortrecastOsxArm64Portable,"download TrizbortRecast-osx-arm64-Portable.zip from the Releases page, unzip it and drag Trizbort Recast to Applications","The update bar, and App Settings > Updates (how to get updates by hand)",
 updates.downloadTrizbortrecastOsxX64Portable,"download TrizbortRecast-osx-x64-Portable.zip from the Releases page, unzip it and drag Trizbort Recast to Applications","The update bar, and App Settings > Updates (how to get updates by hand)",

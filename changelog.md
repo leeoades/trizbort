@@ -31,6 +31,19 @@ Recast version numbers start again at 0.9 and follow [semantic versioning](https
   its own. Maps from older versions look the same: a Markdown label, or a plain one with several lines, becomes a
   note, and a label with a look of its own gets a style with that look.
 
+## [0.19.0-beta] - 2026-12-06
+
+### Added
+
+- **Try a fix before it's released:** **Help > Test Versions...** lists fixes waiting to be released. Choose one and
+  **Try It**, and it installs like an update. While you're on one, the bar under the toolbar offers **Send
+  Feedback...** (post it on the bug's GitHub page, or email it) and **Back to the Normal Version**. Newer builds of the
+  fix are offered as they're made, and the release with the fix once it's out.
+
+  ![Help > Test Versions, with two fixes to try.](https://raw.githubusercontent.com/leeoades/trizbort/master/Docs/images/test-versions.png)
+
+### Changed
+
 - **Restart for a new language:** after choosing another language in Application Settings, a bar under the toolbar
   offers to **Restart Now** in it, or **Later**, as it does for an update. Recast asks about unsaved changes first, and
   installs an update that's ready at the same time.

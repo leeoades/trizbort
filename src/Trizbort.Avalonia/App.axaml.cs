@@ -111,7 +111,7 @@ public partial class App : Application
                 () => Trizbort.Domain.AppSettings.ApplicationSettingsController.AppSettings.TestVersions);
             Trizbort.Updates.UpdateCoordinator.Current = updates;
             var bar = new UpdateBarViewModel(updates, uri => prompts.OpenUriAsync(uri),
-                () => desktop.MainWindow?.Close());
+                () => desktop.MainWindow?.Close(), viewModel.ShowTestFeedbackAsync);
             viewModel.Updates = bar;
             UpdateBarViewModel.Current = bar;
             // installs an update if it should; reopens Recast after Restart Now for a new language

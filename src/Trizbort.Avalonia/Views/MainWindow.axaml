@@ -51,6 +51,11 @@
                         <Button Content="{l:T mainWindow.tryAgain}" IsVisible="{Binding ShowTryAgain}" Command="{Binding TryAgainCommand}" />
                         <Button Content="{l:T mainWindow.releasesPage}" IsVisible="{Binding ShowReleases}" Command="{Binding ReleasesCommand}" />
                         <Button Content="{l:T mainWindow.whatsNew}" IsVisible="{Binding ShowWhatsNew}" Command="{Binding WhatsNewCommand}" />
+                        <!-- on a test version (Lee, 5 Dec 2026) -->
+                        <Button x:Name="UpdateFeedbackButton" Content="{l:T mainWindow.sendFeedback}" IsVisible="{Binding ShowFeedback}"
+                                Command="{Binding FeedbackCommand}" />
+                        <Button x:Name="UpdateLeaveTestButton" Content="{l:T mainWindow.backToTheNormalVersion}" IsVisible="{Binding ShowLeaveTest}"
+                                Command="{Binding LeaveTestCommand}" ToolTip.Tip="{l:T testVersions.downloadsTheNewestRelease}" />
                         <Button x:Name="UpdateDismissButton" Content="{Binding DismissText}" Command="{Binding DismissCommand}" />
                     </StackPanel>
                 </Grid>

@@ -1,0 +1,378 @@
+name: "Test build (Trizbort: Recast)"
+
+# Test builds of a fix, for someone to try before it's merged (Lee, 5 Dec 2026). Label a pull request `test-build` and
+# every push to it builds the next test build (1, 2, 3, ...) for each computer, with Velopack update packages on the
+# pull request's own channel (pr123-win-x64, ...). Recast lists them in Help > Test Versions; a copy on one is offered
+# its newer builds, then the release with the fix once it's merged, or the normal version if it's closed.
+#
+# Where they go: releases of a separate, public repository (TEST_BUILDS_REPO, leeoades/Trizbort-Recast-test-builds by
+# default), as Velopack reads only a repository's ten newest releases, so test builds among Recast's own would hide its
+# real releases from everyone. One release per pull request (pr-123, its newest build only) and one called "index"
+# holding test-builds.json, the list. Writing there is done as a GitHub App installed on that repository only
+# (Contents: read and write), its ID and private key in the TEST_BUILDS_APP_ID and TEST_BUILDS_APP_KEY secrets: each run
+# gets a token lasting an hour. Setting up: agent-docs/09-build-test-and-dotnet8-port.md, Test builds.
+#
+# Only pull requests from branches of this repository are built (never a fork's): a test build goes onto testers'
+# computers.
+
+on:
+  pull_request:
+    types: [labeled, unlabeled, synchronize, reopened, closed]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: test-build-${{ github.event.pull_request.number }}
+  cancel-in-progress: ${{ github.event.action != 'closed' && github.event.action != 'unlabeled' }}
+
+env:
+  TEST_BUILDS_REPO: ${{ vars.TEST_BUILDS_REPO || 'leeoades/Trizbort-Recast-test-builds' }}
+  VPK_VERSION_TOOL: 1.2.161
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      build: ${{ steps.plan.outputs.build }}
+      remove: ${{ steps.plan.outputs.remove }}
+      version: ${{ steps.plan.outputs.version }}
+      numeric: ${{ steps.plan.outputs.numeric }}
+      number: ${{ steps.plan.outputs.number }}
+      base: ${{ steps.plan.outputs.base }}
+      note: ${{ steps.plan.outputs.note }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+
+      - name: Build, remove, or nothing
+        id: plan
+        env:
+          ACTION: ${{ github.event.action }}
+          LABEL: ${{ github.event.label.name }}
+          LABELS: ${{ toJSON(github.event.pull_request.labels.*.name) }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          set -euo pipefail
+          labelled=$(python3 -c 'import json,os; print("true" if "test-build" in json.loads(os.environ["LABELS"]) else "false")')
+          build=false; remove=false
+          if [ "$ACTION" = "closed" ] && [ "$labelled" = "true" ]; then remove=true
+          elif [ "$ACTION" = "unlabeled" ] && [ "$LABEL" = "test-build" ]; then remove=true
+          elif [ "$labelled" = "true" ] && [ "$ACTION" != "closed" ] && [ "$ACTION" != "unlabeled" ]; then
+            if [ "$ACTION" = "labeled" ] && [ "$LABEL" != "test-build" ]; then :; else build=true; fi
+          fi
+          if [ "$build" = "true" ] && [ "$HEAD_REPO" != "$REPO" ]; then
+            echo "::warning::Not building a test build of a fork's pull request."
+            build=false
+          fi
+          echo "build=$build" >> "$GITHUB_OUTPUT"
+          echo "remove=$remove" >> "$GITHUB_OUTPUT"
+          [ "$build" = "true" ] || exit 0
+
+          base=$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' src/Trizbort.Avalonia/Trizbort.Avalonia.csproj | head -1)
+          # the next build number of this pull request, from the list
+          index=$(curl -fsSL "https://github.com/$TEST_BUILDS_REPO/releases/download/index/test-builds.json" || echo '{}')
+          number=$(INDEX="$index" python3 -c '
+          import json, os
+          try: builds = json.loads(os.environ["INDEX"]).get("builds", [])
+          except Exception: builds = []
+          print(max([b.get("build", 0) for b in builds if b.get("pr") == int(os.environ["PR"])], default=0) + 1)')
+          if [[ "$base" == *-* ]]; then version="$base.pr$PR.$number"; else version="$base-pr$PR.$number"; fi
+          # the app's own four-part version: the release's numbers, then the build
+          core="${base%%-*}"
+          numeric="$core.$(( number > 65534 ? 65534 : number ))"
+          note=$(git log -1 --format=%s)
+          echo "base=$base" >> "$GITHUB_OUTPUT"
+          echo "number=$number" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "numeric=$numeric" >> "$GITHUB_OUTPUT"
+          {
+            echo "note<<NOTE_END"
+            echo "$note"
+            echo "NOTE_END"
+          } >> "$GITHUB_OUTPUT"
+          echo "Test build $number of #$PR: $version"
+
+  windows:
+    needs: plan
+    if: needs.plan.outputs.build == 'true'
+    runs-on: windows-latest
+    continue-on-error: true
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+      - name: Velopack package
+        env:
+          NUMERIC: ${{ needs.plan.outputs.numeric }}
+          VERSION: ${{ needs.plan.outputs.version }}
+          PR: ${{ github.event.pull_request.number }}
+          DOTNET_ROLL_FORWARD: Major
+        run: |
+          $out = 'publish/win-x64'
+          dotnet publish src/Trizbort.Avalonia/Trizbort.Avalonia.csproj -c Release -r win-x64 -o $out `
+            --self-contained true -p:PublishSingleFile=true `
+            -p:DebugType=none -p:Version=$env:NUMERIC -p:InformationalVersion=$env:VERSION
+          if ($LASTEXITCODE -ne 0) { throw "Publish failed." }
+          Copy-Item LICENSE.txt, PdfSharp.License.txt -Destination $out
+          Move-Item "$out/Trizbort.Avalonia.exe" "$out/TrizbortRecast.exe"
+          dotnet tool install -g vpk --version $env:VPK_VERSION_TOOL
+          vpk pack -u TrizbortRecast -v $env:VERSION -c "pr$($env:PR)-win-x64" -p $out -e TrizbortRecast.exe `
+            --packTitle "Trizbort Recast" --packAuthors "Lee Oades" --icon src/Trizbort.Avalonia/Assets/AppIcon/trizbort-recast.ico -o velopack
+          if ($LASTEXITCODE -ne 0) { throw "vpk pack failed." }
+      - uses: actions/upload-artifact@v6
+        with:
+          name: velopack-win-x64
+          path: |
+            velopack/*-full.nupkg
+            velopack/releases.*.json
+          if-no-files-found: error
+          retention-days: 3
+
+  linux:
+    needs: plan
+    if: needs.plan.outputs.build == 'true'
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+      - name: Velopack package
+        env:
+          NUMERIC: ${{ needs.plan.outputs.numeric }}
+          VERSION: ${{ needs.plan.outputs.version }}
+          PR: ${{ github.event.pull_request.number }}
+          DOTNET_ROLL_FORWARD: Major
+        run: |
+          set -euo pipefail
+          out=publish/linux-x64
+          dotnet publish src/Trizbort.Avalonia/Trizbort.Avalonia.csproj -c Release -r linux-x64 -o "$out" \
+            --self-contained true -p:PublishSingleFile=true \
+            -p:DebugType=none -p:Version="$NUMERIC" -p:InformationalVersion="$VERSION"
+          cp LICENSE.txt PdfSharp.License.txt "$out"
+          mv "$out/Trizbort.Avalonia" "$out/trizbort-recast"
+          chmod +x "$out/trizbort-recast"
+          cp packaging/linux/trizbort.desktop packaging/linux/trizbort-mime.xml "$out"
+          cp packaging/icons/trizbort-recast-256.png "$out/trizbort-recast.png"
+          dotnet tool install -g vpk --version "$VPK_VERSION_TOOL"
+          vpk pack -u TrizbortRecast -v "$VERSION" -c "pr$PR-linux-x64" -p "$out" -e trizbort-recast \
+            --packTitle "Trizbort Recast" --packAuthors "Lee Oades" --icon packaging/icons/trizbort-recast-256.png -o velopack
+      - uses: actions/upload-artifact@v6
+        with:
+          name: velopack-linux-x64
+          path: |
+            velopack/*-full.nupkg
+            velopack/releases.*.json
+          if-no-files-found: error
+          retention-days: 3
+
+  macos:
+    needs: plan
+    if: needs.plan.outputs.build == 'true'
+    runs-on: macos-15-intel
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+      - name: Velopack packages
+        env:
+          NUMERIC: ${{ needs.plan.outputs.numeric }}
+          VERSION: ${{ needs.plan.outputs.version }}
+          PR: ${{ github.event.pull_request.number }}
+          DOTNET_ROLL_FORWARD: Major
+        run: |
+          set -euo pipefail
+          dotnet tool install -g vpk --version "$VPK_VERSION_TOOL"
+          for rid in osx-arm64 osx-x64; do
+            bash packaging/macos/make-app.sh "$rid" "$NUMERIC" "$VERSION" "app-$rid.zip"
+            app="$(mktemp -d)"
+            ditto -x -k "app-$rid.zip" "$app"
+            # as release.yml: vpk adds its updater, so it signs (ad hoc) after
+            vpk pack -u TrizbortRecast -v "$VERSION" -c "pr$PR-$rid" -p "$app/Trizbort Recast.app" -e TrizbortRecast \
+              --packTitle "Trizbort Recast" --packAuthors "Lee Oades" --icon packaging/icons/trizbort-recast.icns --noInst \
+              --signAppIdentity "-" -o "velopack"
+          done
+      - uses: actions/upload-artifact@v6
+        with:
+          name: velopack-osx
+          path: |
+            velopack/*-full.nupkg
+            velopack/releases.*.json
+          if-no-files-found: error
+          retention-days: 3
+
+  publish:
+    needs: [plan, windows, linux, macos]
+    if: ${{ !cancelled() && needs.plan.outputs.build == 'true' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    # one change to the list at a time
+    concurrency:
+      group: test-builds-index
+      cancel-in-progress: false
+    steps:
+      - name: A token for the test-builds repository (from the GitHub App, for an hour)
+        id: app
+        uses: actions/create-github-app-token@v2
+        with:
+          app-id: ${{ secrets.TEST_BUILDS_APP_ID }}
+          private-key: ${{ secrets.TEST_BUILDS_APP_KEY }}
+          owner: ${{ github.repository_owner }}
+
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: velopack-*
+          path: feed
+          merge-multiple: true
+
+      - name: Publish the build and list it
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          PR: ${{ github.event.pull_request.number }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+          PR_PAGE: ${{ github.event.pull_request.html_url }}
+          REPO: ${{ github.repository }}
+          VERSION: ${{ needs.plan.outputs.version }}
+          BASE: ${{ needs.plan.outputs.base }}
+          NUMBER: ${{ needs.plan.outputs.number }}
+          NOTE: ${{ needs.plan.outputs.note }}
+        run: |
+          set -euo pipefail
+          ls -l feed
+          # the computers it was built for: those with an update list
+          platforms=$(ls feed | sed -n "s/^releases\.pr$PR-\(.*\)\.json$/\1/p" | sort | paste -sd, -)
+          if [ -z "$platforms" ]; then echo "::error::No computer's build worked."; exit 1; fi
+          for p in win-x64 linux-x64 osx-arm64 osx-x64; do
+            [[ ",$platforms," == *",$p,"* ]] || echo "::warning::No test build for $p this time (see its job)."
+          done
+
+          tag="pr-$PR"
+          if ! gh release view "$tag" -R "$TEST_BUILDS_REPO" > /dev/null 2>&1; then
+            gh release create "$tag" -R "$TEST_BUILDS_REPO" --prerelease --title "Test builds of #$PR" \
+              --notes "Test builds of https://github.com/$REPO/pull/$PR, for Recast's Help > Test Versions."
+          fi
+          # the new packages, then the lists that name them, then the old packages away
+          gh release upload "$tag" -R "$TEST_BUILDS_REPO" --clobber feed/*-full.nupkg
+          gh release upload "$tag" -R "$TEST_BUILDS_REPO" --clobber feed/releases.*.json
+          new=$(ls feed)
+          for old in $(gh release view "$tag" -R "$TEST_BUILDS_REPO" --json assets -q '.assets[].name'); do
+            if [[ "$old" == *-full.nupkg ]] && ! grep -qxF "$old" <<< "$new"; then
+              gh release delete-asset "$tag" "$old" -R "$TEST_BUILDS_REPO" -y
+            fi
+          done
+
+          # the list
+          if ! gh release view index -R "$TEST_BUILDS_REPO" > /dev/null 2>&1; then
+            gh release create index -R "$TEST_BUILDS_REPO" --prerelease --title "Test builds list" \
+              --notes "test-builds.json: the test builds Recast lists in Help > Test Versions."
+          fi
+          gh release download index -R "$TEST_BUILDS_REPO" -p test-builds.json -O current.json --clobber 2>/dev/null || echo '{}' > current.json
+          PLATFORMS="$platforms" python3 - <<'PY'
+          import datetime, json, os, re
+          try: index = json.load(open("current.json"))
+          except Exception: index = {}
+          index.setdefault("feedbackEmail", None)
+          builds = [b for b in index.get("builds", []) if b.get("pr") != int(os.environ["PR"])]
+          body = os.environ.get("PR_BODY") or ""
+          title = os.environ["PR_TITLE"]
+          # "Test title: ..." in the pull request's description words it for testers
+          named = re.search(r"^\s*Test title:\s*(.+)$", body, re.M | re.I)
+          if named: title = named.group(1).strip()
+          fixes = re.search(r"\b(?:fix(?:es|ed)?|close[sd]?|resolve[sd]?)\s+#(\d+)", body, re.I)
+          repo, pr = os.environ["REPO"], int(os.environ["PR"])
+          builds.append({
+            "pr": pr,
+            "title": title,
+            "note": os.environ.get("NOTE", "").strip(),
+            "issue": f"https://github.com/{repo}/issues/{fixes.group(1)}" if fixes else None,
+            "page": os.environ["PR_PAGE"],
+            "build": int(os.environ["NUMBER"]),
+            "version": os.environ["VERSION"],
+            "base": os.environ["BASE"],
+            "state": "testing",
+            "feed": f"https://github.com/{os.environ['TEST_BUILDS_REPO']}/releases/download/pr-{pr}/",
+            "platforms": os.environ["PLATFORMS"].split(","),
+            "built": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+          })
+          index["builds"] = sorted(builds, key=lambda b: b["pr"])
+          json.dump(index, open("test-builds.json", "w"), indent=2)
+          PY
+          gh release upload index -R "$TEST_BUILDS_REPO" --clobber test-builds.json
+          cat test-builds.json
+
+      - name: Say so on the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+          NUMBER: ${{ needs.plan.outputs.number }}
+          VERSION: ${{ needs.plan.outputs.version }}
+        run: |
+          gh pr comment "$PR" -R "$REPO" --body "Test build $NUMBER ($VERSION) is ready. To try it: in Recast (installed, not a zip copy), **Help > Test Versions...**, choose this fix and **Try It**. Anyone already on an earlier build of it is offered this one."
+
+  remove:
+    needs: plan
+    if: needs.plan.outputs.remove == 'true' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    concurrency:
+      group: test-builds-index
+      cancel-in-progress: false
+    steps:
+      - name: A token for the test-builds repository (from the GitHub App, for an hour)
+        id: app
+        uses: actions/create-github-app-token@v2
+        with:
+          app-id: ${{ secrets.TEST_BUILDS_APP_ID }}
+          private-key: ${{ secrets.TEST_BUILDS_APP_KEY }}
+          owner: ${{ github.repository_owner }}
+
+      - name: Mark it merged or closed, and take its packages away
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          PR: ${{ github.event.pull_request.number }}
+          MERGED: ${{ github.event.pull_request.merged }}
+          ACTION: ${{ github.event.action }}
+        run: |
+          set -euo pipefail
+          gh release download index -R "$TEST_BUILDS_REPO" -p test-builds.json -O current.json --clobber 2>/dev/null || exit 0
+          # merged: copies on it are offered the release with the fix once it's out; closed (or unlabelled): offered the
+          # normal version. Entries that ended over 60 days ago are dropped.
+          python3 - <<'PY'
+          import datetime, json, os
+          index = json.load(open("current.json"))
+          now = datetime.datetime.now(datetime.timezone.utc)
+          state = "merged" if os.environ["MERGED"] == "true" and os.environ["ACTION"] == "closed" else "closed"
+          kept = []
+          for b in index.get("builds", []):
+            if b.get("pr") == int(os.environ["PR"]):
+              b["state"] = state
+              b["ended"] = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+            ended = b.get("ended")
+            if ended and (now - datetime.datetime.strptime(ended, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=datetime.timezone.utc)).days > 60:
+              continue
+            kept.append(b)
+          index["builds"] = kept
+          json.dump(index, open("test-builds.json", "w"), indent=2)
+          PY
+          gh release upload index -R "$TEST_BUILDS_REPO" --clobber test-builds.json
+          gh release delete "pr-$PR" -R "$TEST_BUILDS_REPO" --cleanup-tag -y || true

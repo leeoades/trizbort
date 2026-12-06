@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using Trizbort.Domain.AppSettings;
@@ -98,6 +100,21 @@ public sealed class UpdateCoordinator
 
   public UpdateMode Mode => _mode();
 
+  /// <summary>The pull request of the test build running, or null when this isn't one (Lee, 5 Dec 2026).</summary>
+  public int? TestBuildPr => TestBuilds.PrOf(CurrentVersion);
+
+  /// <summary>True when this copy is a test build of a fix, from Help > Test Versions.</summary>
+  public bool OnTestBuild => TestBuildPr != null;
+
+  /// <summary>The test build running, as the list has it: null until the list is read, or once it's off the list.</summary>
+  public TestBuild TestBuild { get; private set; }
+
+  /// <summary>The test builds' list as last read (its feedback email, say), or null.</summary>
+  public TestBuildIndex TestBuildIndex { get; private set; }
+
+  /// <summary>This computer, as the update channels name it.</summary>
+  public string Platform => _updater.Platform;
+
   /// <summary>Raised whenever any of the above changes (on whatever thread the change happened).</summary>
   public event EventHandler Changed;
 
@@ -143,7 +160,7 @@ public sealed class UpdateCoordinator
     AppUpdate found;
     try
     {
-      found = await _updater.CheckAsync(Betas, false, cancel);
+      found = OnTestBuild ? await CheckWhileTestingAsync(cancel) : await _updater.CheckAsync(Betas, false, cancel);
     }
     catch (Exception ex) when (ex is not OperationCanceledException)
     {
@@ -171,7 +188,8 @@ public sealed class UpdateCoordinator
 
     Update = found;
     Dismissed = false;
-    if (Mode == UpdateMode.Notify)
+    // leaving a test build that's finished is always asked first, whatever the mode
+    if (Mode == UpdateMode.Notify || found.GoesBack)
     {
       Set(UpdateState.Available);
       return;
@@ -237,6 +255,100 @@ public sealed class UpdateCoordinator
     Dismissed = false;
     await DownloadAsync(cancel);
     return State == UpdateState.Ready;
+  }
+
+  /// <summary>
+  ///   Help > Test Versions: the test builds that can be tried on this computer, newest first. Throws when the list
+  ///   can't be read.
+  /// </summary>
+  public async Task<IReadOnlyList<TestBuild>> ListTestBuildsAsync(CancellationToken cancel = default)
+  {
+    var index = await _updater.TestBuildsAsync(cancel);
+    Remember(index);
+    return index.Builds.Where(build => build.IsTesting && build.RunsOn(Platform))
+      .OrderByDescending(build => build.Built).ToList();
+  }
+
+  /// <summary>
+  ///   Trying a test build: finds it and downloads it, ready for Restart to Update. False when it can't be (this copy
+  ///   can't update itself, it's the build running, or it failed: the bar says why).
+  /// </summary>
+  public async Task<bool> TryTestBuildAsync(TestBuild build, CancellationToken cancel = default)
+  {
+    if (build == null || !_updater.CanUpdate || State == UpdateState.Downloading) return false;
+    AppUpdate found;
+    try
+    {
+      found = await _updater.CheckTestBuildAsync(build, cancel);
+    }
+    catch (Exception ex) when (ex is not OperationCanceledException)
+    {
+      Fail(new UiText("updates.couldntFindTestBuild", ex.Message));
+      return false;
+    }
+
+    if (found == null) return false;
+    Update = found with { Build = build, GoesBack = false };
+    Dismissed = false;
+    await DownloadAsync(cancel);
+    return State == UpdateState.Ready;
+  }
+
+  /// <summary>
+  ///   Back to the Normal Version, from a test build: the newest release (betas too, as chosen), even when it's older,
+  ///   downloaded and ready for Restart to Go Back. False when there's none, or it failed.
+  /// </summary>
+  public async Task<bool> LeaveTestBuildAsync(CancellationToken cancel = default)
+  {
+    if (!_updater.CanUpdate || !OnTestBuild || State == UpdateState.Downloading) return false;
+    AppUpdate found;
+    try
+    {
+      found = await _updater.CheckAsync(Betas, true, cancel);
+    }
+    catch (Exception ex) when (ex is not OperationCanceledException)
+    {
+      Fail(new UiText("updates.couldntFindRelease", ex.Message));
+      return false;
+    }
+
+    if (found == null) return false;
+    Update = found with { GoesBack = true };
+    Dismissed = false;
+    await DownloadAsync(cancel);
+    return State == UpdateState.Ready;
+  }
+
+  /// <summary>
+  ///   On a test build: a newer build of it while it's being tested; once it's merged, the release with the fix (one
+  ///   newer than the release it was built on); once it's closed or off the list, going back to the normal version.
+  /// </summary>
+  private async Task<AppUpdate> CheckWhileTestingAsync(CancellationToken cancel)
+  {
+    Remember(await _updater.TestBuildsAsync(cancel));
+    var build = TestBuild;
+    if (build is { IsTesting: true } && build.RunsOn(Platform))
+    {
+      var next = await _updater.CheckTestBuildAsync(build, cancel);
+      return next != null && TestBuilds.Compare(next.Version, CurrentVersion) > 0 ? next with { Build = build, GoesBack = false } : null;
+    }
+
+    var release = await _updater.CheckAsync(Betas, true, cancel);
+    if (release == null) return null;
+    if (build?.IsMerged == true)
+    {
+      var builtOn = build.Base ?? TestBuilds.BaseOf(CurrentVersion);
+      return TestBuilds.Compare(release.Version, builtOn) > 0 ? release with { GoesBack = false } : null;
+    }
+
+    return release with { GoesBack = true };
+  }
+
+  private void Remember(TestBuildIndex index)
+  {
+    TestBuildIndex = index ?? new TestBuildIndex();
+    TestBuild = OnTestBuild ? TestBuildIndex.Builds.FirstOrDefault(build => build.Pr == TestBuildPr) : null;
+    Changed?.Invoke(this, EventArgs.Empty);
   }
 
   /// <summary>Not Now / Later: puts the bar away. The update stays downloaded, for next time.</summary>

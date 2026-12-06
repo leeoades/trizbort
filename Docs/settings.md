@@ -82,6 +82,25 @@ Only installed copies update themselves (see [Getting started](getting-started.m
 copy from a zip, the Updates settings say it can't update itself and which download to install on your computer, as
 does **Check for Updates**. Install Recast from there and your settings come with you.
 
+### Test versions of fixes
+
+When you report a bug, you may be asked to try the fix before it's released. **Help > Test Versions...** lists the
+fixes waiting to be released that run on your computer. Choose one and **Try It**: it downloads, and the bar offers
+**Restart to Update**, as for any update. There's nothing else to install.
+
+![Help > Test Versions, with two fixes to try.](images/test-versions.png)
+
+While you're on a test version, the bar says which one, with:
+
+- **Send Feedback...**: say whether it's fixed, still a problem or something else, in your own words. Recast adds the
+  version and your computer's system. **Post on GitHub** copies it and opens the bug's page for you to paste it into a
+  comment; **Email** opens your email program with it written, when there's an address to send it to.
+- **Back to the Normal Version**: downloads the newest release, then **Restart to Go Back**.
+
+If the fix is changed after you've tried it, the new build is offered the same way, with a line saying what's changed.
+Once the fix is released you're offered that release and are back on normal updates; if it's dropped, you're asked
+whether to go back to the normal version. Only installed copies can change to a test version.
+
 ## Map settings
 
 ### Map Details

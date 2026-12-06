@@ -322,6 +322,48 @@ unsigned; SmartScreen warnings are possible. No ClickOnce migration is provided:
 old builds need to download this fork's release manually first. The workflow uses its built-in
 token with `contents: write`, not a personal access token.
 
+### Test builds (Help > Test Versions)
+
+Lee, 5 Dec 2026: someone reports a bug, Lee fixes it on a branch, and they try the fix through Recast's own updates
+before it's merged. `.github/workflows/test-build.yml` runs on pull requests labelled `test-build` (from branches of
+this repository only, never forks): each push builds the next test build of that pull request for every computer.
+
+- **Versions:** `TestBuilds.VersionOf(<Version> in the csproj, pr, n)`: `0.18.0-beta.pr123.2` (on a full release
+  `1.0.0-pr123.2`). It sorts after the release it's built on, and builds of a pull request sort among themselves. `n`
+  comes from the list (the last build of that pull request, plus one). The assembly's own version is
+  `<numbers>.<n>`.
+- **Channels:** each pull request has its own Velopack channel, `pr123-win-x64` (and linux-x64, osx-arm64, osx-x64), so
+  only those who chose it get it. A copy on a test build checks its own channel; to go to a release it names the normal
+  channel (`ExplicitChannel` = `VelopackUpdater.Platform`, worked out from the OS and process architecture) with
+  downgrade allowed. Normal copies are unchanged (no explicit channel).
+- **Where:** a separate public repository, `leeoades/Trizbort-Recast-test-builds` (the `TEST_BUILDS_REPO` variable can change
+  it), because Velopack's `GithubSource` reads only a repository's ten newest releases: test builds among Recast's own
+  would soon hide real releases from everyone. Release `pr-123` holds that pull request's newest build (its
+  `releases.<channel>.json` and `-full.nupkg` files; older packages are deleted), read with `SimpleWebSource`. Release
+  `index` holds `test-builds.json` (`TestBuildIndex`: `feedbackEmail`, and per build pr, title, note, issue, page, build,
+  version, base, state, feed, platforms, built), read from `TestBuilds.IndexUrl`.
+- **Words:** the title is the pull request's, or a `Test title: ...` line in its description; the note is the head
+  commit's first line; `Fixes #77` (closes/resolves) in the description links the bug, where feedback is posted.
+- **Closing:** merged sets the entry's state to `merged` (copies on it are offered the first release newer than its
+  base); closed or unlabelled sets `closed` (copies are asked whether to go back to the normal version). Either way
+  the `pr-123` release is deleted; entries are dropped 60 days after they end.
+- **In the app:** `UpdateCoordinator` (`OnTestBuild`, `TestBuild`, `ListTestBuildsAsync`, `TryTestBuildAsync`,
+  `LeaveTestBuildAsync`, and `CheckAsync` going through `CheckWhileTestingAsync` on a test build);
+  `TestVersionsDialog`/`TestVersionsViewModel` (Help > Test Versions), `TestFeedbackDialog`/`TestFeedbackViewModel`
+  (copies the report and opens the bug's page, as GitHub can't be given a comment to fill in; or `mailto:` when the
+  list has `feedbackEmail`), and the update bar's note while on a test build (Send Feedback, Back to the Normal
+  Version, Hide).
+- **Deltas:** releases and test builds are packed without delta packages. If deltas are ever turned on, a copy on a
+  test build would be offered a release's delta made from a different version: check that first.
+
+Setting up, once (Lee, done 6 Dec 2026): the public repository `leeoades/Trizbort-Recast-test-builds` with a README
+(its releases need a commit to tag); a GitHub App (Lee's account settings > Developer settings > GitHub Apps, no
+webhook, Repository permissions Contents: read and write) installed on that repository only; its App ID and private
+key (the whole .pem) as the Actions secrets `TEST_BUILDS_APP_ID` and `TEST_BUILDS_APP_KEY` here, which
+`actions/create-github-app-token` turns into an hour's token each run; the label `test-build`. To give testers an
+email address, edit `feedbackEmail` in the `index` release's `test-builds.json` (download, edit, `gh release upload
+index --clobber`). Not yet tried end to end.
+
 ## Regression safety net
 
 The automated suite includes geometry/document unit tests; real Canvas event, controller and
