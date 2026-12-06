@@ -1,0 +1,20 @@
+name: Draw docs pictures (temporary)
+on:
+  push:
+    branches: [docs-pictures-tmp]
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+      - run: bash scripts/update-docs-images.sh
+        env:
+          DOTNET_ROLL_FORWARD: Major
+      - uses: actions/upload-artifact@v6
+        with:
+          name: docs-images
+          path: Docs/images
+          retention-days: 1
