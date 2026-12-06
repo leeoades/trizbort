@@ -90,7 +90,7 @@ public static class TestBuilds
   ///   repository: a separate repository, as Velopack only reads a repository's ten newest releases, so test builds
   ///   among Recast's own would soon hide its real releases from everyone.
   /// </summary>
-  public const string IndexUrl = "https://github.com/leeoades/trizbort-test-builds/releases/download/index/test-builds.json";
+  public const string IndexUrl = "https://github.com/leeoades/Trizbort-Recast-test-builds/releases/download/index/test-builds.json";
 
   public const string Testing = "testing";
   public const string Merged = "merged";

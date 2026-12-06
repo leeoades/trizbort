@@ -336,7 +336,7 @@ this repository only, never forks): each push builds the next test build of that
   only those who chose it get it. A copy on a test build checks its own channel; to go to a release it names the normal
   channel (`ExplicitChannel` = `VelopackUpdater.Platform`, worked out from the OS and process architecture) with
   downgrade allowed. Normal copies are unchanged (no explicit channel).
-- **Where:** a separate public repository, `leeoades/trizbort-test-builds` (the `TEST_BUILDS_REPO` variable can change
+- **Where:** a separate public repository, `leeoades/Trizbort-Recast-test-builds` (the `TEST_BUILDS_REPO` variable can change
   it), because Velopack's `GithubSource` reads only a repository's ten newest releases: test builds among Recast's own
   would soon hide real releases from everyone. Release `pr-123` holds that pull request's newest build (its
   `releases.<channel>.json` and `-full.nupkg` files; older packages are deleted), read with `SimpleWebSource`. Release
@@ -356,7 +356,7 @@ this repository only, never forks): each push builds the next test build of that
 - **Deltas:** releases and test builds are packed without delta packages. If deltas are ever turned on, a copy on a
   test build would be offered a release's delta made from a different version: check that first.
 
-Setting up, once (Lee): create the public repository `leeoades/trizbort-test-builds` with a README (its releases need a
+Setting up, once (Lee): create the public repository `leeoades/Trizbort-Recast-test-builds` with a README (its releases need a
 commit to tag); make a fine-grained personal access token with **Contents: read and write** on that repository only;
 add it to this repository as the Actions secret `TEST_BUILDS_TOKEN`; create the label `test-build`. To give testers an
 email address, edit `feedbackEmail` in the `index` release's `test-builds.json` (download, edit, `gh release upload

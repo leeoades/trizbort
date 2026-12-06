@@ -5,7 +5,7 @@ name: "Test build (Trizbort: Recast)"
 # pull request's own channel (pr123-win-x64, ...). Recast lists them in Help > Test Versions; a copy on one is offered
 # its newer builds, then the release with the fix once it's merged, or the normal version if it's closed.
 #
-# Where they go: releases of a separate, public repository (TEST_BUILDS_REPO, leeoades/trizbort-test-builds by
+# Where they go: releases of a separate, public repository (TEST_BUILDS_REPO, leeoades/Trizbort-Recast-test-builds by
 # default), as Velopack reads only a repository's ten newest releases, so test builds among Recast's own would hide its
 # real releases from everyone. One release per pull request (pr-123, its newest build only) and one called "index"
 # holding test-builds.json, the list. Writing there needs the TEST_BUILDS_TOKEN secret: a fine-grained token with
@@ -26,7 +26,7 @@ concurrency:
   cancel-in-progress: ${{ github.event.action != 'closed' && github.event.action != 'unlabeled' }}
 
 env:
-  TEST_BUILDS_REPO: ${{ vars.TEST_BUILDS_REPO || 'leeoades/trizbort-test-builds' }}
+  TEST_BUILDS_REPO: ${{ vars.TEST_BUILDS_REPO || 'leeoades/Trizbort-Recast-test-builds' }}
   VPK_VERSION_TOOL: 1.2.161
 
 jobs:
