@@ -178,7 +178,16 @@ public class TestVersionsTests
         var dialog = new TestVersionsDialog { DataContext = vm };
         dialog.Show();
         dialog.FindControl<ListBox>("BuildList")!.ItemCount.ShouldBe(1);
+        dialog.FindControl<Border>("NotInstalledBanner")!.IsVisible.ShouldBeFalse();
         dialog.Close();
+
+        // a copy that wasn't installed: says so across the top (Lee, 6 Dec 2026)
+        _updater.CanUpdate = false;
+        var notInstalled = new TestVersionsDialog { DataContext = new TestVersionsViewModel(_updates) };
+        notInstalled.Show();
+        notInstalled.FindControl<Border>("NotInstalledBanner")!.IsVisible.ShouldBeTrue();
+        notInstalled.FindControl<Button>("TryButton")!.IsEnabled.ShouldBeFalse();
+        notInstalled.Close();
 
         var feedback = new TestFeedbackDialog { DataContext = new TestFeedbackViewModel(Fix(123, 2), "0.18.0-beta.pr123.2", null) };
         feedback.Show();

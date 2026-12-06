@@ -11,11 +11,22 @@
         WindowStartupLocation="CenterOwner">
 
     <!-- Help > Test Versions (Lee, 5 Dec 2026): fixes waiting to be merged, to try before they're released -->
-    <Grid RowDefinitions="Auto,Auto,*,Auto" RowSpacing="12" Margin="16">
-        <TextBlock Grid.Row="0" TextWrapping="Wrap" Text="{l:T testVersions.theseAreFixesWaiting}" />
+    <Grid RowDefinitions="Auto,Auto,Auto,*,Auto" RowSpacing="12" Margin="16">
+        <!-- not installed (a zip copy, or run from source): it can't change version, so this says so first, above the
+             list (Lee, 6 Dec 2026) -->
+        <Border Grid.Row="0" x:Name="NotInstalledBanner" IsVisible="{Binding CannotUpdate}" Padding="12,10" CornerRadius="6"
+                Background="{DynamicResource SystemFillColorCautionBackgroundBrush}"
+                BorderBrush="{DynamicResource SystemFillColorCautionBrush}" BorderThickness="1">
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                <TextBlock Text="⚠" FontSize="18" VerticalAlignment="Top" Foreground="{DynamicResource SystemFillColorCautionBrush}" />
+                <TextBlock Grid.Column="1" x:Name="NotInstalledText" Text="{Binding NotInstalled}" TextWrapping="Wrap"
+                           FontWeight="SemiBold" VerticalAlignment="Center" />
+            </Grid>
+        </Border>
+        <TextBlock Grid.Row="1" TextWrapping="Wrap" Text="{l:T testVersions.theseAreFixesWaiting}" />
 
         <!-- on a test version: which, and how to say how it went or leave it -->
-        <Border Grid.Row="1" IsVisible="{Binding OnTestBuild}" Padding="10,8" CornerRadius="6"
+        <Border Grid.Row="2" IsVisible="{Binding OnTestBuild}" Padding="10,8" CornerRadius="6"
                 Background="{DynamicResource SystemControlBackgroundBaseLowBrush}">
             <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
                 <TextBlock x:Name="RunningText" Text="{Binding Running}" TextWrapping="Wrap" VerticalAlignment="Center" />
@@ -27,7 +38,7 @@
             </Grid>
         </Border>
 
-        <Panel Grid.Row="2">
+        <Panel Grid.Row="3">
             <ListBox x:Name="BuildList" ItemsSource="{Binding Builds}" SelectedItem="{Binding Selected}"
                      AutomationProperties.Name="{l:T testVersions.testVersions}">
                 <ListBox.ItemTemplate>
@@ -46,9 +57,7 @@
                        HorizontalAlignment="Center" VerticalAlignment="Center" Margin="24" />
         </Panel>
 
-        <Grid Grid.Row="3" ColumnDefinitions="*,Auto" ColumnSpacing="12">
-            <TextBlock Text="{Binding NotInstalled}" IsVisible="{Binding CannotUpdate}" Classes="hint" TextWrapping="Wrap"
-                       VerticalAlignment="Center" />
+        <Grid Grid.Row="4" ColumnDefinitions="*,Auto" ColumnSpacing="12">
             <TextBlock Text="{l:T testVersions.youCanAlwaysGoBack}" IsVisible="{Binding CanUpdate}" Classes="hint"
                        TextWrapping="Wrap" VerticalAlignment="Center" />
             <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
