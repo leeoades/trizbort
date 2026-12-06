@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
 using System.Linq;
@@ -134,11 +136,12 @@ public class MapThemeTests
     };
     room.AddDescription("Room description");
     project.Elements.Add(room);
-    var label = new MapLabel(project) {
-      Text = "Notes", Position = new Vector(500, 600), Shape = RoomShape.Ellipse,
-      HasBackground = false, BorderStyle = BorderDashStyle.None,
-      TextColor = Color.Red, BorderColor = Color.Blue, BackgroundColor = Color.Green
-    };
+    // a label in a style only this map has
+    LabelStyles.Current.Styles.Add(new LabelStyle {
+      Id = "fancy", Name = "Fancy", Kind = LabelKind.Label, Shape = RoomShape.Ellipse, HasBackground = false,
+      BorderStyle = BorderDashStyle.None, TextColor = Color.Red, BorderColor = Color.Blue, BackgroundColor = Color.Green
+    });
+    var label = new MapLabel(project) { Text = "Notes", Position = new Vector(500, 600), StyleId = "fancy" };
     project.Elements.Add(label);
     var connection = new Connection(
       project,
@@ -201,8 +204,10 @@ public class MapThemeTests
     room.BorderStyle.ShouldBe(replaceStyles ? BorderDashStyle.Solid : BorderDashStyle.Dot);
     (room.HandDrawnStyle == HandDrawnStyle.HandDrawn).ShouldBe(!replaceStyles);
     connection.ConnectionColor.ShouldBe(replaceStyles ? Color.Transparent : Color.Red);
-    label.TextColor.ToArgb().ShouldBe(
-      (replaceStyles ? ColorTranslator.FromHtml(theme.Colors["lineText"]) : Color.Red).ToArgb());
+    // the map's own styles stay; the theme's come too
+    label.TextColor.ToArgb().ShouldBe(Color.Red.ToArgb());
+    LabelStyles.Current.OfKind(LabelKind.Note).Select(style => style.Name).ShouldContain("Puzzle");
+    LabelStyles.Current.OfKind(LabelKind.Label).Select(style => style.Name).ShouldContain("Fancy");
     new Room(project).Shape.ShouldBe(theme.DefaultRoomShape);
   }
 
@@ -319,8 +324,7 @@ public class MapThemeTests
       ObjectsPosition = CompassPoint.East
     };
     project.Elements.Add(room);
-    var label = new MapLabel(project)
-      { Shape = RoomShape.Ellipse, HasBackground = true, BorderStyle = BorderDashStyle.Dot };
+    var label = new MapLabel(project);
     project.Elements.Add(label);
     project.Elements.Add(
       new Connection(project, new Vertex(room.PortAt(CompassPoint.East)), new Vertex(label.PortAt(CompassPoint.West))) {
@@ -345,9 +349,6 @@ public class MapThemeTests
   [TestCase("corners")]
   [TestCase("unequalCorners")]
   [TestCase("connectionColor")]
-  [TestCase("labelText")]
-  [TestCase("labelBorder")]
-  [TestCase("labelBackground")]
   public void IndividualOverrides_RequireAStyleChoice(string style)
   {
     var project = Project.Current;
@@ -371,9 +372,6 @@ public class MapThemeTests
       case "corners": room.Corners.TopLeft = 20; break;
       case "unequalCorners": room.AllCornersEqual = false; break;
       case "connectionColor": connection.ConnectionColor = Color.Red; break;
-      case "labelText": label.TextColor = Color.Red; break;
-      case "labelBorder": label.BorderColor = Color.Red; break;
-      case "labelBackground": label.BackgroundColor = Color.Red; break;
     }
 
     MapTheme.HasIndividualStyles(project).ShouldBeTrue();
@@ -391,9 +389,6 @@ public class MapThemeTests
   [TestCase("corners")]
   [TestCase("unequalCorners")]
   [TestCase("connectionColor")]
-  [TestCase("labelText")]
-  [TestCase("labelBorder")]
-  [TestCase("labelBackground")]
   [TestCase("labelStyle")]
   public void ChangingThem_LeavesNothingToAskAboutNextTime(string style)
   {
@@ -418,9 +413,6 @@ public class MapThemeTests
       case "corners": room.Corners.TopLeft = 20; break;
       case "unequalCorners": room.AllCornersEqual = false; break;
       case "connectionColor": connection.ConnectionColor = Color.Red; break;
-      case "labelText": label.TextColor = Color.Red; break;
-      case "labelBorder": label.BorderColor = Color.Red; break;
-      case "labelBackground": label.BackgroundColor = Color.Red; break;
       case "labelStyle":
         // a label on a coloured style of the map's own
         LabelStyles.Current.Styles.Add(new LabelStyle {
@@ -600,5 +592,73 @@ public class MapThemeTests
     oval.Shape.ShouldBe(RoomShape.Ellipse);
     // the old corner, read as the nearest place (Lee, 30 Nov 2026)
     Settings.DefaultObjectsPosition.ShouldBe(CompassPoint.NorthNorthEast);
+  }
+
+  [Test]
+  public void ApplyingATheme_RestylesTheMapsStylesByIdThenName_AddsTheRest_AndKeepsTheMapsOwn()
+  {
+    // Lee, 4 Dec 2026: themes carry label and note styles
+    var project = Project.Current;
+    var mine = LabelStyles.Current.Add(LabelKind.Note, "Puzzle");
+    mine.TextColor = Color.Lime;
+    var only = LabelStyles.Current.Add(LabelKind.Note, "Clue");
+    var puzzleNote = new MapLabel(project) { Markdown = true, StyleId = mine.Id };
+    project.Elements.Add(puzzleNote);
+
+    var theme = MapTheme.BuiltInThemes()[2];
+    theme.Apply(false);
+
+    var styles = LabelStyles.Current;
+    // Note and Label are matched by id; Puzzle, with another id, by name: its look is the theme's now
+    puzzleNote.StyleId.ShouldBe(mine.Id);
+    puzzleNote.Look.TextColor.ToArgb().ShouldNotBe(Color.Lime.ToArgb());
+    puzzleNote.Look.HeadingColor.IsEmpty.ShouldBeFalse();
+    styles.OfKind(LabelKind.Note).Select(style => style.Name).ShouldBe(new[] { "Note", "Puzzle", "To do", "Clue" });
+    styles.OfKind(LabelKind.Label).Select(style => style.Name).ShouldBe(new[] { "Label", "Title", "Subtitle", "Small print" });
+    styles.Find(only.Id).ShouldBeSameAs(only);
+  }
+
+  [Test]
+  public void ApplyingATheme_MovesTheLabelsOfStylesDeletedInTheDesigner()
+  {
+    var project = Project.Current;
+    var clue = LabelStyles.Current.Add(LabelKind.Note, "Clue");
+    var note = new MapLabel(project) { Markdown = true, StyleId = clue.Id };
+    project.Elements.Add(note);
+
+    var theme = MapTheme.Capture("Mine");
+    theme.LabelStyles.RemoveAll(style => style.Id == clue.Id);
+    theme.LabelStyleMoves = new List<LabelStyleMove> {
+      new() { FromId = clue.Id, FromName = "Clue", Kind = nameof(LabelKind.Note), ToId = LabelStyle.NoteId }
+    };
+    theme.Apply(false);
+
+    LabelStyles.Has(clue.Id).ShouldBeFalse();
+    note.StyleId.ShouldBe(LabelStyle.NoteId);
+  }
+
+  [Test]
+  public void AThemeFromBeforeLabelStyles_LeavesTheMapsStylesAlone_AndOneWithThem_RoundTrips()
+  {
+    var title = LabelStyles.Current.Add(LabelKind.Label, "Title");
+    title.FontSize = 30;
+    var old = MapTheme.BuiltInThemes()[0];
+    old.LabelStyles = null;
+    old.Apply(false);
+    LabelStyles.Current.Find(title.Id).FontSize.ShouldBe(30);
+
+    var file = Path.Combine(Path.GetTempPath(), Guid.NewGuid() + ".trizbort-theme");
+    try
+    {
+      var theme = MapTheme.BuiltInThemes()[1];
+      theme.Save(file);
+      var back = MapTheme.Load(file);
+      back.LabelStyles.Select(style => style.Name).ShouldBe(theme.LabelStyles.Select(style => style.Name));
+      MapTheme.SameLook(back, theme).ShouldBeTrue();
+    }
+    finally
+    {
+      File.Delete(file);
+    }
   }
 }

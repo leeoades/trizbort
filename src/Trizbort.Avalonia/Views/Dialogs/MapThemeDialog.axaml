@@ -1,5 +1,6 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:sys="using:System"
         xmlns:l="using:Trizbort.Avalonia.Localisation"
         xmlns:vm="using:Trizbort.Avalonia.ViewModels"
         xmlns:controls="using:Trizbort.Avalonia.Controls"
@@ -67,7 +68,22 @@
 
             <!-- the chosen theme: its name, then the sample to click and change -->
             <Grid Grid.Column="2" RowDefinitions="Auto,Auto,*" RowSpacing="8">
-                <Grid Grid.Row="0" ColumnDefinitions="*,Auto">
+                <Grid Grid.Row="0" ColumnDefinitions="Auto,*,Auto">
+                    <!-- Map style, and the theme's note and label styles (Lee, 4 Dec 2026) -->
+                    <TabStrip Grid.Column="1" x:Name="DesignerTabs" Margin="12,0,0,0" VerticalAlignment="Bottom"
+                              SelectedIndex="{Binding Designer.Tab, FallbackValue=0}">
+                        <!-- the usual text size, not Fluent's big tab headings (Lee, 5 Dec 2026) -->
+                        <TabStrip.Styles>
+                            <Style Selector="TabStripItem">
+                                <Setter Property="FontSize" Value="14" />
+                                <Setter Property="MinHeight" Value="32" />
+                                <Setter Property="Padding" Value="10,0" />
+                            </Style>
+                        </TabStrip.Styles>
+                        <TabStripItem x:Name="MapStyleTab" Content="{l:T mapTheme.mapStyle}" />
+                        <TabStripItem x:Name="LabelsTab" Content="{l:T mapTheme.labels}" />
+                        <TabStripItem x:Name="NotesTab" Content="{l:T mapTheme.notes}" />
+                    </TabStrip>
                     <StackPanel Grid.Column="0" DataContext="{Binding SelectedEntry}" x:DataType="vm:ThemeEntry">
                         <TextBlock Text="{Binding Name}" IsVisible="{Binding CannotRename}"
                                    FontSize="18" FontWeight="SemiBold" VerticalAlignment="Center" />
@@ -75,7 +91,7 @@
                                  FontSize="16" MaxWidth="320" HorizontalAlignment="Left" MinWidth="160" Margin="0,0,8,0"
                                  AutomationProperties.Name="{l:T mapTheme.themeName}" />
                     </StackPanel>
-                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8">
                         <Button x:Name="UndoButton" Content="{l:T mapTheme.undo}" Click="OnUndoClick" IsEnabled="{Binding Designer.CanUndo, FallbackValue=False}"
                                 ToolTip.Tip="{l:T mapTheme.undoTheLastChangeTo}" />
                         <Button x:Name="RedoButton" Content="{l:T mapTheme.redo}" Click="OnRedoClick" IsEnabled="{Binding Designer.CanRedo, FallbackValue=False}" />
@@ -88,7 +104,8 @@
 
                 <!-- the sample: click a part to change it -->
                 <Panel Grid.Row="2" Margin="0,4,0,0">
-                        <Border BorderBrush="#40808080" BorderThickness="1" CornerRadius="6" ClipToBounds="True">
+                        <Border x:Name="SamplePane" BorderBrush="#40808080" BorderThickness="1" CornerRadius="6" ClipToBounds="True"
+                                IsVisible="{Binding Designer.IsMapTab, FallbackValue=True}">
                             <Panel>
                                 <controls:MapThemePreview x:Name="Sample" Margin="16" Cursor="Hand" />
                                 <Canvas x:Name="Overlay">
@@ -210,6 +227,178 @@
                                     </Border>
                                 </Canvas>
                             </Panel>
+                        </Border>
+                        <!-- Labels and Notes: the theme's styles, each with a sample; click one and its toolbar appears beside it, as on
+                             Map style (Lee, 5 Dec 2026) -->
+                        <Border x:Name="StylesPane" DataContext="{Binding Designer}" x:DataType="vm:ThemeDesignerViewModel"
+                                IsVisible="{Binding IsStylesTab, FallbackValue=False}"
+                                BorderBrush="#40808080" BorderThickness="1" CornerRadius="6" ClipToBounds="True">
+                            <Grid RowDefinitions="Auto,*,Auto">
+                                <Grid Grid.Row="0" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8" Margin="12,10,12,8">
+                                    <!-- a Grid, not a StackPanel, so a long hint is cut short instead of running under the buttons -->
+                                    <Grid Grid.Column="0" ColumnDefinitions="Auto,*" ColumnSpacing="10" VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding StylesTitle}" FontWeight="SemiBold" />
+                                        <TextBlock Grid.Column="1" Text="{Binding StylesHint}" Classes="caption" TextTrimming="CharacterEllipsis"
+                                                   ToolTip.Tip="{Binding StylesHint}" />
+                                    </Grid>
+                                    <ToggleButton Grid.Column="1" x:Name="SampleTextButton" Content="{l:T mapTheme.sampleText}"
+                                                  IsChecked="{Binding SampleOpen}" ToolTip.Tip="{l:T mapTheme.theTextEveryStyleShows}" />
+                                    <Button Grid.Column="2" x:Name="NewStyleButton" Content="{l:T mapTheme.newStyle}" Click="OnNewStyleClick"
+                                            IsEnabled="{Binding IsEditable}" />
+                                </Grid>
+
+                                <Panel Grid.Row="1" Margin="12,0,12,8">
+                                    <ListBox x:Name="StyleList" ItemsSource="{Binding StyleRows}" Background="Transparent"
+                                             SelectedItem="{Binding SelectedStyleRow}" AutomationProperties.Name="{l:T mapTheme.styles}">
+                                        <!-- no list highlight: the chosen style has a dashed outline, as a part on Map style -->
+                                        <ListBox.Styles>
+                                            <Style Selector="ListBoxItem">
+                                                <Setter Property="Padding" Value="6,4" />
+                                                <Setter Property="Cursor" Value="Hand" />
+                                            </Style>
+                                            <Style Selector="ListBoxItem /template/ ContentPresenter#PART_ContentPresenter">
+                                                <Setter Property="Background" Value="Transparent" />
+                                            </Style>
+                                            <Style Selector="ListBoxItem:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+                                                <Setter Property="Background" Value="#0C808080" />
+                                            </Style>
+                                            <Style Selector="ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+                                                <Setter Property="Background" Value="Transparent" />
+                                            </Style>
+                                            <Style Selector="ListBoxItem:selected:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+                                                <Setter Property="Background" Value="Transparent" />
+                                            </Style>
+                                            <Style Selector="ListBoxItem:selected:focus /template/ ContentPresenter#PART_ContentPresenter">
+                                                <Setter Property="Background" Value="Transparent" />
+                                            </Style>
+                                            <Style Selector="ListBoxItem:selected:pressed /template/ ContentPresenter#PART_ContentPresenter">
+                                                <Setter Property="Background" Value="Transparent" />
+                                            </Style>
+                                            <Style Selector="ListBoxItem:pressed /template/ ContentPresenter#PART_ContentPresenter">
+                                                <Setter Property="Background" Value="Transparent" />
+                                            </Style>
+                                        </ListBox.Styles>
+                                        <ListBox.ItemTemplate>
+                                            <DataTemplate x:DataType="vm:ThemeStyleRow">
+                                                <Grid ColumnDefinitions="130,*" ColumnSpacing="10" Height="{Binding Height}">
+                                                    <Rectangle Grid.ColumnSpan="2" Margin="-4,-2" IsVisible="{Binding IsSelected}" IsHitTestVisible="False"
+                                                               Stroke="{DynamicResource SystemAccentColor}" StrokeThickness="1.5"
+                                                               StrokeDashArray="4,3" RadiusX="4" RadiusY="4" />
+                                                    <TextBlock Grid.Column="0" Text="{Binding Name}" IsVisible="{Binding IsNotSelected}"
+                                                               VerticalAlignment="Center" TextTrimming="CharacterEllipsis" FontWeight="SemiBold" />
+                                                    <!-- the chosen style's name: type over it to rename it -->
+                                                    <TextBox Grid.Column="0" Text="{Binding Name, UpdateSourceTrigger=LostFocus}" IsVisible="{Binding IsSelected}"
+                                                             VerticalAlignment="Center" FontWeight="SemiBold"
+                                                             AutomationProperties.Name="{l:T mapTheme.styleName}" ToolTip.Tip="{l:T mapTheme.typeToRename}" />
+                                                    <controls:LabelStylePreview Grid.Column="1" Look="{Binding Look}" Sample="{Binding Sample}"
+                                                                                Markdown="{Binding Markdown}" CanvasColor="{Binding CanvasColor}"
+                                                                                GridColor="{Binding GridColor}" RuleColor="{Binding RuleColor}" />
+                                                </Grid>
+                                            </DataTemplate>
+                                        </ListBox.ItemTemplate>
+                                    </ListBox>
+
+                                    <!-- the sample text, when asked for -->
+                                    <Border x:Name="SampleTextPanel" IsVisible="{Binding SampleOpen}" VerticalAlignment="Top"
+                                            Margin="8,8,8,0" Padding="10" CornerRadius="8" BorderBrush="#60808080" BorderThickness="1"
+                                            Background="{DynamicResource SystemControlBackgroundAltHighBrush}" BoxShadow="0 4 14 0 #33000000">
+                                        <StackPanel Spacing="6">
+                                            <TextBlock Classes="caption" Text="{l:T mapTheme.sampleTextShownInEveryLabel}" IsVisible="{Binding IsLabelsTab}" />
+                                            <TextBox x:Name="LabelSampleBox" Text="{Binding LabelSample}" IsVisible="{Binding IsLabelsTab}"
+                                                     AutomationProperties.Name="{l:T mapTheme.sampleText}" />
+                                            <TextBlock Classes="caption" Text="{l:T mapTheme.sampleTextShownInEveryNote}" IsVisible="{Binding IsNotesTab}" />
+                                            <TextBox x:Name="NoteSampleBox" Text="{Binding NoteSample}" IsVisible="{Binding IsNotesTab}" AcceptsReturn="True"
+                                                     Height="110" TextWrapping="Wrap" FontFamily="Consolas,Menlo,DejaVu Sans Mono,monospace"
+                                                     AutomationProperties.Name="{l:T mapTheme.sampleText}" />
+                                            <Button Content="{l:T mapTheme.done}" HorizontalAlignment="Right" Click="OnSampleDoneClick" />
+                                        </StackPanel>
+                                    </Border>
+
+                                    <!-- the chosen style's toolbar, placed beside it in code (PlaceStyleToolbar) -->
+                                    <Canvas x:Name="StylesOverlay">
+                                    <Border x:Name="StyleToolbar" IsVisible="{Binding HasSelectedStyle}"
+                                            Background="{DynamicResource SystemControlBackgroundAltHighBrush}"
+                                            BorderBrush="#60808080" BorderThickness="1" CornerRadius="8" Padding="10,8"
+                                            BoxShadow="0 4 14 0 #33000000">
+                                        <StackPanel Spacing="8">
+                                            <TextBlock Text="{Binding StatusName}" FontWeight="SemiBold" FontSize="12" />
+                                            <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding IsReadOnly}">
+                                                <TextBlock Classes="caption" Text="{l:T mapTheme.builtInThemesCantBe}" />
+                                                <Button Content="{l:T mapTheme.duplicateToChangeIt}" Click="OnDuplicateClick" />
+                                            </StackPanel>
+                                            <StackPanel Spacing="8" IsVisible="{Binding IsEditable}">
+                                                <!-- the text: font, size, bold and italic (labels: a note's Markdown says), colour -->
+                                                <StackPanel Orientation="Horizontal" Spacing="4">
+                                                    <ComboBox x:Name="StyleFontBox" ItemsSource="{Binding FontNames}" SelectedItem="{Binding StyleFontName}"
+                                                              Width="140" AutomationProperties.Name="{l:T mapTheme.font}" />
+                                                    <Button Classes="step" Content="−" Tag="styleSmaller" Click="OnStepClick" ToolTip.Tip="{l:T mapTheme.smaller}" />
+                                                    <TextBlock Classes="value" Text="{Binding StyleFontSize}" />
+                                                    <Button Classes="step" Content="+" Tag="styleLarger" Click="OnStepClick" ToolTip.Tip="{l:T mapTheme.larger}" />
+                                                    <ToggleButton Content="{l:T mapTheme.b}" FontWeight="Bold" IsChecked="{Binding StyleBold}"
+                                                                  IsVisible="{Binding IsLabelsTab}" ToolTip.Tip="{l:T mapTheme.bold}" />
+                                                    <ToggleButton Content="{l:T mapTheme.i}" FontStyle="Italic" IsChecked="{Binding StyleItalic}"
+                                                                  IsVisible="{Binding IsLabelsTab}" ToolTip.Tip="{l:T mapTheme.italic}" />
+                                                    <controls:ColorPickerButton AllowNoColor="False" SelectedColor="{Binding StyleTextColor}"
+                                                                                ToolTip.Tip="{l:T mapTheme.textColour}" />
+                                                </StackPanel>
+                                                <!-- the box round it: outline, fill and shape -->
+                                                <StackPanel Orientation="Horizontal" Spacing="6">
+                                                    <TextBlock Classes="caption" Text="{l:T mapTheme.outline}" />
+                                                    <ComboBox x:Name="StyleOutlineBox" ItemsSource="{Binding OutlineStyles}" SelectedItem="{Binding StyleOutline}" Width="100">
+                                                        <ComboBox.ItemTemplate>
+                                                            <DataTemplate x:DataType="sys:Object"><TextBlock Text="{Binding ., Converter={x:Static vm:EnumDisplay.Converter}}" /></DataTemplate>
+                                                        </ComboBox.ItemTemplate>
+                                                    </ComboBox>
+                                                    <controls:ColorPickerButton AllowNoColor="False" SelectedColor="{Binding StyleOutlineColor}" />
+                                                    <CheckBox Content="{l:T mapTheme.fill}" IsChecked="{Binding StyleHasFill}" Margin="6,0,0,0" />
+                                                    <controls:ColorPickerButton AllowNoColor="False" SelectedColor="{Binding StyleFillColor}" />
+                                                </StackPanel>
+                                                <StackPanel Orientation="Horizontal" Spacing="6">
+                                                    <RadioButton GroupName="styleShape" Content="{l:T mapTheme.square}" IsChecked="{Binding StyleIsSquare}" />
+                                                    <RadioButton GroupName="styleShape" Content="{l:T mapTheme.rounded}" IsChecked="{Binding StyleIsRounded}" />
+                                                    <RadioButton GroupName="styleShape" Content="{l:T mapTheme.ellipse}" IsChecked="{Binding StyleIsEllipse}" />
+                                                    <RadioButton GroupName="styleShape" Content="{l:T mapTheme.octagon}" IsChecked="{Binding StyleIsOctagonal}" />
+                                                </StackPanel>
+                                                <!-- where the text sits: across, and up and down -->
+                                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                                    <TextBlock Classes="caption" Text="{l:T mapTheme.align}" />
+                                                    <controls:LabelAlignButtons Value="{Binding StyleAlign}" />
+                                                    <controls:LabelVerticalAlignButtons Value="{Binding StyleVerticalAlign}" />
+                                                </StackPanel>
+                                                <!-- notes: their Markdown's headings, links and lines -->
+                                                <StackPanel Orientation="Horizontal" Spacing="4" IsVisible="{Binding IsNotesTab}">
+                                                    <TextBlock Classes="caption" Text="{l:T mapTheme.headings}" />
+                                                    <Button Classes="step" Content="−" Tag="headingSmaller" Click="OnStepClick" ToolTip.Tip="{l:T mapTheme.smallerHeadings}" />
+                                                    <TextBlock Classes="value" Text="{Binding HeadingSize}" />
+                                                    <Button Classes="step" Content="+" Tag="headingLarger" Click="OnStepClick" ToolTip.Tip="{l:T mapTheme.largerHeadings}" />
+                                                    <controls:ColorPickerButton AllowNoColor="False" SelectedColor="{Binding HeadingColor}" />
+                                                    <TextBlock Classes="caption" Text="{l:T mapTheme.links}" Margin="6,0,0,0" />
+                                                    <controls:ColorPickerButton AllowNoColor="False" SelectedColor="{Binding LinkColor}" />
+                                                    <TextBlock Classes="caption" Text="{l:T mapTheme.lines}" Margin="6,0,0,0" />
+                                                    <controls:ColorPickerButton AllowNoColor="False" SelectedColor="{Binding RuleColor}"
+                                                                                ToolTip.Tip="{l:T mapTheme.tableLinesAndLinesAcross}" />
+                                                </StackPanel>
+                                                <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+                                                    <Button x:Name="DuplicateStyleButton" Content="{l:T mapTheme.duplicateStyle}" Click="OnDuplicateStyleClick"
+                                                            ToolTip.Tip="{l:T mapTheme.aCopyOfThisStyle}" />
+                                                    <Button x:Name="DeleteStyleButton" Content="{l:T mapTheme.deleteStyle}" Click="OnDeleteStyleClick"
+                                                            IsEnabled="{Binding CanDeleteStyle}" />
+                                                </StackPanel>
+                                            </StackPanel>
+                                        </StackPanel>
+                                    </Border>
+                                    </Canvas>
+                                </Panel>
+
+                                <!-- a status bar: the chosen style's use, and what new ones take -->
+                                <Border Grid.Row="2" Padding="12,5" BorderBrush="#30808080" BorderThickness="0,1,0,0">
+                                    <Grid ColumnDefinitions="Auto,Auto,*,Auto" ColumnSpacing="14">
+                                        <TextBlock Grid.Column="0" Text="{Binding StatusName}" FontWeight="SemiBold" FontSize="12" />
+                                        <TextBlock Grid.Column="1" x:Name="StatusUse" Text="{Binding StatusUse}" Classes="caption" FontSize="12" />
+                                        <TextBlock Grid.Column="3" x:Name="StatusNew" Text="{Binding StatusNew}" Classes="caption" FontSize="12" />
+                                    </Grid>
+                                </Border>
+                            </Grid>
                         </Border>
                 </Panel>
             </Grid>

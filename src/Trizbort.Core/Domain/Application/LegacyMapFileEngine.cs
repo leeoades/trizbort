@@ -162,8 +162,8 @@ public class LegacyMapFileEngine : MapFileEngine
     // load settings last, since their load can't be undone
     Settings.Reset(false);
     Settings.Load(root["settings"]);
-    // labels from before styles: keep only what differs from their (Default) style
-    foreach (var label in _project.Elements.OfType<MapLabel>()) label.TrimOwnToStyle();
+    // labels from older maps: styles flattened, each label in a style of its kind, and looks of their own made styles
+    LabelStyles.Current.Adopt(_project.Elements.OfType<MapLabel>());
   }
 
   public override bool Save(string fileName)

@@ -7,6 +7,8 @@ using Avalonia.Interactivity;
 using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Threading;
+using Avalonia.Controls.Primitives;
+using Avalonia.VisualTree;
 using Microsoft.Extensions.DependencyInjection;
 using Trizbort.Avalonia.Controls;
 using Trizbort.Avalonia.Services;
@@ -44,6 +46,11 @@ public partial class MapThemeDialog : Window
         Sample.Drawn += (_, _) => Dispatcher.UIThread.Post(PlaceToolbar, DispatcherPriority.Background);
         Toolbar.SizeChanged += (_, _) => PlaceToolbar();
         Overlay.SizeChanged += (_, _) => PlaceToolbar();
+        // the Labels and Notes tabs: click a style for its toolbar, click away from them to put it away
+        StyleToolbar.SizeChanged += (_, _) => PlaceStyleToolbar();
+        StylesOverlay.SizeChanged += (_, _) => PlaceStyleToolbar();
+        StyleList.AddHandler(PointerPressedEvent, OnStyleListPressed, RoutingStrategies.Tunnel);
+        StyleList.AddHandler(ScrollViewer.ScrollChangedEvent, (_, _) => PlaceStyleToolbar());
         KeyDown += OnKeyDown;
         // the chosen theme in view when the dialog opens (Lee, 30 Nov 2026)
         Opened += (_, _) => Dispatcher.UIThread.Post(ShowChosenTheme, DispatcherPriority.Background);
@@ -92,6 +99,51 @@ public partial class MapThemeDialog : Window
     private void OnDesignerPropertyChanged(object? sender, PropertyChangedEventArgs e)
     {
         if (e.PropertyName == nameof(ThemeDesignerViewModel.Selected)) OnDesignChanged(null, EventArgs.Empty);
+        if (e.PropertyName is nameof(ThemeDesignerViewModel.SelectedStyleRow) or nameof(ThemeDesignerViewModel.HasSelectedStyle))
+            Dispatcher.UIThread.Post(PlaceStyleToolbar, DispatcherPriority.Background);
+    }
+
+    /// <summary>A press on the list but not on a style: nothing chosen, so its toolbar goes.</summary>
+    private void OnStyleListPressed(object? sender, PointerPressedEventArgs e)
+    {
+        if (_designer == null || e.Source is not Visual source) return;
+        for (var v = source; v != null && !ReferenceEquals(v, StyleList); v = v.GetVisualParent())
+            if (v is ListBoxItem or ScrollBar) return;
+        _designer.ClearStyleSelection();
+    }
+
+    /// <summary>
+    ///   Puts the chosen style's toolbar beside it, as Map style's toolbar is put beside its part: under it if it fits,
+    ///   else above it, else over the end of the list away from it.
+    /// </summary>
+    private void PlaceStyleToolbar()
+    {
+        if (_designer?.SelectedStyleRow is not { } row || StyleList.ContainerFromItem(row) is not Control item ||
+            !item.IsEffectivelyVisible)
+            return;
+
+        var top = item.TranslatePoint(new Point(0, 0), StylesOverlay) ?? default;
+        var bounds = new Rect(top, item.Bounds.Size);
+        StyleToolbar.Measure(Size.Infinity);
+        var size = StyleToolbar.DesiredSize;
+        var area = new Rect(StylesOverlay.Bounds.Size).Deflate(4);
+        const double gap = 6;
+        // lined up with the sample, not the name
+        var x = Math.Clamp(bounds.X + 140, area.X, Math.Max(area.X, area.Right - size.Width));
+        double y;
+        if (bounds.Bottom + gap + size.Height <= area.Bottom) y = bounds.Bottom + gap;
+        else if (bounds.Y - gap - size.Height >= area.Y) y = bounds.Y - gap - size.Height;
+        else
+        {
+            // no room above or below (a tall note in a short window): beside it at the right, over as little as can be
+            x = Math.Max(area.X, area.Right - size.Width);
+            y = Math.Clamp(bounds.Y, area.Y, Math.Max(area.Y, area.Bottom - size.Height));
+        }
+
+        var left = Canvas.GetLeft(StyleToolbar);
+        var oldTop = Canvas.GetTop(StyleToolbar);
+        if (double.IsNaN(left) || Math.Abs(left - x) > 0.5) Canvas.SetLeft(StyleToolbar, x);
+        if (double.IsNaN(oldTop) || Math.Abs(oldTop - y) > 0.5) Canvas.SetTop(StyleToolbar, y);
     }
 
     private void OnDesignChanged(object? sender, EventArgs e)
@@ -222,7 +274,97 @@ public partial class MapThemeDialog : Window
             case "biggerArrow": d.BiggerArrow(); break;
             case "shorterStalk": d.ShorterStalk(); break;
             case "longerStalk": d.LongerStalk(); break;
+            case "styleSmaller": d.StyleSmaller(); break;
+            case "styleLarger": d.StyleLarger(); break;
+            case "headingSmaller": d.HeadingSmaller(); break;
+            case "headingLarger": d.HeadingLarger(); break;
         }
+    }
+
+    // ---- the Notes and Labels tabs (Lee, 4 Dec 2026)
+
+    private void OnNewStyleClick(object? sender, RoutedEventArgs e) => _designer?.NewStyle();
+
+    private void OnDuplicateStyleClick(object? sender, RoutedEventArgs e) => _designer?.DuplicateStyle();
+
+    private void OnSampleDoneClick(object? sender, RoutedEventArgs e)
+    {
+        if (_designer != null) _designer.SampleOpen = false;
+    }
+
+    /// <summary>
+    ///   Deletes the chosen style; when the map has labels or notes in it, asks which style they move to (they move when
+    ///   the theme is applied).
+    /// </summary>
+    private async void OnDeleteStyleClick(object? sender, RoutedEventArgs e)
+    {
+        if (_designer is not { CanDeleteStyle: true } designer) return;
+        var uses = designer.SelectedStyleUses;
+        if (uses == 0)
+        {
+            designer.DeleteStyle(null);
+            return;
+        }
+
+        var others = designer.OtherStyles;
+        var choice = new ComboBox
+        {
+            ItemsSource = others.Select(other => other.Name).ToList(),
+            SelectedIndex = 0,
+            MinWidth = 200
+        };
+        string? target = null;
+        var ask = new Window
+        {
+            Title = Strings.Text("mapTheme.deleteStyleTitle", "Delete Style"),
+            Width = 420,
+            SizeToContent = SizeToContent.Height,
+            CanResize = false,
+            WindowStartupLocation = WindowStartupLocation.CenterOwner,
+            ShowInTaskbar = false
+        };
+        var move = new Button { Content = Strings.Text("mapTheme.moveAndDelete", "_Move and Delete"), IsDefault = true };
+        var cancel = new Button { Content = Strings.Text("common.cancel", "Cancel"), IsCancel = true };
+        var confirmed = false;
+        move.Click += (_, _) =>
+        {
+            confirmed = true;
+            target = choice.SelectedIndex >= 0 && choice.SelectedIndex < others.Count ? others[choice.SelectedIndex].Id : null;
+            ask.Close();
+        };
+        cancel.Click += (_, _) => ask.Close();
+        var question = designer.IsNotesTab
+            ? uses == 1
+                ? Strings.Text("mapTheme.oneNoteUsesThisStyle", "Delete \"{0}\"? 1 note uses this style. Move it to:", designer.StatusName)
+                : Strings.Text("mapTheme.notesUseThisStyle", "Delete \"{0}\"? {1} notes use this style. Move them to:", designer.StatusName, uses)
+            : uses == 1
+                ? Strings.Text("mapTheme.oneLabelUsesThisStyle", "Delete \"{0}\"? 1 label uses this style. Move it to:", designer.StatusName)
+                : Strings.Text("mapTheme.labelsUseThisStyle", "Delete \"{0}\"? {1} labels use this style. Move them to:", designer.StatusName, uses);
+        ask.Content = new StackPanel
+        {
+            Margin = new Thickness(20),
+            Spacing = 12,
+            Children =
+            {
+                new TextBlock { Text = question, TextWrapping = TextWrapping.Wrap },
+                choice,
+                new StackPanel
+                {
+                    Orientation = Orientation.Horizontal,
+                    HorizontalAlignment = HorizontalAlignment.Right,
+                    Spacing = 8,
+                    Children = { move, cancel }
+                }
+            }
+        };
+        await ask.ShowDialog(this);
+        if (confirmed) designer.DeleteStyle(target);
+    }
+
+    /// <summary>Opens at the Notes or Labels tab with a style chosen (from a label's Style tab).</summary>
+    public void ShowStyle(Trizbort.Domain.Enums.LabelKind kind, string? styleId)
+    {
+        if (_vm?.SelectedEntry?.EnsureDesigner() is { } designer) designer.ShowStyle(kind, styleId);
     }
 
     private void OnKeyDown(object? sender, KeyEventArgs e)

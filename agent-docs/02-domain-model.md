@@ -87,14 +87,18 @@ Selection/hover outlines and resize handles remain available regardless
 of those visibility settings. Labels use the same compass-port IDs as rooms, so normal
 `Connection` vertices can dock to them and follow movement/resizing.
 
-A label's look comes from its style (`StyleId`, a `LabelStyle` in `Settings.LabelStyles`,
-`Setup\LabelStyle.cs`). Styles are based on one another (`BasedOn`) up to `Default`; each sets
-only some values (null: from the base). `LabelStyleSet.Resolve` walks the chain to a
-`ResolvedLabelStyle` (font, size, bold, italic, colours, outline, background, shape), falling back
-to the room font and the old label defaults. A label's own tweaks (`Own`, discouraged in the UI)
-are the first link; the look properties (`Shape`, `TextColor`...) read `Look` and set an own value
-(cleared when it equals the style's). Map Settings > Styles (`LabelStylesEditorViewModel`) edits a
-copy and applies on OK; a deleted style's labels go to its base.
+A label is a label (one line of plain text) or a note (`Markdown`: Markdown text): `MapLabel.Kind`
+(Lee, 4 Dec 2026). Its look comes from its style (`StyleId`, a `LabelStyle` in `Settings.LabelStyles`,
+`Setup\LabelStyle.cs`). Each style has a `Kind` and its whole look (no "based on"; a null value is what
+Recast has always drawn); notes' styles also set heading size and colour, link and rule colours.
+`MapLabel.Style` is the style it names when that's for its kind, else the first style of its kind;
+`Look` is `LabelStyleSet.Resolve(Style)`, a `ResolvedLabelStyle`. The first style of each kind is what
+new labels and notes take (`EditorSession.AddLabelAsync(…, kind)`, Add Note is N). Labels have no looks
+of their own. `LabelStyleSet.Adopt` brings older maps' labels up to date when a map loads: styles from
+0.16–0.18 flattened (`BasedOn` read, then dropped), plain labels with several lines made notes
+(`LabelMarkdown.Escape`), notes in label styles given note styles, and a label's old own look
+(`LegacyOwn`) made a style ("Title 2"). Styles are edited in Map Theme's Labels and Notes tabs (themes
+carry them: `MapTheme.LabelStyles`).
 
 Room-only selection, validation, statistics and language exporters do not include labels.
 

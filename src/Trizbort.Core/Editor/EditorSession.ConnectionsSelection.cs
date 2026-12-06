@@ -132,7 +132,7 @@ public sealed partial class EditorSession
   public MapLabel AddLabel(Vector? centre)
   {
     var point = centre ?? Viewport.Origin;
-    var label = new MapLabel(Project);
+    var label = new MapLabel(Project) { StyleId = LabelStyles.Current.First(Trizbort.Domain.Enums.LabelKind.Label).Id };
     label.Position = Settings.Snap(new Vector(point.X - label.Size.X / 2, point.Y - label.Size.Y / 2));
     Execute(new UiText("undo.addLabel"), () => Project.Elements.Add(label), new Element[] { label });
     Selection.Set(new Element[] { label });

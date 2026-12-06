@@ -119,47 +119,38 @@ public class DialogCaptureTests
             connVm.Initialize(connection);
             CaptureDialog(output, files, "ConnectionProperties", new ConnectionPropertiesDialog { DataContext = connVm });
 
-            // a few label styles, for the label's Style tab and Map Settings > Styles
+            // a few label and note styles, for the label's and the note's Style tab
             var styles = LabelStyles.Current;
-            var title = styles.Add("Title", LabelStyle.DefaultId);
+            var title = styles.Add(Trizbort.Domain.Enums.LabelKind.Label, "Title");
             title.FontSize = 20;
             title.Bold = true;
             title.TextColor = System.Drawing.Color.Navy;
-            var subtitle = styles.Add("Subtitle", title.Id);
+            var subtitle = styles.Duplicate(title, "Subtitle");
             subtitle.FontSize = 15;
             subtitle.Bold = false;
             subtitle.Italic = true;
-            var note = styles.Add("Note", LabelStyle.DefaultId);
-            note.HasBackground = true;
-            note.BackgroundColor = System.Drawing.Color.LightYellow;
-            note.BorderStyle = Trizbort.Domain.Enums.BorderDashStyle.Dash;
-            note.Shape = RoomShape.RoundedCorners;
-            label.StyleId = note.Id;
+            var puzzle = styles.Add(Trizbort.Domain.Enums.LabelKind.Note, "Puzzle");
+            puzzle.HasBackground = true;
+            puzzle.BackgroundColor = System.Drawing.Color.LightYellow;
+            puzzle.BorderStyle = Trizbort.Domain.Enums.BorderDashStyle.Dash;
+            puzzle.Shape = RoomShape.RoundedCorners;
+            puzzle.HeadingColor = System.Drawing.Color.Firebrick;
+            label.StyleId = title.Id;
 
             var labelVm = sp.GetRequiredService<MapLabelPropertiesViewModel>();
             labelVm.Initialize(label);
             CaptureDialog(output, files, "MapLabelProperties", new MapLabelPropertiesDialog { DataContext = labelVm });
 
-            // the Markdown toolbar, with a table and the Add Link panel open
+            // a note: the Markdown toolbar, with a table and the Add Link panel open
+            var note = new MapLabel(project) { Markdown = true, StyleId = puzzle.Id, Text = "## Treasures" };
             var markdownVm = sp.GetRequiredService<MapLabelPropertiesViewModel>();
-            markdownVm.Initialize(label);
-            markdownVm.Markdown = true;
+            markdownVm.Initialize(note);
             markdownVm.Text = "## Treasures\n" + Trizbort.Domain.Misc.MarkdownEditing.SampleTable;
             markdownVm.LinkPanelOpen = true;
             CaptureDialog(output, files, "MapLabelProperties__links", new MapLabelPropertiesDialog { DataContext = markdownVm });
 
-            // a label changed from its style: Based on, its preview and its settings, instead of the list
-            var sticky = new MapLabel(project) { Text = "This is a little sticky note" };
-            sticky.Own.HasBackground = true;
-            sticky.Own.BackgroundColor = System.Drawing.Color.Gold;
-            sticky.Own.Shape = RoomShape.RoundedCorners;
-            var ownVm = sp.GetRequiredService<MapLabelPropertiesViewModel>();
-            ownVm.Initialize(sticky);
-            CaptureDialog(output, files, "MapLabelProperties__own", new MapLabelPropertiesDialog { DataContext = ownVm });
-
             var mapSettingsVm = sp.GetRequiredService<MapSettingsViewModel>();
             mapSettingsVm.Initialize();
-            mapSettingsVm.LabelStyles.Initialize(subtitle.Id);
             // Underwater chosen on the Room properties page
             mapSettingsVm.RoomMarks.SelectedPropertyIndex = 1;
             CaptureDialog(output, files, "MapSettings", new MapSettingsDialog { DataContext = mapSettingsVm });
@@ -176,6 +167,14 @@ public class DialogCaptureTests
             themeVm.SelectedEntry = themeVm.Themes.First(entry => entry.Name == "Zork maps");
             themeVm.Designer!.Selected = Trizbort.Avalonia.Controls.ThemeSampleElement.RoomName;
             CaptureDialog(output, files, "MapTheme", new MapThemeDialog { DataContext = themeVm });
+            // its label styles, and its note styles (Lee, 4 Dec 2026), each with a style clicked (its toolbar showing)
+            themeVm.Designer!.Tab = ThemeDesignerViewModel.LabelsTab;
+            themeVm.Designer.SelectStyle(themeVm.Designer.StyleRows[1].Id);
+            CaptureDialog(output, files, "MapTheme__labels", new MapThemeDialog { DataContext = themeVm });
+            themeVm.Designer!.Tab = ThemeDesignerViewModel.NotesTab;
+            themeVm.Designer.SelectStyle(themeVm.Designer.StyleRows[0].Id);
+            CaptureDialog(output, files, "MapTheme__notes", new MapThemeDialog { DataContext = themeVm });
+            themeVm.Designer!.Tab = ThemeDesignerViewModel.MapTab;
             Directory.Delete(themeFolder, true);
 
             // Help > Test Versions, on a test version, with two fixes to try (Lee, 5 Dec 2026)

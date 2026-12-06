@@ -6,6 +6,9 @@
 Lee, 24 Nov 2026. Style templates for rooms and labels (Forest, Dirt Track, Cave; Title, Note), kept centrally so
 changing one restyles everything that uses it, in place of styling rooms one at a time.
 
+> **4 Dec 2026:** label styles changed course: no "based on", labels and notes as two kinds, and styles edited in the
+> theme designer. See [`theme-designer.md`](theme-designer.md), "Labels and notes". The rest of this note is history.
+
 ## Status (25 Nov 2026)
 
 - **Phase 1, label styles: done, in PR #72.**

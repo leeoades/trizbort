@@ -56,6 +56,7 @@ public sealed partial class CommandCatalogue
     // anything
     Arrange("project.addRoom", "add", 80, "8-add", contextTitle: true);
     Arrange("project.addLabel", "add", 81, "8-add", contextTitle: true);
+    Arrange("project.addNote", "add", 81, "8-add", contextTitle: true);
     Arrange("element.sendToBack", "arrange", 82, "8-add");
     Arrange("element.bringToFront", "arrange", 83, "8-add");
   }

@@ -538,20 +538,24 @@ public static class Settings
     // room properties: older maps have none, so the defaults
     RoomProperties = Setup.RoomProperties.Load(element["roomProperties"]);
 
-    // label styles: older maps have none, so just Default (which sets nothing: labels look as they did)
-    LabelStyles = Setup.LabelStyles.Initial();
+    // label and note styles: older maps have none, so Label and Note (which set nothing: labels look as they did);
+    // maps from Recast 0.16 to 0.18 have styles with no kind (labels) that may be based on others, flattened once the
+    // labels are loaded (LabelStyleSet.Adopt)
+    var loaded = new List<LabelStyle>();
     foreach (var styleElement in element["labelStyles"].Children)
     {
       var style = new LabelStyle {
         Id = styleElement.Attribute("id").Text,
         Name = styleElement.Attribute("name").Text,
+        Kind = Enum.TryParse<LabelKind>(styleElement.Attribute("kind").Text, true, out var styleKind) ? styleKind : LabelKind.Label,
         BasedOn = styleElement.Attribute("basedOn").Text is { Length: > 0 } basedOn ? basedOn : null
       };
-      if (string.IsNullOrEmpty(style.Id)) continue;
+      if (string.IsNullOrEmpty(style.Id) || loaded.Any(other => other.Id == style.Id)) continue;
       style.LoadValues(styleElement);
-      if (style.IsDefault) LabelStyles[0] = style;
-      else LabelStyles.Add(style);
+      loaded.Add(style);
     }
+
+    LabelStyles = loaded.Count > 0 ? loaded : Setup.LabelStyles.Initial();
 
     var fonts = element["fonts"];
     foreach (var font in fonts.Children)
@@ -738,7 +742,7 @@ public static class Settings
       scribe.StartElement("style");
       scribe.Attribute("id", style.Id);
       scribe.Attribute("name", style.Name ?? string.Empty);
-      if (!style.IsDefault && style.BasedOn != null) scribe.Attribute("basedOn", style.BasedOn);
+      scribe.Attribute("kind", style.Kind.ToString());
       style.SaveValues(scribe);
       scribe.EndElement();
     }

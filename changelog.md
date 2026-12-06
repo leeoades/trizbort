@@ -14,6 +14,27 @@ Recast version numbers start again at 0.9 and follow [semantic versioning](https
 
 ### Added
 
+- **Labels and notes:** a label is now one line of plain text, and a note is written in Markdown, with headings,
+  lists, tables and room links. Press **L** for a label or **N** for a note (or right-click, **Add**). There's no
+  Markdown tick box: a note is Markdown because it's a note.
+- **Label and note styles in Map Theme:** the **Labels** and **Notes** tabs, after Map style, list the theme's
+  styles, each drawn with a sample. Click one and a toolbar beside it changes its font, colours, outline, fill, shape and alignment, and a note's
+  headings, links and table lines. **Duplicate** makes one like it; deleting a style the map uses asks where its labels
+  go. Themes carry their styles: built-in themes have Note, Puzzle and To do, and Label, Title, Subtitle and Small print.
+
+  ![Map Theme's Notes tab: each note style with a sample.](https://raw.githubusercontent.com/leeoades/trizbort/master/Docs/images/map-theme-notes.png)
+
+### Changed
+
+- **Label styles moved to Map Theme:** Map Settings no longer has a Styles tab, and a label's Style tab opens Map Theme
+  at its style. A style no longer takes values from another ("based on"), and a single label no longer has a look of
+  its own. Maps from older versions look the same: a Markdown label, or a plain one with several lines, becomes a
+  note, and a label with a look of its own gets a style with that look.
+
+## [0.19.0-beta] - 2026-12-06
+
+### Added
+
 - **Try a fix before it's released:** **Help > Test Versions...** lists fixes waiting to be released. Choose one and
   **Try It**, and it installs like an update. While you're on one, the bar under the toolbar offers **Send
   Feedback...** (post it on the bug's GitHub page, or email it) and **Back to the Normal Version**. Newer builds of the

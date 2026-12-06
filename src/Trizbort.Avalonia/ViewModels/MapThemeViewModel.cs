@@ -100,7 +100,10 @@ public sealed partial class ThemeEntry : ObservableObject
     /// <summary>The look to save to a file or a new theme: no designer notes in it.</summary>
     public MapTheme ToSave()
     {
-        return Theme.Clone();
+        var theme = Theme.Clone();
+        // label styles deleted here are for this map, not the theme
+        theme.LabelStyleMoves = null;
+        return theme;
     }
 }
 
@@ -119,7 +122,12 @@ public partial class MapThemeViewModel : ViewModelBase
         nameof(IsReadOnly))]
     private ThemeEntry? _selectedEntry;
 
-    partial void OnSelectedEntryChanged(ThemeEntry? value) => value?.EnsureDesigner();
+    partial void OnSelectedEntryChanged(ThemeEntry? oldValue, ThemeEntry? newValue)
+    {
+        var designer = newValue?.EnsureDesigner();
+        // the same tab (Map style, Notes or Labels) for the next theme chosen
+        if (designer != null && oldValue?.Designer is { } before) designer.Tab = before.Tab;
+    }
 
     /// <summary>Whether applying also replaces colours and shapes set on single rooms and lines (asked on Apply).</summary>
     public bool ReplaceIndividualStyles { get; set; }

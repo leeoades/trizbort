@@ -19,7 +19,6 @@ take it off this list in the same PR.
 
 ## Other ideas
 
-- Label styles in the theme and its designer.
 - Translate the built-in theme names (they're in `core-text-allowed.txt` for now).
 - A map key.
 - Inform export: the question about custom room properties.

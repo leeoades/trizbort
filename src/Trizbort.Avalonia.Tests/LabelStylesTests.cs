@@ -1,11 +1,4 @@
-using System.Drawing;
-using Avalonia.Controls;
-using Avalonia.Headless;
-using Avalonia.Input;
 using Avalonia.Headless.NUnit;
-using Avalonia.Threading;
-using Avalonia.VisualTree;
-using Trizbort.Avalonia.Views.Dialogs;
 using NUnit.Framework;
 using Shouldly;
 using Trizbort.Avalonia.ViewModels;
@@ -16,7 +9,10 @@ using Trizbort.Setup;
 
 namespace Trizbort.Avalonia.Tests;
 
-/// <summary>Label styles in the app: Map Settings > Styles, and the label's Style tab (Lee, 24 Nov 2026).</summary>
+/// <summary>
+///   Labels and notes in the app (Lee, 4 Dec 2026): the label's Style tab lists the styles of its kind, and the styles
+///   are changed in Map Theme, on the Notes and Labels tabs.
+/// </summary>
 [TestFixture]
 [NonParallelizable]
 [Category("Unit")]
@@ -41,283 +37,86 @@ public class LabelStylesTests
         Settings.LabelStyles = LabelStyles.Initial();
     }
 
-    private static LabelStylesEditorViewModel Editor()
+    private static ThemeDesignerViewModel Designer(int tab, bool builtIn = false)
     {
-        var editor = new LabelStylesEditorViewModel();
-        editor.Initialize();
-        return editor;
+        var designer = new ThemeDesignerViewModel { IsEditable = !builtIn };
+        designer.Initialize(builtIn ? MapTheme.BuiltInThemes()[0] : MapTheme.Capture("Mine"));
+        designer.Tab = tab;
+        // as clicking the first style does
+        if (designer.StyleRows.Count > 0) designer.SelectStyle(designer.StyleRows[0].Id);
+        return designer;
     }
+
+    // ---- the label's Style tab
 
     [AvaloniaTest]
-    public void NewStyle_IsBasedOnTheSelectedOne_AndSaysWhereItsValuesComeFrom()
+    public void LabelDialog_ListsTheStylesOfItsKind_EachShowingItsText()
     {
-        var editor = Editor();
-        editor.AddStyleCommand.Execute(null);
-        editor.Name = "Title";
-        editor.TextColor = Color.Navy;
-
-        editor.Selected!.Name.ShouldBe("Title");
-        editor.BasedOn!.Id.ShouldBe(LabelStyle.DefaultId);
-        editor.TextColorFrom.ShouldBeEmpty();
-        editor.ShapeFrom.ShouldBe("from Recast's default");
-
-        editor.AddStyleCommand.Execute(null);
-        editor.Name = "Subtitle";
-        editor.BasedOn!.Name.ShouldBe("Title");
-        editor.TextColor.ToArgb().ShouldBe(Color.Navy.ToArgb());
-        editor.TextColorFrom.ShouldBe("from Title");
-        editor.Styles.Select(option => (option.Name, option.Depth))
-              .ShouldBe(new[] { ("Default", 0), ("Title", 1), ("Subtitle", 2) });
-    }
-
-    [AvaloniaTest]
-    public void TypingAName_RenamesInPlace_SoTheNameBoxStaysEnabledAndKeepsTheFocus()
-    {
-        // Lee, 25 Nov 2026: the focus left the Name box after each key. Rebuilding the lists left nothing selected for
-        // a moment, and the Name box (enabled only for a style other than Default) lost the focus.
-        var editor = Editor();
-        editor.AddStyleCommand.Execute(null);
-        var options = editor.Styles.ToList();
-        var selected = editor.Selected!;
-        var disabled = false;
-        editor.PropertyChanged += (_, e) =>
-        {
-            if (e.PropertyName == nameof(editor.IsNotDefault) && !editor.IsNotDefault) disabled = true;
-        };
-
-        foreach (var text in new[] { "P", "Po", "Pos", "Post" }) editor.Name = text;
-
-        disabled.ShouldBeFalse();
-        editor.Styles.ShouldBe(options);
-        editor.Selected.ShouldBeSameAs(selected);
-        selected.Name.ShouldBe("Post");
-        LabelStyles.Current.Has(selected.Id).ShouldBeFalse(); // not until OK
-    }
-
-    private static void Settle(Window window)
-    {
-        Dispatcher.UIThread.RunJobs();
-        window.UpdateLayout();
-        Dispatcher.UIThread.RunJobs();
-    }
-
-    [AvaloniaTest]
-    public void Reset_TakesTheValueFromTheBaseAgain()
-    {
-        var editor = Editor();
-        editor.AddStyleCommand.Execute(null);
-        editor.Shape = RoomShape.Ellipse;
-        editor.ShapeFrom.ShouldBeEmpty();
-
-        editor.ResetCommand.Execute(UiText.Plain("shape"));
-        editor.Shape.ShouldBe(RoomShape.SquareCorners);
-        editor.ShapeFrom.ShouldNotBeEmpty();
-    }
-
-    [AvaloniaTest]
-    public void BasedOn_LeavesOutTheStyleItselfAndThoseBelowIt()
-    {
-        var editor = Editor();
-        editor.AddStyleCommand.Execute(null); // New Style, under Default
-        var top = editor.Selected!;
-        editor.AddStyleCommand.Execute(null); // New Style 2, under it
-        editor.Selected = top;
-        editor.Bases.Select(option => option.Name).ShouldBe(new[] { "Default" });
-    }
-
-    [AvaloniaTest]
-    public void NothingChanges_UntilApplied_ThenLabelsInADeletedStyleTakeItsBase()
-    {
-        var editor = Editor();
-        editor.AddStyleCommand.Execute(null);
-        var titleId = editor.Selected!.Id;
-        editor.Name = "Title";
-        editor.HasBackground = true;
-        editor.ApplyTo(Project.Current);
-        LabelStyles.Find(titleId).HasBackground.ShouldBe(true);
-
-        var label = new MapLabel(Project.Current) { StyleId = titleId };
-        Project.Current.Elements.Add(label);
-        label.HasBackground.ShouldBeTrue();
-
-        var second = Editor();
-        second.Selected = second.Styles.Single(option => option.Id == titleId);
-        second.DeleteStyleCommand.Execute(null);
-        LabelStyles.Has(titleId).ShouldBeTrue(); // not yet
-
-        second.ApplyTo(Project.Current);
-        LabelStyles.Has(titleId).ShouldBeFalse();
-        label.StyleId.ShouldBe(LabelStyle.DefaultId);
-        label.HasBackground.ShouldBeFalse();
-    }
-
-    [AvaloniaTest]
-    public void DefaultCantBeDeletedOrRebased()
-    {
-        var editor = Editor();
-        editor.CanDelete.ShouldBeFalse();
-        editor.IsNotDefault.ShouldBeFalse();
-        editor.Bases.ShouldBeEmpty();
-    }
-
-    [AvaloniaTest]
-    public void LabelDialog_ChoosingAStyle_ShowsItsLook_AndTweaksAreKeptApart()
-    {
-        var title = LabelStyles.Current.Add("Title", LabelStyle.DefaultId);
-        title.TextColor = Color.Navy;
+        var title = LabelStyles.Current.Add(LabelKind.Label, "Title");
         title.FontSize = 24;
-        var label = new MapLabel(Project.Current) { Text = "Hi" };
+        LabelStyles.Current.Add(LabelKind.Note, "Puzzle");
+        var label = new MapLabel(Project.Current) { Text = "West of House", StyleId = title.Id };
         Project.Current.Elements.Add(label);
 
         var vm = new MapLabelPropertiesViewModel();
         vm.Initialize(label);
-        vm.StyleOptions.Select(option => option.Name).ShouldBe(new[] { "Default", "Title" });
-        vm.SelectedStyle = vm.StyleOptions.Single(option => option.Name == "Title");
-        vm.TextColor.ToArgb().ShouldBe(Color.Navy.ToArgb());
-        vm.Font.Size.ShouldBe(24);
-        vm.Look!.FontSize.ShouldBe(24);
-        vm.PreviewText.ShouldBe("Hi");
-        vm.HasOwnLook.ShouldBeFalse();
-
-        vm.Shape = RoomShape.Ellipse;
-        vm.HasOwnLook.ShouldBeTrue();
-        vm.Look.Shape.ShouldBe(RoomShape.Ellipse);
-        vm.ApplyTo(label);
-        label.StyleId.ShouldBe(title.Id);
-        label.Own.Shape.ShouldBe(RoomShape.Ellipse);
-        label.Own.TextColor.ShouldBeNull();
-
-        var reopened = new MapLabelPropertiesViewModel();
-        reopened.Initialize(label);
-        // changed before, so its controls are open already
-        reopened.OwnLookOpen.ShouldBeTrue();
-        reopened.HasOwnLook.ShouldBeTrue();
-        reopened.ResetToStyleCommand.Execute(null);
-        reopened.HasOwnLook.ShouldBeFalse();
-        reopened.Shape.ShouldBe(RoomShape.SquareCorners);
-    }
-
-    [AvaloniaTest]
-    public async Task LabelDialog_EditStyles_ListsTheStylesAgainAfterwards()
-    {
-        var label = new MapLabel(Project.Current);
-        Project.Current.Elements.Add(label);
-        var vm = new MapLabelPropertiesViewModel();
-        vm.Initialize(label);
-        string? askedFor = null;
-        vm.EditStyles = (id, newFrom) =>
-        {
-            askedFor = id;
-            newFrom.ShouldBeNull();
-            LabelStyles.Current.Add("Note", LabelStyle.DefaultId);
-            return Task.FromResult<string?>(id);
-        };
-
-        await vm.OpenStyleEditorCommand.ExecuteAsync(null);
-        askedFor.ShouldBe(LabelStyle.DefaultId);
-        vm.StyleOptions.Select(option => option.Name).ShouldBe(new[] { "Default", "Note" });
-        vm.SelectedStyle!.Id.ShouldBe(LabelStyle.DefaultId);
-    }
-
-    [AvaloniaTest]
-    public void LabelDialog_EachStyleShowsTheLabelsTextInIt()
-    {
-        // Lee, 25 Nov 2026: a list of the label in each style, rather than a drop-down of names
-        var title = LabelStyles.Current.Add("Title", LabelStyle.DefaultId);
-        title.FontSize = 24;
-        var label = new MapLabel(Project.Current) { Text = "# West of House\nmore" };
-        Project.Current.Elements.Add(label);
-
-        var vm = new MapLabelPropertiesViewModel();
-        vm.Initialize(label);
-        vm.StyleOptions.ShouldAllBe(option => option.Sample == "West of House" && option.Look != null);
+        vm.IsLabel.ShouldBeTrue();
+        vm.StyleOptions.Select(option => option.Name).ShouldBe(new[] { "Label", "Title" });
+        vm.SelectedStyle!.Id.ShouldBe(title.Id);
+        vm.StyleOptions.ShouldAllBe(option => option.Sample == "West of House" && option.Look != null && !option.Markdown);
         vm.StyleOptions.Single(option => option.Name == "Title").Look!.FontSize.ShouldBe(24);
 
         vm.Text = "Behind House";
         vm.StyleOptions.ShouldAllBe(option => option.Sample == "Behind House");
-
-        vm.ModifyOwnLookCommand.Execute(null);
-        vm.OwnLookOpen.ShouldBeTrue();
-        vm.Shape = RoomShape.Ellipse;
-        // the styles show as they are (Lee, 26 Nov 2026): this label's change is in its own preview
-        vm.StyleOptions.ShouldAllBe(option => option.Look!.Shape != RoomShape.Ellipse);
-        vm.Look!.Shape.ShouldBe(RoomShape.Ellipse);
     }
 
     [AvaloniaTest]
-    public void LabelDialog_ResetToStyle_ListsTheStylesAgain()
+    public void NoteDialog_ListsNoteStyles_WithItsMarkdown()
     {
-        // Lee, 26 Nov 2026: a label changed from its style opens customised; Reset to Style goes back to the list
-        var label = new MapLabel(Project.Current) { Text = "Sticky" };
-        label.Own.HasBackground = true;
-        label.Own.BackgroundColor = System.Drawing.Color.Gold;
-        Project.Current.Elements.Add(label);
+        LabelStyles.Current.Add(LabelKind.Note, "Puzzle");
+        var note = new MapLabel(Project.Current) { Markdown = true, Text = "## Troll\n- wants paying", StyleId = LabelStyle.NoteId };
+        Project.Current.Elements.Add(note);
 
         var vm = new MapLabelPropertiesViewModel();
-        vm.Initialize(label);
-        vm.OwnLookOpen.ShouldBeTrue();
-        vm.Look!.BackgroundColor.ToArgb().ShouldBe(System.Drawing.Color.Gold.ToArgb());
-        vm.StyleOptions.Single(option => option.Id == LabelStyle.DefaultId).Look!.BackgroundColor.ToArgb()
-            .ShouldNotBe(System.Drawing.Color.Gold.ToArgb());
-
-        vm.ResetToStyleCommand.Execute(null);
-        vm.HasOwnLook.ShouldBeFalse();
-        vm.OwnLookOpen.ShouldBeFalse();
+        vm.Initialize(note);
+        vm.IsLabel.ShouldBeFalse();
+        vm.StyleOptions.Select(option => option.Name).ShouldBe(new[] { "Note", "Puzzle" });
+        vm.StyleOptions.ShouldAllBe(option => option.Markdown && option.Sample.StartsWith("## Troll"));
     }
 
     [AvaloniaTest]
-    public async Task LabelDialog_CreateANewStyle_FromThisLabelsLook_ThenTheLabelUsesIt()
+    public void ALabel_IsOneLine_AndKeepsItsKind()
     {
-        var label = new MapLabel(Project.Current);
+        var label = new MapLabel(Project.Current) { Text = "Old" };
         Project.Current.Elements.Add(label);
         var vm = new MapLabelPropertiesViewModel();
         vm.Initialize(label);
-        vm.ModifyOwnLookCommand.Execute(null);
-        vm.Shape = RoomShape.Octagonal;
-        vm.HasBackground = true;
+        vm.Text = "Two\nlines";
+        vm.ApplyTo(label);
+        label.Text.ShouldBe("Two lines");
+        label.Markdown.ShouldBeFalse();
+        label.StyleId.ShouldBe(LabelStyle.DefaultId);
+    }
 
-        // what Map Settings does with it, OK'd
-        vm.EditStyles = (id, newFrom) =>
+    [AvaloniaTest]
+    public async Task LabelDialog_EditStyles_OpensMapThemeAtItsKind_AndListsTheStylesAgain()
+    {
+        var note = new MapLabel(Project.Current) { Markdown = true, StyleId = LabelStyle.NoteId };
+        Project.Current.Elements.Add(note);
+        var vm = new MapLabelPropertiesViewModel();
+        vm.Initialize(note);
+        (string Id, LabelKind Kind)? asked = null;
+        vm.EditStyles = (id, kind) =>
         {
-            id.ShouldBe(LabelStyle.DefaultId);
-            newFrom.ShouldNotBeNull();
-            var editor = new LabelStylesEditorViewModel();
-            editor.Initialize(id, newFrom);
-            editor.Name = "Sign";
-            editor.BasedOn!.Id.ShouldBe(LabelStyle.DefaultId);
-            editor.Shape.ShouldBe(RoomShape.Octagonal);
-            editor.ShapeFrom.ShouldBeEmpty(); // the new style's own
-            var chosen = editor.SelectedId;
-            editor.ApplyTo(Project.Current);
-            return Task.FromResult(chosen);
+            asked = (id, kind);
+            LabelStyles.Current.Add(LabelKind.Note, "Clue");
+            return Task.FromResult(true);
         };
 
-        await vm.CreateStyleFromLookCommand.ExecuteAsync(null);
-        vm.SelectedStyle!.Name.ShouldBe("Sign");
-        vm.HasOwnLook.ShouldBeFalse();
-        vm.OwnLookOpen.ShouldBeFalse(); // back to the list, with the new style chosen
-        vm.Shape.ShouldBe(RoomShape.Octagonal);
-        vm.HasBackground.ShouldBeTrue();
-
-        vm.ApplyTo(label);
-        label.StyleId.ShouldBe(vm.SelectedStyle.Id);
-        label.HasOwnLook.ShouldBeFalse();
-    }
-
-    [AvaloniaTest]
-    public async Task LabelDialog_CreateANewStyle_Cancelled_KeepsTheLabelsChanges()
-    {
-        var label = new MapLabel(Project.Current);
-        Project.Current.Elements.Add(label);
-        var vm = new MapLabelPropertiesViewModel();
-        vm.Initialize(label);
-        vm.Shape = RoomShape.Ellipse;
-        vm.EditStyles = (_, _) => Task.FromResult<string?>(null);
-
-        await vm.CreateStyleFromLookCommand.ExecuteAsync(null);
-        vm.HasOwnLook.ShouldBeTrue();
-        vm.Shape.ShouldBe(RoomShape.Ellipse);
-        LabelStyles.Current.Styles.Count.ShouldBe(1);
+        await vm.OpenStyleEditorCommand.ExecuteAsync(null);
+        asked.ShouldBe((LabelStyle.NoteId, LabelKind.Note));
+        vm.StyleOptions.Select(option => option.Name).ShouldBe(new[] { "Note", "Clue" });
+        vm.SelectedStyle!.Id.ShouldBe(LabelStyle.NoteId);
     }
 
     [AvaloniaTest]
@@ -334,19 +133,139 @@ public class LabelStylesTests
             .ShouldBe((global::Avalonia.Media.TextAlignment.Right, 1.0));
     }
 
-    [AvaloniaTest]
-    public void Editor_Alignment_SetAndReset()
-    {
-        var editor = Editor();
-        editor.AddStyleCommand.Execute(null);
-        editor.AlignFrom.ShouldNotBeEmpty();
-        editor.Align = LabelAlign.Left;
-        editor.VerticalAlign = LabelVerticalAlign.Top;
-        editor.AlignFrom.ShouldBeEmpty();
-        editor.Look!.VerticalAlign.ShouldBe(LabelVerticalAlign.Top);
+    // ---- Map Theme: the Notes and Labels tabs
 
-        editor.ResetCommand.Execute(UiText.Plain("align"));
-        editor.Align.ShouldBe(LabelAlign.Usual);
-        editor.VerticalAlign.ShouldBe(LabelVerticalAlign.Top);
+    [AvaloniaTest]
+    public void NotesAndLabelsTabs_ListTheirStyles_NoneChosenUntilClicked()
+    {
+        var designer = new ThemeDesignerViewModel { IsEditable = false };
+        designer.Initialize(MapTheme.BuiltInThemes()[0]);
+        designer.Tab = ThemeDesignerViewModel.NotesTab;
+        designer.StyleRows.Select(row => row.Name).ShouldBe(new[] { "Note", "Puzzle", "To do" });
+        designer.StyleRows.ShouldAllBe(row => row.Markdown);
+        designer.SelectedStyleRow.ShouldBeNull();
+        designer.HasSelectedStyle.ShouldBeFalse();
+
+        designer.SelectedStyleRow = designer.StyleRows[1];
+        designer.HasSelectedStyle.ShouldBeTrue();
+        designer.SelectedStyleRow!.Name.ShouldBe("Puzzle");
+        designer.ClearStyleSelection();
+        designer.HasSelectedStyle.ShouldBeFalse();
+        designer.StatusNew.ShouldBe("New notes use \"Note\"");
+
+        designer.Tab = ThemeDesignerViewModel.LabelsTab;
+        designer.StyleRows.Select(row => row.Name).ShouldBe(new[] { "Label", "Title", "Subtitle", "Small print" });
+        designer.StyleRows.ShouldAllBe(row => !row.Markdown);
+        designer.StatusNew.ShouldBe("New labels use \"Label\"");
+
+        designer.Tab = ThemeDesignerViewModel.MapTab;
+        designer.StyleRows.ShouldBeEmpty();
+    }
+
+    [AvaloniaTest]
+    public void ChangingAStyle_IsAStepToUndo_AndShowsInItsSample()
+    {
+        var designer = Designer(ThemeDesignerViewModel.LabelsTab);
+        var size = float.Parse(designer.StyleFontSize);
+        designer.StyleLarger();
+        designer.StyleBold = true;
+        designer.StyleTextColor = System.Drawing.Color.Navy;
+        designer.SelectedStyleRow!.Look.FontSize.ShouldBe(size + 1);
+        designer.SelectedStyleRow.Look.Bold.ShouldBeTrue();
+        designer.SelectedStyleRow.Look.TextColor.ToArgb().ShouldBe(System.Drawing.Color.Navy.ToArgb());
+        designer.HasChanges.ShouldBeTrue();
+
+        designer.Undo();
+        designer.Undo();
+        designer.Undo();
+        designer.HasChanges.ShouldBeFalse();
+        designer.SelectedStyleRow!.Look.FontSize.ShouldBe(size);
+    }
+
+    [AvaloniaTest]
+    public void NoteStyles_SetHeadingsLinksAndLines()
+    {
+        var designer = Designer(ThemeDesignerViewModel.NotesTab);
+        designer.HeadingSize.ShouldBe("auto");
+        designer.HeadingLarger();
+        designer.HeadingColor = System.Drawing.Color.Firebrick;
+        designer.LinkColor = System.Drawing.Color.Teal;
+        designer.RuleColor = System.Drawing.Color.Gray;
+        var look = designer.SelectedStyleRow!.Look;
+        look.HeadingSize.ShouldBeGreaterThan(0);
+        look.HeadingColor.ToArgb().ShouldBe(System.Drawing.Color.Firebrick.ToArgb());
+        look.LinkColor.ToArgb().ShouldBe(System.Drawing.Color.Teal.ToArgb());
+        look.RuleColor.ToArgb().ShouldBe(System.Drawing.Color.Gray.ToArgb());
+    }
+
+    [AvaloniaTest]
+    public void Duplicate_MakesACopyStraightAfterIt_Chosen_AndRenamingKeepsNamesUnique()
+    {
+        var designer = Designer(ThemeDesignerViewModel.NotesTab);
+        designer.DuplicateStyle();
+        designer.StyleRows.Select(row => row.Name).ShouldBe(new[] { "Note", "Note copy" });
+        designer.SelectedStyleRow!.Name.ShouldBe("Note copy");
+
+        designer.SelectedStyleRow.Name = "Puzzle";
+        designer.StyleRows.Select(row => row.Name).ShouldBe(new[] { "Note", "Puzzle" });
+        designer.StyleRows[1].Name = "Note";
+        designer.StyleRows.Select(row => row.Name).ShouldBe(new[] { "Note", "Note 2" });
+    }
+
+    [AvaloniaTest]
+    public void NewStyle_TakesTheFirstStylesLook_AtTheEnd()
+    {
+        var designer = Designer(ThemeDesignerViewModel.LabelsTab);
+        designer.NewStyle();
+        designer.StyleRows.Select(row => row.Name).ShouldBe(new[] { "Label", "New label style" });
+        designer.SelectedStyleRow!.Name.ShouldBe("New label style");
+    }
+
+    [AvaloniaTest]
+    public void TheLastStyleOfAKind_CantBeDeleted_AndBuiltInStylesCantBeChanged()
+    {
+        Designer(ThemeDesignerViewModel.NotesTab).CanDeleteStyle.ShouldBeFalse();
+
+        var builtIn = Designer(ThemeDesignerViewModel.NotesTab, builtIn: true);
+        builtIn.CanDeleteStyle.ShouldBeFalse();
+        builtIn.StyleLarger();
+        builtIn.DuplicateStyle();
+        builtIn.HasChanges.ShouldBeFalse();
+    }
+
+    [AvaloniaTest]
+    public void DeletingAStyleInUse_MovesItsNotes_WhenTheThemeIsApplied()
+    {
+        var clue = LabelStyles.Current.Add(LabelKind.Note, "Clue");
+        var notes = Enumerable.Range(0, 2)
+            .Select(_ => new MapLabel(Project.Current) { Markdown = true, StyleId = clue.Id }).ToList();
+        foreach (var note in notes) Project.Current.Elements.Add(note);
+
+        var designer = Designer(ThemeDesignerViewModel.NotesTab);
+        designer.SelectedStyleRow = designer.StyleRows.Single(row => row.Name == "Clue");
+        designer.StatusUse.ShouldBe("Used by 2 notes");
+        designer.SelectedStyleUses.ShouldBe(2);
+        designer.OtherStyles.Select(other => other.Name).ShouldBe(new[] { "Note" });
+
+        designer.DeleteStyle(LabelStyle.NoteId);
+        designer.StyleRows.Select(row => row.Name).ShouldBe(new[] { "Note" });
+        designer.StatusUse.ShouldBe("Used by 2 notes"); // Note will have them
+
+        designer.Working.Apply(false);
+        LabelStyles.Has(clue.Id).ShouldBeFalse();
+        notes.ShouldAllBe(note => note.StyleId == LabelStyle.NoteId);
+    }
+
+    [AvaloniaTest]
+    public void AThemeSaved_HasNoMovesInIt()
+    {
+        var entry = new ThemeEntry(MapTheme.Capture("Mine"), ThemeGroup.Mine);
+        var designer = entry.EnsureDesigner();
+        designer.Tab = ThemeDesignerViewModel.NotesTab;
+        designer.SelectStyle(designer.StyleRows[0].Id);
+        designer.DuplicateStyle();
+        designer.DeleteStyle(null);
+        designer.Working.LabelStyleMoves.ShouldNotBeNull();
+        entry.ToSave().LabelStyleMoves.ShouldBeNull();
     }
 }

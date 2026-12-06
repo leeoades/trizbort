@@ -71,6 +71,8 @@ internal static class CanvasCommandBridge
                 return new RelayCommand(() => { _ = canvas.CommandService?.Session.AddRoomAsync(worldPos); });
             case "project.addLabel":
                 return new RelayCommand(() => { _ = canvas.CommandService?.Session.AddLabelAsync(worldPos); });
+            case "project.addNote":
+                return new RelayCommand(() => { _ = canvas.CommandService?.Session.AddNoteAsync(worldPos); });
             case "edit.mapSettings":
                 return new RelayCommand(() => { _ = canvas.ShowMapSettingsDialogAsync(); });
             case "edit.mapTheme":

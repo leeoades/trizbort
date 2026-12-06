@@ -11,12 +11,13 @@ using Trizbort.Domain.Elements;
 using Trizbort.Domain.Enums;
 using Trizbort.Domain.Misc;
 using Trizbort.Export.Languages;
+using Trizbort.Setup;
 
 namespace Trizbort.Core.Tests;
 
 [TestFixture]
 [NonParallelizable]
-public class MapLabelTests
+public class MapLabelTests : IsolatedProjectTests
 {
   [Test]
   public void NewLabel_IsNotARoom_AndCanBeSelectedWithoutOutlineOrBackground()
@@ -44,15 +45,12 @@ public class MapLabelTests
     label.Text = "Notes";
     label.Position = new Vector(10, 20);
     label.Size = new Vector(120, 70);
-    label.Shape = RoomShape.Ellipse;
-    label.BorderStyle = BorderDashStyle.Dash;
-    label.HasBackground = true;
-    label.TextColor = Color.Blue;
-    label.BorderColor = Color.Red;
-    label.BackgroundColor = Color.Yellow;
-    changes.ShouldBe(9);
+    label.StyleId = "title";
+    label.Markdown = true;
+    changes.ShouldBe(5);
     label.Text = "Notes";
-    changes.ShouldBe(9);
+    label.StyleId = "title";
+    changes.ShouldBe(5);
   }
 
   [Test]
@@ -87,9 +85,8 @@ public class MapLabelTests
     var room = new Room(project) { Name = "Room" };
     project.Elements.Add(room);
     var label = new MapLabel(project) {
-      Text = "Map notes\n<another map>", Position = new Vector(210.5f, 45.25f), Size = new Vector(150, 90),
-      Shape = RoomShape.Octagonal, BorderStyle = BorderDashStyle.DashDot, HasBackground = true,
-      TextColor = Color.Blue, BorderColor = Color.Red, BackgroundColor = Color.Yellow, ZOrder = 4
+      Text = "Map notes\n<another map>", Markdown = true, Position = new Vector(210.5f, 45.25f), Size = new Vector(150, 90),
+      StyleId = FancyStyle(LabelKind.Note), ZOrder = 4
     };
     project.Elements.Add(label);
     var labelLine = new Connection(
@@ -139,9 +136,8 @@ public class MapLabelTests
   {
     var project = new Project();
     var label = new MapLabel(project) {
-      Text = "Note", Position = new Vector(300, 40), Size = new Vector(120, 80), Shape = RoomShape.Ellipse,
-      BorderStyle = BorderDashStyle.Dot, HasBackground = true, TextColor = Color.Green,
-      BorderColor = Color.Purple, BackgroundColor = Color.Yellow, ZOrder = 2
+      Text = "Note", Position = new Vector(300, 40), Size = new Vector(120, 80), StyleId = FancyStyle(LabelKind.Label),
+      ZOrder = 2
     };
     project.Elements.Add(label);
     var connection = new Connection(
@@ -195,8 +191,24 @@ public class MapLabelTests
     }
   }
 
+  /// <summary>A style with every look a label can have set, for a label to take.</summary>
+  private static string FancyStyle(LabelKind kind)
+  {
+    Settings.LabelStyles = LabelStyles.Initial();
+    var style = LabelStyles.Current.Add(kind, "Fancy");
+    style.Shape = RoomShape.Octagonal;
+    style.BorderStyle = BorderDashStyle.DashDot;
+    style.HasBackground = true;
+    style.TextColor = Color.Blue;
+    style.BorderColor = Color.Red;
+    style.BackgroundColor = Color.Yellow;
+    return style.Id;
+  }
+
   private static void AssertLabelEqual(MapLabel actual, MapLabel expected)
   {
+    actual.Markdown.ShouldBe(expected.Markdown);
+    actual.StyleId.ShouldBe(expected.StyleId);
     actual.Text.ShouldBe(expected.Text);
     actual.Size.ShouldBe(expected.Size);
     actual.Shape.ShouldBe(expected.Shape);
