@@ -12,6 +12,8 @@ Recast version numbers start again at 0.9 and follow [semantic versioning](https
 
 ## [Unreleased]
 
+## [0.19.0-beta] - 2026-12-06
+
 ### Added
 
 - **Try a fix before it's released:** **Help > Test Versions...** lists fixes waiting to be released. Choose one and
