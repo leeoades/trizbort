@@ -2,8 +2,11 @@ name: Draw docs pictures (temporary)
 on:
   push:
     branches: [docs-pictures-tmp]
+permissions:
+  contents: write
 jobs:
   draw:
+    if: "!contains(github.event.head_commit.message, '[drawn]')"
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -13,8 +16,10 @@ jobs:
       - run: bash scripts/update-docs-images.sh
         env:
           DOTNET_ROLL_FORWARD: Major
-      - uses: actions/upload-artifact@v6
-        with:
-          name: docs-images
-          path: Docs/images
-          retention-days: 1
+      - name: Commit the new picture to this branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Docs/images/test-versions.png
+          git commit -m "Drawn [drawn]"
+          git push
