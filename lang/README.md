@@ -85,4 +85,6 @@ New text in the app goes through the packs:
 After changing text, run the tests with `TRIZBORT_WRITE_LANG=1` set: they add the English the app's code gives to
 `en-GB.json`, a row to `context.csv` for each new key (fill in where it's shown and notes) and the American spelling to
 `en-US.json` (check it). Text nothing uses any more is reported, for you to take out by hand. Without it, the tests fail
-until the files are up to date. A release uploads each pack as `lang-<code>.json`.
+until the files are up to date. A release uploads each pack as `lang-<code>.json`, and
+`lang-fingerprints.json` with each pack's SHA-256: after an update, Recast downloads its language again only when that
+has changed.

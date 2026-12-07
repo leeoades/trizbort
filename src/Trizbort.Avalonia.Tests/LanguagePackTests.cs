@@ -434,6 +434,81 @@ public class LanguagePackTests
         }
     }
 
+    /// <summary>
+    ///   After an update (Lee, 7 Dec 2026): a pack whose fingerprint in the new release is the one kept isn't downloaded
+    ///   again, only marked as the new version's; a changed one, or with no list to go by, is downloaded.
+    /// </summary>
+    [Test]
+    public async Task AfterAnUpdate_APackIsOnlyDownloadedAgainWhenItsTextHasChanged()
+    {
+        var folder = Path.Combine(Path.GetTempPath(), "trizbort-lang-" + Guid.NewGuid().ToString("N"));
+        var config = AppPaths.OverrideConfigFolder;
+        AppPaths.OverrideConfigFolder = folder;
+        try
+        {
+            var file = Encoding.UTF8.GetBytes(File.ReadAllText(Path.Combine(LangFolder(), "en-US.json")));
+            var fingerprint = LanguagePacks.FingerprintOf(file);
+            var web = new FakeWeb();
+            web.Files["https://github.com/leeoades/trizbort/releases/download/recast-v1.0.0/lang-en-US.json"] = file;
+            var client = new HttpClient(web);
+
+            // first download: kept with its fingerprint
+            var pack = await LanguagePacks.DownloadAsync("en-US", "1.0.0", client);
+            pack.Fingerprint.ShouldBe(fingerprint);
+            LanguagePacks.Installed("en-US")!.Fingerprint.ShouldBe(fingerprint);
+            LanguagePacks.FingerprintsAddressFor("1.0.1+abc")
+                .ShouldBe("https://github.com/leeoades/trizbort/releases/download/recast-v1.0.1/lang-fingerprints.json");
+
+            // 1.0.1: the same text, so only the little list is fetched
+            web.Files["https://github.com/leeoades/trizbort/releases/download/recast-v1.0.1/lang-fingerprints.json"] =
+                Encoding.UTF8.GetBytes($"{{ \"en-US\": \"{fingerprint.ToUpperInvariant()}\", \"de\": \"00\" }}");
+            web.Asked.Clear();
+            pack = await LanguagePacks.RefreshAsync("en-US", "1.0.1+abc", client);
+            web.Asked.ShouldBe(new[] { LanguagePacks.FingerprintsAddressFor("1.0.1") });
+            pack.AppVersion.ShouldBe("1.0.1");
+            LanguagePacks.UseChosen("en-US", "1.0.1", out _).ShouldBeFalse("it's this version's now");
+
+            // 1.0.2: the text changed, so it's downloaded
+            web.Files["https://github.com/leeoades/trizbort/releases/download/recast-v1.0.2/lang-fingerprints.json"] =
+                Encoding.UTF8.GetBytes("{ \"en-US\": \"something else\" }");
+            web.Files["https://github.com/leeoades/trizbort/releases/download/recast-v1.0.2/lang-en-US.json"] = file;
+            web.Asked.Clear();
+            pack = await LanguagePacks.RefreshAsync("en-US", "1.0.2", client);
+            web.Asked.Count.ShouldBe(2);
+            web.Asked[1].ShouldEndWith("recast-v1.0.2/lang-en-US.json");
+            pack.AppVersion.ShouldBe("1.0.2");
+
+            // 1.0.3, a release from before fingerprints: no list, so it's downloaded, as before
+            web.Files["https://github.com/leeoades/trizbort/releases/download/recast-v1.0.3/lang-en-US.json"] = file;
+            web.Asked.Clear();
+            pack = await LanguagePacks.RefreshAsync("en-US", "1.0.3", client);
+            web.Asked.Count.ShouldBe(2);
+            pack.AppVersion.ShouldBe("1.0.3");
+        }
+        finally
+        {
+            Strings.Use(null);
+            AppPaths.OverrideConfigFolder = config;
+            if (Directory.Exists(folder)) Directory.Delete(folder, true);
+        }
+    }
+
+    /// <summary>Answers from <see cref="Files" />, 404 otherwise, and notes each address asked for.</summary>
+    private sealed class FakeWeb : HttpMessageHandler
+    {
+        public Dictionary<string, byte[]> Files { get; } = new(StringComparer.Ordinal);
+        public List<string> Asked { get; } = new();
+
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancel)
+        {
+            var address = request.RequestUri!.ToString();
+            Asked.Add(address);
+            return Task.FromResult(Files.TryGetValue(address, out var bytes)
+                ? new HttpResponseMessage(System.Net.HttpStatusCode.OK) { Content = new ByteArrayContent(bytes) }
+                : new HttpResponseMessage(System.Net.HttpStatusCode.NotFound));
+        }
+    }
+
     /// <summary>lang/context.csv: key, English, where it's shown, notes for translators.</summary>
     private sealed class Context
     {
