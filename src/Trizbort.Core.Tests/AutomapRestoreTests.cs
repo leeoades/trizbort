@@ -4,6 +4,7 @@ using System.Threading.Tasks;
 using NUnit.Framework;
 using Shouldly;
 using Trizbort.Automap;
+using Trizbort.Domain.Application;
 using Trizbort.Domain.Elements;
 using Trizbort.Editor;
 
@@ -70,6 +71,18 @@ public class AutomapRestoreTests : IsolatedProjectTests
 
     Joined(RoomNamed("Third Room"), RoomNamed("First Room")).ShouldBeFalse();
     Project.Current.Elements.OfType<Connection>().Count().ShouldBe(2);
+  }
+
+  // Lee's case: the game says only "Ok.", and the player goes north from wherever the save was
+  [TestCase(">restore\nOk.\n\n")]
+  [TestCase(">restore\nPlease enter a filename [game.sav]: >mysave\nOk.\n\n")]
+  [TestCase(">restart\n\n")]
+  public async Task MovingStraightAfterRestoring_DoesntJoinTheRoomThePlayerWasIn(string restore)
+  {
+    await Map(Start + restore + ">n\n\nPantry\nA pantry.\n");
+
+    Joined(RoomNamed("Second Room"), RoomNamed("Pantry")).ShouldBeFalse();
+    Project.Current.Elements.OfType<Connection>().Count().ShouldBe(1);
   }
 
   [Test]
