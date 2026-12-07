@@ -153,7 +153,9 @@ public sealed partial class UpdateBarViewModel : ObservableObject
         }
         else if (ShowsTestNote)
         {
+            // hides "just updated" with it: they were one message (Lee, 7 Dec 2026)
             _testNoteDismissed = true;
+            if (_updates.State == UpdateState.Updated && !_updates.Dismissed) _updates.Dismiss();
             Refresh();
         }
         else
@@ -162,10 +164,14 @@ public sealed partial class UpdateBarViewModel : ObservableObject
         }
     }
 
-    /// <summary>Nothing else to say, on a test version: says which, with Send Feedback and Back to the Normal Version.</summary>
+    /// <summary>
+    ///   Nothing else to say, on a test version: says which, with Send Feedback and Back to the Normal Version. Just
+    ///   after updating to it, it's the one message, not followed by "Recast is now test build ..." saying it again
+    ///   (Lee, 7 Dec 2026).
+    /// </summary>
     private bool ShowsTestNote =>
         _updates.OnTestBuild && !_testNoteDismissed && !OffersLanguageRestart &&
-        (_updates.State == UpdateState.None || _updates.Dismissed);
+        (_updates.State is UpdateState.None or UpdateState.Updated || _updates.Dismissed);
 
     /// <summary>"Test build 2 of "Notes: align lists too"", or the version when the list doesn't have it.</summary>
     private static string TestBuildName(TestBuild build) =>
@@ -200,9 +206,13 @@ public sealed partial class UpdateBarViewModel : ObservableObject
         if (ShowsTestNote)
         {
             // a test version is running: which, and how to say how it went or leave it (Lee, 5 Dec 2026)
+            var justUpdated = _updates.State == UpdateState.Updated && !_updates.Dismissed;
             Message = _updates.TestBuild is { } running
-                ? Strings.Text("updateBar.youreTryingATest", "You're trying a test version: {0}.", TestBuildName(running))
+                ? justUpdated
+                    ? Strings.Text("updateBar.recastIsNowTestBuild", "Recast is now {0}. Try it, then say how it went.", TestBuildName(running))
+                    : Strings.Text("updateBar.youreTryingATest", "You're trying a test version: {0}.", TestBuildName(running))
                 : Strings.Text("updateBar.youreTryingATest2", "You're trying a test version of Recast ({0}).", _updates.CurrentVersion);
+            ShowWhatsNew = justUpdated;
             ShowFeedback = _openFeedback != null;
             ShowLeaveTest = _updates.CanUpdate;
             DismissText = Strings.Get("updateBar.hide", "Hide");
@@ -285,11 +295,6 @@ public sealed partial class UpdateBarViewModel : ObservableObject
             case UpdateState.Failed:
                 Message = _updates.Error ?? Strings.Get("updateBar.couldntCheckForUpdates", "Couldn't check for updates.");
                 ShowTryAgain = true;
-                break;
-            case UpdateState.Updated when _updates.TestBuild is { } running:
-                Message = Strings.Text("updateBar.recastIsNowTestBuild", "Recast is now {0}. Try it, then say how it went.", TestBuildName(running));
-                ShowWhatsNew = true;
-                ShowFeedback = _openFeedback != null;
                 break;
             case UpdateState.Updated:
                 Message = Strings.Text("updateBar.recastHasBeenUpdatedTo", "Recast has been updated to {0}.", version);

@@ -138,6 +138,36 @@ public class TestVersionsTests
         bar.RestartText.ShouldBe("Restart to Go Back");
     }
 
+    /// <summary>
+    ///   Just updated to a test version: one message saying so, not "Recast is now ..." and then "You're trying ..."
+    ///   coming back under it when that's hidden (Lee, 7 Dec 2026).
+    /// </summary>
+    [AvaloniaTest]
+    public async Task JustUpdatedToATestVersion_TheBarSaysSoOnce()
+    {
+        _updater.CurrentVersion = "0.18.0-beta.pr123.2";
+        _updater.Index.Builds.Add(Fix(123, 2));
+        UpdateCoordinator.JustUpdatedTo = "0.18.0-beta.pr123.2";
+        try
+        {
+            var bar = Bar();
+            await _updates.StartAsync();
+
+            bar.IsVisible.ShouldBeTrue();
+            bar.Message.ShouldBe("Recast is now test build 2 of “Notes: align lists too”. Try it, then say how it went.");
+            bar.ShowWhatsNew.ShouldBeTrue();
+            bar.ShowFeedback.ShouldBeTrue();
+            bar.ShowLeaveTest.ShouldBeTrue();
+
+            bar.DismissCommand.Execute(null);
+            bar.IsVisible.ShouldBeFalse("nothing is left underneath");
+        }
+        finally
+        {
+            UpdateCoordinator.JustUpdatedTo = null;
+        }
+    }
+
     [AvaloniaTest]
     public async Task OnATestVersion_ItsNextBuild_IsOffered()
     {
