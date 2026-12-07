@@ -1022,6 +1022,7 @@
     "mapTheme.deleteQuestion": "Delete the theme '{0}'? Maps that use its look keep it; it just leaves this list.",
     "mapTheme.deleteStyle": "Delete style",
     "mapTheme.deleteStyleTitle": "Delete Style",
+    "mapTheme.deleteTheChosenStyle": "Takes the chosen style out. If the map has labels or notes in it, you choose which style they move to.",
     "mapTheme.deleteTitle": "Delete Theme",
     "mapTheme.done": "Done",
     "mapTheme.dragTheListRoundThe": "Drag the list round the room, or into it. Gap",

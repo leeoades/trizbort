@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text;
 using System.Text.RegularExpressions;
 using Avalonia;
@@ -170,6 +171,9 @@ public class DialogCaptureTests
             // its label styles, and its note styles (Lee, 4 Dec 2026), each with a style clicked (its toolbar showing)
             themeVm.Designer!.Tab = ThemeDesignerViewModel.LabelsTab;
             themeVm.Designer.SelectStyle(themeVm.Designer.StyleRows[1].Id);
+            // a big title, its row grown to fit it (Lee, 7 Dec 2026)
+            for (var i = 0; i < 60 && float.Parse(themeVm.Designer.StyleFontSize, CultureInfo.InvariantCulture) < 40; i++)
+                themeVm.Designer.StyleLarger();
             CaptureDialog(output, files, "MapTheme__labels", new MapThemeDialog { DataContext = themeVm });
             themeVm.Designer!.Tab = ThemeDesignerViewModel.NotesTab;
             themeVm.Designer.SelectStyle(themeVm.Designer.StyleRows[0].Id);

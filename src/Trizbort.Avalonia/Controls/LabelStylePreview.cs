@@ -41,6 +41,7 @@ public sealed class LabelStylePreview : Control
     {
         AffectsRender<LabelStylePreview>(LookProperty, SampleProperty, MarkdownProperty, CanvasColorProperty,
             GridColorProperty, RuleColorProperty);
+        AffectsMeasure<LabelStylePreview>(LookProperty, SampleProperty, MarkdownProperty);
     }
 
     public bool Markdown
@@ -79,6 +80,35 @@ public sealed class LabelStylePreview : Control
         set => SetValue(SampleProperty, value);
     }
 
+    /// <summary>Where the box is drawn, inside the sample: room round it for the grid to show.</summary>
+    private const double MarginAcross = 16, MarginDown = 12;
+
+    /// <summary>
+    ///   A label as tall as its text needs, so a big title shows whole, not cut off (Lee, 7 Dec 2026); a note takes the
+    ///   height it's given.
+    /// </summary>
+    protected override Size MeasureOverride(Size availableSize)
+    {
+        if (Markdown || Look is not { } look) return default;
+        var width = double.IsInfinity(availableSize.Width) ? double.PositiveInfinity : availableSize.Width;
+        var text = Layout(look, width - MarginAcross * 2);
+        return new Size(0, Math.Ceiling(text.Height + InsetOf(look) * 2 + MarginDown * 2 + 2));
+    }
+
+    private static double InsetOf(ResolvedLabelStyle look) => look.Shape == RoomShape.Ellipse ? 11.5 : 5;
+
+    /// <summary>The sample's text as it's drawn, in a box <paramref name="boxWidth" /> wide.</summary>
+    private FormattedText Layout(ResolvedLabelStyle look, double boxWidth)
+    {
+        var font = new ThemeFont { Name = look.FontName, Size = look.FontSize, Style = look.FontStyle };
+        return new FormattedText(Sample, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, font.ToTypeface(),
+            look.FontSize, look.TextColor.ToBrush())
+        {
+            TextAlignment = MapLabelDrawingAdapter.PlaceOf(look, false).Across,
+            MaxTextWidth = double.IsInfinity(boxWidth) ? double.PositiveInfinity : Math.Max(1, boxWidth - 10)
+        };
+    }
+
     public override void Render(DrawingContext context)
     {
         context.DrawRectangle((CanvasColor ?? Settings.Color[Domain.Misc.Colors.Canvas]).ToBrush(), null, new Rect(Bounds.Size));
@@ -91,7 +121,8 @@ public sealed class LabelStylePreview : Control
             context.DrawLine(gridPen, new Point(0, Math.Round(y) + 0.5), new Point(Bounds.Width, Math.Round(y) + 0.5));
         if (Look is not { } look) return;
 
-        var bounds = new CoreRect(16, 12, (float)Math.Max(1, Bounds.Width - 32), (float)Math.Max(1, Bounds.Height - 24));
+        var bounds = new CoreRect((float)MarginAcross, (float)MarginDown, (float)Math.Max(1, Bounds.Width - MarginAcross * 2),
+            (float)Math.Max(1, Bounds.Height - MarginDown * 2));
         var geometry = look.Shape switch
         {
             RoomShape.RoundedCorners => DrawingAdapters.CreateRoundedRectangleGeometry(bounds, new CornerRadii(), Settings.HandDrawn, 7),
@@ -121,13 +152,8 @@ public sealed class LabelStylePreview : Control
             return;
         }
 
-        var text = new FormattedText(Sample, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, font.ToTypeface(),
-            look.FontSize, look.TextColor.ToBrush())
-        {
-            TextAlignment = across,
-            MaxTextWidth = Math.Max(1, bounds.Width - 10)
-        };
-        var inset = look.Shape == RoomShape.Ellipse ? 11.5 : 5;
+        var text = Layout(look, bounds.Width);
+        var inset = InsetOf(look);
         var room = Math.Max(0, bounds.Height - inset * 2 - text.Height);
         context.DrawText(text, new Point(bounds.Left + 5, bounds.Top + inset + room * down));
     }

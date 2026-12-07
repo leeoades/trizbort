@@ -226,11 +226,12 @@ the toolbar away:
   top left.
 - **Notes only:** the size and colour of **Headings** (**auto** keeps them in proportion to the text), the colour of
   **Links**, and of **Lines**: table lines and lines across.
-- **Duplicate** makes a copy straight after it, to change into a style like it. **Delete style** takes it out; if the
-  map has labels or notes in it, you choose which style they move to. The last style of each kind can't be deleted.
+- **OK** puts the toolbar away when you've finished with the style.
 
-Type over the outlined style's name to rename it. **+ New style** adds one at the end, and **Sample text...** changes
-the text every style shows. The bar along the bottom says how many of the map's labels or notes use the chosen style.
+Type over the outlined style's name to rename it. Above the styles, **+ New style** adds one at the end, **Duplicate**
+makes a copy of the chosen style straight after it, to change into a style like it, and **Delete style** takes the
+chosen one out: if the map has labels or notes in it, you choose which style they move to. The last style of each kind
+can't be deleted. **Sample text...** changes the text every style shows. A label's sample grows to fit a big font. The bar along the bottom says how many of the map's labels or notes use the chosen style.
 
 Maps from older versions keep their look: a label with Markdown ticked becomes a note, and so does a plain label with
 more than one line, its text written so it reads as it did. A label that had a look of its own gets a style with that

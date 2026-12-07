@@ -287,6 +287,9 @@ public partial class MapThemeDialog : Window
 
     private void OnDuplicateStyleClick(object? sender, RoutedEventArgs e) => _designer?.DuplicateStyle();
 
+    /// <summary>The style's toolbar's OK: done with it, so the toolbar goes.</summary>
+    private void OnStyleOkClick(object? sender, RoutedEventArgs e) => _designer?.ClearStyleSelection();
+
     private void OnSampleDoneClick(object? sender, RoutedEventArgs e)
     {
         if (_designer != null) _designer.SampleOpen = false;

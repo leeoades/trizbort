@@ -1047,6 +1047,7 @@ mapTheme.deleteFailed,"Failed to delete theme:
 mapTheme.deleteQuestion,Delete the theme '{0}'? Maps that use its look keep it; it just leaves this list.,Map Theme > Delete,{0} is the theme's name
 mapTheme.deleteStyle,Delete style,Map Theme > Notes and Labels tabs: toolbar,Button
 mapTheme.deleteStyleTitle,Delete Style,Map Theme > Notes and Labels tabs,Window title: deleting a style in use
+mapTheme.deleteTheChosenStyle,"Takes the chosen style out. If the map has labels or notes in it, you choose which style they move to.",Map Theme > Notes and Labels tabs: the bar above the styles,Tooltip of Delete style
 mapTheme.deleteTitle,Delete Theme,Map Theme > Delete,Window title of the question
 mapTheme.done,Done,Map Theme > Notes and Labels tabs,Button: closes the sample text
 mapTheme.dragTheListRoundThe,"Drag the list round the room, or into it. Gap",Map Theme,TextBlock text

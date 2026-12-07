@@ -126,7 +126,7 @@ public partial class ThemeDesignerViewModel
                    nameof(StyleTextColor), nameof(StyleOutline), nameof(StyleOutlineColor), nameof(StyleHasFill),
                    nameof(StyleFillColor), nameof(StyleIsSquare), nameof(StyleIsRounded), nameof(StyleIsEllipse),
                    nameof(StyleIsOctagonal), nameof(StyleAlign), nameof(StyleVerticalAlign), nameof(HeadingSize), nameof(HeadingColor),
-                   nameof(LinkColor), nameof(RuleColor), nameof(CanDeleteStyle), nameof(StatusName), nameof(StatusUse),
+                   nameof(LinkColor), nameof(RuleColor), nameof(CanDuplicateStyle), nameof(CanDeleteStyle), nameof(StatusName), nameof(StatusUse),
                    nameof(StatusNew), nameof(StylesTitle), nameof(StylesHint), nameof(CanvasBrush)
                  })
             OnPropertyChanged(name);
@@ -421,6 +421,9 @@ public partial class ThemeDesignerViewModel
         });
     }
 
+    /// <summary>A style is chosen, in a theme that can be changed.</summary>
+    public bool CanDuplicateStyle => IsEditable && SelectedStyle != null;
+
     /// <summary>Not the last of its kind: there must be one for new labels and notes.</summary>
     public bool CanDeleteStyle => IsEditable && SelectedStyle != null &&
                                   Styles(Working).Count(style => style.LabelKind == StyleKind) > 1;
@@ -503,6 +506,7 @@ public partial class ThemeDesignerViewModel
 /// <summary>A style on the Notes or Labels tab: its name and a sample in its look.</summary>
 public sealed partial class ThemeStyleRow : ObservableObject
 {
+    /// <summary>The least a label's row is: a large font makes it taller (LabelStylePreview measures it).</summary>
     public const double LabelHeight = 56;
     public const double NoteHeight = 150;
 
