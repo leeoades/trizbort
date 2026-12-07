@@ -12,6 +12,12 @@ Recast version numbers start again at 0.9 and follow [semantic versioning](https
 
 ## [Unreleased]
 
+### Fixed
+
+- **German:** a German speaker reviewed the translation, and over 700 pieces of text are now clearer or corrected:
+  menus and buttons use the words other programs use, and words like *room*, *join* and *move* mean what they mean in
+  a map of a game.
+
 ## [0.19.0-beta] - 2026-12-06
 
 ### Added

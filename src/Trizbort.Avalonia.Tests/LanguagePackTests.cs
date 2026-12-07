@@ -166,7 +166,7 @@ public class LanguagePackTests
             foreach (var key in missing)
             {
                 var (where, notes) = commands.TryGetValue(key, out var known) ? known : (string.Empty, string.Empty);
-                if (pack.Strings[key].Contains('_')) notes += (notes.Length > 0 ? "; " : string.Empty) + AccessKeyNote;
+                if (Regex.IsMatch(pack.Strings[key], @"_[\p{L}\p{N}]")) notes += (notes.Length > 0 ? "; " : string.Empty) + AccessKeyNote;
                 context.Rows[key] = new Context.Row(key, pack.Strings[key], where, notes);
             }
             context.Write(LangFolder(), pack);
@@ -236,6 +236,45 @@ public class LanguagePackTests
         }
 
         static string Blanks(string text) => string.Join(",", Regex.Matches(text, @"\{\d+\}").Select(m => m.Value).Order());
+    }
+
+    /// <summary>
+    ///   Names that stay as they are in every language (Lee, 7 Dec 2026): the first German pack, machine-translated,
+    ///   had "Informieren Sie 6 Quelle" for Inform 6 Source and "Abschlag" (a discount) for Markdown.
+    /// </summary>
+    private static readonly string[] Names =
+    [
+        "Recast", "Trizbort", "Automap", "Inform", "TADS", "ZIL", "Adventuron", "Hugo", "Alan", "Quest", "Markdown",
+        "PNG", "PDF", "SVG", "JPEG", "BMP", "GitHub",
+    ];
+
+    /// <summary>
+    ///   Each pack keeps the spaces and line breaks at the start and end of a piece of text (Recast joins some pieces
+    ///   into one sentence) and the names of products and languages. Both went wrong in the first German pack: see
+    ///   agent-docs/translating.md.
+    /// </summary>
+    [Test]
+    public void EveryPack_KeepsTheSpacesAtTheEndsAndTheNames()
+    {
+        var uk = Read(Strings.SourceLanguage);
+        var problems = new List<string>();
+        foreach (var file in Directory.EnumerateFiles(LangFolder(), "*.json").Where(f => !f.EndsWith("languages.json")))
+        {
+            var pack = LanguagePack.Parse(File.ReadAllText(file));
+            foreach (var (key, text) in pack.Strings)
+            {
+                if (!uk.Strings.TryGetValue(key, out var english)) continue;
+                if (Lead(text) != Lead(english) || Trail(text) != Trail(english) ||
+                    text.Count(c => c == '\n') != english.Count(c => c == '\n'))
+                    problems.Add($"{pack.Language} {key}: keep the spaces and line breaks at each end, and the number of line breaks");
+                foreach (var name in Names.Where(name => Regex.IsMatch(english, $@"\b{name}\b") && !Regex.IsMatch(text, $@"\b{name}")))
+                    problems.Add($"{pack.Language} {key}: keep the name {name}");
+            }
+        }
+        problems.ShouldBeEmpty();
+
+        static string Lead(string text) => text[..(text.Length - text.TrimStart().Length)];
+        static string Trail(string text) => text[text.TrimEnd().Length..];
     }
 
     [Test]
