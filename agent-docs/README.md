@@ -52,7 +52,7 @@ prefixed with `tests/`, `samples/`, `Docs/`, or `agent-docs/` are relative to th
 | Doc | Read this when you're working on... |
 |---|---|
 | [`working-setup.md`](working-setup.md) | **Every session, first.** Lee's standing instructions, his PC and worktrees, CI, and moving files. |
-| [`translating.md`](translating.md) | Making or changing a language pack (`lang/`): what went wrong with the first German pack and the process to follow. |
+| [`translating.md`](translating.md) | Making or changing a language pack (`lang/`): the files (glossary, context, each language's style guide, `scripts/lang-todo.py`), the three jobs (full audit, keeping up to date, checks), and what went wrong with the first German pack. |
 | [`ideas.md`](ideas.md) | Ideas Lee has parked, and the "To fix next" list. |
 | [`plans/`](plans/) | Design notes and plans (theme designer, styles, automap layout and neatness, join ways, the parity review). Dated: the code and guide win where they differ. |
 | [`01-architecture-overview.md`](01-architecture-overview.md) | You need the 30,000-ft view: project layout, layering, where to start for any given kind of change. Read this once per session if you haven't already. |

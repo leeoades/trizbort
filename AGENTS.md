@@ -89,6 +89,7 @@ as the release notes. Legacy (WinForms) changes go in [`legacy/changelog.md`](le
   in the app's code. **Core has no displayable text**: it gives keys (a command's `TitleKey`, menu ids, `UiText`) and
   the app words them, so add the English for a new key to `lang/en-GB.json`; then run the tests with `TRIZBORT_WRITE_LANG=1` to update `lang/en-GB.json`, `lang/en-US.json` and
   `lang/context.csv`. See `lang/README.md`. Before making or changing a translation, read
-  [`agent-docs/translating.md`](agent-docs/translating.md) and use `lang/glossary.md`: the first German pack was
-  machine-translated string by string and a review changed 714 of its 1,641 strings.
+  [`agent-docs/translating.md`](agent-docs/translating.md), and use `lang/glossary.md`, the language's style guide
+  (`lang/style/<code>.md`) and `scripts/lang-todo.py`: the first German pack was machine-translated string by string
+  and a review changed 714 of its 1,641 strings.
 - Undo/redo: `UndoStack` (Core, `EditorSession.Undo`). All map edits must go through `EditorSession.Execute`/`BeginTransaction` so each is one undo step; keep to the undo performance gate in `UndoPerformanceTests`.

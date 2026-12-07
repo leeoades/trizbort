@@ -45,14 +45,15 @@ English, **where** it's shown (a menu, a dialog's tab and group) and **notes**.
 - **`...`** after a menu item means it opens a window to ask more. Keep it.
 - Names stay as they are: **Recast**, **Trizbort**, **Inform**, **TADS**, **PNG** and so on.
 - Keep any spaces or line breaks at the start or end of a piece of text: Recast joins some pieces into one sentence.
-- Use the words in [`glossary.md`](glossary.md): what Recast's words mean (a *room* is a place in the game, a *join*
-  the line between two rooms) and the ones already settled for your language.
+- Use the words in your language's style guide, `style/<code>.md` (German: [`style/de.md`](style/de.md)): the words
+  and conventions already settled. [`glossary.md`](glossary.md) says what Recast's words mean (a *room* is a place in
+  the game, a *join* the line between two rooms).
 - Keep it short: menus and buttons have little room.
 
 ## Adding a language
 
-1. Add your language to [`glossary.md`](glossary.md): a word for each of Recast's ideas, as your language's other
-   programs say it.
+1. Start your language's style guide, `style/<code>.md`, laid out like [`style/de.md`](style/de.md): a word for each of
+   Recast's ideas in [`glossary.md`](glossary.md), as your language's other programs say it.
 2. Copy `en-GB.json` to your language's code, such as `fr.json`, and set `language`, `name` and `englishName`.
 3. Translate the `strings` a screen at a time, with `context.csv` beside you: a menu item or button is short and
    isn't an order; a tooltip or message is a sentence. Delete any you haven't translated yet.
@@ -60,6 +61,10 @@ English, **where** it's shown (a menu, a dialog's tab and group) and **notes**.
    Avalonia `CountryFlag` control for a new country.
 5. Open a pull request. The tests check that the keys exist, that each `{0}` is kept, that there's one access key
    at most, and the spaces at the ends and the names. Ask someone who speaks the language to try Recast in it.
+
+To keep a language up to date, `python scripts/lang-todo.py <code>` lists the strings that are new, changed or gone
+since the last release, with their notes; fill in the translation column and `--apply` it to write them into the pack
+(checked first). See `agent-docs/translating.md`.
 
 To try it before it's released, put the file in a `Languages` folder in Recast's settings folder:
 `%APPDATA%\Trizbort\Languages\fr.json` on Windows, `~/Library/Application Support/Trizbort/Languages` on a Mac,
