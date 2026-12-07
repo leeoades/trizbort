@@ -53,6 +53,58 @@ public class EditorSessionThemeTests
     _session.Undo.CanUndo.ShouldBe(before);
   }
 
+  /// <summary>
+  ///   The map keeps its own theme (Custom) when another is applied, in the map file, and in the same undo step
+  ///   (Lee, 7 Dec 2026).
+  /// </summary>
+  [Test]
+  public void ApplyDesign_KeepsTheMapsOwnTheme_InTheFile_AsPartOfTheStep()
+  {
+    try
+    {
+      KeepsTheMapsOwnTheme();
+    }
+    finally
+    {
+      // the usual look again, for the next test
+      Settings.Reset();
+    }
+  }
+
+  private void KeepsTheMapsOwnTheme()
+  {
+    Settings.Reset();
+    Settings.LineWidth = 7;
+    var custom = MapTheme.Capture("Custom");
+    var classic = MapTheme.BuiltInThemes().First();
+
+    _session.ApplyDesign(classic, false, custom);
+
+    Settings.LineWidth.ShouldBe(classic.LineWidth);
+    MapTheme.FromJson(Settings.CustomTheme).LineWidth.ShouldBe(7);
+
+    // saved in the map and read back
+    var xml = new System.IO.MemoryStream();
+    new LegacyMapFileEngine(_project).Save(xml);
+    Settings.Reset();
+    Settings.CustomTheme.ShouldBeNull("a new map has no theme of its own");
+    xml.Position = 0;
+    var loaded = new Project();
+    Project.Current = loaded;
+    new LegacyMapFileEngine(loaded, _ => { }, _ => { }, (_, _) => { }).Load(xml).ShouldBeTrue();
+    MapTheme.FromJson(Settings.CustomTheme).LineWidth.ShouldBe(7);
+    Project.Current = _project;
+    loaded.Dispose();
+
+    // undone with the theme
+    Settings.CustomTheme = null;
+    var session = new EditorSession();
+    session.ApplyDesign(classic, false, custom);
+    session.PerformUndo();
+    Settings.CustomTheme.ShouldBeNull();
+    session.Dispose();
+  }
+
   [Test]
   public void Inference_PromotesSharedFillAndIsOneUndoStep()
   {

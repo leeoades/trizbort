@@ -424,6 +424,13 @@ public static class Settings
   /// <summary>The map's label styles, Default first (Lee, 24 Nov 2026). See <see cref="Setup.LabelStyles" />.</summary>
   public static List<LabelStyle> LabelStyles { get; set; }
 
+  /// <summary>
+  ///   The map's own theme, Custom in Map Theme, as JSON (<see cref="MapTheme.ToJson" />), or null: kept with the map
+  ///   so a look that's no theme of yours isn't lost when another theme is applied (Lee, 7 Dec 2026). Map Theme keeps it
+  ///   on Apply; to use it on another map, export it and import it there.
+  /// </summary>
+  public static string CustomTheme { get; set; }
+
   public static Font RoomNameFont {
     get { return GetFont(ref _roomNameFont, _roomFontMeta); }
     set { SetFont(ref _roomFontMeta, ref _roomNameFont, value); }
@@ -556,6 +563,7 @@ public static class Settings
     }
 
     LabelStyles = loaded.Count > 0 ? loaded : Setup.LabelStyles.Initial();
+    CustomTheme = element["customTheme"].Text is { Length: > 0 } customTheme ? customTheme : null;
 
     var fonts = element["fonts"];
     foreach (var font in fonts.Children)
@@ -639,6 +647,8 @@ public static class Settings
 
   internal static void Reset(bool resetDocumentMetadata)
   {
+    // the map's own theme belongs to the map: none for a new one, and a loaded one brings its own
+    CustomTheme = null;
     Color[Colors.Canvas] = System.Drawing.Color.White;
     Color[Colors.Border] = System.Drawing.Color.MidnightBlue;
     Color[Colors.Line] = System.Drawing.Color.MidnightBlue;
@@ -747,6 +757,8 @@ public static class Settings
       scribe.EndElement();
     }
     scribe.EndElement();
+
+    if (!string.IsNullOrEmpty(CustomTheme)) scribe.Element("customTheme", CustomTheme);
 
     scribe.StartElement("fonts");
     SaveFont(scribe, _roomFontMeta, "room");

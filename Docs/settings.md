@@ -163,9 +163,10 @@ delete one and its rooms lose it (on **OK**). Dark can't be renamed or deleted. 
 A theme is the whole look of a map: its colours, fonts, lines, room shape, the marks on rooms' properties and its
 label and note styles. Choose
 **Edit > Map Theme...**. On the left are **My themes**, then the **Built-in** themes (Classic, Parchment, Dark, High
-contrast and Sketch), with the one your map uses chosen and in view. If you've changed the map's look since, it's listed first as
-**Custom**, and stays there while the dialog is open so you can go back to it. On the right is the chosen theme on a
-sample map; **Apply Theme** puts it on your map, as one undo step.
+contrast and Sketch), with the one your map uses chosen and in view. A map whose look is none of these has its own
+theme, listed first as **Custom**. It's kept with the map: apply another theme and Custom is still there to go back to,
+with any changes you made to it. To use it on another map, **Export Theme...** it and import it there. On the right
+is the chosen theme on a sample map; **Apply Theme** puts it on your map, as one undo step.
 
 ![Map Theme: one of your themes, with the room name chosen and its toolbar beside it.](images/map-themes.png)
 
@@ -176,7 +177,7 @@ sample map; **Apply Theme** puts it on your map, as one undo step.
 - **Label and note styles** are matched by name: the map's style takes the theme's look, and styles the map doesn't
   have are added. Styles only the map has stay as they are.
 - **Duplicate** copies the chosen theme into My themes, ready to change and rename. It's how you change a built-in
-  theme. **Delete** takes one of your themes out of the list.
+  theme. **Delete**, under it, takes one of your themes out of the list.
 - **Import Theme...** adds a `.trizbort-theme` file to My themes, for every map. **Export Theme...** saves the chosen
   theme to a file to share. A theme needs its fonts installed.
 - **When a map opens**, styling most of its rooms share (at least three quarters, in the same region) becomes the map's
@@ -206,9 +207,9 @@ room's, so clicking the Cellar's chooses them too, and both rooms show what you'
 - **The map:** the canvas and grid colours, and **Hand-drawn** for a sketched look.
 
 **Undo** and **Redo** (Ctrl+Z, Ctrl+Y) step through the changes to the chosen theme. There's no separate Save:
-**Apply Theme** saves the changes to all your themes, even ones you've moved away from, and a dot marks each one
-changed. Once you change something, a line beside **Apply Theme** says what applying will do. Changes to **Custom** only
-count if it's the one you apply: it's the map's own look. **Cancel** throws all the changes away (it asks first).
+**Apply Theme** saves the changes to all your themes and to **Custom**, even ones you've moved away from, and a dot
+marks each one changed. Once you change something, a line beside **Apply Theme** says what applying will do. **Cancel**
+throws all the changes away (it asks first).
 
 ### Label and note styles
 

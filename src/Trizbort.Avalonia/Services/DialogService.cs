@@ -557,10 +557,10 @@ public class DialogService(IServiceScopeFactory serviceScopeFactory, ICommandSer
         var result = owner != null ? await dialog.ShowDialog<bool>(owner) : false;
         if (result && viewModel.SelectedEntry is { } entry)
         {
-            // keep changes to your themes, then put the chosen look on the map
+            // keep changes to your themes, then put the chosen look on the map, keeping the map's own theme with it
             viewModel.SaveChangedThemes();
             var designer = entry.EnsureDesigner();
-            _commandService.Session.ApplyDesign(designer.Working, viewModel.ReplaceIndividualStyles);
+            _commandService.Session.ApplyDesign(designer.Working, viewModel.ReplaceIndividualStyles, viewModel.CustomThemeToKeep);
             _commandService.InvalidateCanvas();
         }
         return result;

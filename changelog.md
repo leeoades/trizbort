@@ -30,6 +30,10 @@ Recast version numbers start again at 0.9 and follow [semantic versioning](https
   at its style. A style no longer takes values from another ("based on"), and a single label no longer has a look of
   its own. Maps from older versions look the same: a Markdown label, or a plain one with several lines, becomes a
   note, and a label with a look of its own gets a style with that look.
+- **A map keeps its own theme:** in Map Theme, a map whose look is none of the themes has its own, **Custom**, now
+  kept with the map: apply another theme and you can still go back to it, with its changes. Export it to use it on
+  another map. Map Theme's **Delete** is now under the list, with Duplicate, Import and Export, and a line beside
+  **Apply Theme** says which changes applying saves.
 
 ## [0.19.0-beta] - 2026-12-06
 

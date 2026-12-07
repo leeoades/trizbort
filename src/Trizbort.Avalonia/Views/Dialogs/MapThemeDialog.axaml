@@ -37,6 +37,11 @@
                     <Button x:Name="DuplicateButton" Content="{l:T mapTheme.duplicate}" HorizontalAlignment="Stretch"
                             HorizontalContentAlignment="Center" Click="OnDuplicateClick"
                             ToolTip.Tip="{l:T mapTheme.copiesTheChosenThemeInto}" />
+                    <!-- with the other things done to a theme, not beside Undo (Lee, 7 Dec 2026): only your own themes -->
+                    <Button x:Name="DeleteButton" Content="{l:T mapTheme.delete}" HorizontalAlignment="Stretch"
+                            HorizontalContentAlignment="Center" Click="OnDeleteThemeClick"
+                            IsEnabled="{Binding SelectedEntry.IsMine, FallbackValue=False}"
+                            ToolTip.Tip="{l:T mapTheme.removesThisThemeFromMy}" />
                     <Button x:Name="ImportButton" Content="{l:T mapTheme.importTheme}" HorizontalAlignment="Stretch"
                             HorizontalContentAlignment="Center" Click="OnImportThemeClick"
                             ToolTip.Tip="{l:T mapTheme.addsATrizbortThemeFile}" />
@@ -95,9 +100,6 @@
                         <Button x:Name="UndoButton" Content="{l:T mapTheme.undo}" Click="OnUndoClick" IsEnabled="{Binding Designer.CanUndo, FallbackValue=False}"
                                 ToolTip.Tip="{l:T mapTheme.undoTheLastChangeTo}" />
                         <Button x:Name="RedoButton" Content="{l:T mapTheme.redo}" Click="OnRedoClick" IsEnabled="{Binding Designer.CanRedo, FallbackValue=False}" />
-                        <Button x:Name="DeleteButton" Content="{l:T mapTheme.delete}" Click="OnDeleteThemeClick"
-                                IsVisible="{Binding SelectedEntry.IsMine, FallbackValue=False}"
-                                ToolTip.Tip="{l:T mapTheme.removesThisThemeFromMy}" />
                     </StackPanel>
                 </Grid>
                 <TextBlock Grid.Row="1" Text="{Binding SelectedNote}" Classes="hint" TextWrapping="Wrap" />

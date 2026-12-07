@@ -1042,7 +1042,6 @@ mapTheme.changedSavedWhenYouApply,Changed: saved when you apply,Map Theme: the l
 mapTheme.colour,Colour,Map Theme,TextBlock text
 mapTheme.copiesTheChosenThemeInto,"Copies the chosen theme into My themes, where you can change it and rename it.",Map Theme,Button tooltip
 mapTheme.copyOf,{0} copy,Map Theme > Duplicate,The name of a duplicated theme; {0} is the theme's name
-mapTheme.customChangesAreDropped,"Your changes to {0} are dropped: it's only this map's own look, and {1} replaces it.",Map Theme: beside Apply Theme,"Custom (the map's own look) was changed but another theme is chosen; {0} is Custom's name, {1} the chosen theme"
 mapTheme.darkCorner,Dark corner,Map Theme,TextBlock text
 mapTheme.delete,De_lete,Map Theme,"Button label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 mapTheme.deleteError,Delete Theme Error,Map Theme > Delete,Window title of the error message
@@ -1106,7 +1105,7 @@ mapTheme.newNotesUse,"New notes use ""{0}""",Map Theme > Notes and Labels tabs: 
 mapTheme.newStyle,+ New style,Map Theme > Notes and Labels tabs,Button
 mapTheme.notUsedYet,Not used yet,Map Theme > Notes and Labels tabs: status bar,No label or note on the map has this style
 mapTheme.note.builtIn,Built-in themes can't be changed. Duplicate one to make your own copy to change.,Map Theme: under the sample,When a built-in theme is chosen
-mapTheme.note.custom,"This map's own look. Click the sample to change it, or Duplicate to keep it as one of your themes.",Map Theme: under the sample,When Custom (the map's own look) is chosen
+mapTheme.note.customKept,"This map's own theme, kept with the map. Click the sample to change it; Export it to use it on another map.",Map Theme: under the sample,"Shown when Custom is chosen: the map's own theme, kept in the map file"
 mapTheme.note.mine,"Your theme, for every map. Click the sample to change it; changes are kept when you apply.",Map Theme: under the sample,When one of the user's themes is chosen
 mapTheme.noteSample,"## Treasures
 - **Lamp**: in the [[Lighthouse]]
