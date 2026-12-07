@@ -37,8 +37,9 @@ until that entry is translated.
 ## Translator's notes
 
 Use `context.csv` beside the English source to see where each string appears and any notes about it, and
-`glossary.md` for what Recast's own words mean (a *room* is a place in the game, a *join* the line between two rooms)
-and the words already chosen for your language. In particular:
+`glossary.md` for what Recast's own words mean (a *room* is a place in the game, a *join* the line between two rooms).
+Your language's style guide, `lang/style/<code>.md`, has the words and conventions already chosen for it: use those.
+`scripts/lang-todo.py` lists what needs translating since the last release. In particular:
 
 - Keep placeholders such as `{0}` and `{1}`; Recast fills them in with values such as a language name or an error. You
   can move a placeholder to fit the sentence.

@@ -1,8 +1,10 @@
 # Glossary for translators
 
 The words Recast uses for its own ideas, what each means here, and the everyday meanings that are wrong in Recast.
-Settle these first, in your language's section below, and then use them in every string. Most of the mistakes in the
-first German pack were these words translated in their everyday sense (see `agent-docs/translating.md`).
+It's the same for every language. Each language's own words for them, and its other decisions, are in its style
+guide, `lang/style/<code>.md` (German: [`style/de.md`](style/de.md)): settle the words there first, then use them in
+every string. Most of the mistakes in the first German pack were these words translated in their everyday sense (see
+`agent-docs/translating.md`).
 
 ## What the words mean in Recast
 
@@ -43,40 +45,3 @@ first German pack were these words translated in their everyday sense (see `agen
 
 Keep as written in every language: Recast, Trizbort, Automap, Inform, TADS, ZIL, Adventuron, Hugo, Alan, Quest,
 Markdown, PNG, PDF, SVG, JPEG, BMP, GitHub. The tests check this.
-
-## German (de)
-
-From the review of December 2026. Labels (menus, buttons, checkboxes) are short infinitives or nouns
-("Karte aufräumen", "Raum hinzufügen"), never orders with "Sie"; explanations use "Sie".
-
-| English | German | Notes |
-| --- | --- | --- |
-| room | Raum | Never "Platz". |
-| join, connection | Verbindung | Never "Beitritt". |
-| connector, port | Anschlusspunkt | Never "Stecker". |
-| split join | Geteilte Verbindung | |
-| dangling connections | Verbindungen mit freien Enden | |
-| one-way arrow | Pfeil für Einwegverbindung | |
-| label | Beschriftung | Never "Etikett". |
-| canvas | Zeichenfläche | |
-| grid | Raster | |
-| outline | Kontur | Never "Gliederung". |
-| theme / style / property | Design / Stil / Eigenschaft | Never "Thema", "Immobilie". |
-| Automap / mapping / tracking only | Automap / Kartierung / Nur Positionsverfolgung | Never "Zuordnung", "Sendungsverfolgung". |
-| move (a turn) / move (on the map) | Zug / verschieben | |
-| directions (route) | Wegbeschreibung, Route berechnen | |
-| source code | Quellcode | "Inform _7-Quellcode…" |
-| smart save | Intelligentes Speichern | |
-| Cut, Exit/Quit, Undo, Redo | Ausschneiden, Beenden, Rückgängig machen, Wiederherstellen | |
-| Settings / Preferences | Einstellungen | |
-| keys | Strg, Umschalt, Entf, Pos1, Bild auf, Bild ab, Leertaste, Eingabe, Pfeil nach oben | |
-| compass | Norden, Nordosten…; short: N, NO, O, SO, S, SW, W, NW | Game commands (n, u) stay as typed in the game. |
-| characters (text length) | Zeichen | |
-| hatch | Schraffur | |
-| solid (line) | Durchgezogen | |
-| drag handle | Anfasser | |
-| legend (map theme sample) | Legende | |
-| token | Token | |
-| test version / normal version | Testversion / reguläre Version | Help > Test Versions, and betas. |
-| build (of a test version) | Build; in a sentence "Testbuild 2 für „…“" | |
-| feedback | Feedback (labels), Rückmeldung (sentences) | |
