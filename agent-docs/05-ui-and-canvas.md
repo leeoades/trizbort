@@ -323,7 +323,10 @@ the app's code gives (`Strings.Get("key", "English")`). `LanguagePacks` keeps do
 `<config>/Languages/<code>.json` and fetches them from the release of the running version (`lang-<code>.json`, uploaded
 by `release.yml`), else the repository's master; a pack with no version was put there by hand and is left alone. The
 language is fixed at start-up (`App.UseChosenLanguage`, before any window or menu); a pack for another version is
-re-fetched in the background. App Settings > General > Language picks it (`AppSettingsViewModel.Language.cs`).
+brought up to it in the background (`LanguagePacks.RefreshAsync`): the release's `lang-fingerprints.json` (each pack's
+SHA-256, written by `release.yml`) is fetched, and the pack is downloaded again only if its fingerprint differs from the
+one kept with it (`LanguagePack.Fingerprint`); otherwise it's only marked as this version's. No list (an older release)
+or no fingerprint kept: it's downloaded, as before. App Settings > General > Language picks it (`AppSettingsViewModel.Language.cs`).
 After OK with a new language, `DialogService.ShowAppSettingsAsync` asks the update bar (`UpdateBarViewModel.Current`)
 to offer **Restart Now** / **Later** (`OfferRestartForLanguage`). Restart Now closes the window (asking about unsaved
 changes; `CloseCancelled` if the user stays) and, as Recast exits, `UpdateBarViewModel.OnClosing` reopens it with

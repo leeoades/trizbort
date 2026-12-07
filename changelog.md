@@ -12,6 +12,11 @@ Recast version numbers start again at 0.9 and follow [semantic versioning](https
 
 ## [Unreleased]
 
+### Changed
+
+- **Languages after an update:** Recast downloads your language again only when its words have changed in the new
+  version, not with every update.
+
 ## [0.19.1-beta] - 2026-12-07
 
 ### Fixed
