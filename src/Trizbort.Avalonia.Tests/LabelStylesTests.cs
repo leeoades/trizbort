@@ -133,6 +133,29 @@ public class LabelStylesTests
             .ShouldBe((global::Avalonia.Media.TextAlignment.Right, 1.0));
     }
 
+    /// <summary>
+    ///   A label's sample is as tall as its text, in Map Theme and a label's Style tab alike, so a big title isn't cut
+    ///   off (Lee, 7 Dec 2026); a note's takes the height it's given.
+    /// </summary>
+    [AvaloniaTest]
+    public void ALabelsSample_GrowsToFitABigFont()
+    {
+        var usual = LabelStyles.Resolve(LabelStyle.DefaultId);
+        double HeightFor(float size, bool markdown = false)
+        {
+            var preview = new Trizbort.Avalonia.Controls.LabelStylePreview
+            {
+                Look = usual with { FontSize = size }, Sample = "Map by Chris Dymond and Lee Oades. 2026", Markdown = markdown
+            };
+            preview.Measure(new global::Avalonia.Size(500, double.PositiveInfinity));
+            return preview.DesiredSize.Height;
+        }
+
+        HeightFor(50).ShouldBeGreaterThan(HeightFor(10) + 40, "50 pt text needs more room than 10 pt");
+        HeightFor(50).ShouldBeGreaterThan(110, "a long sample wraps onto a second line at 50 pt in 500 wide");
+        HeightFor(50, markdown: true).ShouldBe(0, "a note's height is set by its row");
+    }
+
     // ---- Map Theme: the Notes and Labels tabs
 
     [AvaloniaTest]

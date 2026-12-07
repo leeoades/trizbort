@@ -223,7 +223,10 @@ public sealed partial class LabelStyleOption(string id, string name, int depth) 
     [NotifyPropertyChangedFor(nameof(PreviewHeight))]
     private bool _markdown;
 
-    /// <summary>A note's preview is taller, for its lines.</summary>
+    /// <summary>
+    ///   The least the preview is: a note's is taller, for its lines; a label's grows to fit its text (LabelStylePreview
+    ///   measures it).
+    /// </summary>
     public double PreviewHeight => Markdown ? 110 : 48;
 
     public string Id { get; } = id;

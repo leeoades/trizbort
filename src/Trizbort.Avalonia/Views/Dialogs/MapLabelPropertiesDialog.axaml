@@ -128,10 +128,11 @@
                              AutomationProperties.Name="{l:T labelProperties.stylesEachShowingThisLabel}">
                         <ListBox.ItemTemplate>
                             <DataTemplate x:DataType="vm:LabelStyleOption">
+                                <!-- a label's sample grows to fit a big font, as in Map Theme (Lee, 7 Dec 2026) -->
                                 <Grid ColumnDefinitions="140,*" ColumnSpacing="12">
                                     <TextBlock Grid.Column="0" Text="{Binding Name}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
                                     <controls:LabelStylePreview Grid.Column="1" Look="{Binding Look}" Sample="{Binding Sample}"
-                                                                Markdown="{Binding Markdown}" Height="{Binding PreviewHeight}" />
+                                                                Markdown="{Binding Markdown}" MinHeight="{Binding PreviewHeight}" />
                                 </Grid>
                             </DataTemplate>
                         </ListBox.ItemTemplate>
