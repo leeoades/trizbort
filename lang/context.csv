@@ -1215,7 +1215,7 @@ recovery.insteadOf, instead of {0},Message at start-up after Recast didn't close
 recovery.theRecoveryCopyCouldNot,The recovery copy could not be opened. It has been kept.,Message at start-up after Recast didn't close properly,
 recovery.untitled,Untitled,Message at start-up after Recast didn't close properly,
 region.addNew,Add New Region...,Menu: Edit > Rooms > Region (the list of regions),Menu item: makes a new region for the selected rooms
-region.badCharacter,Region names can't contain '_' or ':'.,"Map Settings > Regions, and new regions","_ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+region.badCharacter,Region names can't contain '_' or ':'.,"Map Settings > Regions, and new regions","A message, not a control: the _ here is the character itself, not an access key; keep it as written"
 region.emptyName,You can't have an empty region name.,"Map Settings > Regions, and new regions",
 region.exists,A region already exists with the name '{0}'.,"Map Settings > Regions, and new regions",{0} is a region's name
 region.none,No Region,Menu: Edit > Rooms > Region (the list of regions),"The default region, for rooms in no region"

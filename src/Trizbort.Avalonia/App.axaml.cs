@@ -71,8 +71,8 @@ public partial class App : Application
 
     /// <summary>
     ///   The language chosen in App Settings, before any window or menu is made (language packs, Lee 29 Nov 2026). A
-    ///   pack downloaded for another version is fetched again in the background, for the next start, so its text
-    ///   matches the app's.
+    ///   pack downloaded for another version is brought up to this one in the background, for the next start, so its
+    ///   text matches the app's: downloaded again only if its text has changed (its fingerprint, Lee 7 Dec 2026).
     /// </summary>
     private static void UseChosenLanguage()
     {
@@ -85,7 +85,7 @@ public partial class App : Application
             {
                 using var client = new System.Net.Http.HttpClient { Timeout = TimeSpan.FromSeconds(30) };
                 client.DefaultRequestHeaders.UserAgent.ParseAdd("TrizbortRecast/" + version.Split('+')[0]);
-                await Trizbort.Avalonia.Localisation.LanguagePacks.DownloadAsync(code, version, client);
+                await Trizbort.Avalonia.Localisation.LanguagePacks.RefreshAsync(code, version, client);
             }
             catch (Exception)
             {

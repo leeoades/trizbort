@@ -3,9 +3,12 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Net.Http;
+using System.Security.Cryptography;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 using Trizbort.Domain.AppSettings;
 
 namespace Trizbort.Avalonia.Localisation;
@@ -13,12 +16,16 @@ namespace Trizbort.Avalonia.Localisation;
 /// <summary>
 ///   The downloaded language packs, in the settings folder's Languages folder, and fetching them. A pack comes from
 ///   the release of the version running (its lang-&lt;code&gt;.json asset), so its text matches the app; a version
-///   with no release (a build) gets the newest in the repository instead.
+///   with no release (a build) gets the newest in the repository instead. Each release also lists every pack's
+///   fingerprint (lang-fingerprints.json), so after an update a pack whose text hasn't changed isn't downloaded again.
 /// </summary>
 public static class LanguagePacks
 {
   public const string FolderName = "Languages";
   public const string Repository = "leeoades/trizbort";
+
+  /// <summary>The release asset listing each pack's fingerprint, by language code (written by release.yml).</summary>
+  public const string FingerprintsAsset = "lang-fingerprints.json";
 
   /// <summary>Where downloaded packs are kept.</summary>
   public static string Folder => Path.Combine(AppPaths.ConfigFolder, FolderName);
@@ -80,13 +87,63 @@ public static class LanguagePacks
   public static IReadOnlyList<string> AddressesFor(string code, string appVersion)
   {
     var list = new List<string>();
-    var version = (appVersion ?? string.Empty).Split('+')[0];
+    var version = VersionOf(appVersion);
     if (version.Length > 0)
     {
       list.Add($"https://github.com/{Repository}/releases/download/recast-v{version}/lang-{code}.json");
     }
     list.Add($"https://raw.githubusercontent.com/{Repository}/master/lang/{code}.json");
     return list;
+  }
+
+  /// <summary>Where this version's release lists the packs' fingerprints; null for a version with no release.</summary>
+  public static string FingerprintsAddressFor(string appVersion)
+  {
+    var version = VersionOf(appVersion);
+    return version.Length > 0
+      ? $"https://github.com/{Repository}/releases/download/recast-v{version}/{FingerprintsAsset}"
+      : null;
+  }
+
+  /// <summary>A file's fingerprint: its SHA-256, in lowercase hex (as release.yml writes them).</summary>
+  public static string FingerprintOf(byte[] bytes) => Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant();
+
+  private static string VersionOf(string appVersion) => (appVersion ?? string.Empty).Split('+')[0];
+
+  /// <summary>
+  ///   After an update, at start-up: brings the downloaded pack for <paramref name="code" /> up to this version. When
+  ///   this version's release gives it the same fingerprint as the one kept, it's only marked as this version's;
+  ///   otherwise (its text changed, or no fingerprint to compare) it's downloaded again. Throws as
+  ///   <see cref="DownloadAsync" /> does.
+  /// </summary>
+  public static async Task<LanguagePack> RefreshAsync(string code, string appVersion, HttpClient client,
+    CancellationToken cancel = default)
+  {
+    var installed = Installed(code);
+    var address = FingerprintsAddressFor(appVersion);
+    if (installed is { Fingerprint.Length: > 0 } && address != null)
+    {
+      try
+      {
+        using var response = await client.GetAsync(address, cancel).ConfigureAwait(false);
+        if (response.IsSuccessStatusCode)
+        {
+          var json = await response.Content.ReadAsStringAsync(cancel).ConfigureAwait(false);
+          var fingerprints = JObject.Parse(json.TrimStart('\uFEFF'));
+          if (string.Equals((string)fingerprints[code], installed.Fingerprint, StringComparison.OrdinalIgnoreCase))
+          {
+            installed.AppVersion = VersionOf(appVersion);
+            Save(installed);
+            return installed;
+          }
+        }
+      }
+      catch (Exception e) when (e is HttpRequestException or JsonException or InvalidCastException)
+      {
+        // no list to go by (an older release, or offline): download it, as before
+      }
+    }
+    return await DownloadAsync(code, appVersion, client, cancel).ConfigureAwait(false);
   }
 
   /// <summary>
@@ -107,10 +164,11 @@ public static class LanguagePacks
           last = new HttpRequestException($"{(int)response.StatusCode} {response.ReasonPhrase}");
           continue;
         }
-        var json = await response.Content.ReadAsStringAsync(cancel).ConfigureAwait(false);
-        var pack = LanguagePack.Parse(json);
+        var bytes = await response.Content.ReadAsByteArrayAsync(cancel).ConfigureAwait(false);
+        var pack = LanguagePack.Parse(Encoding.UTF8.GetString(bytes).TrimStart('\uFEFF'));
         if (pack.Language != code) throw new FormatException($"The pack downloaded is for {pack.Language}, not {code}.");
-        pack.AppVersion = (appVersion ?? string.Empty).Split('+')[0];
+        pack.AppVersion = VersionOf(appVersion);
+        pack.Fingerprint = FingerprintOf(bytes);
         Save(pack);
         return pack;
       }
@@ -132,6 +190,6 @@ public static class LanguagePacks
     Strings.Use(pack);
     if (string.IsNullOrEmpty(code) || code == Strings.SourceLanguage) return false;
     // a pack with no version was put there by hand (a translator's): it's left as it is
-    return pack == null || (pack.AppVersion != null && pack.AppVersion != (appVersion ?? string.Empty).Split('+')[0]);
+    return pack == null || (pack.AppVersion != null && pack.AppVersion != VersionOf(appVersion));
   }
 }

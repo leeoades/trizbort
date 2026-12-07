@@ -35,6 +35,21 @@ Recast version numbers start again at 0.9 and follow [semantic versioning](https
   another map. Map Theme's **Delete** is now under the list, with Duplicate, Import and Export, and a line beside
   **Apply Theme** says which changes applying saves.
 
+## [0.19.2-beta] - 2026-12-07
+
+### Changed
+
+- **Languages after an update:** Recast downloads your language again only when its words have changed in the new
+  version, not with every update.
+
+## [0.19.1-beta] - 2026-12-07
+
+### Fixed
+
+- **German:** a German speaker reviewed the translation, and over 700 pieces of text are now clearer or corrected:
+  menus and buttons use the words other programs use, and words like *room*, *join* and *move* mean what they mean in
+  a map of a game. **Help > Test Versions** and the newer messages in the bar under the toolbar are in German now too.
+
 ## [0.19.0-beta] - 2026-12-06
 
 ### Added

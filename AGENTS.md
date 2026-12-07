@@ -52,8 +52,8 @@ as the release notes. Legacy (WinForms) changes go in [`legacy/changelog.md`](le
 - **Changelog and guide** describe what a user of a release sees. A change made and then reverted before a release
   isn't mentioned, and a fix to a feature that hasn't been released yet is part of that feature, not a "Fixed" line.
 - **Releases** (when Lee asks): a `release/X.Y.Z-beta` PR that sets `<Version>` in `Trizbort.Avalonia.csproj`, turns
-  `## [Unreleased]` into `## [X.Y.Z-beta] - <date>`, moves What's new's "Coming next" under the version, updates the
-  tag in `README.md` and redraws the pictures (commit only the ones that really changed: `backgrounds`, `directions`
+  `## [Unreleased]` into `## [X.Y.Z-beta] - <date>`, moves What's new's "Coming next" under the version and redraws
+  the pictures (commit only the ones that really changed: `backgrounds`, `directions`
   and `guessed-exits` change by noise every run). Merge it, then tag `recast-vX.Y.Z-beta` on that commit and push the
   tag: the workflow does the rest (see `agent-docs/09-build-test-and-dotnet8-port.md`, Release process). A version
   whose release never published isn't reused: bump the patch number and say so in the changelog.
@@ -88,5 +88,7 @@ as the release notes. Legacy (WinForms) changes go in [`legacy/changelog.md`](le
 - Text the user sees goes through the language packs (`lang/`): `{l:T key}` in XAML, `Strings.Get("key", "English")`
   in the app's code. **Core has no displayable text**: it gives keys (a command's `TitleKey`, menu ids, `UiText`) and
   the app words them, so add the English for a new key to `lang/en-GB.json`; then run the tests with `TRIZBORT_WRITE_LANG=1` to update `lang/en-GB.json`, `lang/en-US.json` and
-  `lang/context.csv`. See `lang/README.md`.
+  `lang/context.csv`. See `lang/README.md`. Before making or changing a translation, read
+  [`agent-docs/translating.md`](agent-docs/translating.md) and use `lang/glossary.md`: the first German pack was
+  machine-translated string by string and a review changed 714 of its 1,641 strings.
 - Undo/redo: `UndoStack` (Core, `EditorSession.Undo`). All map edits must go through `EditorSession.Execute`/`BeginTransaction` so each is one undo step; keep to the undo performance gate in `UndoPerformanceTests`.

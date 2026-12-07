@@ -327,6 +327,14 @@ jobs:
             $asset
           })
           if ($packs.Count -lt 2) { throw "Missing the language packs (lang/*.json)." }
+          # Each pack's fingerprint (SHA-256 of the file as uploaded), so after an update Recast only downloads its
+          # language again when the text has changed (LanguagePacks.RefreshAsync, Lee 7 Dec 2026)
+          $fingerprints = [ordered]@{}
+          foreach ($asset in $packs) {
+            $fingerprints[($asset -replace '^lang-(.+)\.json$', '$1')] = (Get-FileHash $asset -Algorithm SHA256).Hash.ToLowerInvariant()
+          }
+          $fingerprints | ConvertTo-Json | Set-Content -Path 'lang-fingerprints.json' -Encoding utf8NoBOM
+          $packs += 'lang-fingerprints.json'
           # Automap game-language packs are separate from the app's translated interface strings.
           $gamePacks = @(Get-ChildItem game-languages -Filter '*.json' | Where-Object Name -ne 'languages.json' | ForEach-Object {
             $asset = "game-language-$($_.Name)"

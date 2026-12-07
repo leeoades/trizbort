@@ -25,6 +25,12 @@ public sealed class LanguagePack
   /// <summary>The version of Recast the pack was downloaded for (null in the repository's copy).</summary>
   public string AppVersion { get; set; }
 
+  /// <summary>
+  ///   The SHA-256 of the file as it was downloaded (null in the repository's copy): after an update, the pack isn't
+  ///   downloaded again when the new release's fingerprint for it is the same (Lee, 7 Dec 2026).
+  /// </summary>
+  public string Fingerprint { get; set; }
+
   /// <summary>The text, by key.</summary>
   public Dictionary<string, string> Strings { get; set; } = new(StringComparer.Ordinal);
 
@@ -48,7 +54,8 @@ public sealed class LanguagePack
       Language = language,
       Name = (string)root["name"] ?? language,
       EnglishName = (string)root["englishName"] ?? (string)root["name"] ?? language,
-      AppVersion = (string)root["appVersion"]
+      AppVersion = (string)root["appVersion"],
+      Fingerprint = (string)root["fingerprint"]
     };
     if (root["strings"] is JObject strings)
     {
@@ -72,6 +79,7 @@ public sealed class LanguagePack
       ["englishName"] = EnglishName
     };
     if (!string.IsNullOrEmpty(AppVersion)) root["appVersion"] = AppVersion;
+    if (!string.IsNullOrEmpty(Fingerprint)) root["fingerprint"] = Fingerprint;
     root["strings"] = strings;
     return root.ToString(Formatting.Indented) + "\n";
   }
