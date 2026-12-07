@@ -1511,19 +1511,17 @@ tells.nowhere,nowhere,Automap: telling apart rooms with the same name (when it a
 tells.objects,objects: {0},Automap: telling apart rooms with the same name (when it asks which room you mean),{0} is the room's objects
 tells.wayTo,{0} to {1},Automap: telling apart rooms with the same name (when it asks which room you mean),"{0} is a way out (a direction or command), {1} the room it leads to"
 tells.ways,ways: {0},Automap: telling apart rooms with the same name (when it asks which room you mean),"{0} is the ways out (tells.wayTo, separated by commas)"
-testFeedback.copiedPasteItInto,"Copied. Paste it into a comment on the page that's opened, then press Comment.",How's this test version?,“Comment” is GitHub's button: keep it in English
-testFeedback.copiesItAndOpensThe,"Copies it and opens the bug's page on GitHub, to paste into a comment.",How's this test version?,Tooltip
+testFeedback.copiedPasteItInto,"Copied. Paste it into your comment, so we know what you tried.",Send Feedback on a test version,Shown after Copy
+testFeedback.copy,Copy,Send Feedback on a test version,Button label: copies the version
 testFeedback.email,Email,How's this test version?,Button label
 testFeedback.howsThisTestVersion,How's This Test Version?,How's this test version?,Window title
-testFeedback.itsFixed,It's fixed,How's this test version?,Choice
-testFeedback.opensYourEmailProgram,Opens your email program with it written.,How's this test version?,Tooltip
-testFeedback.postOnGithub,Post on GitHub,How's this test version?,Button label
+testFeedback.openThePage,Open the Page,Send Feedback on a test version,Button label: opens the test version's page on GitHub
+testFeedback.opensThisTestVersions,Opens this test version's page in your web browser.,Send Feedback on a test version,Tooltip
+testFeedback.opensYourEmailProgram,Opens your email program with your version filled in.,Send Feedback on a test version,Tooltip
+testFeedback.pasteItIntoYour,"Paste it into your comment, so we know what you tried.",Send Feedback on a test version,"Hint under the version, and Copy's tooltip"
 testFeedback.sendItFromYourEmail,Send it from your email program.,How's this test version?,
-testFeedback.somethingElse,Something else,How's this test version?,Choice
-testFeedback.stillAProblem,Still a problem,How's this test version?,Choice
-testFeedback.whatDidYouTry,"What did you try, and what happened? The version and your computer's system are added for you.",How's this test version?,TextBlock text
-testFeedback.whatsSent,What's sent,How's this test version?,"Expander header; what's sent is in English, for the developer"
-testFeedback.yourFeedback,Your feedback,How's this test version?,Screen reader name of the text box
+testFeedback.tellUsHowItWent,"Tell us how it went in a comment on this test version's page. Open the Page shows it in your web browser: write in the box at the bottom of the page, then press Comment. You'll need to sign in to GitHub first.",Send Feedback on a test version,“Open the Page” is this dialog's button; “Comment” is GitHub's button: keep it in English
+testFeedback.yourVersion,Your version,Send Feedback on a test version,Heading above the version and computer's system
 testVersions.backToTheNormalVersion,Back to the Normal Version,Help > Test Versions,Button label
 testVersions.buildOn,"Build {0}, {1}","Help > Test Versions, the list","{0} is the build number, {1} the date it was built"
 testVersions.couldntRead,Couldn't read the list of test versions: {0},Help > Test Versions,{0} is the system's error

@@ -1,16 +1,14 @@
 using System.Runtime.InteropServices;
-using System.Text;
-using CommunityToolkit.Mvvm.ComponentModel;
 using Trizbort.Updates;
 
 namespace Trizbort.Avalonia.ViewModels;
 
 /// <summary>
-///   How's this test version? (Lee, 5 Dec 2026): fixed, still a problem or something else, in the tester's own words,
-///   with the details a developer would otherwise ask for, posted on the bug's page on GitHub or emailed. Nothing is
-///   sent by Recast itself: the tester's browser or email program sends it, so there's no server to run.
+///   Send Feedback on a test version (Lee, 7 Dec 2026): shows the version, to copy into a comment, and opens the test
+///   version's page on GitHub, where the tester writes how it went. Writing it in Recast first and pasting it into
+///   GitHub was too much (the first version, 5 Dec 2026). Nothing is sent by Recast itself.
 /// </summary>
-public sealed partial class TestFeedbackViewModel : ObservableObject
+public sealed class TestFeedbackViewModel
 {
     private readonly TestBuild? _build;
     private readonly string _version;
@@ -26,87 +24,36 @@ public sealed partial class TestFeedbackViewModel : ObservableObject
         _email = email;
     }
 
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(Report))]
-    private bool _fixed = true;
-
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(Report))]
-    private bool _stillAProblem;
-
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(Report))]
-    private bool _somethingElse;
-
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(Report))]
-    private string _words = string.Empty;
-
-    // one of the three, as the radio buttons are
-    partial void OnFixedChanged(bool value)
-    {
-        if (!value) return;
-        StillAProblem = false;
-        SomethingElse = false;
-    }
-
-    partial void OnStillAProblemChanged(bool value)
-    {
-        if (!value) return;
-        Fixed = false;
-        SomethingElse = false;
-    }
-
-    partial void OnSomethingElseChanged(bool value)
-    {
-        if (!value) return;
-        Fixed = false;
-        StillAProblem = false;
-    }
-
     /// <summary>What they're telling us about.</summary>
     public string Title => _build?.Title ?? _version;
 
-    /// <summary>Where to post it: the bug report, else the pull request; null when neither is known.</summary>
-    public string? Page => !string.IsNullOrEmpty(_build?.Issue) ? _build!.Issue : _build?.Page;
+    /// <summary>
+    ///   Where to comment: the test version's own page (its pull request), else the bug's; null when neither is known.
+    /// </summary>
+    public string? Page => !string.IsNullOrEmpty(_build?.Page) ? _build!.Page : _build?.Issue;
 
-    public bool CanPost => !string.IsNullOrEmpty(Page);
+    public bool CanOpenPage => !string.IsNullOrEmpty(Page);
 
     public bool CanEmail => !string.IsNullOrWhiteSpace(_email);
 
     /// <summary>
-    ///   What's sent. In English whatever Recast's language, as it's for the developer (who reads English) and goes on
-    ///   a public page alongside other comments.
+    ///   The version and the computer's system, to copy into the comment. In English whatever Recast's language, as
+    ///   it's for the developer and goes on a public page alongside other comments.
     /// </summary>
-    public string Report
-    {
-        get
-        {
-            var text = new StringBuilder();
-            text.AppendLine("**Test version feedback:** " + (Fixed ? "fixed" : StillAProblem ? "still a problem" : "something else"));
-            text.AppendLine();
-            if (!string.IsNullOrWhiteSpace(Words))
-            {
-                text.AppendLine(Words.Trim());
-                text.AppendLine();
-            }
+    public string Details =>
+        (_build != null ? $"Recast {_version} (test build {_build.Build} of #{_build.Pr})" : $"Recast {_version}")
+        + Environment.NewLine
+        + $"{RuntimeInformation.OSDescription.Trim()}, {RuntimeInformation.ProcessArchitecture}";
 
-            text.AppendLine(_build != null
-                ? $"Build {_build.Build} of #{_build.Pr} ({_version})"
-                : $"Recast {_version}");
-            text.Append($"{RuntimeInformation.OSDescription.Trim()}, {RuntimeInformation.ProcessArchitecture}");
-            return text.ToString();
-        }
-    }
-
-    /// <summary>The email: to the address the list gives, with the report.</summary>
+    /// <summary>The email: to the address the list gives, with the details filled in.</summary>
     public string? MailTo
     {
         get
         {
             if (!CanEmail) return null;
             var subject = _build != null ? $"Test version feedback: #{_build.Pr} build {_build.Build}" : "Test version feedback";
-            return $"mailto:{_email!.Trim()}?subject={Uri.EscapeDataString(subject)}&body={Uri.EscapeDataString(Report)}";
+            var body = Environment.NewLine + Environment.NewLine + Details;
+            return $"mailto:{_email!.Trim()}?subject={Uri.EscapeDataString(subject)}&body={Uri.EscapeDataString(body)}";
         }
     }
 }

@@ -12,6 +12,12 @@ Recast version numbers start again at 0.9 and follow [semantic versioning](https
 
 ## [Unreleased]
 
+### Changed
+
+- **Test versions:** **Send Feedback...** is simpler. It shows your version with **Copy**, and **Open the Page** opens
+  the test version's page in your web browser, to write how it went in a comment there. You no longer write it in
+  Recast first and paste it in.
+
 ## [0.19.2-beta] - 2026-12-07
 
 ### Changed
