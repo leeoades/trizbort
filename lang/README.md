@@ -44,16 +44,22 @@ English, **where** it's shown (a menu, a dialog's tab and group) and **notes**.
 - **`{0}`, `{1}`** are filled in by Recast (a language's name, a number, an error). Keep each one; you can move them.
 - **`...`** after a menu item means it opens a window to ask more. Keep it.
 - Names stay as they are: **Recast**, **Trizbort**, **Inform**, **TADS**, **PNG** and so on.
+- Keep any spaces or line breaks at the start or end of a piece of text: Recast joins some pieces into one sentence.
+- Use the words in [`glossary.md`](glossary.md): what Recast's words mean (a *room* is a place in the game, a *join*
+  the line between two rooms) and the ones already settled for your language.
 - Keep it short: menus and buttons have little room.
 
 ## Adding a language
 
-1. Copy `en-GB.json` to your language's code, such as `fr.json`, and set `language`, `name` and `englishName`.
-2. Translate the `strings`, with `context.csv` beside you. Delete any you haven't translated yet.
-3. Add the language to `languages.json`, including a two-letter ISO `countryCode` for its flag. Add a drawing to the
+1. Add your language to [`glossary.md`](glossary.md): a word for each of Recast's ideas, as your language's other
+   programs say it.
+2. Copy `en-GB.json` to your language's code, such as `fr.json`, and set `language`, `name` and `englishName`.
+3. Translate the `strings` a screen at a time, with `context.csv` beside you: a menu item or button is short and
+   isn't an order; a tooltip or message is a sentence. Delete any you haven't translated yet.
+4. Add the language to `languages.json`, including a two-letter ISO `countryCode` for its flag. Add a drawing to the
    Avalonia `CountryFlag` control for a new country.
-4. Open a pull request. The tests check that the keys exist, that each `{0}` is kept and that there's one access key
-   at most.
+5. Open a pull request. The tests check that the keys exist, that each `{0}` is kept, that there's one access key
+   at most, and the spaces at the ends and the names. Ask someone who speaks the language to try Recast in it.
 
 To try it before it's released, put the file in a `Languages` folder in Recast's settings folder:
 `%APPDATA%\Trizbort\Languages\fr.json` on Windows, `~/Library/Application Support/Trizbort/Languages` on a Mac,
