@@ -52,8 +52,8 @@ as the release notes. Legacy (WinForms) changes go in [`legacy/changelog.md`](le
 - **Changelog and guide** describe what a user of a release sees. A change made and then reverted before a release
   isn't mentioned, and a fix to a feature that hasn't been released yet is part of that feature, not a "Fixed" line.
 - **Releases** (when Lee asks): a `release/X.Y.Z-beta` PR that sets `<Version>` in `Trizbort.Avalonia.csproj`, turns
-  `## [Unreleased]` into `## [X.Y.Z-beta] - <date>`, moves What's new's "Coming next" under the version, updates the
-  tag in `README.md` and redraws the pictures (commit only the ones that really changed: `backgrounds`, `directions`
+  `## [Unreleased]` into `## [X.Y.Z-beta] - <date>`, moves What's new's "Coming next" under the version and redraws
+  the pictures (commit only the ones that really changed: `backgrounds`, `directions`
   and `guessed-exits` change by noise every run). Merge it, then tag `recast-vX.Y.Z-beta` on that commit and push the
   tag: the workflow does the rest (see `agent-docs/09-build-test-and-dotnet8-port.md`, Release process). A version
   whose release never published isn't reused: bump the patch number and say so in the changelog.

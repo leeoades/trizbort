@@ -12,6 +12,8 @@ Recast version numbers start again at 0.9 and follow [semantic versioning](https
 
 ## [Unreleased]
 
+## [0.19.1-beta] - 2026-12-07
+
 ### Fixed
 
 - **German:** a German speaker reviewed the translation, and over 700 pieces of text are now clearer or corrected:
