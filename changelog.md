@@ -12,6 +12,11 @@ Recast version numbers start again at 0.9 and follow [semantic versioning](https
 
 ## [Unreleased]
 
+### Fixed
+
+- **Update bar:** in a narrower window, the bar's message no longer runs on under its buttons. It wraps beside them,
+  or the buttons go on a row of their own underneath when there isn't room.
+
 ## [0.19.2-beta] - 2026-12-07
 
 ### Changed
