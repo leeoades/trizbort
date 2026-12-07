@@ -77,3 +77,6 @@ From the review of December 2026. Labels (menus, buttons, checkboxes) are short 
 | drag handle | Anfasser | |
 | legend (map theme sample) | Legende | |
 | token | Token | |
+| test version / normal version | Testversion / reguläre Version | Help > Test Versions, and betas. |
+| build (of a test version) | Build; in a sentence "Testbuild 2 für „…“" | |
+| feedback | Feedback (labels), Rückmeldung (sentences) | |
