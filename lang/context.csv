@@ -1026,6 +1026,9 @@ mapTheme.aSmallerCornerOnDark,A smaller corner on dark rooms,Map Theme,Button to
 mapTheme.addsATrizbortThemeFile,"Adds a .trizbort-theme file to My themes, for every map.",Map Theme,Button tooltip
 mapTheme.align,Align,Map Theme > Notes and Labels tabs: toolbar,"Where the text sits: across, and up and down"
 mapTheme.allMarks,All marks,Map Theme,TextBlock text
+mapTheme.applyPutsItOnWithChanges,"Apply Theme puts {0} on the map, with your changes.",Map Theme: beside Apply Theme,Shown once the chosen theme is changed; {0} is its name
+mapTheme.applyPutsItOnWithChangesAndSaves,"Apply Theme puts {0} on the map, with your changes, and saves your changes to {1}.",Map Theme: beside Apply Theme,"The chosen theme and others were changed; {0} is the chosen theme, {1} the others' names"
+mapTheme.applyPutsOnAndSaves,Apply Theme puts {0} on the map and saves your changes to {1}.,Map Theme: beside Apply Theme,"Other themes were changed, not the chosen one; {0} is the chosen theme, {1} the changed ones' names"
 mapTheme.applyTheme,_Apply Theme,Map Theme,"Button label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 mapTheme.arrow,Arrow,Map Theme,TextBlock text
 mapTheme.auto,auto,Map Theme > Notes and Labels tabs: toolbar (notes),A heading's size when it's in proportion to the text
@@ -1035,10 +1038,11 @@ mapTheme.border,Border,Map Theme,TextBlock text
 mapTheme.builtInThemesCantBe,Built-in themes can't be changed.,Map Theme,TextBlock text
 mapTheme.canvas,Canvas,Map Theme,TextBlock text
 mapTheme.changeThem,_Change Them,Map Theme: asked on Apply,Button: change rooms and lines with their own styling too; _ marks the access key
-mapTheme.changed,Changed,Map Theme,TextBlock tooltip
+mapTheme.changedSavedWhenYouApply,Changed: saved when you apply,Map Theme: the list of themes,Tooltip of the dot by a changed theme
 mapTheme.colour,Colour,Map Theme,TextBlock text
 mapTheme.copiesTheChosenThemeInto,"Copies the chosen theme into My themes, where you can change it and rename it.",Map Theme,Button tooltip
 mapTheme.copyOf,{0} copy,Map Theme > Duplicate,The name of a duplicated theme; {0} is the theme's name
+mapTheme.customChangesAreDropped,"Your changes to {0} are dropped: it's only this map's own look, and {1} replaces it.",Map Theme: beside Apply Theme,"Custom (the map's own look) was changed but another theme is chosen; {0} is Custom's name, {1} the chosen theme"
 mapTheme.darkCorner,Dark corner,Map Theme,TextBlock text
 mapTheme.delete,De_lete,Map Theme,"Button label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 mapTheme.deleteError,Delete Theme Error,Map Theme > Delete,Window title of the error message

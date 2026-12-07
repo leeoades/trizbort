@@ -64,8 +64,10 @@ note styles moved from Map Settings to the designer (Lee, 4 Dec 2026): a `TabStr
 `ThemeDesignerViewModel.Tab`, 0/1/2); the Labels and Notes tabs list `StyleRows` (a `LabelStylePreview` each, on the
 theme's canvas colours). Nothing is chosen until a style is clicked (dashed outline, no list highlight); then
 `PlaceStyleToolbar` floats `StyleToolbar` in the `StylesOverlay` canvas under (or above) it, as `PlaceToolbar` does on
-Map style; a press on the list off any style, or the toolbar's OK, calls `ClearStyleSelection`. Duplicate and Delete
-style are on the bar above the list, not the toolbar, so they aren't pressed when OK is meant (Lee, 7 Dec 2026). A
+Map style; a press on the list off any style calls `ClearStyleSelection`. Duplicate and Delete style are on the bar above the
+list, not the toolbar, so they aren't pressed by mistake (Lee, 7 Dec 2026). Apply Theme is the only Save: once
+anything is changed, `MapThemeViewModel.ChangesNote` beside it says what applying keeps (your themes' changes, whichever
+is applied) and drops (Custom's, if another theme is applied). A
 label's row is as tall as its text (`LabelStylePreview.MeasureOverride`; `ThemeStyleRow.Height` is the least). All
 changes go to `MapTheme.LabelStyles` through `Change`. Deleting
 a style records a `LabelStyleMove` in the theme, done to the map's labels on Apply (`ToSave` drops the moves). The

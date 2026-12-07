@@ -205,8 +205,10 @@ room's, so clicking the Cellar's chooses them too, and both rooms show what you'
   **+** to make every room property's mark fainter (smaller and lighter) or bolder (bigger and heavier) than designed.
 - **The map:** the canvas and grid colours, and **Hand-drawn** for a sketched look.
 
-**Undo** and **Redo** (Ctrl+Z, Ctrl+Y) step through the changes to the chosen theme. Changes to your themes are saved
-when you apply; **Cancel** throws them all away (it asks first).
+**Undo** and **Redo** (Ctrl+Z, Ctrl+Y) step through the changes to the chosen theme. There's no separate Save:
+**Apply Theme** saves the changes to all your themes, even ones you've moved away from, and a dot marks each one
+changed. Once you change something, a line beside **Apply Theme** says what applying will do. Changes to **Custom** only
+count if it's the one you apply: it's the map's own look. **Cancel** throws all the changes away (it asks first).
 
 ### Label and note styles
 
@@ -226,8 +228,6 @@ the toolbar away:
   top left.
 - **Notes only:** the size and colour of **Headings** (**auto** keeps them in proportion to the text), the colour of
   **Links**, and of **Lines**: table lines and lines across.
-- **OK** puts the toolbar away when you've finished with the style.
-
 Type over the outlined style's name to rename it. Above the styles, **+ New style** adds one at the end, **Duplicate**
 makes a copy of the chosen style straight after it, to change into a style like it, and **Delete style** takes the
 chosen one out: if the map has labels or notes in it, you choose which style they move to. The last style of each kind

@@ -124,6 +124,40 @@ public class MapThemeViewModelTests
         reopened.Theme.LineWidth.ShouldBe(copy.Theme.LineWidth);
     }
 
+    /// <summary>
+    ///   Apply Theme is the only Save (Lee, 7 Dec 2026): once anything's changed, a line beside it says what applying
+    ///   keeps (your themes' changes, whichever is applied) and drops (Custom's, when another theme is applied).
+    /// </summary>
+    [AvaloniaTest]
+    public void BesideApplyTheme_ALineSaysWhatApplyingDoesWithTheChanges()
+    {
+        MapTheme.BuiltInThemes()[0].Apply(false);
+        Settings.LineWidth = 7;
+        var vm = NewViewModel();
+        var custom = vm.Themes[0];
+        var copy = vm.Duplicate(vm.Themes.First(e => e.Name == "Parchment"));
+        vm.HasChangesNote.ShouldBeFalse("nothing changed yet");
+        var told = 0;
+        vm.PropertyChanged += (_, e) => told += e.PropertyName == nameof(MapThemeViewModel.ChangesNote) ? 1 : 0;
+
+        vm.Designer!.Thicker();
+        told.ShouldBeGreaterThan(0, "it follows the changes");
+        vm.ChangesNote.ShouldBe("Apply Theme puts Parchment copy on the map, with your changes.");
+
+        // another theme chosen: the copy's changes are still saved
+        vm.SelectedEntry = vm.Themes.First(e => e.Name == Classic);
+        vm.ChangesNote.ShouldBe("Apply Theme puts Classic on the map and saves your changes to Parchment copy.");
+
+        // the map's own look changed too
+        vm.SelectedEntry = custom;
+        vm.Designer!.Thicker();
+        vm.ChangesNote.ShouldBe("Apply Theme puts Custom on the map, with your changes, and saves your changes to Parchment copy.");
+        vm.SelectedEntry = copy;
+        vm.ChangesNote.ShouldBe("Apply Theme puts Parchment copy on the map, with your changes. " +
+                                "Your changes to Custom are dropped: it's only this map's own look, and Parchment copy replaces it.");
+        vm.HasChangesNote.ShouldBeTrue();
+    }
+
     [AvaloniaTest]
     public void SameLook_IgnoresNameAndRestoresIt()
     {

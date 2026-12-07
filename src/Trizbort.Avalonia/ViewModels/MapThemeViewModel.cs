@@ -119,8 +119,62 @@ public partial class MapThemeViewModel : ViewModelBase
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(SelectedTheme), nameof(SelectedNote), nameof(CanApply), nameof(Designer),
-        nameof(IsReadOnly))]
+        nameof(IsReadOnly), nameof(ChangesNote), nameof(HasChangesNote))]
     private ThemeEntry? _selectedEntry;
+
+    public MapThemeViewModel()
+    {
+        // the line by Apply Theme follows each theme's changes
+        Themes.CollectionChanged += (_, e) =>
+        {
+            foreach (var entry in e.NewItems?.OfType<ThemeEntry>() ?? [])
+                entry.PropertyChanged += (_, change) =>
+                {
+                    if (change.PropertyName is nameof(ThemeEntry.IsChanged) or nameof(ThemeEntry.Name)) NotifyChanges();
+                };
+            NotifyChanges();
+        };
+    }
+
+    private void NotifyChanges()
+    {
+        OnPropertyChanged(nameof(ChangesNote));
+        OnPropertyChanged(nameof(HasChangesNote));
+    }
+
+    /// <summary>
+    ///   Beside Apply Theme, once anything's changed: what applying does with the changes, since Apply Theme is the
+    ///   only Save (Lee, 7 Dec 2026). Your themes' changes are saved whichever theme is applied; changes to the map's own
+    ///   look (Custom) only count if it's the one applied.
+    /// </summary>
+    public string ChangesNote
+    {
+        get
+        {
+            if (SelectedEntry is not { } selected) return string.Empty;
+            // the other themes of yours that were changed: saved too, whichever is applied
+            var others = Themes.Where(entry => entry is { IsMine: true, IsChanged: true } && !ReferenceEquals(entry, selected))
+                .Select(entry => entry.Name).ToList();
+            var custom = Themes.FirstOrDefault(entry => entry is { IsCustom: true, IsChanged: true });
+            var notes = new List<string>();
+            if (selected.IsChanged && others.Count == 0)
+                notes.Add(Strings.Text("mapTheme.applyPutsItOnWithChanges", "Apply Theme puts {0} on the map, with your changes.", selected.Name));
+            else if (selected.IsChanged)
+                notes.Add(Strings.Text("mapTheme.applyPutsItOnWithChangesAndSaves",
+                    "Apply Theme puts {0} on the map, with your changes, and saves your changes to {1}.", selected.Name,
+                    string.Join(", ", others)));
+            else if (others.Count > 0)
+                notes.Add(Strings.Text("mapTheme.applyPutsOnAndSaves", "Apply Theme puts {0} on the map and saves your changes to {1}.",
+                    selected.Name, string.Join(", ", others)));
+            // the map's own look isn't kept anywhere else: another theme replaces it
+            if (custom != null && !ReferenceEquals(custom, selected))
+                notes.Add(Strings.Text("mapTheme.customChangesAreDropped",
+                    "Your changes to {0} are dropped: it's only this map's own look, and {1} replaces it.", custom.Name, selected.Name));
+            return string.Join(" ", notes);
+        }
+    }
+
+    public bool HasChangesNote => ChangesNote.Length > 0;
 
     partial void OnSelectedEntryChanged(ThemeEntry? oldValue, ThemeEntry? newValue)
     {

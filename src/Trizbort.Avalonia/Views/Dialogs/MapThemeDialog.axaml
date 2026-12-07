@@ -58,7 +58,7 @@
                                     <TextBlock Text="{Binding Name}" VerticalAlignment="Center" FontWeight="Medium"
                                                TextTrimming="CharacterEllipsis" MaxWidth="120" />
                                     <TextBlock Text="•" IsVisible="{Binding IsChanged}" VerticalAlignment="Center"
-                                               ToolTip.Tip="{l:T mapTheme.changed}" Foreground="#2F5BD3" />
+                                               ToolTip.Tip="{l:T mapTheme.changedSavedWhenYouApply}" Foreground="#2F5BD3" />
                                 </StackPanel>
                             </StackPanel>
                         </DataTemplate>
@@ -386,9 +386,6 @@
                                                     <controls:ColorPickerButton AllowNoColor="False" SelectedColor="{Binding RuleColor}"
                                                                                 ToolTip.Tip="{l:T mapTheme.tableLinesAndLinesAcross}" />
                                                 </StackPanel>
-                                                <!-- finished with this style: puts the toolbar away, as a click away from the styles does -->
-                                                <Button x:Name="StyleOkButton" Content="{l:T common.ok}" HorizontalAlignment="Right" MinWidth="72"
-                                                        HorizontalContentAlignment="Center" Click="OnStyleOkClick" />
                                             </StackPanel>
                                         </StackPanel>
                                     </Border>
@@ -409,10 +406,15 @@
             </Grid>
         </Grid>
 
-        <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right" Margin="0,14,0,0">
-            <Button Classes="dialog-button" Content="{l:T mapTheme.applyTheme}" IsDefault="True" IsEnabled="{Binding CanApply}"
-                    Click="OnApplyClick" />
-            <Button Classes="dialog-button" Content="{l:T common.cancel}" IsCancel="True" Click="OnCancelClick" />
-        </StackPanel>
+        <Grid Grid.Row="1" ColumnDefinitions="*,Auto" ColumnSpacing="16" Margin="0,14,0,0">
+            <!-- what Apply Theme will do with the changes made, as there's no other Save (Lee, 7 Dec 2026) -->
+            <TextBlock x:Name="ChangesNote" Text="{Binding ChangesNote}" IsVisible="{Binding HasChangesNote}" Classes="caption"
+                       VerticalAlignment="Center" TextWrapping="Wrap" />
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                <Button Classes="dialog-button" Content="{l:T mapTheme.applyTheme}" IsDefault="True" IsEnabled="{Binding CanApply}"
+                        Click="OnApplyClick" />
+                <Button Classes="dialog-button" Content="{l:T common.cancel}" IsCancel="True" Click="OnCancelClick" />
+            </StackPanel>
+        </Grid>
     </Grid>
 </Window>
