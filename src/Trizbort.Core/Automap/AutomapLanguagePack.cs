@@ -27,9 +27,9 @@ public sealed class AutomapLanguagePack
   ///   Commands after which the player could be anywhere (restore, load, restart): automap forgets where they are
   ///   until the game shows a room. Packs from before 0.20 don't have them, so they get the English ones.
   /// </summary>
-  public IReadOnlyList<string> AnywhereCommands { get; private set; } = EnglishAnywhereCommands;
+  public IReadOnlyList<string> AnywhereCommands { get; private set; } = _englishAnywhereCommands;
 
-  private static readonly string[] EnglishAnywhereCommands = ["restore", "load", "restart"];
+  private static readonly string[] _englishAnywhereCommands = ["restore", "load", "restart"];
 
   public static AutomapLanguagePack English { get; } = Parse(ReadEmbedded(EnglishResource));
 
@@ -103,7 +103,7 @@ public sealed class AutomapLanguagePack
       WordsMeaningGo = ReadWords(root["wordsMeaningGo"], "words meaning go"),
       NonJourneyCommands = ReadWords(root["nonJourneyCommands"], "non-journey commands"),
       AnywhereCommands = root["anywhereCommands"] == null
-        ? EnglishAnywhereCommands
+        ? _englishAnywhereCommands
         : ReadWords(root["anywhereCommands"], "commands after which the player could be anywhere")
     };
   }
