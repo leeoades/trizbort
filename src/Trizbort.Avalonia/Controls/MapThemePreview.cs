@@ -59,7 +59,7 @@ public class MapThemePreview : Control
         AvaloniaProperty.Register<MapThemePreview, ThemeSampleElement>(nameof(Selected));
 
     // the sample, in map units; scaled to fit
-    private const double SampleWidth = 545;
+    private const double SampleWidth = 565;
     private const double SampleHeight = 325;
     private const double CompactWidth = 440;
     private const double CompactHeight = 150;
@@ -302,7 +302,7 @@ public class MapThemePreview : Control
                 _also[ThemeSampleElement.StartRoom] = ToControl(startSign.Inflate(3));
                 DrawText(context, StartRoom_, theme.RoomFont, roomText, StartRoom, 0.5);
                 DrawRoom(context, theme, Beach, fill, border, lineWidth, 7);
-                var endSign = DrawSign(context, theme, Beach, theme.EndBadge, BadgeSymbol.Flag, Named("endRoom", CoreColor.Red));
+                var endSign = DrawSign(context, theme, Beach, theme.EndBadge, BadgeSymbol.Flag, Named("endRoom", CoreColor.Black));
                 _also[ThemeSampleElement.EndRoom] = ToControl(endSign.Inflate(3));
                 // the rooms are named for what they show (Lee, 30 Nov 2026)
                 DrawText(context, EndRoom_, theme.RoomFont, roomText, Beach, 0.5);

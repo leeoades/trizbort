@@ -18,7 +18,7 @@ Recast version numbers start again at 0.9 and follow [semantic versioning](https
   "play" sign) and the end room a chequered flag (instead of a red glow), so glows are for what's happening (selected,
   under the mouse, where you are) and signs for what a room is. **Map Theme** has a Start Room beside the End Room:
   click either to choose its sign (pin, play, chequered flag, star, dot, square or tick), its colour (the theme's start
-  and end room colours; the built-in themes' start colour is now green) and the size of every room's signs. Themes and
+  and end room colours; in the built-in themes and new maps now green and near-black) and the size of every room's signs. Themes and
   maps keep them; older ones get the pin and the chequered flag.
 
   ![Map Theme with the Start Room chosen, and its sign's toolbar.](https://raw.githubusercontent.com/leeoades/trizbort/master/Docs/images/map-theme-signs.png)

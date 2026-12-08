@@ -643,7 +643,7 @@ public static class Settings
     Color[Colors.LineText] = System.Drawing.Color.MidnightBlue;
     Color[Colors.Grid] = Colors.Mix(System.Drawing.Color.White, System.Drawing.Color.Black, 10, 1);
     Color[Colors.StartRoom] = System.Drawing.Color.FromArgb(0x34, 0xA8, 0x53); // green, for the start pin
-    Color[Colors.EndRoom] = System.Drawing.Color.Red;
+    Color[Colors.EndRoom] = System.Drawing.Color.FromArgb(0x20, 0x21, 0x24); // the chequered flag's dark squares
 
     if (resetDocumentMetadata)
       Project.Current.Title = Project.Current.Author = Project.Current.History = Project.Current.Description = "";

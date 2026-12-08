@@ -277,6 +277,6 @@ Start and end rooms (Lee, 8 Dec 2026): both show a sign in the room's top left c
 you are). The sign's symbol (`BadgeSymbol`: Pin, Play, Flag (chequered), Star, Dot, Square, Tick) and one size for every room's signs
 are theme and map settings: `MapTheme.StartBadge`/`EndBadge`/`BadgeSize` (optional; older themes get Pin, Flag, 6)
 and `Settings.StartBadge`/`EndBadge`/`BadgeSize`, saved in the map's `rooms` settings (`startBadge`, `endBadge`,
-`badgeSize`, written only when not the default). The colours are the theme's `startRoom` (green, #34A853, in the built-in themes and new maps) and `endRoom`; a pin stands on its own, the others on a pale disc; a light
+`badgeSize`, written only when not the default). The colours are the theme's `startRoom` and `endRoom` (green #34A853 and near-black #202124 in the built-in themes and new maps); the pin and the chequered flag stand on their own, edged in white, the others on a pale disc; a light
 colour is darkened so the sign reads (`RoomDrawingAdapter.DrawSign`, `Readable`). Drawing: `Avalonia\Drawing\RoomPropertyMarks.cs`, from `RoomDrawingAdapter` step 8; Dark with a
 top-right corner keeps the legacy `GetDarknessTriangle`.

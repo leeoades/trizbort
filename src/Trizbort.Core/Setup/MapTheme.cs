@@ -491,7 +491,7 @@ public sealed class MapTheme
     colors["selectedLine"] = "Gold";
     colors["hoverLine"] = "DarkOrange";
     colors["startRoom"] = "#34A853"; // green, for the start pin
-    colors["endRoom"] = "Red";
+    colors["endRoom"] = "#202124"; // the chequered flag's dark squares
     return new MapTheme {
       Name = name, Colors = colors,
       Regions = new List<ThemeRegion> {

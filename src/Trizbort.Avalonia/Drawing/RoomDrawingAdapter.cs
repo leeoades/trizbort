@@ -349,16 +349,17 @@ public static class RoomDrawingAdapter
             return;
         }
 
+        if (symbol == BadgeSymbol.Flag)
+        {
+            DrawChequeredFlag(context, centre, radius, inkBrush);
+            return;
+        }
+
         var fill = new SolidColorBrush(AvaloniaColor.FromArgb(235, Mix(ink.R), Mix(ink.G), Mix(ink.B)));
         context.DrawEllipse(fill, new Pen(inkBrush, Math.Max(1, radius * 0.27)), centre, radius, radius);
 
         var size = radius * 0.55;
         AvaloniaPoint At(double x, double y) => new(centre.X + x * size, centre.Y + y * size);
-        if (symbol == BadgeSymbol.Flag)
-        {
-            DrawChequeredFlag(context, At, size, inkBrush);
-            return;
-        }
 
         var shape = new StreamGeometry();
         using (var g = shape.Open())
@@ -433,34 +434,26 @@ public static class RoomDrawingAdapter
         context.DrawEllipse(Brushes.White, null, headCentre, head * 0.38, head * 0.38);
     }
 
-    /// <summary>A chequered flag on a pole: two rows of three squares, ink and white, as at a finish.</summary>
-    private static void DrawChequeredFlag(AvaloniaDrawingContext context, Func<double, double, AvaloniaPoint> at, double size,
-        IBrush ink)
+    /// <summary>
+    ///   A chequered flag on a pole, as at a finish, on its own like the pin: three rows of four squares, ink and white,
+    ///   edged in white so it shows on a light or dark map. It fills the sign's box.
+    /// </summary>
+    private static void DrawChequeredFlag(AvaloniaDrawingContext context, AvaloniaPoint centre, double radius, IBrush ink)
     {
-        var pole = new StreamGeometry();
-        using (var g = pole.Open())
-        {
-            g.BeginFigure(at(-0.85, -1.05), true);
-            g.LineTo(at(-0.6, -1.05));
-            g.LineTo(at(-0.6, 1.1));
-            g.LineTo(at(-0.85, 1.1));
-            g.EndFigure(true);
-        }
-
-        context.DrawGeometry(ink, null, pole);
-        // the flag: from the pole's top, 1.6 across and 1.05 down, in 3 by 2 squares
-        var (left, top, width, height) = (-0.6, -1.05, 1.65, 1.1);
-        var cell = (width / 3, height / 2);
-        var flag = at(left, top);
-        context.DrawRectangle(Brushes.White, new Pen(ink, Math.Max(0.6, size * 0.12)),
-            new AvaloniaRect(flag, at(left + width, top + height)));
-        for (var row = 0; row < 2; row++)
-        for (var column = 0; column < 3; column++)
+        AvaloniaPoint At(double x, double y) => new(centre.X + x * radius, centre.Y + y * radius);
+        var edge = new Pen(Brushes.White, Math.Max(0.8, radius * 0.16));
+        var (left, top, width, height) = (-0.6, -1.0, 1.65, 1.2);
+        // the pole, from the flag's top to the bottom of the box
+        context.DrawRectangle(ink, edge, new AvaloniaRect(At(-0.85, -1.0), At(-0.6, 1.05)));
+        context.DrawRectangle(Brushes.White, edge, new AvaloniaRect(At(left, top), At(left + width, top + height)));
+        const int columns = 4, rows = 3;
+        for (var row = 0; row < rows; row++)
+        for (var column = 0; column < columns; column++)
         {
             if ((row + column) % 2 == 1) continue;
             context.DrawRectangle(ink, null, new AvaloniaRect(
-                at(left + column * cell.Item1, top + row * cell.Item2),
-                at(left + (column + 1) * cell.Item1, top + (row + 1) * cell.Item2)));
+                At(left + column * width / columns, top + row * height / rows),
+                At(left + (column + 1) * width / columns, top + (row + 1) * height / rows)));
         }
     }
 
