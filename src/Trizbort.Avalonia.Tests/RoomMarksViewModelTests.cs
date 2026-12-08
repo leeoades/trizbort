@@ -78,7 +78,7 @@ public class RoomMarksViewModelTests
     }
 
     [AvaloniaTest]
-    public void Dark_KeepsItsName_AndItsCornerIsSizedByTheTheme()
+    public void Dark_KeepsItsName_AndItsCornerIsSizedHere_AsTheMapsDarkCorner()
     {
         var marks = new RoomMarksViewModel();
         marks.Initialize();
@@ -89,8 +89,15 @@ public class RoomMarksViewModelTests
 
         marks.Properties[0].Name.ShouldBe(RoomProperty.Dark);
         marks.CanRenameProperty.ShouldBeFalse();
-        marks.IsThemeSized.ShouldBeTrue();
-        marks.IsBadgeMark = true;
-        marks.IsThemeSized.ShouldBeFalse();
+
+        // Lee, 8 Dec 2026: sized here like any mark, as the map's dark corner
+        Settings.DarknessStripeSize = 24;
+        marks.Initialize();
+        marks.MarkSize.ShouldBe("24");
+        marks.MarkLarger();
+        marks.MarkSize.ShouldBe("26");
+        Settings.DarknessStripeSize.ShouldBe(24, "not until OK");
+        marks.ApplyTo(Project.Current);
+        Settings.DarknessStripeSize.ShouldBe(26);
     }
 }

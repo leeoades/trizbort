@@ -127,24 +127,23 @@ public class RoomPropertiesTests
     for (var i = 0; i < before.Count; i++) Settings.RoomProperties[i].SameLook(before[i]).ShouldBeTrue(before[i].Name);
   }
 
-  /// <summary>Lee, 30 Nov 2026: a theme can make every mark bolder or fainter, and the map keeps it.</summary>
+  /// <summary>
+  ///   Lee, 8 Dec 2026: a theme doesn't size Dark's corner or make marks bolder or fainter. Applying one leaves the map's
+  ///   dark corner alone, and theme files with those in them still load.
+  /// </summary>
   [Test]
-  public void HowProminentMarksAre_ComesFromTheTheme_AndIsSavedInTheMap()
+  public void ATheme_LeavesTheMapsDarkCornerAlone_AndOlderThemeFilesStillLoad()
   {
-    var theme = MapTheme.Capture("Bold");
-    theme.MarkProminence = 2;
+    Settings.DarknessStripeSize = 30;
+    var theme = MapTheme.Capture("Mine");
+    theme.DarknessStripeSize.ShouldBe(MapTheme.UnusedDarkCornerSize);
+    theme.DarknessStripeSize = 10;
     theme.Apply(false);
-    Settings.MarkProminence.ShouldBe(2);
-    MapTheme.Capture("Again").MarkProminence.ShouldBe(2);
+    Settings.DarknessStripeSize.ShouldBe(30);
 
-    SaveAndOpen(Project.Current);
-
-    Settings.MarkProminence.ShouldBe(2);
-    Settings.MarkProminence = 99;
-    Settings.MarkProminence.ShouldBe(Settings.MaxMarkProminence);
-    var tooBold = MapTheme.Capture("Too bold");
-    tooBold.MarkProminence = 9;
-    Should.Throw<UiTextException>(() => tooBold.Validate());
+    var older = MapTheme.FromJson(theme.ToJson().Replace("\"DarknessStripeSize\":10.0", "\"DarknessStripeSize\":10.0,\"MarkProminence\":2"));
+    older.Validate();
+    MapTheme.SameLook(older, MapTheme.Capture("This map")).ShouldBeTrue();
   }
 
   [Test]

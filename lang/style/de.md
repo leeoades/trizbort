@@ -48,6 +48,7 @@ Settled by the review of December 2026 (a German speaker, with ChatGPT, against 
 | drag handle | Anfasser | |
 | legend (map theme sample) | Legende | |
 | token | Token | |
+| sign (a room's little badge: start, end, moving room) | Symbol | Never "Schild", "Zeichen". |
 | tidy (the map) | aufräumen: „Karte aufräumen“ | |
 | join rooms | Räume verbinden | |
 | test version / normal version | Testversion / reguläre Version | Help > Test Versions, and betas. |

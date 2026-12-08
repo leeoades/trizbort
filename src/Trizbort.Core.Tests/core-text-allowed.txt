@@ -13,6 +13,7 @@ Automap/Automap.cs: Settings: verbose transcript {_settings.VerboseTranscript},
 Automap/Automap.cs: [Previous turn undone.]
 Automap/Automap.cs: \"{0}\" leads to more than one room; waiting to see where.
 Automap/Automap.cs: \"{0}\": no heading in the reply, so still in {1}.
+Automap/Automap.cs: \"{0}\": the player could be anywhere now; waiting for the game to show a room.
 Automap/Automap.cs: \b(can't|cannot|can not|won't|go|going)\b
 Automap/Automap.cs: \b(release|serial number|copyright|interactive fiction|trademark|inform)\b|\(c\)|©
 Automap/Automap.cs: \byou(?: have|'ve| are|'re)? (?:died|dead|been killed)\b|\byou die\b|^\s*\*{2,}.*\*{2,}\s*$
@@ -86,6 +87,7 @@ Automap/AutomapLanguagePack.cs: Trizbort.Automap.Languages.en.json
 Automap/AutomapLanguagePack.cs: Trizbort.Automap.Languages.languages.json
 Automap/AutomapLanguagePack.cs: Unknown exit direction '{name}'.
 Automap/AutomapLanguagePack.cs: Unknown movement direction '{property.Name}'.
+Automap/AutomapLanguagePack.cs: commands after which the player could be anywhere
 Automap/AutomapLanguagePack.cs: exit words
 Automap/AutomapLanguagePack.cs: movement commands for {property.Name}
 Automap/AutomapLanguagePack.cs: non-journey commands
