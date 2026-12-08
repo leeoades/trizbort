@@ -106,6 +106,16 @@ If the fix is changed after you've tried it, the new build is offered the same w
 Once the fix is released you're offered that release and are back on normal updates; if it's dropped, you're asked
 whether to go back to the normal version. Only installed copies can change to a test version.
 
+### Choosing a font
+
+Wherever you choose a font, the fonts come in groups: **In this map** (the fonts the map already uses; in Map Theme,
+the theme's), then **Sans serif**, **Serif**, **Script and handwriting**, **Fixed width**, **Decorative**, **Symbols**
+and **Other**. Each name is drawn in its own font; a symbol font shows its name with a sample beside it. Click a
+heading to open or fold its group: the chosen font's group opens by itself. Type in the search box to find a font in
+any group. A font's group comes from what the font says about itself, so now and then one may be somewhere surprising.
+
+![The font list: the map's fonts first, then the fonts in groups, each name in its own font.](images/font-chooser.png)
+
 ## Map settings
 
 ### Map Details

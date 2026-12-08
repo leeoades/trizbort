@@ -125,8 +125,8 @@
                                             <StackPanel Spacing="6" IsVisible="{Binding IsEditable}">
                                                 <!-- text: font, size, bold, italic, colour -->
                                                 <StackPanel Orientation="Horizontal" Spacing="4" IsVisible="{Binding IsText}">
-                                                    <ComboBox x:Name="FontBox" ItemsSource="{Binding FontNames}" SelectedItem="{Binding FontName}"
-                                                              Width="170" AutomationProperties.Name="{l:T mapTheme.font}" />
+                                                    <controls:FontNameBox x:Name="FontBox" Families="{Binding FontNames}" MapFamilies="{Binding ThemeFontNames}"
+                                                                          SelectedFamily="{Binding FontName}" Width="170" />
                                                     <Button Classes="step" Content="−" Tag="smaller" Click="OnStepClick" ToolTip.Tip="{l:T mapTheme.smaller}" />
                                                     <TextBlock Classes="value" Text="{Binding FontSize}" />
                                                     <Button Classes="step" Content="+" Tag="larger" Click="OnStepClick" ToolTip.Tip="{l:T mapTheme.larger}" />
@@ -329,8 +329,8 @@
                                             <StackPanel Spacing="8" IsVisible="{Binding IsEditable}">
                                                 <!-- the text: font, size, bold and italic (labels: a note's Markdown says), colour -->
                                                 <StackPanel Orientation="Horizontal" Spacing="4">
-                                                    <ComboBox x:Name="StyleFontBox" ItemsSource="{Binding FontNames}" SelectedItem="{Binding StyleFontName}"
-                                                              Width="140" AutomationProperties.Name="{l:T mapTheme.font}" />
+                                                    <controls:FontNameBox x:Name="StyleFontBox" Families="{Binding FontNames}" MapFamilies="{Binding ThemeFontNames}"
+                                                                          SelectedFamily="{Binding StyleFontName}" Width="140" />
                                                     <Button Classes="step" Content="−" Tag="styleSmaller" Click="OnStepClick" ToolTip.Tip="{l:T mapTheme.smaller}" />
                                                     <TextBlock Classes="value" Text="{Binding StyleFontSize}" />
                                                     <Button Classes="step" Content="+" Tag="styleLarger" Click="OnStepClick" ToolTip.Tip="{l:T mapTheme.larger}" />

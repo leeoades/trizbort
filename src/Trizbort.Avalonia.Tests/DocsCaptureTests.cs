@@ -460,6 +460,24 @@ public class DocsCaptureTests
         Capture(new MapLabelPropertiesDialog { DataContext = labelVm }, Path.Combine(root, "label-editor.png"));
     }
 
+    /// <summary>
+    ///   The font chooser's list: the map's fonts first, then the installed fonts in groups, each name in its own font
+    ///   (Lee, 8 Dec 2026). Segoe Print is chosen, so Script and handwriting is open; the other groups are folded.
+    /// </summary>
+    [AvaloniaTest]
+    public void TheFontChooser_InGroups()
+    {
+        var root = Output();
+        var fonts = new FontList
+        {
+            MapFamilies = new[] { "Georgia", "Segoe Print", "Segoe UI" }, SelectedFamily = "Segoe Print",
+            Margin = new Thickness(12)
+        };
+        var window = new Window { Width = 340, Height = 520, Content = fonts };
+        fonts.Reload();
+        Capture(window, Path.Combine(root, "font-chooser.png"));
+    }
+
     /// <summary>Directions: the way from the beach up to the lamp room, glowing on the map.</summary>
     [AvaloniaTest]
     public async Task Directions_GlowOnTheMap()

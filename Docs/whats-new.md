@@ -6,6 +6,12 @@ The highlights of each release, newest first. Every change is listed in the [cha
 
 ## Coming next
 
+- **Fonts in groups:** choosing a font, the map's own fonts come first, then sans serif, serif, script and
+  handwriting, fixed width, decorative and symbols, each name in its own font. See
+  [Choosing a font](settings.md#choosing-a-font).
+
+    ![The font list: the map's fonts first, then the fonts in groups, each name in its own font.](images/font-chooser.png)
+
 ## 0.20 (8 December 2026)
 
 - **Labels and notes:** labels are one line of plain text; notes are Markdown, with headings, lists, tables and room

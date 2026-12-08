@@ -19,6 +19,7 @@
 	<ItemGroup>
 		<EmbeddedResource Include="..\..\game-languages\en.json" LogicalName="Trizbort.Automap.Languages.en.json" />
 		<EmbeddedResource Include="..\..\game-languages\languages.json" LogicalName="Trizbort.Automap.Languages.languages.json" />
+		<EmbeddedResource Include="Setup\FontKinds.txt" LogicalName="Trizbort.Setup.FontKinds.txt" />
 	</ItemGroup>
 
 </Project>

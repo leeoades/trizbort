@@ -1,6 +1,7 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:l="using:Trizbort.Avalonia.Localisation"
+             xmlns:controls="using:Trizbort.Avalonia.Controls"
              x:Class="Trizbort.Avalonia.Controls.FontPickerButton">
     <Button x:Name="PickerButton" MinWidth="160" Height="30" Padding="6,2"
             HorizontalContentAlignment="Left"
@@ -10,13 +11,7 @@
                 <StackPanel x:Name="FlyoutRoot" Width="320" Spacing="8" KeyDown="OnFlyoutKeyDown">
                     <TextBlock Text="{l:T fontPicker.chooseFont}" FontWeight="SemiBold" FontSize="12" />
 
-                    <TextBox x:Name="FilterBox" Watermark="{l:T fontPicker.searchFonts}" Height="28"
-                             AutomationProperties.Name="{l:T fontPicker.filterFontFamilies}"
-                             TextChanged="OnFilterChanged" />
-
-                    <ListBox x:Name="FamilyList" Height="160"
-                             AutomationProperties.Name="{l:T fontPicker.fontFamily}"
-                             SelectionChanged="OnFamilySelectionChanged" />
+                    <controls:FontList x:Name="Fonts" Height="260" FamilyPicked="OnFamilyPicked" />
 
                     <Grid ColumnDefinitions="Auto,*,Auto,Auto" Margin="0,2">
                         <TextBlock Text="{l:T fontPicker.size}" VerticalAlignment="Center" Margin="0,0,6,0" />
