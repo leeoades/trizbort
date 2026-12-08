@@ -68,7 +68,6 @@ public class MapThemeTests
     source.LineWidth = 3.5f;
     source.ArrowSize = 21;
     source.TextOffset = 11;
-    source.DarknessStripeSize = 17;
     source.ObjectListOffset = 6;
     source.ConnectionStalkLength = 27;
     source.GridSize = 48;

@@ -25,7 +25,6 @@ public enum ThemeSampleElement
     Objects,
     Join,
     JoinLabel,
-    DarkCorner,
     EndRoom,
     SelectedRoom,
     HoverRoom
@@ -33,7 +32,7 @@ public enum ThemeSampleElement
 
 /// <summary>
 ///   A sample map drawn in a theme's look, without applying the theme: rooms with a subtitle and objects, a join with
-///   its stalks, arrow and label, a dark room, and an end room, a selected room and one under the mouse, each labelled.
+///   its stalks, arrow and label, a second room, and an end room, a selected room and one under the mouse, each labelled.
 ///   <see cref="Compact" /> draws a thumbnail. The Map Theme dialog clicks on its parts (<see cref="HitTest" />) to
 ///   change them and outlines the one chosen (<see cref="Selected" />). Lee, 29 Nov 2026.
 /// </summary>
@@ -77,7 +76,6 @@ public class MapThemePreview : Control
     private static string EndRoom_ => Strings.Text("mapTheme.sample.endRoom", "End Room");
     private static string SelectedRoom_ => Strings.Text("mapTheme.sample.selectedRoom", "Selected Room");
     private static string HoverOver_ => Strings.Text("mapTheme.sample.hoverOver", "Hover over");
-    private static string Key_ => Strings.Text("mapTheme.sample.key", "Key:");
 
     /// <summary>The Lighthouse as drawn: taller when its objects are inside and rooms grow to fit them.</summary>
     private CoreRect _lighthouse = Lighthouse;
@@ -88,9 +86,6 @@ public class MapThemePreview : Control
     private static readonly CoreRect Jetty = new(40, 205, 110, 50);
     private static readonly CoreRect Pier = new(185, 205, 110, 50);
     private static readonly CoreRect Beach = new(330, 205, 110, 50);
-
-    // the key to the Cellar's marks, under the rooms
-    private const double KeyTop = 292;
 
     private readonly Dictionary<ThemeSampleElement, Rect> _bounds = new();
     private readonly Dictionary<ThemeSampleElement, Rect> _also = new();
@@ -148,13 +143,13 @@ public class MapThemePreview : Control
     /// <summary>Every sample room (with its caption), in this control's coordinates: where a toolbar shouldn't go.</summary>
     public IReadOnlyList<Rect> RoomBounds => _rooms;
 
-    /// <summary>The part under a point: text first, then the dark corner, the join, a room, else the canvas.</summary>
+    /// <summary>The part under a point: text first, then the join, a room, else the canvas.</summary>
     public ThemeSampleElement HitTest(Point point)
     {
         foreach (var element in new[]
                  {
                      ThemeSampleElement.RoomName, ThemeSampleElement.Subtitle, ThemeSampleElement.JoinLabel,
-                     ThemeSampleElement.Objects, ThemeSampleElement.DarkCorner, ThemeSampleElement.Join,
+                     ThemeSampleElement.Objects, ThemeSampleElement.Join,
                      ThemeSampleElement.EndRoom, ThemeSampleElement.SelectedRoom, ThemeSampleElement.HoverRoom,
                      ThemeSampleElement.Room
                  })
@@ -259,10 +254,9 @@ public class MapThemePreview : Control
             _lighthouse = list is { Inside: true } && Settings.ObjectsGrowRooms && list.Needed > Lighthouse.Height
                 ? new CoreRect(Lighthouse.X, Lighthouse.Y, Lighthouse.Width, (float)list.Needed)
                 : Lighthouse;
-            var lighthouse = DrawRoom(context, theme, _lighthouse, fill, border, lineWidth, false, 3);
-            DrawRoom(context, theme, Cellar, fill, border, lineWidth, true, 5);
+            var lighthouse = DrawRoom(context, theme, _lighthouse, fill, border, lineWidth, 3);
+            DrawRoom(context, theme, Cellar, fill, border, lineWidth, 5);
             _bounds[ThemeSampleElement.Room] = ToControl(lighthouse);
-            _bounds[ThemeSampleElement.DarkCorner] = ToControl(new Rect(Cellar.Right - 26, Cellar.Y, 26, 26));
             _rooms.Add(ToControl(lighthouse));
             _rooms.Add(ToControl(new Rect(Cellar.X, Cellar.Y, Cellar.Width, Cellar.Height)));
             _also[ThemeSampleElement.Room] = ToControl(new Rect(Cellar.X, Cellar.Y, Cellar.Width, Cellar.Height));
@@ -301,22 +295,19 @@ public class MapThemePreview : Control
                 // an end room, a selected room and one under the mouse, each in its colour and labelled
                 var endColor = Named("endRoom", CoreColor.Red);
                 context.DrawGeometry(endColor.ToBrush(), null, Shape(theme, Inflate(Beach, 5), 7));
-                DrawRoom(context, theme, Beach, fill, border, lineWidth, false, 7);
+                DrawRoom(context, theme, Beach, fill, border, lineWidth, 7);
                 // the rooms are named for what they show (Lee, 30 Nov 2026)
                 DrawText(context, EndRoom_, theme.RoomFont, roomText, Beach, 0.5);
 
                 var selected = Named("selectedLine", CoreColor.Gold);
                 context.DrawGeometry(CoreColor.FromArgb(120, selected.R, selected.G, selected.B).ToBrush(), null,
                     Shape(theme, Inflate(Pier, 10), 8));
-                DrawRoom(context, theme, Pier, fill, border, lineWidth, false, 8);
+                DrawRoom(context, theme, Pier, fill, border, lineWidth, 8);
                 DrawText(context, SelectedRoom_, theme.RoomFont, roomText, Pier, 0.5);
 
-                DrawRoom(context, theme, Jetty, fill, border, lineWidth, false, 9);
+                DrawRoom(context, theme, Jetty, fill, border, lineWidth, 9);
                 context.DrawGeometry(null, new Pen(Named("hoverLine", CoreColor.DarkOrange).ToBrush(), lineWidth + 1), Shape(theme, Jetty, 9));
                 DrawText(context, HoverOver_, theme.RoomFont, roomText, Jetty, 0.5);
-
-                // the key explains the marks: clicking it chooses them
-                _also[ThemeSampleElement.DarkCorner] = ToControl(DrawKey(context, theme, fill, border));
 
                 foreach (var (element, room) in new[]
                          {
@@ -407,35 +398,6 @@ public class MapThemePreview : Control
         }
     }
 
-    /// <summary>The map's marks the Cellar shows, each with a little room and its property's name.</summary>
-    private static IReadOnlyList<RoomProperty> CellarMarks() =>
-        Settings.RoomProperties.Where(p => p.IsDark).Take(1)
-            .Concat(Settings.RoomProperties.Where(p => !p.IsDark).Take(1))
-            .DefaultIfEmpty(RoomProperties.Defaults()[0]).ToList();
-
-    /// <summary>A key to the Cellar's marks (Lee, 30 Nov 2026): what the dark corner and the waves mean.</summary>
-    private static Rect DrawKey(DrawingContext context, MapTheme theme, CoreColor fill, CoreColor border)
-    {
-        var grey = new SolidColorBrush(Color.FromRgb(0x6b, 0x72, 0x80));
-        var title = new FormattedText(Key_, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, Typeface.Default, 11, grey);
-        context.DrawText(title, new Point(40, KeyTop + 2));
-        var x = 40 + title.Width + 10;
-        var left = x;
-        foreach (var mark in CellarMarks())
-        {
-            var swatch = new CoreRect((float)x, (float)KeyTop, 30, 20);
-            var geometry = new RectangleGeometry(new Rect(swatch.X, swatch.Y, swatch.Width, swatch.Height));
-            context.DrawGeometry(fill.ToBrush(), new Pen(border.ToBrush(), 1), geometry);
-            RoomPropertyMarks.Draw(context, mark, swatch, geometry, border, RoomShape.SquareCorners, null,
-                Math.Min(theme.DarknessStripeSize, 12), theme.MarkProminence);
-            var name = new FormattedText(mark.Name, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, Typeface.Default, 11, grey);
-            context.DrawText(name, new Point(x + 36, KeyTop + 2));
-            x += 36 + name.Width + 18;
-        }
-
-        return new Rect(left - 2, KeyTop - 2, x - left - 14, 24);
-    }
-
     private CoreRect ListBounds(ObjectListSpot spot, float gap, Size size) =>
         ObjectListPlacement.Bounds(_lighthouse, spot, (float)size.Width, (float)size.Height, gap, 0, 0);
 
@@ -453,20 +415,10 @@ public class MapThemePreview : Control
     }
 
     private static Rect DrawRoom(DrawingContext context, MapTheme theme, CoreRect bounds, CoreColor fill, CoreColor border,
-        double lineWidth, bool dark, int seed)
+        double lineWidth, int seed)
     {
-        var geometry = Shape(theme, bounds, seed);
-        // the border, then any mark over it, as a map draws them
-        context.DrawGeometry(fill.ToBrush(), new Pen(border.ToBrush(), lineWidth), geometry);
-        if (dark)
-        {
-            // the map's marks, as prominent as the theme makes them: the dark corner, and the map's next property (Underwater
-            // unless changed) so bolder and fainter show
-            foreach (var mark in CellarMarks())
-                RoomPropertyMarks.Draw(context, mark, bounds, geometry, border, theme.DefaultRoomShape, null,
-                    theme.DarknessStripeSize, theme.MarkProminence);
-        }
-
+        // room properties' marks aren't drawn: they belong to the map, not the theme (Lee, 8 Dec 2026)
+        context.DrawGeometry(fill.ToBrush(), new Pen(border.ToBrush(), lineWidth), Shape(theme, bounds, seed));
         return new Rect(bounds.X, bounds.Y, bounds.Width, bounds.Height);
     }
 

@@ -200,7 +200,7 @@ public class MapThemeViewModelTests
             foreach (var part in new[]
                      {
                          ThemeSampleElement.Objects, ThemeSampleElement.RoomName, ThemeSampleElement.Subtitle,
-                         ThemeSampleElement.Room, ThemeSampleElement.Join, ThemeSampleElement.DarkCorner
+                         ThemeSampleElement.Room, ThemeSampleElement.Join
                      })
             {
                 vm.Designer!.Selected = part;
@@ -345,16 +345,11 @@ public class MapThemeViewModelTests
             {
                 var drawn = sample.PartsOf(part);
                 drawn.Count.ShouldBe(2, $"{part}: the Lighthouse's and the Cellar's");
-                // the middle of the Cellar's name; for the border, its left edge, clear of the name and the dark corner
+                // the middle of the Cellar's name; for the border, its left edge, clear of the name
                 var cellar = drawn[1];
                 var point = part == ThemeSampleElement.Room ? new Point(cellar.X + 4, cellar.Bottom - 6) : cellar.Center;
                 sample.HitTest(point).ShouldBe(part);
             }
-
-            // Lee, 30 Nov 2026: a key says what the Cellar's marks mean, and clicking it chooses the marks
-            var marks = sample.PartsOf(ThemeSampleElement.DarkCorner);
-            marks.Count.ShouldBe(2, "the dark corner and the key");
-            sample.HitTest(marks[1].Center).ShouldBe(ThemeSampleElement.DarkCorner);
         }
         finally
         {

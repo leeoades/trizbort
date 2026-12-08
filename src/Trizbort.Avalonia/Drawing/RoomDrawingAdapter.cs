@@ -237,12 +237,12 @@ public static class RoomDrawingAdapter
             if (look.IsDark)
             {
                 var dark = Settings.FindRoomProperty(RoomProperty.Dark) ?? RoomProperties.Defaults()[0];
-                RoomPropertyMarks.Draw(context, dark, bounds, geometry, border, look.Shape, corners, Settings.DarknessStripeSize, Settings.MarkProminence);
+                RoomPropertyMarks.Draw(context, dark, bounds, geometry, border, look.Shape, corners, Settings.DarknessStripeSize);
             }
 
             foreach (var name in look.Properties)
                 if (Settings.FindRoomProperty(name) is { } property)
-                    RoomPropertyMarks.Draw(context, property, bounds, geometry, border, look.Shape, corners, Settings.DarknessStripeSize, Settings.MarkProminence);
+                    RoomPropertyMarks.Draw(context, property, bounds, geometry, border, look.Shape, corners, Settings.DarknessStripeSize);
         }
 
         // 8b. Little signs in the top left corner: the start room (green "play"), and automap doesn't map from here
@@ -380,24 +380,28 @@ public static class RoomDrawingAdapter
     /// The dark-room marker triangle in the top-right corner, sized as in legacy Room.cs:889-917
     /// (stripe size, or shape-specific fractions for ellipse, rounded and octagonal rooms).
     /// </summary>
+    /// <summary>The dark corner's usual size, at which Dark's corner looks as Trizbort drew it on every shape.</summary>
+    private const float LegacyDarkCornerSize = 24;
+
     internal static CoreVector[] GetDarknessTriangle(CoreRect bounds, RoomShape shape, CornerRadii? corners, float stripeSize)
     {
         var dx = stripeSize;
         var dy = stripeSize;
-        if (shape == RoomShape.Ellipse)
+        if (shape is RoomShape.Ellipse or RoomShape.Octagonal)
         {
-            dy = 2 * bounds.Height / 5;
-            dx = 2 * bounds.Width / 5;
+            // Trizbort drew these at a fixed share of the room (2/5 for an ellipse, 7/20 for an octagon), whatever the
+            // size. At the usual size (24) that stays exactly so; the part showing beyond the outline grows and shrinks
+            // with the size (Lee, 8 Dec 2026: changing the size did nothing on an octagon)
+            var share = shape == RoomShape.Ellipse ? 2f / 5 : 7f / 20;
+            var (reachX, reachY) = RoomPropertyMarks.CornerReach(bounds.Width, bounds.Height, shape, null);
+            var grow = stripeSize / LegacyDarkCornerSize - 1;
+            dx = bounds.Width * share + (bounds.Width * share - (float)reachX) * grow;
+            dy = bounds.Height * share + (bounds.Height * share - (float)reachY) * grow;
         }
         else if (shape == RoomShape.RoundedCorners)
         {
             if (corners != null && corners.TopRight > 2 * stripeSize)
                 dy = dx = (float)corners.TopRight / 2;
-        }
-        else if (shape == RoomShape.Octagonal)
-        {
-            dx = bounds.Width * 7 / 20;
-            dy = bounds.Height * 7 / 20;
         }
 
         var topRight = bounds.GetCorner(CompassPoint.NorthEast);
@@ -704,7 +708,7 @@ public static class RoomDrawingAdapter
         var list = new global::Avalonia.Rect(at.X, at.Y, at.Width, at.Height);
         float lift = 0;
         foreach (var mark in RoomPropertyMarks.Of(room))
-            if (RoomPropertyMarks.Footprint(mark, drawn, Settings.DarknessStripeSize, Settings.MarkProminence) is { } footprint &&
+            if (RoomPropertyMarks.Footprint(mark, drawn, Settings.DarknessStripeSize) is { } footprint &&
                 // a mark in the bottom half of the room (one taller than the list starts above it: Lee, 30 Nov 2026)
                 footprint.Intersects(list) && footprint.Center.Y > drawn.Y + drawn.Height / 2)
                 lift = Math.Max(lift, (float)(list.Bottom - footprint.Top + 2));

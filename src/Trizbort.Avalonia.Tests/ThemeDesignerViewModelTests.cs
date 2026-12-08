@@ -82,7 +82,6 @@ public class ThemeDesignerViewModelTests
         vm.Thicker();
         vm.IsEllipse = true;
         vm.RoomFill = CoreColor.Beige;
-        vm.DarkCornerLarger();
 
         vm.Working.LineWidth.ShouldBe(width + 0.5f);
         vm.Working.DefaultRoomShape.ShouldBe(RoomShape.Ellipse);
@@ -114,22 +113,5 @@ public class ThemeDesignerViewModelTests
         vm.HandDrawn = vm.HandDrawn;
 
         vm.CanUndo.ShouldBeFalse();
-    }
-
-    /// <summary>Lee, 30 Nov 2026: room property marks can be made more or less prominent in a theme.</summary>
-    [AvaloniaTest]
-    public void AllMarks_GoBolderAndFainter_WithinLimits()
-    {
-        var vm = NewDesigner();
-        vm.MarkProminence.ShouldBe("Normal");
-
-        vm.MarksBolder();
-        vm.MarkProminence.ShouldBe("Bolder 1");
-        for (var i = 0; i < 9; i++) vm.MarksFainter();
-        vm.Working.MarkProminence.ShouldBe(-Settings.MaxMarkProminence);
-        vm.MarkProminence.ShouldBe($"Fainter {Settings.MaxMarkProminence}");
-        vm.CanMarksFainter.ShouldBeFalse();
-        vm.Undo();
-        vm.Working.MarkProminence.ShouldBe(1 - Settings.MaxMarkProminence);
     }
 }

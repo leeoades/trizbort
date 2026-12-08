@@ -212,10 +212,6 @@ public partial class MapThemeDialog : Window
             case "objectsFurther": d.ObjectsFurther(); break;
             case "labelCloser": d.LabelCloser(); break;
             case "labelFurther": d.LabelFurther(); break;
-            case "cornerSmaller": d.DarkCornerSmaller(); break;
-            case "cornerLarger": d.DarkCornerLarger(); break;
-            case "marksFainter": d.MarksFainter(); break;
-            case "marksBolder": d.MarksBolder(); break;
             case "thinner": d.Thinner(); break;
             case "thicker": d.Thicker(); break;
             case "smallerArrow": d.SmallerArrow(); break;

@@ -164,14 +164,15 @@ badge or corner goes.
 ![Map Settings, Room properties: Underwater chosen, a band of waves along the bottom.](images/map-settings-properties.png)
 
 Marks are drawn over the room and never change its fill or border, so regions and colours still show. Leave the colour
-unset to use the theme's border colour, so the mark suits whichever theme the map has. **Map Theme** sizes Dark's
-corner and can make every mark bolder or fainter, with the rest of the look. Rename a property and its rooms follow;
+unset to use the theme's border colour, so the mark suits whichever theme the map has. **−** and **+** size each mark,
+Dark's corner too. Rename a property and its rooms follow;
 delete one and its rooms lose it (on **OK**). Dark can't be renamed or deleted. Tick properties for a room in its
 **Room Properties**, for one room or several. A theme never changes a map's properties or their marks.
 
 ## Themes
 
-A theme is the whole look of a map: its colours, fonts, lines, room shape and the marks on rooms' properties. Choose
+A theme is the whole look of a map: its colours, fonts, lines and room shape. Room properties' marks belong to the
+map, in [Map Settings](#room-properties), so a theme leaves them alone. Choose
 **Edit > Map Theme...**. On the left are **My themes**, then the **Built-in** themes (Classic, Parchment, Dark, High
 contrast and Sketch), with the one your map uses chosen and in view. If you've changed the map's look since, it's listed first as
 **Custom**, and stays there while the dialog is open so you can go back to it. On the right is the chosen theme on a
@@ -194,8 +195,8 @@ sample map; **Apply Theme** puts it on your map, as one undo step.
 ### Changing a theme
 
 Your themes and **Custom** can be changed on the sample map. Click a room's name, its subtitle, the
-object list, a join, its label, a room, the dark room's corner (or the key under the rooms, which says what the
-Cellar's marks mean), **Hover over** (the room under the mouse), **Selected Room**, **End Room**, or the map itself, and a small toolbar appears beside it, off the rooms. A room's name and border are every
+object list, a join, its label, a room, **Hover over** (the room under the mouse), **Selected Room**, **End Room**, or
+the map itself, and a small toolbar appears beside it, off the rooms. A room's name and border are every
 room's, so clicking the Cellar's chooses them too, and both rooms show what you're changing:
 
 - **Text:** the font, **−** and **+** for its size, bold, italic and colour. Room names take their colour from the
@@ -210,8 +211,6 @@ room's, so clicking the Cellar's chooses them too, and both rooms show what you'
 - **Room:** the shape, **Hand-drawn** (rooms and joins), its fill and its border colour.
 - **End room, Selected, Under the mouse:** the glow around the end room, and the colours for what you've selected
   and what's under the mouse (they don't show in exports).
-- **Room property marks** (click the Cellar's dark corner): the size of the dark corner, and **All marks**, **−** and
-  **+** to make every room property's mark fainter (smaller and lighter) or bolder (bigger and heavier) than designed.
 - **The map:** the canvas and grid colours, and **Hand-drawn** for a sketched look.
 
 **Undo** and **Redo** (Ctrl+Z, Ctrl+Y) step through the changes to the chosen theme. Changes to your themes are saved
