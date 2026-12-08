@@ -1128,11 +1128,13 @@ mapTheme.sample.hoverOver,Hover over,Map Theme: the sample map,A room's name: it
 mapTheme.sample.lighthouse,Lighthouse,Map Theme: the sample map,A room's name
 mapTheme.sample.objects,lamp|brass key|sword|leaflet,Map Theme: the sample map,"The Lighthouse's objects, separated by | (keep the |s)"
 mapTheme.sample.selectedRoom,Selected Room,Map Theme: the sample map,A room's name: it shows how a selected room looks
+mapTheme.sample.startRoom,Start Room,Map Theme: the sample map,A room's name: it shows the start room's sign
 mapTheme.sample.subtitle,top of the stairs,Map Theme: the sample map,"A room's subtitle, under its name"
 mapTheme.savesTheChosenThemeTo,Saves the chosen theme to a file to share.,Map Theme,Button tooltip
 mapTheme.sign,Sign,Map Theme: the toolbar for the start or end room's sign,"Read aloud for the list of symbols (Play, Flag...)"
 mapTheme.sign.dot,Dot,Map Theme: the list of signs,A filled circle
-mapTheme.sign.flag,Flag,Map Theme: the list of signs,"A flag on a pole, as at a finish"
+mapTheme.sign.flag,Chequered flag,Map Theme: the list of signs,"A chequered flag on a pole, as at the finish of a race"
+mapTheme.sign.pin,Pin,Map Theme: the list of signs,"A map pin, as marking the start of a route on a navigation map"
 mapTheme.sign.play,Play,Map Theme: the list of signs,"A triangle pointing right, as on a play button"
 mapTheme.sign.square,Square,Map Theme: the list of signs,A filled square
 mapTheme.sign.star,Star,Map Theme: the list of signs,A five-pointed star
