@@ -48,7 +48,8 @@ Rooms can touch or overlap, and the map goes on as far as you need.
 At the top:
 
 - **Name**, and a **Subtitle** drawn under it on the map ("by the pit"). The subtitle isn't exported to game source.
-- **Start Room** and **End Room**: where the game starts and ends.
+- **Start Room** and **End Room**: where the game starts and ends. Each shows a small sign in the room's top left corner
+  (a green pin and a chequered flag, unless the map's theme chooses others); hover over it for what it means.
 - **Dark**: the room is drawn with a dark corner, and exported as dark. **K** turns it on and off on the map. With
   several rooms selected, **K** switches each one over, while **Ctrl+K** makes them all dark and **Ctrl+Shift+K** all
   lit.

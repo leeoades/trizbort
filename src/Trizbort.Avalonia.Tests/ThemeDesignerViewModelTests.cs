@@ -82,7 +82,6 @@ public class ThemeDesignerViewModelTests
         vm.Thicker();
         vm.IsEllipse = true;
         vm.RoomFill = CoreColor.Beige;
-        vm.DarkCornerLarger();
 
         vm.Working.LineWidth.ShouldBe(width + 0.5f);
         vm.Working.DefaultRoomShape.ShouldBe(RoomShape.Ellipse);
@@ -116,20 +115,28 @@ public class ThemeDesignerViewModelTests
         vm.CanUndo.ShouldBeFalse();
     }
 
-    /// <summary>Lee, 30 Nov 2026: room property marks can be made more or less prominent in a theme.</summary>
+    /// <summary>Lee, 8 Dec 2026: click the start or end room's sign and choose its symbol, colour and size.</summary>
     [AvaloniaTest]
-    public void AllMarks_GoBolderAndFainter_WithinLimits()
+    public void TheStartAndEndRoomsSigns_AreChosenInTheToolbar()
     {
         var vm = NewDesigner();
-        vm.MarkProminence.ShouldBe("Normal");
+        vm.Selected = ThemeSampleElement.StartRoom;
+        vm.IsSign.ShouldBeTrue();
+        vm.SignSymbol.ShouldBe((int)BadgeSymbol.Pin);
 
-        vm.MarksBolder();
-        vm.MarkProminence.ShouldBe("Bolder 1");
-        for (var i = 0; i < 9; i++) vm.MarksFainter();
-        vm.Working.MarkProminence.ShouldBe(-Settings.MaxMarkProminence);
-        vm.MarkProminence.ShouldBe($"Fainter {Settings.MaxMarkProminence}");
-        vm.CanMarksFainter.ShouldBeFalse();
-        vm.Undo();
-        vm.Working.MarkProminence.ShouldBe(1 - Settings.MaxMarkProminence);
+        vm.SignSymbol = (int)BadgeSymbol.Star;
+        vm.SignColor = CoreColor.Purple;
+        vm.SignLarger();
+
+        vm.Working.StartBadge.ShouldBe("Star");
+        vm.Working.ColorOf("startRoom", CoreColor.Black).ToArgb().ShouldBe(CoreColor.Purple.ToArgb());
+        vm.Working.BadgeSize.ShouldBe(Settings.DefaultBadgeSize + 1);
+        vm.Working.EndBadge.ShouldBe("Flag", "the end room's sign is its own");
+
+        vm.Selected = ThemeSampleElement.EndRoom;
+        vm.SignSymbol.ShouldBe((int)BadgeSymbol.Flag);
+        vm.SignSymbol = (int)BadgeSymbol.Square;
+        vm.Working.EndBadge.ShouldBe("Square");
+        vm.SignSymbols.Count.ShouldBe(7);
     }
 }

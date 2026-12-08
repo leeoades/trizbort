@@ -228,7 +228,7 @@ automapSettings.commands,_Commands,Automap settings (Start Automap),"Label label
 automapSettings.followedByAnObjectName,followed by an object name adds it to the map.,Automap settings (Start Automap),TextBlock text
 automapSettings.followedByRegionNameTo,followed by region name to add room to region.,Automap settings (Start Automap),TextBlock text
 automapSettings.gameLanguage,Game language,Automap Settings,Label label
-automapSettings.gameLanguageDownloadFailed,"Couldn't download the {0} game language ({1}). Check you're online, then try again.",Automap settings (Start Automap),"TextBlock text; {0} is the language name and {1} is the download error"
+automapSettings.gameLanguageDownloadFailed,"Couldn't download the {0} game language ({1}). Check you're online, then try again.",Automap settings (Start Automap),TextBlock text; {0} is the language name and {1} is the download error
 automapSettings.gameLanguageDownloading,Downloading {0} game language…,Automap settings (Start Automap),TextBlock text; {0} is the language name
 automapSettings.gameLanguageReady,The {0} game language is ready.,Automap settings (Start Automap),TextBlock text; {0} is the language name
 automapSettings.goingNorthFromOneRoom,"Going north from one room to another, automap also maps south as the way back, before you've tried it. If the way back turns out to lead somewhere else, automap moves it. Off: a join goes one way until you've gone back along it, which suits mazes and twisty passages.",Automap settings (Start Automap),controls:InfoTip text
@@ -264,6 +264,8 @@ backup.saved,"A backup of the project was saved to:
 backup.title,Backup,Message after File > Backup,The message's title
 badge.automapOff,Don't automap from here,"Map: the tooltip on a room's sign (start room, moving room, automap off)",The tooltip's title
 badge.automapOffText,"Automap maps nothing while you're in this room (a maze, a lift...), and carries on where you come out. Change it in the room's menu or properties.","Map: the tooltip on a room's sign (start room, moving room, automap off)",
+badge.endRoom,End room,Map: the tooltip title on the end room's sign,The sign in the top left corner of the room where the game ends
+badge.endRoomText,The game ends here. Change it with End Room in the room's menu or properties.,Map: the tooltip on the end room's sign,"""End Room"" is the menu item's name"
 badge.movingRoom,Moving room,"Map: the tooltip on a room's sign (start room, moving room, automap off)",The tooltip's title
 badge.movingRoomText,"This room moves, taking you with it (a lift, a car, a train). Each room with this sign and the same name is it at another stop. Ctrl-click a stop to go to the room itself.","Map: the tooltip on a room's sign (start room, moving room, automap off)",
 badge.startRoom,Start room,"Map: the tooltip on a room's sign (start room, moving room, automap off)",The tooltip's title
@@ -963,7 +965,6 @@ mapSettings.basedOn,Based o_n:,Map Settings > Styles tab,"Label label; _ marks t
 mapSettings.bottom,Bottom,Map Settings > Room properties tab,RadioButton label
 mapSettings.colour,Colour,Map Settings > Room properties tab,TextBlock text
 mapSettings.corner,Corner,Map Settings > Room properties tab,RadioButton label
-mapSettings.darksCornerIsSizedIn,"Dark's corner is sized in Map Theme, with the rest of the map's look.",Map Settings > Room properties tab,TextBlock text
 mapSettings.defaultRoomNameEmpty,The default room name can't be empty. Please put something in there.,Map Settings > Rooms & Editing,Shown under Default Room Text when it is empty
 mapSettings.defaultRoomNameNoLetter,The default room name must contain one letter. Please include a letter.,Map Settings > Rooms & Editing,Shown under Default Room Text when it has no letter
 mapSettings.defaultRoomText,Default Room _Text:,Map Settings > Rooms &amp; Editing tab > Room group,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
@@ -1060,10 +1061,7 @@ mapSettings.waves,Waves,Map Settings > Room properties tab,RadioButton label
 mapSettings.wrapTextAtDashes,_Wrap Text at Dashes,Map Settings > Rooms &amp; Editing tab > Margins group,"CheckBox label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 mapSettings.writeTheDirectionAtEach,"Write the direction at each end of a join that leaves a room from its north, east, south or west side, unless the end has a label already",Map Settings > Lines &amp; Grid tab > Join labels group,CheckBox tooltip
 mapSettings.writeTheDirectionAtEach2,"Write the direction at each end of a join that leaves a room from a corner, unless the end has a label already",Map Settings > Lines &amp; Grid tab > Join labels group,CheckBox tooltip
-mapTheme.aBiggerCornerOnDark,A bigger corner on dark rooms,Map Theme,Button tooltip
-mapTheme.aSmallerCornerOnDark,A smaller corner on dark rooms,Map Theme,Button tooltip
 mapTheme.addsATrizbortThemeFile,"Adds a .trizbort-theme file to My themes, for every map.",Map Theme,Button tooltip
-mapTheme.allMarks,All marks,Map Theme,TextBlock text
 mapTheme.applyTheme,_Apply Theme,Map Theme,"Button label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 mapTheme.arrow,Arrow,Map Theme,TextBlock text
 mapTheme.b,B,Map Theme,ToggleButton label
@@ -1076,7 +1074,6 @@ mapTheme.changed,Changed,Map Theme,TextBlock tooltip
 mapTheme.colour,Colour,Map Theme,TextBlock text
 mapTheme.copiesTheChosenThemeInto,"Copies the chosen theme into My themes, where you can change it and rename it.",Map Theme,Button tooltip
 mapTheme.copyOf,{0} copy,Map Theme > Duplicate,The name of a duplicated theme; {0} is the theme's name
-mapTheme.darkCorner,Dark corner,Map Theme,TextBlock text
 mapTheme.delete,De_lete,Map Theme,"Button label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 mapTheme.deleteError,Delete Theme Error,Map Theme > Delete,Window title of the error message
 mapTheme.deleteFailed,"Failed to delete theme:
@@ -1090,8 +1087,6 @@ mapTheme.duplicateFailed,"Failed to copy the theme:
 {0}",Map Theme > Duplicate,{0} is what went wrong
 mapTheme.duplicateToChangeIt,Duplicate to change it,Map Theme,Button label
 mapTheme.ellipse,Ellipse,Map Theme,RadioButton label
-mapTheme.everyRoomPropertysMarkBolder,Every room property's mark bolder: bigger and heavier,Map Theme,Button tooltip
-mapTheme.everyRoomPropertysMarkFainter,Every room property's mark fainter: smaller and lighter,Map Theme,Button tooltip
 mapTheme.exportError,Export Theme Error,Map Theme > Export,Window title of the error message
 mapTheme.exportFailed,"Failed to export theme:
 {0}",Map Theme > Export,{0} is what went wrong
@@ -1099,7 +1094,6 @@ mapTheme.exportTheme,_Export Theme...,Map Theme,"Button label; _ marks the acces
 mapTheme.fill,Fill,Map Theme,TextBlock text
 mapTheme.font,Font,Map Theme,ComboBox name read out by screen readers
 mapTheme.gapFromTheJoin,Gap from the join,Map Theme,TextBlock text
-mapTheme.glowRoundTheEndRoom,Glow round the end room,Map Theme,TextBlock text
 mapTheme.grid,Grid,Map Theme,TextBlock text
 mapTheme.group.builtIn,Built-in,Map Theme: the list of themes,Heading over the themes that come with Recast
 mapTheme.group.mine,My themes,Map Theme: the list of themes,Heading over the user's own themes
@@ -1114,6 +1108,7 @@ mapTheme.italic,Italic,Map Theme,ToggleButton tooltip
 mapTheme.keepEditing,_Keep Editing,Map Theme: asked on Cancel,Button; _ marks the access key
 mapTheme.keepThem,_Keep Them,Map Theme: asked on Apply,Button: leave rooms and lines with their own styling; _ marks the access key
 mapTheme.larger,Larger,Map Theme,Button tooltip
+mapTheme.largerSigns,"Larger signs, in every room",Map Theme: the toolbar for the start or end room's sign,"Tooltip on +: every room's signs get larger, so they stay in line"
 mapTheme.mapTheme,Map Theme,Map Theme,Window window title
 mapTheme.myTheme,My theme,Map Theme > Duplicate and Export Theme,The name for a copy of the map's own look
 mapTheme.note.builtIn,Built-in themes can't be changed. Duplicate one to make your own copy to change.,Map Theme: under the sample,When a built-in theme is chosen
@@ -1130,13 +1125,23 @@ mapTheme.sample.cellar,Cellar,Map Theme: the sample map,A room's name
 mapTheme.sample.east,east,Map Theme: the sample map,A join's label: a direction
 mapTheme.sample.endRoom,End Room,Map Theme: the sample map,A room's name: it shows how an end room looks
 mapTheme.sample.hoverOver,Hover over,Map Theme: the sample map,A room's name: it shows how a room looks with the mouse over it
-mapTheme.sample.key,Key:,Map Theme: the sample map,Before the key to the room properties' marks
 mapTheme.sample.lighthouse,Lighthouse,Map Theme: the sample map,A room's name
 mapTheme.sample.objects,lamp|brass key|sword|leaflet,Map Theme: the sample map,"The Lighthouse's objects, separated by | (keep the |s)"
 mapTheme.sample.selectedRoom,Selected Room,Map Theme: the sample map,A room's name: it shows how a selected room looks
+mapTheme.sample.startRoom,Start Room,Map Theme: the sample map,A room's name: it shows the start room's sign
 mapTheme.sample.subtitle,top of the stairs,Map Theme: the sample map,"A room's subtitle, under its name"
 mapTheme.savesTheChosenThemeTo,Saves the chosen theme to a file to share.,Map Theme,Button tooltip
+mapTheme.sign,Sign,Map Theme: the toolbar for the start or end room's sign,"Read aloud for the list of symbols (Play, Flag...)"
+mapTheme.sign.dot,Dot,Map Theme: the list of signs,A filled circle
+mapTheme.sign.flag,Chequered flag,Map Theme: the list of signs,"A chequered flag on a pole, as at the finish of a race"
+mapTheme.sign.pin,Pin,Map Theme: the list of signs,"A map pin, as marking the start of a route on a navigation map"
+mapTheme.sign.play,Play,Map Theme: the list of signs,"A triangle pointing right, as on a play button"
+mapTheme.sign.square,Square,Map Theme: the list of signs,A filled square
+mapTheme.sign.star,Star,Map Theme: the list of signs,A five-pointed star
+mapTheme.sign.tick,Tick,Map Theme: the list of signs,A tick (check mark)
+mapTheme.signSize,Size,Map Theme: the toolbar for the start or end room's sign,Before − and + for the size of rooms' signs
 mapTheme.smaller,Smaller,Map Theme,Button tooltip
+mapTheme.smallerSigns,"Smaller signs, in every room",Map Theme: the toolbar for the start or end room's sign,"Tooltip on −: every room's signs get smaller, so they stay in line"
 mapTheme.square,Square,Map Theme,RadioButton label
 mapTheme.straightOutOfARoom,Straight out of a room,Map Theme,TextBlock text
 mapTheme.themeName,Theme name,Map Theme,TextBox name read out by screen readers
@@ -1556,13 +1561,13 @@ theme.error.theThemeNeedsUniquelyNamedRegionsIncludingNoregion,"The theme needs 
 theme.error.thisIsNotASupportedTrizbortThemeExpected,This is not a supported Trizbort theme (expected version 1).,Map Theme: why a theme file can't be imported,
 theme.error.unknownColour,Unknown theme colour: {0}.,Map Theme: why a theme file can't be imported,{0} is the colour's name in the file
 theme.field.arrowSize,arrow size,Map Theme: why a theme file can't be imported,"What's out of range, inside theme.error.range"
+theme.field.badgeSize,sign size,Map Theme: why a theme file can't be imported,"What's out of range, inside theme.error.range"
 theme.field.connectionStalkLength,connection stalk length,Map Theme: why a theme file can't be imported,"What's out of range, inside theme.error.range"
 theme.field.darknessStripeSize,darkness stripe size,Map Theme: why a theme file can't be imported,"What's out of range, inside theme.error.range"
 theme.field.fontSize,font size,Map Theme: why a theme file can't be imported,"What's out of range, inside theme.error.range"
 theme.field.gridSize,grid size,Map Theme: why a theme file can't be imported,"What's out of range, inside theme.error.range"
 theme.field.horizontalMargin,horizontal margin,Map Theme: why a theme file can't be imported,"What's out of range, inside theme.error.range"
 theme.field.lineWidth,line width,Map Theme: why a theme file can't be imported,"What's out of range, inside theme.error.range"
-theme.field.markProminence,mark prominence,Map Theme: why a theme file can't be imported,"What's out of range, inside theme.error.range"
 theme.field.objectListOffset,object list offset,Map Theme: why a theme file can't be imported,"What's out of range, inside theme.error.range"
 theme.field.textOffset,text offset,Map Theme: why a theme file can't be imported,"What's out of range, inside theme.error.range"
 theme.field.verticalMargin,vertical margin,Map Theme: why a theme file can't be imported,"What's out of range, inside theme.error.range"
@@ -1689,8 +1694,8 @@ updateBar.recastIsReadyItWill,Recast {0} is ready. It will be installed when you
 updateBar.recastIsReadyToGoBack,"Recast {0}, the normal version, is ready to go back to.","The update bar, under the toolbar",{0} is the version
 updateBar.recastIsReadyToInstall,Recast {0} is ready to install.,"The update bar, under the toolbar",{0} is a version number
 updateBar.recastTheLastFullRelease,"Recast {0}, the last full release, is ready to go back to.","The update bar, under the toolbar",{0} is a version number
-updateBar.recastWillBeInLanguage,Recast will be in {0} after it restarts.,"The update bar, under the toolbar","After choosing a new language in App Settings; {0} is the language's name"
-updateBar.recastWillBeInstalledToo, Recast {0} will be installed too.,"The update bar, under the toolbar","Follows 'Recast will be in ... after it restarts.' when an update is ready too; starts with a space; {0} is a version number"
+updateBar.recastWillBeInLanguage,Recast will be in {0} after it restarts.,"The update bar, under the toolbar",After choosing a new language in App Settings; {0} is the language's name
+updateBar.recastWillBeInstalledToo, Recast {0} will be installed too.,"The update bar, under the toolbar",Follows 'Recast will be in ... after it restarts.' when an update is ready too; starts with a space; {0} is a version number
 updateBar.restartNow,Restart Now,"The update bar, under the toolbar",
 updateBar.restartToGoBack,Restart to Go Back,"The update bar, under the toolbar",
 updateBar.restartToUpdate,Restart to Update,"The update bar, under the toolbar",

@@ -44,5 +44,6 @@
     "script", "unscript", "transcript", "transkript", "protokoll",
     "inventory", "inventar", "i", "score", "punkte", "punktestand",
     "wait", "warten", "z", "yes", "ja", "nein"
-  ]
+  ],
+  "anywhereCommands": ["restore", "wiederherstellen", "load", "laden", "restart", "neustart"]
 }

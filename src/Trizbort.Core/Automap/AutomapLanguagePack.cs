@@ -23,6 +23,14 @@ public sealed class AutomapLanguagePack
   public IReadOnlyList<string> WordsMeaningGo { get; private set; }
   public IReadOnlyList<string> NonJourneyCommands { get; private set; }
 
+  /// <summary>
+  ///   Commands after which the player could be anywhere (restore, load, restart): automap forgets where they are
+  ///   until the game shows a room. Packs from before 0.20 don't have them, so they get the English ones.
+  /// </summary>
+  public IReadOnlyList<string> AnywhereCommands { get; private set; } = _englishAnywhereCommands;
+
+  private static readonly string[] _englishAnywhereCommands = ["restore", "load", "restart"];
+
   public static AutomapLanguagePack English { get; } = Parse(ReadEmbedded(EnglishResource));
 
   public static IReadOnlyList<AutomapLanguageInfo> AvailableLanguages { get; } =
@@ -93,7 +101,10 @@ public sealed class AutomapLanguagePack
       ExitWords = exitWords,
       WordsToStripFromCommands = ReadWords(root["wordsToStripFromCommands"], "words to ignore in commands"),
       WordsMeaningGo = ReadWords(root["wordsMeaningGo"], "words meaning go"),
-      NonJourneyCommands = ReadWords(root["nonJourneyCommands"], "non-journey commands")
+      NonJourneyCommands = ReadWords(root["nonJourneyCommands"], "non-journey commands"),
+      AnywhereCommands = root["anywhereCommands"] == null
+        ? _englishAnywhereCommands
+        : ReadWords(root["anywhereCommands"], "commands after which the player could be anywhere")
     };
   }
 
@@ -117,7 +128,8 @@ public sealed class AutomapLanguagePack
       ["exitWords"] = exits,
       ["wordsToStripFromCommands"] = new JArray(WordsToStripFromCommands),
       ["wordsMeaningGo"] = new JArray(WordsMeaningGo),
-      ["nonJourneyCommands"] = new JArray(NonJourneyCommands)
+      ["nonJourneyCommands"] = new JArray(NonJourneyCommands),
+      ["anywhereCommands"] = new JArray(AnywhereCommands)
     };
     if (!string.IsNullOrEmpty(AppVersion)) root["appVersion"] = AppVersion;
     return root.ToString(Formatting.Indented) + "\n";

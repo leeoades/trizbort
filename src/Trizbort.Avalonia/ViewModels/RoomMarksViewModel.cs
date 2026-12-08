@@ -9,8 +9,8 @@ namespace Trizbort.Avalonia.ViewModels;
 /// <summary>
 ///   Map Settings' Room properties page: the map's room properties and how each is marked on its rooms. They belong to
 ///   the map (spores only make sense in a game with spores), so a theme doesn't carry them; the theme gives the look the
-///   samples are drawn in, the border colour a mark without its own colour takes, and the size of Dark's corner.
-///   Lee, 30 Nov 2026.
+///   samples are drawn in and the border colour a mark without its own colour takes. Every mark is sized here, Dark's
+///   corner too (the map's <see cref="Settings.DarknessStripeSize" />). Lee, 30 Nov and 8 Dec 2026.
 /// </summary>
 public partial class RoomMarksViewModel : ObservableObject
 {
@@ -20,9 +20,14 @@ public partial class RoomMarksViewModel : ObservableObject
     /// <summary>The map's look, for drawing the samples.</summary>
     public MapTheme Look { get; private set; } = MapTheme.Capture("This map");
 
+    /// <summary>The size of Dark's corner: the map's, kept apart from the property as Trizbort keeps it.</summary>
+    public float DarkCornerSize { get; private set; } = Settings.DarknessStripeSize;
+
     public void Initialize()
     {
+        DarkCornerSize = Settings.DarknessStripeSize;
         Look = MapTheme.Capture("This map");
+        Look.DarknessStripeSize = DarkCornerSize; // the samples draw Dark's corner at the map's size
         Properties = Settings.RoomProperties.Select(property =>
         {
             var copy = property.Clone();
@@ -34,7 +39,11 @@ public partial class RoomMarksViewModel : ObservableObject
     }
 
     /// <summary>Makes the list the map's: renamed properties follow on their rooms, deleted ones leave them.</summary>
-    public void ApplyTo(Project project) => RoomProperties.UseList(project, Properties);
+    public void ApplyTo(Project project)
+    {
+        RoomProperties.UseList(project, Properties);
+        Settings.DarknessStripeSize = DarkCornerSize;
+    }
 
     private void Refresh() => OnPropertyChanged(string.Empty);
 
@@ -136,16 +145,29 @@ public partial class RoomMarksViewModel : ObservableObject
         _ => Strings.Text("mapSettings.markSize", "Size")
     };
 
-    /// <summary>Dark's corner is the theme's dark corner, sized in Map Theme; every other mark is sized here.</summary>
-    public bool IsThemeSized => IsDarkProperty && Mark == PropertyMark.Corner;
+    /// <summary>Dark's corner is sized as the map's dark corner; every other mark by its own size.</summary>
+    private bool IsDarkCorner => IsDarkProperty && Mark == PropertyMark.Corner;
 
-    public bool IsSizedHere => !IsThemeSized;
+    public string MarkSize => IsDarkCorner ? $"{DarkCornerSize:0}" : $"{SelectedProperty?.Size ?? 0:0}";
 
-    public string MarkSize => $"{SelectedProperty?.Size ?? 0:0}";
+    public void MarkLarger()
+    {
+        if (IsDarkCorner) ChangeDarkCorner(Math.Min(64, DarkCornerSize + 2));
+        else ChangeProperty(p => p.Size = Math.Min(40, p.Size + 2));
+    }
 
-    public void MarkLarger() => ChangeProperty(p => p.Size = Math.Min(40, p.Size + 2));
+    public void MarkSmaller()
+    {
+        if (IsDarkCorner) ChangeDarkCorner(Math.Max(4, DarkCornerSize - 2));
+        else ChangeProperty(p => p.Size = Math.Max(4, p.Size - 2));
+    }
 
-    public void MarkSmaller() => ChangeProperty(p => p.Size = Math.Max(4, p.Size - 2));
+    private void ChangeDarkCorner(float size)
+    {
+        DarkCornerSize = size;
+        Look.DarknessStripeSize = size;
+        Refresh();
+    }
 
     /// <summary>The mark's colour; none means the theme's border colour.</summary>
     public CoreColor MarkColor

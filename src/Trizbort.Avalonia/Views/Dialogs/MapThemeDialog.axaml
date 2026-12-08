@@ -145,23 +145,6 @@
                                                     <controls:ColorPickerButton AllowNoColor="False" SelectedColor="{Binding BorderColor}" />
                                                 </StackPanel>
 
-                                                <Grid ColumnDefinitions="Auto,Auto,Auto,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="4" RowSpacing="4"
-                                                      IsVisible="{Binding IsDarkCorner}">
-                                                    <TextBlock Classes="caption" Text="{l:T mapTheme.darkCorner}" />
-                                                    <Button Grid.Column="1" Classes="step" Content="−" Tag="cornerSmaller" Click="OnStepClick"
-                                                            ToolTip.Tip="{l:T mapTheme.aSmallerCornerOnDark}" />
-                                                    <TextBlock Grid.Column="2" Classes="value" Text="{Binding DarkCornerSize}" />
-                                                    <Button Grid.Column="3" Classes="step" Content="+" Tag="cornerLarger" Click="OnStepClick"
-                                                            ToolTip.Tip="{l:T mapTheme.aBiggerCornerOnDark}" />
-                                                    <TextBlock Grid.Row="1" Classes="caption" Text="{l:T mapTheme.allMarks}" />
-                                                    <Button Grid.Row="1" Grid.Column="1" Classes="step" Content="−" Tag="marksFainter" Click="OnStepClick"
-                                                            IsEnabled="{Binding CanMarksFainter}"
-                                                            ToolTip.Tip="{l:T mapTheme.everyRoomPropertysMarkFainter}" />
-                                                    <TextBlock Grid.Row="1" Grid.Column="2" Classes="value" Text="{Binding MarkProminence}" />
-                                                    <Button Grid.Row="1" Grid.Column="3" Classes="step" Content="+" Tag="marksBolder" Click="OnStepClick"
-                                                            IsEnabled="{Binding CanMarksBolder}"
-                                                            ToolTip.Tip="{l:T mapTheme.everyRoomPropertysMarkBolder}" />
-                                                </Grid>
 
                                                 <!-- joins: thickness, arrow, stalk, colour -->
                                                 <Grid ColumnDefinitions="Auto,Auto,Auto,Auto" RowDefinitions="Auto,Auto,Auto,Auto" ColumnSpacing="4" RowSpacing="4"
@@ -183,10 +166,17 @@
                                                                                 SelectedColor="{Binding LineColor}" />
                                                 </Grid>
 
-                                                <!-- the special rooms' colours -->
-                                                <StackPanel Orientation="Horizontal" Spacing="6" IsVisible="{Binding IsEndRoom}">
-                                                    <TextBlock Classes="caption" Text="{l:T mapTheme.glowRoundTheEndRoom}" />
-                                                    <controls:ColorPickerButton AllowNoColor="False" SelectedColor="{Binding EndRoomColor}" />
+                                                <!-- the start and end rooms' signs, and the special rooms' colours -->
+                                                <StackPanel Orientation="Horizontal" Spacing="4" IsVisible="{Binding IsSign}">
+                                                    <ComboBox ItemsSource="{Binding SignSymbols}" SelectedIndex="{Binding SignSymbol}" Width="150"
+                                                              AutomationProperties.Name="{l:T mapTheme.sign}" />
+                                                    <controls:ColorPickerButton AllowNoColor="False" SelectedColor="{Binding SignColor}" />
+                                                    <TextBlock Classes="caption" Text="{l:T mapTheme.signSize}" />
+                                                    <Button Classes="step" Content="−" Tag="signSmaller" Click="OnStepClick"
+                                                            ToolTip.Tip="{l:T mapTheme.smallerSigns}" />
+                                                    <TextBlock Classes="value" Text="{Binding SignSize}" />
+                                                    <Button Classes="step" Content="+" Tag="signLarger" Click="OnStepClick"
+                                                            ToolTip.Tip="{l:T mapTheme.largerSigns}" />
                                                 </StackPanel>
                                                 <StackPanel Orientation="Horizontal" Spacing="6" IsVisible="{Binding IsSelectedRoom}">
                                                     <TextBlock Classes="caption" Text="{l:T mapTheme.roomsLabelsAndJoinsYouve}" />

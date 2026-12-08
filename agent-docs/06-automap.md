@@ -104,8 +104,9 @@ and non-journey commands are data in `game-languages/<code>.json`, not applicati
 persisted as `AutomapSettings.GameLanguage` and defaults to `en`.
 
 Each pack names its language and contains `movementCommands` (direction enum names mapped to game command aliases),
-`exitWords` (phrases and the directions they imply), `wordsToStripFromCommands`, `wordsMeaningGo`, and
-`nonJourneyCommands`. `game-languages/languages.json` lists downloadable choices. Add the pack as
+`exitWords` (phrases and the directions they imply), `wordsToStripFromCommands`, `wordsMeaningGo`,
+`nonJourneyCommands` and `anywhereCommands` (restore, load, restart: after one, automap forgets where the player is,
+`Automap.LoseTrack`, until the game shows a room; packs without it get the English words). `game-languages/languages.json` lists downloadable choices. Add the pack as
 `game-languages/<code>.json` and add its metadata to that catalog;
 the release workflow publishes each pack as `game-language-<code>.json`. At runtime Avalonia tries that versioned asset
 first, then `game-languages/<code>.json` on `master`. English is embedded in Core and never needs downloading.
