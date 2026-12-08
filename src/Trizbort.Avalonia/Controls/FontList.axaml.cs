@@ -96,7 +96,11 @@ public partial class FontList : UserControl
     internal string Filter
     {
         get => FilterBox.Text ?? string.Empty;
-        set => FilterBox.Text = value;
+        set
+        {
+            FilterBox.Text = value;
+            Rebuild();
+        }
     }
 
     private static string DefaultText => Strings.Get("fontPicker.default", "(Default)");
