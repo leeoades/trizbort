@@ -12,11 +12,16 @@ Recast version numbers start again at 0.9 and follow [semantic versioning](https
 
 ## [Unreleased]
 
+## [0.20.0-beta] - 2026-12-08
+
 ### Added
 
 - **Labels and notes:** a label is now one line of plain text, and a note is written in Markdown, with headings,
   lists, tables and room links. Press **L** for a label or **N** for a note (or right-click, **Add**). There's no
   Markdown tick box: a note is Markdown because it's a note.
+
+  ![A note being written: a table of treasures, with the Add a Link panel open.](https://raw.githubusercontent.com/leeoades/trizbort/master/Docs/images/label-editor.png)
+
 - **Label and note styles in Map Theme:** the **Labels** and **Notes** tabs, after Map style, list the theme's
   styles, each drawn with a sample. Click one and a toolbar beside it changes its font, colours, outline, fill, shape and alignment, and a note's
   headings, links and table lines. **Duplicate** makes one like it; deleting a style the map uses asks where its labels
@@ -30,6 +35,9 @@ Recast version numbers start again at 0.9 and follow [semantic versioning](https
   at its style. A style no longer takes values from another ("based on"), and a single label no longer has a look of
   its own. Maps from older versions look the same: a Markdown label, or a plain one with several lines, becomes a
   note, and a label with a look of its own gets a style with that look.
+
+  ![Map Theme's Labels tab: each label style with a sample.](https://raw.githubusercontent.com/leeoades/trizbort/master/Docs/images/map-theme-labels.png)
+
 - **A map keeps its own theme:** in Map Theme, a map whose look is none of the themes has its own, **Custom**, now
   kept with the map: apply another theme and you can still go back to it, with its changes. Export it to use it on
   another map. Map Theme's **Delete** is now under the list, with Duplicate, Import and Export, and a line beside
@@ -48,9 +56,12 @@ Recast version numbers start again at 0.9 and follow [semantic versioning](https
   corner any more. Size Dark's corner with **−** and **+** in **Map Settings > Room properties**, like every other mark.
 
   ![Map Theme's sample map, with no room property marks.](https://raw.githubusercontent.com/leeoades/trizbort/master/Docs/images/map-themes.png)
+
 - **Test versions:** **Send Feedback...** is simpler. It shows your version with **Copy**, and **Open the Page** opens
   the test version's page in your web browser, to write how it went in a comment there. You no longer write it in
   Recast first and paste it in.
+
+  ![Send Feedback on a test version: your version, with Copy and Open the Page.](https://raw.githubusercontent.com/leeoades/trizbort/master/Docs/images/test-feedback.png)
 
 - **Test versions:** once you hide the bar, **Test build** in the status bar says which test version you're on; click
   it for **Help > Test Versions...**, with **Send Feedback...** and **Back to the Normal Version**.
