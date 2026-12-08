@@ -170,7 +170,7 @@ public class RenderingParityTests
     }
 
     // a corner mark smaller than an octagon's cut corner still shows: it's measured from the outline
-    [Test]
+    [AvaloniaTest]
     public void ACornerMark_OnAnOctagon_ReachesPastItsCutCorner()
     {
         var room = new global::Avalonia.Rect(0, 0, 96, 64);
