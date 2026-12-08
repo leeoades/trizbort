@@ -34,6 +34,29 @@ Recast version numbers start again at 0.9 and follow [semantic versioning](https
   kept with the map: apply another theme and you can still go back to it, with its changes. Export it to use it on
   another map. Map Theme's **Delete** is now under the list, with Duplicate, Import and Export, and a line beside
   **Apply Theme** says which changes applying saves.
+- **Start and end rooms marked alike:** the start room shows a green pin in its top left corner (instead of the green
+  "play" sign) and the end room a chequered flag (instead of a red glow), so glows are for what's happening (selected,
+  under the mouse, where you are) and signs for what a room is. **Map Theme** has a Start Room beside the End Room:
+  click either to choose its sign (pin, play, chequered flag, star, dot, square or tick), its colour (the theme's start
+  and end room colours; in the built-in themes and new maps now green and near-black) and the size of every room's signs. Themes and
+  maps keep them; older ones get the pin and the chequered flag.
+
+  ![Map Theme with the Start Room chosen, and its sign's toolbar.](https://raw.githubusercontent.com/leeoades/trizbort/master/Docs/images/map-theme-signs.png)
+
+- **Map Theme leaves room properties alone:** its sample no longer shows the Cellar's dark corner and waves or their
+  key, and it no longer sizes Dark's corner or makes every mark bolder or fainter. A theme doesn't change a map's dark
+  corner any more. Size Dark's corner with **−** and **+** in **Map Settings > Room properties**, like every other mark.
+
+  ![Map Theme's sample map, with no room property marks.](https://raw.githubusercontent.com/leeoades/trizbort/master/Docs/images/map-themes.png)
+
+### Fixed
+
+- **Dark corners on octagonal and oval rooms** change with the dark corner's size, as on square rooms; at the usual
+  size they look as before. Corner marks on those rooms show at their size too, rather than hiding in the cut-off
+  corner.
+- **Automap and restoring a saved game:** after `restore`, `load` or `restart`, automap no longer joins the room you
+  were in to wherever you end up, including when the game only says "Ok." and you move straight on. It picks up again
+  at the next room the game shows.
 
 ## [0.19.2-beta] - 2026-12-07
 

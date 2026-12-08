@@ -179,6 +179,9 @@ public class DialogCaptureTests
             themeVm.Designer.SelectStyle(themeVm.Designer.StyleRows[0].Id);
             CaptureDialog(output, files, "MapTheme__notes", new MapThemeDialog { DataContext = themeVm });
             themeVm.Designer!.Tab = ThemeDesignerViewModel.MapTab;
+            // the start room's sign chosen, with its toolbar (What's new and the changelog, Lee, 8 Dec 2026)
+            themeVm.Designer!.Selected = Trizbort.Avalonia.Controls.ThemeSampleElement.StartRoom;
+            CaptureDialog(output, files, "MapTheme-signs", new MapThemeDialog { DataContext = themeVm });
             Directory.Delete(themeFolder, true);
 
             // Help > Test Versions, on a test version, with two fixes to try (Lee, 5 Dec 2026)

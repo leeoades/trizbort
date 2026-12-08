@@ -15,30 +15,14 @@ namespace Trizbort.Avalonia.Drawing;
 /// </summary>
 public static class RoomPropertyMarks
 {
-    /// <summary>How much bigger and heavier a mark is at <paramref name="prominence" />: a quarter more a step.</summary>
-    public static double Weight(int prominence) => Math.Pow(1.25, prominence);
-
-    /// <summary>How solid a mark is at <paramref name="prominence" />: fainter steps fade it; bolder ones don't.</summary>
-    public static double Strength(int prominence) => prominence < 0 ? Math.Max(0.4, 1 + 0.2 * prominence) : 1;
-
-    /// <summary>
-    ///   Draws <paramref name="property" />'s mark in <paramref name="bounds" />, clipped to the room's outline, as
-    ///   prominent as the theme says (<paramref name="prominence" />: 0 as designed, more for bolder, less for fainter).
-    /// </summary>
+    /// <summary>Draws <paramref name="property" />'s mark in <paramref name="bounds" />, clipped to the room's outline.</summary>
     public static void Draw(DrawingContext context, RoomProperty property, CoreRect bounds, Geometry outline, CoreColor border,
-        RoomShape shape, CornerRadii? corners, float darkCornerSize, int prominence = 0)
-    {
-        using (context.PushOpacity(Strength(prominence)))
-            DrawMark(context, property, bounds, outline, border, shape, corners, darkCornerSize, Weight(prominence));
-    }
-
-    private static void DrawMark(DrawingContext context, RoomProperty property, CoreRect bounds, Geometry outline, CoreColor border,
-        RoomShape shape, CornerRadii? corners, float darkCornerSize, double weight)
+        RoomShape shape, CornerRadii? corners, float darkCornerSize)
     {
         var color = property.ColorOr(border);
         var brush = color.ToBrush();
         var r = new Rect(bounds.X, bounds.Y, bounds.Width, bounds.Height);
-        var size = Math.Clamp(property.Size * weight, 2, Math.Max(2, Math.Min(r.Width, r.Height) / 2));
+        var size = Math.Clamp(property.Size, 2, Math.Max(2, Math.Min(r.Width, r.Height) / 2));
 
         if (property.Mark == PropertyMark.Badge)
         {
@@ -57,13 +41,13 @@ public static class RoomPropertyMarks
                     break;
                 case PropertyMark.Corner:
                     var s = property.IsDark ? Math.Clamp(darkCornerSize, 2, Math.Min(r.Width, r.Height) / 2) : size;
-                    context.DrawGeometry(brush, null, CornerTriangle(r, property.Corner, s));
+                    context.DrawGeometry(brush, null, CornerTriangle(r, property.Corner, s, shape, corners));
                     break;
                 case PropertyMark.EdgeBand:
                     DrawBand(context, property, r, color, size);
                     break;
                 case PropertyMark.Pattern:
-                    DrawPattern(context, property.Pattern, r, color, Math.Clamp(property.Size, 6, 40), weight);
+                    DrawPattern(context, property.Pattern, r, color, Math.Clamp(property.Size, 6, 40));
                     break;
             }
         }
@@ -74,10 +58,10 @@ public static class RoomPropertyMarks
     ///   box, a corner's square, an edge band's strip. A pattern covers the whole room lightly, so it has none (null).
     ///   An object list inside the room keeps clear of these (Lee, 30 Nov 2026).
     /// </summary>
-    public static Rect? Footprint(RoomProperty property, CoreRect bounds, float darkCornerSize, int prominence)
+    public static Rect? Footprint(RoomProperty property, CoreRect bounds, float darkCornerSize)
     {
         var r = new Rect(bounds.X, bounds.Y, bounds.Width, bounds.Height);
-        var size = Math.Clamp(property.Size * Weight(prominence), 2, Math.Max(2, Math.Min(r.Width, r.Height) / 2));
+        var size = Math.Clamp(property.Size, 2, Math.Max(2, Math.Min(r.Width, r.Height) / 2));
         Rect AtCorner(double s, double inset) => property.Corner switch
         {
             MarkCorner.TopLeft => new Rect(r.X + inset, r.Y + inset, s, s),
@@ -109,14 +93,42 @@ public static class RoomPropertyMarks
                 yield return property;
     }
 
-    public static Geometry CornerTriangle(Rect r, MarkCorner corner, double size)
+    /// <summary>
+    ///   How far in from a corner of the box the room's outline is, along each side: nothing for a square room, a
+    ///   quarter of each side for an octagon (its cut corners), and where the 45° tangent meets the sides for an
+    ///   ellipse or a rounded corner. A corner mark is measured from there, so it shows at its size on every shape.
+    /// </summary>
+    public static (double X, double Y) CornerReach(double width, double height, RoomShape shape, double? radius)
     {
+        const double tangent = 2 - 1.4142135623730951; // where a 45° tangent to a quarter circle meets its sides
+        return shape switch
+        {
+            RoomShape.Octagonal => (width / 4, height / 4),
+            RoomShape.Ellipse => (width / 2 * tangent, height / 2 * tangent),
+            RoomShape.RoundedCorners when radius is { } r => (r * tangent, r * tangent),
+            _ => (0, 0)
+        };
+    }
+
+    /// <summary>A corner mark of <paramref name="size" />, beyond the room's outline at that corner.</summary>
+    public static Geometry CornerTriangle(Rect r, MarkCorner corner, double size, RoomShape shape = RoomShape.SquareCorners,
+        CornerRadii? corners = null)
+    {
+        var radius = corner switch
+        {
+            MarkCorner.TopLeft => corners?.TopLeft,
+            MarkCorner.BottomLeft => corners?.BottomLeft,
+            MarkCorner.BottomRight => corners?.BottomRight,
+            _ => corners?.TopRight
+        };
+        var (reachX, reachY) = CornerReach(r.Width, r.Height, shape, shape == RoomShape.RoundedCorners ? radius ?? 15 : null);
+        var (dx, dy) = (Math.Min(reachX + size, r.Width), Math.Min(reachY + size, r.Height));
         return corner switch
         {
-            MarkCorner.TopLeft => Polygon(r.TopLeft, r.TopLeft + new Vector(size, 0), r.TopLeft + new Vector(0, size)),
-            MarkCorner.BottomLeft => Polygon(r.BottomLeft, r.BottomLeft + new Vector(size, 0), r.BottomLeft + new Vector(0, -size)),
-            MarkCorner.BottomRight => Polygon(r.BottomRight, r.BottomRight + new Vector(-size, 0), r.BottomRight + new Vector(0, -size)),
-            _ => Polygon(r.TopRight, r.TopRight + new Vector(-size, 0), r.TopRight + new Vector(0, size))
+            MarkCorner.TopLeft => Polygon(r.TopLeft, r.TopLeft + new Vector(dx, 0), r.TopLeft + new Vector(0, dy)),
+            MarkCorner.BottomLeft => Polygon(r.BottomLeft, r.BottomLeft + new Vector(dx, 0), r.BottomLeft + new Vector(0, -dy)),
+            MarkCorner.BottomRight => Polygon(r.BottomRight, r.BottomRight + new Vector(-dx, 0), r.BottomRight + new Vector(0, -dy)),
+            _ => Polygon(r.TopRight, r.TopRight + new Vector(-dx, 0), r.TopRight + new Vector(0, dy))
         };
     }
 
@@ -179,12 +191,10 @@ public static class RoomPropertyMarks
         }
     }
 
-    private static void DrawPattern(DrawingContext context, MarkPattern pattern, Rect r, CoreColor color, double spacing,
-        double weight)
+    private static void DrawPattern(DrawingContext context, MarkPattern pattern, Rect r, CoreColor color, double spacing)
     {
-        // bolder: heavier and more solid; the spacing stays, so the pattern still reads the same
-        var faint = CoreColor.FromArgb((int)Math.Clamp(150 * weight, 60, 255), color.R, color.G, color.B).ToBrush();
-        var pen = new Pen(faint, weight);
+        var faint = CoreColor.FromArgb(150, color.R, color.G, color.B).ToBrush();
+        var pen = new Pen(faint, 1);
         switch (pattern)
         {
             case MarkPattern.Hatch:
@@ -203,7 +213,7 @@ public static class RoomPropertyMarks
                 for (var i = 0; i < count; i++)
                 {
                     var p = new Point(r.X + random.NextDouble() * r.Width, r.Y + random.NextDouble() * r.Height);
-                    var arm = (1 + random.NextDouble() * 1.5) * weight;
+                    var arm = 1 + random.NextDouble() * 1.5;
                     context.DrawLine(pen, p + new Vector(-arm, 0), p + new Vector(arm, 0));
                     context.DrawLine(pen, p + new Vector(0, -arm), p + new Vector(0, arm));
                 }
@@ -213,7 +223,7 @@ public static class RoomPropertyMarks
             default:
                 for (var y = r.Y + spacing / 2; y < r.Bottom; y += spacing)
                 for (var x = r.X + spacing / 2 + ((int)((y - r.Y) / spacing) % 2) * spacing / 2; x < r.Right; x += spacing)
-                    context.DrawEllipse(faint, null, new Point(x, y), 1.4 * weight, 1.4 * weight);
+                    context.DrawEllipse(faint, null, new Point(x, y), 1.4, 1.4);
                 break;
         }
     }

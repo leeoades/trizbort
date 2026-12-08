@@ -124,9 +124,10 @@ public static class RoomDrawingAdapter
         var corners = look.Corners;
         var (tl, tr, br, bl) = corners != null ? (corners.TopLeft, corners.TopRight, corners.BottomRight, corners.BottomLeft) : (0f, 0f, 0f, 0f);
 
-        // 1. Draw End / Reference Outer Halo (behind room); the start room, and a moving room's stops, have a sign
-        // instead (8b)
-        if (room.IsEndRoom || room.IsPortal)
+        // 1. A copy of a room has a halo behind it; the start and end rooms, and a moving room's stops, have a sign
+        // instead (8b). Lee, 8 Dec 2026: glows are for what's happening (selected, under the mouse, where you are),
+        // signs for what a room is.
+        if (room.IsPortal)
         {
             var haloBounds = bounds;
             haloBounds.Inflate(5);
@@ -137,9 +138,7 @@ public static class RoomDrawingAdapter
                 cache.CachedHaloGeometry = CreateShapeGeometry(haloBounds, look.Shape, corners, handDrawn, seed);
             }
 
-            var haloBrush = room.IsPortal
-                ? CoreColor.LightBlue.ToBrush()
-                : Settings.Color[CoreColors.EndRoom].ToBrush();
+            var haloBrush = CoreColor.LightBlue.ToBrush();
 
             context.DrawGeometry(haloBrush, null, cache.CachedHaloGeometry);
         }
@@ -237,16 +236,16 @@ public static class RoomDrawingAdapter
             if (look.IsDark)
             {
                 var dark = Settings.FindRoomProperty(RoomProperty.Dark) ?? RoomProperties.Defaults()[0];
-                RoomPropertyMarks.Draw(context, dark, bounds, geometry, border, look.Shape, corners, Settings.DarknessStripeSize, Settings.MarkProminence);
+                RoomPropertyMarks.Draw(context, dark, bounds, geometry, border, look.Shape, corners, Settings.DarknessStripeSize);
             }
 
             foreach (var name in look.Properties)
                 if (Settings.FindRoomProperty(name) is { } property)
-                    RoomPropertyMarks.Draw(context, property, bounds, geometry, border, look.Shape, corners, Settings.DarknessStripeSize, Settings.MarkProminence);
+                    RoomPropertyMarks.Draw(context, property, bounds, geometry, border, look.Shape, corners, Settings.DarknessStripeSize);
         }
 
-        // 8b. Little signs in the top left corner: the start room (green "play"), and automap doesn't map from here
-        //     (amber "no entry"). Hovering over one explains it (RoomBadge).
+        // 8b. Little signs in the top left corner: the start and end rooms (the theme's signs, in their colours),
+        //     automap doesn't map from here (amber "no entry"), a moving room. Hovering over one explains it (RoomBadge).
         foreach (var badge in RoomBadges.Of(room))
         {
             DrawBadge(context, badge);
@@ -274,9 +273,6 @@ public static class RoomDrawingAdapter
 
     private static readonly IBrush _automapPauseFill = new SolidColorBrush(AvaloniaColor.FromArgb(230, 0xFF, 0xF4, 0xDC));
     private static readonly IPen _automapPausePen = new Pen(new SolidColorBrush(AvaloniaColor.FromRgb(0xE0, 0xA0, 0x30)), 1.6);
-    private static readonly IBrush _startFill = new SolidColorBrush(AvaloniaColor.FromArgb(230, 0xE6, 0xF7, 0xE6));
-    private static readonly IPen _startPen = new Pen(new SolidColorBrush(AvaloniaColor.FromRgb(0x3C, 0xA0, 0x4C)), 1.6);
-    private static readonly IBrush _startMark = new SolidColorBrush(AvaloniaColor.FromRgb(0x3C, 0xA0, 0x4C));
 
     /// <summary>
     ///   The room automap thinks the player is in, while it runs (null otherwise): drawn with a glow, apart from the
@@ -299,21 +295,11 @@ public static class RoomDrawingAdapter
         switch (badge.Kind)
         {
             case RoomBadgeKind.StartRoom:
-            {
-                context.DrawEllipse(_startFill, _startPen, centre, radius, radius);
-                var size = radius * 0.55;
-                var triangle = new StreamGeometry();
-                using (var g = triangle.Open())
-                {
-                    g.BeginFigure(new AvaloniaPoint(centre.X - size * 0.7, centre.Y - size), true);
-                    g.LineTo(new AvaloniaPoint(centre.X + size, centre.Y));
-                    g.LineTo(new AvaloniaPoint(centre.X - size * 0.7, centre.Y + size));
-                    g.EndFigure(true);
-                }
-
-                context.DrawGeometry(_startMark, null, triangle);
+                DrawSign(context, centre, radius, Settings.StartBadge, Settings.Color[CoreColors.StartRoom]);
                 break;
-            }
+            case RoomBadgeKind.EndRoom:
+                DrawSign(context, centre, radius, Settings.EndBadge, Settings.Color[CoreColors.EndRoom]);
+                break;
             case RoomBadgeKind.Moves:
             {
                 // a lift's buttons: a little triangle up, and one down
@@ -348,6 +334,140 @@ public static class RoomDrawingAdapter
         }
     }
 
+    /// <summary>
+    ///   The start or end room's sign in <paramref name="color" />: a map pin stands on its own, as on a navigation map;
+    ///   the others sit on a pale disc ringed in the colour. A light colour is darkened so the sign reads.
+    /// </summary>
+    internal static void DrawSign(AvaloniaDrawingContext context, AvaloniaPoint centre, double radius, BadgeSymbol symbol,
+        CoreColor color)
+    {
+        var ink = Readable(color);
+        var inkBrush = new SolidColorBrush(AvaloniaColor.FromRgb(ink.R, ink.G, ink.B));
+        if (symbol == BadgeSymbol.Pin)
+        {
+            DrawPin(context, centre, radius, inkBrush);
+            return;
+        }
+
+        if (symbol == BadgeSymbol.Flag)
+        {
+            DrawChequeredFlag(context, centre, radius, inkBrush);
+            return;
+        }
+
+        var fill = new SolidColorBrush(AvaloniaColor.FromArgb(235, Mix(ink.R), Mix(ink.G), Mix(ink.B)));
+        context.DrawEllipse(fill, new Pen(inkBrush, Math.Max(1, radius * 0.27)), centre, radius, radius);
+
+        var size = radius * 0.55;
+        AvaloniaPoint At(double x, double y) => new(centre.X + x * size, centre.Y + y * size);
+
+        var shape = new StreamGeometry();
+        using (var g = shape.Open())
+        {
+            void Polygon(params AvaloniaPoint[] points)
+            {
+                g.BeginFigure(points[0], true);
+                foreach (var point in points.Skip(1)) g.LineTo(point);
+                g.EndFigure(true);
+            }
+
+            switch (symbol)
+            {
+                case BadgeSymbol.Star:
+                    var points = new AvaloniaPoint[10];
+                    for (var i = 0; i < 10; i++)
+                    {
+                        var angle = -Math.PI / 2 + i * Math.PI / 5;
+                        var reach = i % 2 == 0 ? 1.1 : 0.45;
+                        points[i] = At(Math.Cos(angle) * reach, Math.Sin(angle) * reach);
+                    }
+
+                    Polygon(points);
+                    break;
+                case BadgeSymbol.Dot:
+                    g.BeginFigure(At(0.6, 0), true);
+                    g.ArcTo(At(-0.6, 0), new global::Avalonia.Size(size * 0.6, size * 0.6), 0, false, SweepDirection.Clockwise);
+                    g.ArcTo(At(0.6, 0), new global::Avalonia.Size(size * 0.6, size * 0.6), 0, false, SweepDirection.Clockwise);
+                    g.EndFigure(true);
+                    break;
+                case BadgeSymbol.Square:
+                    Polygon(At(-0.7, -0.7), At(0.7, -0.7), At(0.7, 0.7), At(-0.7, 0.7));
+                    break;
+                case BadgeSymbol.Tick:
+                    Polygon(At(-0.95, 0), At(-0.6, -0.35), At(-0.25, 0.05), At(0.65, -0.95), At(1, -0.6), At(-0.25, 0.75));
+                    break;
+                default:
+                    // play: a triangle pointing right
+                    Polygon(At(-0.7, -1), At(1, 0), At(-0.7, 1));
+                    break;
+            }
+        }
+
+        context.DrawGeometry(inkBrush, null, shape);
+    }
+
+    /// <summary>
+    ///   A map pin as on a navigation map: a round head tapering to a point at the bottom, ringed in white, with a white
+    ///   dot. It fills the sign's box: the head at the top, the point at the bottom.
+    /// </summary>
+    private static void DrawPin(AvaloniaDrawingContext context, AvaloniaPoint centre, double radius, IBrush ink)
+    {
+        var head = radius * 0.78;
+        var headCentre = new AvaloniaPoint(centre.X, centre.Y - radius + head);
+        var tip = new AvaloniaPoint(centre.X, centre.Y + radius * 1.05);
+        // where the sides leave the head, tangent towards the tip
+        var drop = tip.Y - headCentre.Y;
+        var angle = Math.Asin(Math.Min(1, head / drop));
+        var side = new global::Avalonia.Vector(Math.Cos(angle) * head, Math.Sin(angle) * head);
+        var left = new AvaloniaPoint(headCentre.X - side.X, headCentre.Y + side.Y);
+        var right = new AvaloniaPoint(headCentre.X + side.X, headCentre.Y + side.Y);
+        var pin = new StreamGeometry();
+        using (var g = pin.Open())
+        {
+            g.BeginFigure(tip, true);
+            g.LineTo(left);
+            g.ArcTo(right, new global::Avalonia.Size(head, head), 0, true, SweepDirection.Clockwise);
+            g.EndFigure(true);
+        }
+
+        context.DrawGeometry(ink, new Pen(Brushes.White, Math.Max(0.8, radius * 0.16)), pin);
+        context.DrawEllipse(Brushes.White, null, headCentre, head * 0.38, head * 0.38);
+    }
+
+    /// <summary>
+    ///   A chequered flag on a pole, as at a finish, on its own like the pin: three rows of four squares, ink and white,
+    ///   edged in white so it shows on a light or dark map. It fills the sign's box.
+    /// </summary>
+    private static void DrawChequeredFlag(AvaloniaDrawingContext context, AvaloniaPoint centre, double radius, IBrush ink)
+    {
+        AvaloniaPoint At(double x, double y) => new(centre.X + x * radius, centre.Y + y * radius);
+        var edge = new Pen(Brushes.White, Math.Max(0.8, radius * 0.16));
+        var (left, top, width, height) = (-0.6, -1.0, 1.65, 1.2);
+        // the pole, from the flag's top to the bottom of the box
+        context.DrawRectangle(ink, edge, new AvaloniaRect(At(-0.85, -1.0), At(-0.6, 1.05)));
+        context.DrawRectangle(Brushes.White, edge, new AvaloniaRect(At(left, top), At(left + width, top + height)));
+        const int columns = 4, rows = 3;
+        for (var row = 0; row < rows; row++)
+        for (var column = 0; column < columns; column++)
+        {
+            if ((row + column) % 2 == 1) continue;
+            context.DrawRectangle(ink, null, new AvaloniaRect(
+                At(left + column * width / columns, top + row * height / rows),
+                At(left + (column + 1) * width / columns, top + (row + 1) * height / rows)));
+        }
+    }
+
+    /// <summary>A colour dark enough to read on a pale disc: light ones are darkened.</summary>
+    internal static CoreColor Readable(CoreColor color)
+    {
+        var lightness = (0.299 * color.R + 0.587 * color.G + 0.114 * color.B) / 255;
+        if (lightness <= 0.6) return color;
+        var scale = 0.6 / lightness;
+        return CoreColor.FromArgb(255, (int)(color.R * scale), (int)(color.G * scale), (int)(color.B * scale));
+    }
+
+    private static byte Mix(byte channel) => (byte)(255 - (255 - channel) * 0.14);
+
     public static CoreVector[]? GetSecondFillPolygon(CoreRect bounds, string? location)
     {
         if (string.IsNullOrWhiteSpace(location)) return null;
@@ -380,24 +500,28 @@ public static class RoomDrawingAdapter
     /// The dark-room marker triangle in the top-right corner, sized as in legacy Room.cs:889-917
     /// (stripe size, or shape-specific fractions for ellipse, rounded and octagonal rooms).
     /// </summary>
+    /// <summary>The dark corner's usual size, at which Dark's corner looks as Trizbort drew it on every shape.</summary>
+    private const float LegacyDarkCornerSize = 24;
+
     internal static CoreVector[] GetDarknessTriangle(CoreRect bounds, RoomShape shape, CornerRadii? corners, float stripeSize)
     {
         var dx = stripeSize;
         var dy = stripeSize;
-        if (shape == RoomShape.Ellipse)
+        if (shape is RoomShape.Ellipse or RoomShape.Octagonal)
         {
-            dy = 2 * bounds.Height / 5;
-            dx = 2 * bounds.Width / 5;
+            // Trizbort drew these at a fixed share of the room (2/5 for an ellipse, 7/20 for an octagon), whatever the
+            // size. At the usual size (24) that stays exactly so; the part showing beyond the outline grows and shrinks
+            // with the size (Lee, 8 Dec 2026: changing the size did nothing on an octagon)
+            var share = shape == RoomShape.Ellipse ? 2f / 5 : 7f / 20;
+            var (reachX, reachY) = RoomPropertyMarks.CornerReach(bounds.Width, bounds.Height, shape, null);
+            var grow = stripeSize / LegacyDarkCornerSize - 1;
+            dx = bounds.Width * share + (bounds.Width * share - (float)reachX) * grow;
+            dy = bounds.Height * share + (bounds.Height * share - (float)reachY) * grow;
         }
         else if (shape == RoomShape.RoundedCorners)
         {
             if (corners != null && corners.TopRight > 2 * stripeSize)
                 dy = dx = (float)corners.TopRight / 2;
-        }
-        else if (shape == RoomShape.Octagonal)
-        {
-            dx = bounds.Width * 7 / 20;
-            dy = bounds.Height * 7 / 20;
         }
 
         var topRight = bounds.GetCorner(CompassPoint.NorthEast);
@@ -704,7 +828,7 @@ public static class RoomDrawingAdapter
         var list = new global::Avalonia.Rect(at.X, at.Y, at.Width, at.Height);
         float lift = 0;
         foreach (var mark in RoomPropertyMarks.Of(room))
-            if (RoomPropertyMarks.Footprint(mark, drawn, Settings.DarknessStripeSize, Settings.MarkProminence) is { } footprint &&
+            if (RoomPropertyMarks.Footprint(mark, drawn, Settings.DarknessStripeSize) is { } footprint &&
                 // a mark in the bottom half of the room (one taller than the list starts above it: Lee, 30 Nov 2026)
                 footprint.Intersects(list) && footprint.Center.Y > drawn.Y + drawn.Height / 2)
                 lift = Math.Max(lift, (float)(list.Bottom - footprint.Top + 2));

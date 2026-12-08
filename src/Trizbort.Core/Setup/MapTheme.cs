@@ -27,11 +27,13 @@ public sealed class MapTheme
   public float LineWidth { get; set; }
   public float ArrowSize { get; set; }
   public float TextOffset { get; set; }
-  public float DarknessStripeSize { get; set; }
+  /// <summary>
+  ///   Not used since 0.20: Dark's corner is sized with the map's room properties, not by the theme (Lee, 8 Dec 2026).
+  ///   Still written, as <see cref="UnusedDarkCornerSize" />, so older versions can read the file; never applied.
+  /// </summary>
+  public float DarknessStripeSize { get; set; } = UnusedDarkCornerSize;
 
-  /// <summary>How prominent room property marks are, −3 (fainter) to 3 (bolder). Optional: older themes have 0.</summary>
-  [JsonProperty(Required = Required.Default)]
-  public int MarkProminence { get; set; }
+  public const float UnusedDarkCornerSize = 24;
   public float ObjectListOffset { get; set; }
   public float ConnectionStalkLength { get; set; }
   public RoomShape DefaultRoomShape { get; set; }
@@ -68,6 +70,18 @@ public sealed class MapTheme
   [JsonProperty(Required = Required.Default, NullValueHandling = NullValueHandling.Ignore)]
   public List<LabelStyleMove> LabelStyleMoves { get; set; }
 
+  /// <summary>The start room's sign (<see cref="BadgeSymbol" />). Optional: older themes have a pin.</summary>
+  [JsonProperty(Required = Required.Default)]
+  public string StartBadge { get; set; } = nameof(BadgeSymbol.Pin);
+
+  /// <summary>The end room's sign. Optional: older themes have Flag (they drew a glow, which is gone).</summary>
+  [JsonProperty(Required = Required.Default)]
+  public string EndBadge { get; set; } = nameof(BadgeSymbol.Flag);
+
+  /// <summary>The radius of rooms' signs. Optional: older themes have the usual 6.</summary>
+  [JsonProperty(Required = Required.Default)]
+  public float BadgeSize { get; set; } = Settings.DefaultBadgeSize;
+
   public static MapTheme Capture(string name)
   {
     var colors = new Dictionary<string, string>();
@@ -91,9 +105,11 @@ public sealed class MapTheme
       LineWidth = Settings.LineWidth,
       ArrowSize = Settings.ConnectionArrowSize,
       TextOffset = Settings.TextOffsetFromConnection,
-      DarknessStripeSize = Settings.DarknessStripeSize,
-      MarkProminence = Settings.MarkProminence,
+      DarknessStripeSize = UnusedDarkCornerSize,
       ObjectListOffset = Settings.ObjectListOffsetFromRoom,
+      StartBadge = Settings.StartBadge.ToString(),
+      EndBadge = Settings.EndBadge.ToString(),
+      BadgeSize = Settings.BadgeSize,
       ConnectionStalkLength = Settings.ConnectionStalkLength,
       DefaultRoomShape = Settings.DefaultRoomShape,
       GridSize = Settings.GridSize,
@@ -116,14 +132,18 @@ public sealed class MapTheme
     if (a == null || b == null) return false;
     var first = a.Name;
     var second = b.Name;
+    var (firstCorner, secondCorner) = (a.DarknessStripeSize, b.DarknessStripeSize);
     try
     {
+      // the name, and the dark corner older themes still carry, aren't part of the look
       a.Name = string.Empty;
       b.Name = string.Empty;
+      a.DarknessStripeSize = b.DarknessStripeSize = UnusedDarkCornerSize;
       return JsonConvert.SerializeObject(a) == JsonConvert.SerializeObject(b);
     }
     finally
     {
+      (a.DarknessStripeSize, b.DarknessStripeSize) = (firstCorner, secondCorner);
       a.Name = first;
       b.Name = second;
     }
@@ -279,9 +299,10 @@ public sealed class MapTheme
     Settings.LineWidth = LineWidth;
     Settings.ConnectionArrowSize = ArrowSize;
     Settings.TextOffsetFromConnection = TextOffset;
-    Settings.DarknessStripeSize = DarknessStripeSize;
-    Settings.MarkProminence = MarkProminence;
     Settings.ObjectListOffsetFromRoom = ObjectListOffset;
+    Settings.StartBadge = Settings.ReadBadge(StartBadge, BadgeSymbol.Pin);
+    Settings.EndBadge = Settings.ReadBadge(EndBadge, BadgeSymbol.Flag);
+    Settings.BadgeSize = Math.Clamp(BadgeSize, Settings.MinBadgeSize, Settings.MaxBadgeSize);
     Settings.ConnectionStalkLength = ConnectionStalkLength;
     // rooms that had the map's default shape (and its usual corners) follow the new default; rooms shaped on their own
     // keep theirs unless asked to change (Lee, 29 Nov 2026)
@@ -443,8 +464,8 @@ public sealed class MapTheme
     ValidateRange(ArrowSize, 0, 4096, "arrowSize");
     ValidateRange(TextOffset, 0, 4096, "textOffset");
     ValidateRange(DarknessStripeSize, 0, 4096, "darknessStripeSize");
-    ValidateRange(MarkProminence, -Settings.MaxMarkProminence, Settings.MaxMarkProminence, "markProminence");
     ValidateRange(ObjectListOffset, 0, 4096, "objectListOffset");
+    ValidateRange(BadgeSize, Settings.MinBadgeSize, Settings.MaxBadgeSize, "badgeSize");
     ValidateRange(ConnectionStalkLength, 0, 4096, "connectionStalkLength");
     ValidateRange(HorizontalMargin, 0, 4096, "horizontalMargin");
     ValidateRange(VerticalMargin, 0, 4096, "verticalMargin");
@@ -544,8 +565,8 @@ public sealed class MapTheme
     colors["grid"] = ColorTranslator.ToHtml(grid);
     colors["selectedLine"] = "Gold";
     colors["hoverLine"] = "DarkOrange";
-    colors["startRoom"] = "GreenYellow";
-    colors["endRoom"] = "Red";
+    colors["startRoom"] = "#34A853"; // green, for the start pin
+    colors["endRoom"] = "#202124"; // the chequered flag's dark squares
     return new MapTheme {
       Name = name, Colors = colors,
       Regions = new List<ThemeRegion> {

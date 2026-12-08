@@ -200,7 +200,7 @@ connection|id=33|z=0|name=|style=Solid|flow=TwoWay|color=#00FFFFFF|texts=,,|door
 counts|rooms=16|connections=16|labels=0|elements=32
 bounds|x=-482|y=-322|w=900|h=740
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FF34A853|endRoom=#FF202124
 regions|NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=Cave|subtitle=|pos=-224,-288|size=96,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
 room|id=2|z=0|name=Cave|subtitle=|pos=64,-288|size=96,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
@@ -239,7 +239,7 @@ connection|id=32|z=0|name=|style=Dashed|flow=OneWay|color=#00FFFFFF|texts=,,|doo
 counts|rooms=16|connections=16|labels=0|elements=32
 bounds|x=-482|y=-322|w=900|h=740
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=24|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FF34A853|endRoom=#FF202124
 regions|NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=Cave|subtitle=|pos=-224,-288|size=96,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
 room|id=2|z=0|name=Cave|subtitle=|pos=64,-288|size=96,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
@@ -278,7 +278,7 @@ connection|id=32|z=0|name=|style=Dashed|flow=OneWay|color=#00FFFFFF|texts=,,|doo
 counts|rooms=16|connections=16|labels=0|elements=32
 bounds|x=-482|y=-322|w=900|h=740
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=6|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FF34A853|endRoom=#FF202124
 regions|NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=Cave|subtitle=|pos=-224,-288|size=96,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
 room|id=2|z=0|name=Cave|subtitle=|pos=64,-288|size=96,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
@@ -317,7 +317,7 @@ connection|id=32|z=0|name=|style=Dashed|flow=OneWay|color=#00FFFFFF|texts=,,|doo
 counts|rooms=9|connections=8|labels=0|elements=17
 bounds|x=-226|y=-194|w=484|h=388
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FF34A853|endRoom=#FF202124
 regions|NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=Center|subtitle=|pos=-32,-32|size=96,64|shape=SquareCorners|corners=15,15,15,15|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
 room|id=2|z=0|name=NW|subtitle=|pos=-192,-160|size=96,64|shape=SquareCorners|corners=15,15,15,15|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
@@ -341,7 +341,7 @@ connection|id=17|z=0|name=|style=Solid|flow=TwoWay|color=#00FFFFFF|texts=,,|door
 counts|rooms=5|connections=4|labels=0|elements=9
 bounds|x=-226|y=-194|w=484|h=388
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FF34A853|endRoom=#FF202124
 regions|NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=Center|subtitle=|pos=-32,-32|size=96,64|shape=SquareCorners|corners=15,15,15,15|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
 room|id=2|z=0|name=S|subtitle=|pos=-32,96|size=96,64|shape=SquareCorners|corners=15,15,15,15|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
@@ -357,7 +357,7 @@ connection|id=17|z=0|name=|style=Solid|flow=TwoWay|color=#00FFFFFF|texts=,,|door
 counts|rooms=17|connections=16|labels=0|elements=33
 bounds|x=-418|y=-386|w=900|h=740
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FF34A853|endRoom=#FF202124
 regions|NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=Center|subtitle=|pos=-32,-32|size=96,64|shape=SquareCorners|corners=15,15,15,15|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
 room|id=2|z=0|name=E|subtitle=|pos=352,-32|size=96,64|shape=SquareCorners|corners=15,15,15,15|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
@@ -397,7 +397,7 @@ connection|id=33|z=0|name=|style=Solid|flow=TwoWay|color=#00FFFFFF|texts=,,|door
 counts|rooms=12|connections=15|labels=0|elements=27
 bounds|x=-98|y=-290|w=484|h=580
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FF34A853|endRoom=#FF202124
 regions|Central:#FFFF0000:#FF000000;Diagonal:#FFFFFF00:#FF0080FF;Edge:#FF0000FF:#FFFFFF00;NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=2 passages down|subtitle=|pos=-64,0|size=96,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=Diagonal|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
 room|id=2|z=0|name=Edge|subtitle=|pos=-64,-128|size=96,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=Edge|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=West|objectsCustom=no:0:0|descriptions=|objects=Blue bkgd\r\nYellow text\r\nLeft aligned
@@ -431,7 +431,7 @@ connection|id=27|z=0|name=|style=Solid|flow=TwoWay|color=#00FFFFFF|texts=,,|door
 counts|rooms=12|connections=15|labels=0|elements=27
 bounds|x=-98|y=-290|w=484|h=580
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FF34A853|endRoom=#FF202124
 regions|Central:#FFFF0000:#FF000000;Diagonal:#FFFFFF00:#FF0080FF;Edge:#FF0000FF:#FFFFFF00;NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=2 passages down|subtitle=|pos=-64,0|size=96,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=Diagonal|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
 room|id=2|z=0|name=Edge|subtitle=|pos=-64,-128|size=96,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=Edge|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=West|objectsCustom=no:0:0|descriptions=|objects=Blue bkgd\r\nYellow text\r\nLeft aligned
@@ -465,7 +465,7 @@ connection|id=27|z=0|name=|style=Solid|flow=TwoWay|color=#00FFFFFF|texts=,,|door
 counts|rooms=12|connections=15|labels=0|elements=27
 bounds|x=-98|y=-290|w=484|h=580
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FF34A853|endRoom=#FF202124
 regions|Central:#FFFF0000:#FF000000;Diagonal:#FFFFFF00:#FF0080FF;Edge:#FF0000FF:#FFFFFF00;NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=2 passages down|subtitle=|pos=-64,0|size=96,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=Diagonal|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
 room|id=2|z=0|name=Edge|subtitle=|pos=-64,-128|size=96,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=Edge|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=West|objectsCustom=no:0:0|descriptions=|objects=Blue bkgd\r\nYellow text\r\nLeft aligned
@@ -499,7 +499,7 @@ connection|id=27|z=0|name=|style=Solid|flow=TwoWay|color=#00FFFFFF|texts=,,|door
 counts|rooms=12|connections=15|labels=0|elements=27
 bounds|x=-98|y=-290|w=484|h=580
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FF34A853|endRoom=#FF202124
 regions|Central:#FFFF0000:#FF000000;Diagonal:#FFFFFF00:#FF0080FF;Edge:#FF0000FF:#FFFFFF00;NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=2 passages down|subtitle=|pos=-64,0|size=96,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=Diagonal|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
 room|id=2|z=0|name=Edge|subtitle=|pos=-64,-128|size=96,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=Edge|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=West|objectsCustom=no:0:0|descriptions=|objects=Blue bkgd\r\nYellow text\r\nLeft aligned
@@ -533,7 +533,7 @@ connection|id=27|z=0|name=|style=Solid|flow=TwoWay|color=#00FFFFFF|texts=,,|door
 counts|rooms=12|connections=15|labels=0|elements=27
 bounds|x=-98|y=-290|w=484|h=580
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FF34A853|endRoom=#FF202124
 regions|Central:#FFFF0000:#FF000000;Diagonal:#FFFFFF00:#FF0080FF;Edge:#FF0000FF:#FFFFFF00;NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=2 passages down|subtitle=|pos=-64,0|size=96,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=Diagonal|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
 room|id=2|z=0|name=Edge|subtitle=|pos=-64,-128|size=96,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=Edge|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=West|objectsCustom=no:0:0|descriptions=|objects=Blue bkgd\r\nYellow text\r\nLeft aligned
@@ -567,7 +567,7 @@ connection|id=27|z=0|name=|style=Solid|flow=TwoWay|color=#00FFFFFF|texts=,,|door
 counts|rooms=12|connections=15|labels=0|elements=27
 bounds|x=-98|y=-290|w=484|h=580
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FF34A853|endRoom=#FF202124
 regions|Central:#FFFF0000:#FF000000;Diagonal:#FFFFFF00:#FF0080FF;Edge:#FF0000FF:#FFFFFF00;NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=2 passages down|subtitle=|pos=-64,0|size=96,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=Diagonal|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
 room|id=2|z=0|name=Edge|subtitle=|pos=-64,-128|size=96,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=Edge|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=West|objectsCustom=no:0:0|descriptions=|objects=Blue bkgd\r\nYellow text\r\nLeft aligned
@@ -601,7 +601,7 @@ connection|id=27|z=0|name=|style=Solid|flow=TwoWay|color=#00FFFFFF|texts=,,|door
 counts|rooms=12|connections=15|labels=0|elements=27
 bounds|x=-98|y=-290|w=484|h=580
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FF34A853|endRoom=#FF202124
 regions|Central:#FFFF0000:#FF000000;Diagonal:#FFFFFF00:#FF0080FF;Edge:#FF0000FF:#FFFFFF00;NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=2 passages down|subtitle=|pos=-64,0|size=96,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=Diagonal|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
 room|id=2|z=0|name=Edge|subtitle=|pos=-64,-128|size=96,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=Edge|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=West|objectsCustom=no:0:0|descriptions=|objects=Blue bkgd\r\nYellow text\r\nLeft aligned
@@ -635,7 +635,7 @@ connection|id=27|z=0|name=|style=Solid|flow=TwoWay|color=#00FFFFFF|texts=,,|door
 counts|rooms=12|connections=15|labels=0|elements=27
 bounds|x=-98|y=-290|w=484|h=580
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FF34A853|endRoom=#FF202124
 regions|Central:#FFFF0000:#FF000000;Diagonal:#FFFFFF00:#FF0080FF;Edge:#FF0000FF:#FFFFFF00;NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=2 passages down|subtitle=|pos=-64,0|size=96,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=Diagonal|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
 room|id=2|z=0|name=Edge|subtitle=|pos=-64,-128|size=96,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=Edge|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=West|objectsCustom=no:0:0|descriptions=|objects=Blue bkgd\r\nYellow text\r\nLeft aligned
@@ -669,7 +669,7 @@ connection|id=27|z=0|name=|style=Solid|flow=TwoWay|color=#00FFFFFF|texts=,,|door
 counts|rooms=12|connections=15|labels=0|elements=27
 bounds|x=-98|y=-290|w=484|h=580
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FF34A853|endRoom=#FF202124
 regions|Central:#FFFF0000:#FF000000;Diagonal:#FFFFFF00:#FF0080FF;Edge:#FF0000FF:#FFFFFF00;NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=2 passages down|subtitle=|pos=-64,0|size=96,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=Diagonal|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
 room|id=2|z=0|name=Edge|subtitle=|pos=-64,-128|size=96,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=Edge|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=West|objectsCustom=no:0:0|descriptions=|objects=Blue bkgd\r\nYellow text\r\nLeft aligned
@@ -703,7 +703,7 @@ connection|id=27|z=0|name=|style=Solid|flow=TwoWay|color=#00FFFFFF|texts=,,|door
 counts|rooms=12|connections=15|labels=0|elements=27
 bounds|x=-98|y=-290|w=484|h=580
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FF34A853|endRoom=#FF202124
 regions|Central:#FFFF0000:#FF000000;Diagonal:#FFFFFF00:#FF0080FF;Edge:#FF0000FF:#FFFFFF00;NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=2 passages down|subtitle=|pos=-64,0|size=96,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=Diagonal|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
 room|id=2|z=0|name=Edge|subtitle=|pos=-64,-128|size=96,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=Edge|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=West|objectsCustom=no:0:0|descriptions=|objects=Blue bkgd\r\nYellow text\r\nLeft aligned
@@ -737,7 +737,7 @@ connection|id=27|z=0|name=|style=Solid|flow=TwoWay|color=#00FFFFFF|texts=,,|door
 counts|rooms=12|connections=15|labels=0|elements=27
 bounds|x=-98|y=-290|w=484|h=580
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FF34A853|endRoom=#FF202124
 regions|Central:#FFFF0000:#FF000000;Diagonal:#FFFFFF00:#FF0080FF;Edge:#FF0000FF:#FFFFFF00;NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=2 passages down|subtitle=|pos=-64,0|size=96,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=Diagonal|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
 room|id=2|z=0|name=Edge|subtitle=|pos=-64,-128|size=96,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=Edge|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=West|objectsCustom=no:0:0|descriptions=|objects=Blue bkgd\r\nYellow text\r\nLeft aligned
@@ -771,7 +771,7 @@ connection|id=27|z=0|name=|style=Solid|flow=TwoWay|color=#00FFFFFF|texts=,,|door
 counts|rooms=12|connections=15|labels=0|elements=27
 bounds|x=-98|y=-290|w=484|h=580
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FF34A853|endRoom=#FF202124
 regions|Central:#FFFF0000:#FF000000;Diagonal:#FFFFFF00:#FF0080FF;Edge:#FF0000FF:#FFFFFF00;NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=2 passages down|subtitle=|pos=-64,0|size=96,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=Diagonal|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
 room|id=2|z=0|name=Edge|subtitle=|pos=-64,-128|size=96,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=Edge|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=West|objectsCustom=no:0:0|descriptions=|objects=Blue bkgd\r\nYellow text\r\nLeft aligned
@@ -805,7 +805,7 @@ connection|id=27|z=0|name=|style=Solid|flow=TwoWay|color=#00FFFFFF|texts=,,|door
 counts|rooms=12|connections=15|labels=0|elements=27
 bounds|x=-98|y=-290|w=484|h=580
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FF34A853|endRoom=#FF202124
 regions|Central:#FFFF0000:#FF000000;Diagonal:#FFFFFF00:#FF0080FF;Edge:#FF0000FF:#FFFFFF00;NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=2 passages down|subtitle=|pos=-64,0|size=96,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=Diagonal|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
 room|id=2|z=0|name=Edge|subtitle=|pos=-64,-128|size=96,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=Edge|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=West|objectsCustom=no:0:0|descriptions=|objects=Blue bkgd\r\nYellow text\r\nLeft aligned
@@ -839,7 +839,7 @@ connection|id=27|z=0|name=|style=Solid|flow=TwoWay|color=#00FFFFFF|texts=,,|door
 counts|rooms=12|connections=15|labels=0|elements=27
 bounds|x=-98|y=-290|w=484|h=580
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FF34A853|endRoom=#FF202124
 regions|Central:#FFFF0000:#FF000000;Diagonal:#FFFFFF00:#FF0080FF;Edge:#FF0000FF:#FFFFFF00;NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=2 passages down|subtitle=|pos=-64,0|size=96,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=Diagonal|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
 room|id=2|z=0|name=Edge|subtitle=|pos=-64,-128|size=96,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=Edge|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=West|objectsCustom=no:0:0|descriptions=|objects=Blue bkgd\r\nYellow text\r\nLeft aligned
@@ -873,7 +873,7 @@ connection|id=27|z=0|name=|style=Solid|flow=TwoWay|color=#FF0000FF|texts=,,|door
 counts|rooms=14|connections=15|labels=0|elements=29
 bounds|x=-98|y=-290|w=484|h=580
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FF34A853|endRoom=#FF202124
 regions|Central:#FFFF0000:#FF000000;Diagonal:#FFFFFF00:#FF0080FF;Edge:#FF0000FF:#FFFFFF00;NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=2 passages down|subtitle=|pos=-64,0|size=96,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=Diagonal|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
 room|id=2|z=0|name=Edge|subtitle=|pos=-64,-128|size=96,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=Edge|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=West|objectsCustom=no:0:0|descriptions=|objects=Blue bkgd\r\nYellow text\r\nLeft aligned
@@ -909,7 +909,7 @@ connection|id=27|z=0|name=|style=Solid|flow=TwoWay|color=#FF0000FF|texts=,,|door
 counts|rooms=14|connections=15|labels=0|elements=29
 bounds|x=-98|y=-290|w=484|h=580
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FF34A853|endRoom=#FF202124
 regions|Central:#FFFF0000:#FF000000;Diagonal:#FFFFFF00:#FF0080FF;Edge:#FF0000FF:#FFFFFF00;NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=2 passages down|subtitle=|pos=-64,0|size=96,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=Diagonal|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
 room|id=2|z=0|name=Edge|subtitle=|pos=-64,-128|size=96,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=Edge|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=West|objectsCustom=no:0:0|descriptions=|objects=Blue bkgd\r\nYellow text\r\nLeft aligned
@@ -945,7 +945,7 @@ connection|id=27|z=0|name=|style=Solid|flow=TwoWay|color=#FF0000FF|texts=,,|door
 counts|rooms=256|connections=480|labels=0|elements=736
 bounds|x=-1218|y=-1218|w=1572|h=1572
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FF34A853|endRoom=#FF202124
 regions|NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=Cave|subtitle=|pos=256,256|size=64,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
 room|id=2|z=0|name=Cave|subtitle=|pos=160,256|size=64,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
@@ -1688,7 +1688,7 @@ connection|id=736|z=0|name=|style=Solid|flow=TwoWay|color=#00FFFFFF|texts=,,|doo
 counts|rooms=6|connections=7|labels=0|elements=13
 bounds|x=-418|y=-226|w=420|h=228
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF000000|line=#FF000000|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF000000|lineText=#FF000000|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF000000|line=#FF000000|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF000000|lineText=#FF000000|grid=#FFF5F5F5|startRoom=#FF34A853|endRoom=#FF202124
 regions|NoRegion:#FFFFFFFF:#FF000000
 room|id=1|z=0|name=Solid|subtitle=|pos=-384,-192|size=96,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
 room|id=2|z=0|name=Dash|subtitle=|pos=-256,-192|size=96,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Dash|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
@@ -1708,7 +1708,7 @@ connection|id=13|z=0|name=|style=Solid|flow=TwoWay|color=#00FFFFFF|texts=,,|door
 counts|rooms=2|connections=2|labels=0|elements=4
 bounds|x=-578|y=-386|w=708|h=228
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FF34A853|endRoom=#FF202124
 regions|a < then >:#FFFFFFFF:#FF191970;a _ then ':#FFFFFFFF:#FF191970;NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=a < then >|subtitle=a < then >|pos=-544,-352|size=192,160|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=a < then >|objects=a < then >\r\n\r\nGT and LT signs tested here and on the upper connecting line\r\n\r\nText is also in about, history, title and description
 room|id=2|z=0|name=a _ then "|subtitle=a _ then "|pos=-64,-352|size=160,160|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=a _ then "|objects=a _ then "\r\n\r\nUnderline and quote\r\n\r\nBoth rooms are region names too
@@ -1719,7 +1719,7 @@ connection|id=4|z=0|name=|style=Solid|flow=TwoWay|color=#00FFFFFF|texts=a _ then
 counts|rooms=2|connections=5|labels=0|elements=7
 bounds|x=-450|y=-66|w=452|h=260
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF000000|line=#FF000000|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF000000|lineText=#FF000000|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF000000|line=#FF000000|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF000000|lineText=#FF000000|grid=#FFF5F5F5|startRoom=#FF34A853|endRoom=#FF202124
 regions|NoRegion:#FFFFFFFF:#FF000000
 room|id=1|z=0|name=This Room|subtitle=|pos=-416,-32|size=96,192|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
 room|id=2|z=0|name=That Room|subtitle=|pos=-128,-32|size=96,192|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
@@ -1733,7 +1733,7 @@ connection|id=7|z=0|name=|style=Dashed|flow=OneWay|color=#00FFFFFF|texts=in,,out
 counts|rooms=6|connections=5|labels=0|elements=11
 bounds|x=-226|y=-194|w=676|h=388
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FF34A853|endRoom=#FF202124
 regions|NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=Cave|subtitle=|pos=0,64|size=96,64|shape=SquareCorners|corners=15,15,15,15|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
 room|id=2|z=0|name=Cave|subtitle=|pos=0,-160|size=96,64|shape=SquareCorners|corners=15,15,15,15|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
@@ -1751,7 +1751,7 @@ connection|id=11|z=0|name=|style=Solid|flow=TwoWay|color=#00FFFFFF|texts=,,|door
 counts|rooms=4|connections=30|labels=0|elements=34
 bounds|x=-354|y=-290|w=420|h=386
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FF34A853|endRoom=#FF202124
 regions|NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=bracket/left go to same|subtitle=|pos=-320,-256|size=96,64|shape=SquareCorners|corners=15,15,15,15|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
 room|id=2|z=0|name=ctrl bracket/left go to same|subtitle=|pos=-64,-256|size=96,64|shape=SquareCorners|corners=15,15,15,15|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
@@ -1792,7 +1792,7 @@ connection|id=35|z=0|name=|style=Solid|flow=TwoWay|color=#00FFFFFF|texts=,,|door
 counts|rooms=13|connections=12|labels=0|elements=25
 bounds|x=-194|y=-514|w=1124|h=676
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FF34A853|endRoom=#FF202124
 regions|NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=Ellipse|subtitle=|pos=-160,-320|size=96,64|shape=Ellipse|corners=15,15,15,15|borderStyle=Solid|region=NoRegion|flags=dark|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
 room|id=2|z=0|name=Octagon|subtitle=|pos=0,-320|size=96,64|shape=Octagonal|corners=15,15,15,15|borderStyle=Solid|region=NoRegion|flags=dark|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
@@ -1824,7 +1824,7 @@ connection|id=26|z=0|name=|style=Solid|flow=TwoWay|color=#00FFFFFF|texts=,,|door
 counts|rooms=9|connections=12|labels=0|elements=21
 bounds|x=-322|y=-194|w=324|h=324
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=12|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FF34A853|endRoom=#FF202124
 regions|NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=X|subtitle=|pos=-288,-160|size=32,32|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=NoRegion|flags=dark|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
 room|id=2|z=0|name=Cave|subtitle=|pos=-224,-160|size=64,32|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=NoRegion|flags=dark|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
@@ -1852,7 +1852,7 @@ connection|id=21|z=0|name=|style=Solid|flow=TwoWay|color=#00FFFFFF|texts=,,|door
 counts|rooms=9|connections=12|labels=0|elements=21
 bounds|x=-322|y=-194|w=324|h=324
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FF34A853|endRoom=#FF202124
 regions|NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=X|subtitle=|pos=-288,-160|size=32,32|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=NoRegion|flags=dark|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
 room|id=2|z=0|name=Cave|subtitle=|pos=-224,-160|size=64,32|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=NoRegion|flags=dark|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
@@ -1880,7 +1880,7 @@ connection|id=21|z=0|name=|style=Solid|flow=TwoWay|color=#00FFFFFF|texts=,,|door
 counts|rooms=9|connections=12|labels=0|elements=21
 bounds|x=-322|y=-194|w=324|h=324
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=48|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FF34A853|endRoom=#FF202124
 regions|NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=X|subtitle=|pos=-288,-160|size=32,32|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=NoRegion|flags=dark|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
 room|id=2|z=0|name=Cave|subtitle=|pos=-224,-160|size=64,32|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=NoRegion|flags=dark|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
@@ -1908,7 +1908,7 @@ connection|id=21|z=0|name=|style=Solid|flow=TwoWay|color=#00FFFFFF|texts=,,|door
 counts|rooms=9|connections=12|labels=0|elements=21
 bounds|x=-322|y=-194|w=324|h=324
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=96|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FF34A853|endRoom=#FF202124
 regions|NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=X|subtitle=|pos=-288,-160|size=32,32|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=NoRegion|flags=dark|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
 room|id=2|z=0|name=Cave|subtitle=|pos=-224,-160|size=64,32|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=NoRegion|flags=dark|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
@@ -1936,7 +1936,7 @@ connection|id=21|z=0|name=|style=Solid|flow=TwoWay|color=#00FFFFFF|texts=,,|door
 counts|rooms=8|connections=4|labels=0|elements=12
 bounds|x=-994|y=-706|w=836|h=676
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FF34A853|endRoom=#FF202124
 regions|NoRegion:#FFFFFFFF:#FF0000FF;āā:#FFFF0000:#FF191970;ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ:#FF008000:#FF191970;“Smart quotes”:#FFFFFF00:#FF191970;ぁあぃいぅうぇえぉお:#FFFF8000:#FF191970
 room|id=1|z=0|name=0x101 (a with bar) āā|subtitle=āā subtitle|pos=-960,-672|size=128,128|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=āā description|objects=āā object
 room|id=2|z=0|name=Cave|subtitle=|pos=-320,-672|size=128,128|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=āā|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=0x101 region, red
@@ -1955,7 +1955,7 @@ connection|id=12|z=0|name=|style=Solid|flow=TwoWay|color=#00FFFFFF|texts=“Smar
 counts|rooms=9|connections=8|labels=0|elements=17
 bounds|x=-322|y=-226|w=612|h=452
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FF34A853|endRoom=#FF202124
 regions|NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=Ellipse|subtitle=|pos=-64,-32|size=96,64|shape=Ellipse|corners=15,15,15,15|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
 room|id=2|z=0|name=NNE Room|subtitle=|pos=32,-192|size=96,64|shape=Ellipse|corners=15,15,15,15|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
@@ -1979,7 +1979,7 @@ connection|id=17|z=0|name=|style=Solid|flow=TwoWay|color=#00FFFFFF|texts=start,m
 counts|rooms=9|connections=8|labels=0|elements=17
 bounds|x=-322|y=-258|w=612|h=516
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FF34A853|endRoom=#FF202124
 regions|NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=Ellipse|subtitle=|pos=-64,-32|size=96,64|shape=Ellipse|corners=15,15,15,15|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
 room|id=2|z=0|name=Northeast Room|subtitle=|pos=160,-224|size=96,64|shape=Ellipse|corners=15,15,15,15|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
@@ -2003,7 +2003,7 @@ connection|id=17|z=0|name=|style=Solid|flow=TwoWay|color=#00FFFFFF|texts=start,m
 counts|rooms=12|connections=1|labels=0|elements=13
 bounds|x=-258|y=-162|w=676|h=612
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FF202124
 regions|NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=Extended characters generally work displaying, but exporting code is trickier.|subtitle=Room subtitles are in caps, items are in lowercase|pos=-224,-128|size=608,64|shape=SquareCorners|corners=15,15,15,15|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
 room|id=2|z=0|name=Unicode c0-c6 e0-e6 (a's)|subtitle=ÀÁÂÃÄÅÆ|pos=-224,-32|size=160,64|shape=SquareCorners|corners=15,15,15,15|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=àáâãäåæ
@@ -2023,7 +2023,7 @@ connection|id=15|z=0|name=|style=Solid|flow=TwoWay|color=#00FFFFFF|texts=génér
 counts|rooms=36|connections=36|labels=0|elements=72
 bounds|x=-930|y=-834|w=964|h=964
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FF34A853|endRoom=#FF202124
 regions|NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=Cave|subtitle=|pos=-256,-160|size=64,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#FF00FF00@BottomRight|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
 room|id=2|z=0|name=Cave|subtitle=|pos=-128,-160|size=128,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#FF00FF00@BottomRight|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
@@ -2102,7 +2102,7 @@ connection|id=72|z=0|name=|style=Solid|flow=TwoWay|color=#00FFFFFF|texts=,,|door
 counts|rooms=9|connections=12|labels=0|elements=21
 bounds|x=-290|y=-194|w=484|h=388
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FF34A853|endRoom=#FF202124
 regions|NoRegion:#FFFF8000:#FF0000FF
 room|id=1|z=0|name=Top|subtitle=|pos=-96,-160|size=96,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=NoRegion|flags=dark|fill=#00FFFFFF|second=#FFFF0000@Top|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
 room|id=2|z=0|name=Top Left|subtitle=|pos=-256,-160|size=96,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=NoRegion|flags=dark|fill=#00FFFFFF|second=#FFFF0000@TopLeft|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
@@ -2130,7 +2130,7 @@ connection|id=21|z=0|name=|style=Solid|flow=TwoWay|color=#00FFFFFF|texts=,,|door
 counts|rooms=9|connections=12|labels=0|elements=21
 bounds|x=-290|y=-194|w=484|h=388
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FF34A853|endRoom=#FF202124
 regions|NoRegion:#FFFF8000:#FF0000FF
 room|id=1|z=0|name=Top|subtitle=|pos=-96,-160|size=96,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#FFFF0000@Top|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
 room|id=2|z=0|name=Top Left|subtitle=|pos=-256,-160|size=96,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#FFFF0000@TopLeft|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
@@ -2158,7 +2158,7 @@ connection|id=21|z=0|name=|style=Solid|flow=TwoWay|color=#00FFFFFF|texts=,,|door
 counts|rooms=9|connections=12|labels=0|elements=21
 bounds|x=-290|y=-194|w=484|h=388
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FF34A853|endRoom=#FF202124
 regions|NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=Top|subtitle=|pos=-96,-160|size=96,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#FFFF0000@Top|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
 room|id=2|z=0|name=Top Left|subtitle=|pos=-256,-160|size=96,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#FFFF0000@TopLeft|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
@@ -2186,7 +2186,7 @@ connection|id=21|z=0|name=|style=Solid|flow=TwoWay|color=#00FFFFFF|texts=,,|door
 counts|rooms=4|connections=4|labels=0|elements=8
 bounds|x=-162|y=-194|w=356|h=292
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FF34A853|endRoom=#FF202124
 regions|NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=Room|subtitle=Subtitle|pos=-128,-160|size=96,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=Objects
 room|id=2|z=0|name=Cave|subtitle=|pos=64,-160|size=96,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
@@ -2201,7 +2201,7 @@ connection|id=8|z=0|name=|style=Solid|flow=TwoWay|color=#00FFFFFF|texts=,Room de
 counts|rooms=4|connections=4|labels=0|elements=8
 bounds|x=-162|y=-194|w=356|h=292
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FF34A853|endRoom=#FF202124
 regions|NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=Room|subtitle=Subtitle|pos=-128,-160|size=96,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=Objects
 room|id=2|z=0|name=Cave|subtitle=|pos=64,-160|size=96,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
@@ -2216,7 +2216,7 @@ connection|id=8|z=0|name=|style=Solid|flow=TwoWay|color=#00FFFFFF|texts=,Room de
 counts|rooms=4|connections=4|labels=0|elements=8
 bounds|x=-162|y=-194|w=356|h=292
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FF34A853|endRoom=#FF202124
 regions|NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=Room|subtitle=Subtitle|pos=-128,-160|size=96,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=Objects
 room|id=2|z=0|name=Cave|subtitle=|pos=64,-160|size=96,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
@@ -2231,7 +2231,7 @@ connection|id=8|z=0|name=|style=Solid|flow=TwoWay|color=#00FFFFFF|texts=,Room de
 counts|rooms=12|connections=15|labels=0|elements=27
 bounds|x=-98|y=-290|w=484|h=580
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FF34A853|endRoom=#FF202124
 regions|Central:#FFFF0000:#FF000000;Diagonal:#FFFFFF00:#FF0080FF;Edge:#FF0000FF:#FFFFFF00;NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=2 passages down|subtitle=|pos=-64,0|size=96,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=Diagonal|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
 room|id=2|z=0|name=Edge|subtitle=|pos=-64,-128|size=96,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=Edge|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=West|objectsCustom=no:0:0|descriptions=|objects=Blue bkgd\r\nYellow text\r\nLeft aligned
@@ -2265,7 +2265,7 @@ connection|id=27|z=0|name=|style=Solid|flow=TwoWay|color=#00FFFFFF|texts=,,|door
 counts|rooms=12|connections=15|labels=0|elements=27
 bounds|x=-98|y=-290|w=484|h=580
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FF34A853|endRoom=#FF202124
 regions|Central:#FFFF0000:#FF000000;Diagonal:#FFFFFF00:#FF0080FF;Edge:#FF0000FF:#FFFFFF00;NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=2 passages down|subtitle=|pos=-64,0|size=96,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=Diagonal|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
 room|id=2|z=0|name=Edge|subtitle=|pos=-64,-128|size=96,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=Edge|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=West|objectsCustom=no:0:0|descriptions=|objects=Blue bkgd\r\nYellow text\r\nLeft aligned
@@ -2299,7 +2299,7 @@ connection|id=27|z=0|name=|style=Solid|flow=TwoWay|color=#00FFFFFF|texts=,,|door
 counts|rooms=12|connections=15|labels=0|elements=27
 bounds|x=-98|y=-290|w=484|h=580
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FF34A853|endRoom=#FF202124
 regions|Central:#FFFF0000:#FF000000;Diagonal:#FFFFFF00:#FF0080FF;Edge:#FF0000FF:#FFFFFF00;NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=2 passages down|subtitle=|pos=-64,0|size=96,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=Diagonal|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
 room|id=2|z=0|name=Edge|subtitle=|pos=-64,-128|size=96,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=Edge|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=West|objectsCustom=no:0:0|descriptions=|objects=Blue bkgd\r\nYellow text\r\nLeft aligned
@@ -2333,7 +2333,7 @@ connection|id=27|z=0|name=|style=Solid|flow=TwoWay|color=#00FFFFFF|texts=,,|door
 counts|rooms=12|connections=15|labels=0|elements=27
 bounds|x=-98|y=-290|w=484|h=580
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FF34A853|endRoom=#FF202124
 regions|Central:#FFFF0000:#FF000000;Diagonal:#FFFFFF00:#FF0080FF;Edge:#FF0000FF:#FFFFFF00;NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=2 passages down|subtitle=|pos=-64,0|size=96,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=Diagonal|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
 room|id=2|z=0|name=Edge|subtitle=|pos=-64,-128|size=96,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=Edge|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=West|objectsCustom=no:0:0|descriptions=|objects=Blue bkgd\r\nYellow text\r\nLeft aligned
@@ -2367,7 +2367,7 @@ connection|id=27|z=0|name=|style=Solid|flow=TwoWay|color=#00FFFFFF|texts=,,|door
 counts|rooms=4|connections=4|labels=0|elements=8
 bounds|x=-162|y=-194|w=356|h=292
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FF34A853|endRoom=#FF202124
 regions|NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=Room|subtitle=Subtitle|pos=-128,-160|size=96,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=Objects
 room|id=2|z=0|name=Cave|subtitle=|pos=64,-160|size=96,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
@@ -2398,7 +2398,7 @@ connection|id=3|z=0|name=|style=Solid|flow=TwoWay|color=#00FFFFFF|texts=,,|door=
 counts|rooms=7|connections=8|labels=0|elements=15
 bounds|x=-258|y=-226|w=484|h=420
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFE0E0E0|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FFC0C0C0|grid=#FFE0E0E0|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFE0E0E0|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FFC0C0C0|grid=#FFE0E0E0|startRoom=#FF34A853|endRoom=#FF202124
 regions|NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=Grid #e0e0e0 to show white|subtitle=|pos=-224,64|size=96,96|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
 room|id=2|z=0|name=yellow purple|subtitle=white to south|pos=-224,-64|size=96,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
@@ -2420,7 +2420,7 @@ connection|id=20|z=0|name=|style=Solid|flow=TwoWay|color=#FF808080|texts=,,|door
 counts|rooms=16|connections=8|labels=0|elements=24
 bounds|x=-642|y=-2|w=804|h=868
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FF202124
 regions|NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=From-1|subtitle=|pos=-224,224|size=96,64|shape=SquareCorners|corners=15,15,15,15|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
 room|id=2|z=0|name=To-1|subtitle=|pos=32,224|size=96,64|shape=SquareCorners|corners=15,15,15,15|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
@@ -2451,7 +2451,7 @@ connection|id=24|z=0|name=|style=Solid|flow=TwoWay|color=#00FFFFFF|texts=up,midd
 counts|rooms=9|connections=8|labels=0|elements=17
 bounds|x=-738|y=-226|w=548|h=452
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FF34A853|endRoom=#FF202124
 regions|NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=Cave|subtitle=|pos=-512,-32|size=96,64|shape=SquareCorners|corners=15,15,15,15|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
 room|id=2|z=0|name=Cave|subtitle=|pos=-320,-192|size=96,64|shape=SquareCorners|corners=15,15,15,15|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
@@ -2475,7 +2475,7 @@ connection|id=17|z=0|name=|style=Solid|flow=TwoWay|color=#00FFFFFF|texts=up,midd
 counts|rooms=8|connections=8|labels=0|elements=16
 bounds|x=-353|y=-257|w=642|h=514
 settings|grid=32|snap=yes|origin=yes|lineWidth=1|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FF34A853|endRoom=#FF202124
 regions|NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=Cave|subtitle=|pos=-160,-224|size=96,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
 room|id=2|z=0|name=Cave|subtitle=|pos=0,-224|size=96,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
@@ -2498,7 +2498,7 @@ connection|id=16|z=0|name=|style=Solid|flow=TwoWay|color=#00FFFFFF|texts=,,|door
 counts|rooms=8|connections=8|labels=0|elements=16
 bounds|x=-354|y=-258|w=644|h=516
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FF34A853|endRoom=#FF202124
 regions|NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=Cave|subtitle=|pos=-160,-224|size=96,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
 room|id=2|z=0|name=Cave|subtitle=|pos=0,-224|size=96,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
@@ -2521,7 +2521,7 @@ connection|id=16|z=0|name=|style=Solid|flow=TwoWay|color=#00FFFFFF|texts=,,|door
 counts|rooms=8|connections=8|labels=0|elements=16
 bounds|x=-356|y=-260|w=648|h=520
 settings|grid=32|snap=yes|origin=yes|lineWidth=4|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FF34A853|endRoom=#FF202124
 regions|NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=Cave|subtitle=|pos=-160,-224|size=96,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
 room|id=2|z=0|name=Cave|subtitle=|pos=0,-224|size=96,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
@@ -2544,7 +2544,7 @@ connection|id=16|z=0|name=|style=Solid|flow=TwoWay|color=#00FFFFFF|texts=,,|door
 counts|rooms=9|connections=12|labels=0|elements=21
 bounds|x=-162|y=-226|w=580|h=676
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFC0C0C0|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFC0C0C0|startRoom=#FFADFF2F|endRoom=#FF202124
 regions|NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=Cave|subtitle=subtitle subtitle subtitle subtitle |pos=64,-192|size=128,160|shape=SquareCorners|corners=15,15,15,15|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
 room|id=2|z=0|name=Cave|subtitle=subtitle subtitle subtitle subtitle subtitle subtitle |pos=-128,-192|size=128,160|shape=SquareCorners|corners=15,15,15,15|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
@@ -2572,7 +2572,7 @@ connection|id=21|z=0|name=|style=Solid|flow=TwoWay|color=#00FFFFFF|texts=,,|door
 counts|rooms=9|connections=12|labels=0|elements=21
 bounds|x=-130|y=-226|w=484|h=676
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFC0C0C0|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFC0C0C0|startRoom=#FFADFF2F|endRoom=#FF202124
 regions|NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=Cave|subtitle=subtitle subtitle subtitle subtitle |pos=64,-192|size=96,160|shape=SquareCorners|corners=15,15,15,15|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
 room|id=2|z=0|name=Cave|subtitle=subtitle subtitle subtitle subtitle subtitle subtitle |pos=-96,-192|size=96,160|shape=SquareCorners|corners=15,15,15,15|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
@@ -2600,7 +2600,7 @@ connection|id=21|z=0|name=|style=Solid|flow=TwoWay|color=#00FFFFFF|texts=,,|door
 counts|rooms=11|connections=20|labels=0|elements=31
 bounds|x=-802|y=-514|w=1028|h=548
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FF34A853|endRoom=#FF202124
 regions|NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=West CAve|subtitle=|pos=-224,-160|size=96,64|shape=SquareCorners|corners=15,15,15,15|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
 room|id=2|z=0|name=East Cave|subtitle=|pos=-64,-160|size=96,64|shape=SquareCorners|corners=15,15,15,15|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
@@ -2638,7 +2638,7 @@ connection|id=30|z=0|name=|style=Solid|flow=TwoWay|color=#00FFFFFF|texts=,,|door
 counts|rooms=7|connections=26|labels=0|elements=33
 bounds|x=-320|y=-610|w=674|h=706
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FF34A853|endRoom=#FF202124
 regions|NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=Unconnected|subtitle=|pos=-256,-256|size=96,64|shape=SquareCorners|corners=15,15,15,15|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
 room|id=2|z=0|name=Dangling|subtitle=|pos=-256,-96|size=128,128|shape=SquareCorners|corners=15,15,15,15|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
@@ -2678,7 +2678,7 @@ connection|id=33|z=0|name=|style=Solid|flow=TwoWay|color=#00FFFFFF|texts=,,|door
 counts|rooms=1|connections=0|labels=0|elements=1
 bounds|x=-290|y=-98|w=580|h=292
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FF34A853|endRoom=#FF202124
 regions|NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=Help Menu Test File|subtitle=|pos=-256,-64|size=512,224|shape=SquareCorners|corners=15,15,15,15|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=WestSouthWest|objectsCustom=no:0:0|descriptions=|objects=F1 should take you to the online help at http://www.trizbort.com/Docs/index.shtml\r\nAlt-H O should do likewise.\r\nAlt-H A should give you an "about" pop-up box you can scroll through
 
@@ -2686,7 +2686,7 @@ room|id=1|z=0|name=Help Menu Test File|subtitle=|pos=-256,-64|size=512,224|shape
 counts|rooms=13|connections=16|labels=0|elements=29
 bounds|x=-642|y=-674|w=1092|h=676
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FF34A853|endRoom=#FF202124
 regions|NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=Plain|subtitle=|pos=-160,-96|size=96,64|shape=SquareCorners|corners=15,15,15,15|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
 room|id=2|z=0|name=Plain Tall|subtitle=|pos=-160,-480|size=96,320|shape=SquareCorners|corners=15,15,15,15|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
@@ -2722,7 +2722,7 @@ connection|id=28|z=0|name=|style=Solid|flow=TwoWay|color=#00FFFFFF|texts=,,|door
 counts|rooms=4|connections=2|labels=0|elements=6
 bounds|x=-738|y=-706|w=484|h=484
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FF34A853|endRoom=#FF202124
 regions|A:#FFFFFF00:#FF191970;B:#FF00FF00:#FF191970;NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=Swapping test cases|subtitle=|pos=-704,-672|size=416,320|shape=RoundedCorners|corners=15,15,15,15|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=WestSouthWest|objectsCustom=no:0:0|descriptions=|objects=Highlight A. Verify the Edit:Swap items are disabled.\r\nHit W, ctrl-W, shift-W, alt-w. Verify nothing happens.\r\nControl-click B. Verify the Edit:Swap items are disabled.\r\nVerify W toggles objects\r\nVerify ctrl-w toggles room names\r\nVerify shift-w toggles formatting (red/purple fills and border should flip)\r\nVerify alt-w toggles regions (yellow vs green)\r\nHighlight all 3 rooms and verify Edit:swap items are disabled.\r\nVerify nothing flips on W, ctrl-w, shift-w, alt-w.
 room|id=2|z=0|name=A|subtitle=|pos=-704,-320|size=96,64|shape=SquareCorners|corners=15,15,15,15|borderStyle=Solid|region=A|flags=|fill=#00FFFFFF|second=#FFFF0000@BottomRight|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=Object A\r\nObject A2
@@ -2735,7 +2735,7 @@ connection|id=6|z=0|name=|style=Solid|flow=TwoWay|color=#00FFFFFF|texts=up,,down
 counts|rooms=3|connections=0|labels=0|elements=3
 bounds|x=-290|y=-34|w=580|h=1124
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=no|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FF34A853|endRoom=#FF202124
 regions|NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=View Menu Test File|subtitle=|pos=-256,416|size=512,224|shape=SquareCorners|corners=15,15,15,15|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=WestSouthWest|objectsCustom=no:0:0|descriptions=|objects=Typing + and - should zoom in and out.\r\nWe will test the mouse wheel in "tools" as there's a special option there.\r\nctrl-home should zoom out so you can see all 3 rooms.\r\nhome should zoom in so you are at 100%.\r\nAlt-V-5, Alt-V-1 and Alt-V-2 should zoom to 50%, 100% and 200%.\r\nYou can hit Alt-V-M to toggle the mini-map in the upper right. Do so twice.
 room|id=2|z=0|name=Room to test zoom|subtitle=|pos=-256,0|size=512,352|shape=SquareCorners|corners=15,15,15,15|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=WestSouthWest|objectsCustom=no:0:0|descriptions=|objects=
@@ -2745,7 +2745,7 @@ room|id=3|z=0|name=Room to test zoom|subtitle=|pos=-256,704|size=512,352|shape=S
 counts|rooms=4|connections=4|labels=0|elements=8
 bounds|x=-130|y=-258|w=612|h=516
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFC0C0C0|border=#FF008000|line=#FF8000FF|selectedLine=#FFFF80FF|hoverLine=#FF80FFFF|subtitle=#FF191970|smallText=#FFFFFF00|lineText=#FF00FF00|grid=#FF000000|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFC0C0C0|border=#FF008000|line=#FF8000FF|selectedLine=#FFFF80FF|hoverLine=#FF80FFFF|subtitle=#FF191970|smallText=#FFFFFF00|lineText=#FF00FF00|grid=#FF000000|startRoom=#FF34A853|endRoom=#FF202124
 regions|NoRegion:#FFFFFFFF:#FF0000FF;Region1:#FFFFFFFF:#FFFF8000
 room|id=1|z=0|name=Yellow object text below. Create new region, Orange room text|subtitle=|pos=-96,64|size=192,160|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=Object text is yellow
 room|id=2|z=0|name=Green Borders|subtitle=Grey canvas black grid|pos=-96,-224|size=192,160|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
@@ -2760,7 +2760,7 @@ connection|id=8|z=0|name=|style=Solid|flow=TwoWay|color=#00FFFFFF|texts=,,|door=
 counts|rooms=1|connections=2|labels=0|elements=3
 bounds|x=-354|y=-352|w=708|h=386
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FF34A853|endRoom=#FF202124
 regions|NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=Dead End Only Room|subtitle=|pos=-320,-224|size=640,224|shape=SquareCorners|corners=15,15,15,15|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=WestSouthWest|objectsCustom=no:0:0|descriptions=|objects=Despite its connectors, we should see that there is 1 dead end in the map statistics.
 connection|id=2|z=0|name=|style=Solid|flow=TwoWay|color=#00FFFFFF|texts=,,|door=none|vertices=1:s:0,0>1:ssw:-160,0|curve=0,0>0,32;0,32>-176,32;-176,32>-160,0
@@ -2770,7 +2770,7 @@ connection|id=3|z=0|name=|style=Solid|flow=TwoWay|color=#00FFFFFF|texts=,,|door=
 counts|rooms=5|connections=4|labels=0|elements=9
 bounds|x=-226|y=-226|w=484|h=388
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FF34A853|endRoom=#FF202124
 regions|NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=Dead End Start Room|subtitle=|pos=-32,-64|size=96,64|shape=SquareCorners|corners=15,15,15,15|borderStyle=Solid|region=NoRegion|flags=start|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
 room|id=2|z=0|name=N|subtitle=|pos=-32,-192|size=96,64|shape=SquareCorners|corners=15,15,15,15|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
@@ -2786,7 +2786,7 @@ connection|id=10|z=0|name=|style=Solid|flow=TwoWay|color=#00FFFFFF|texts=,,|door
 counts|rooms=11|connections=10|labels=0|elements=21
 bounds|x=-386|y=-226|w=772|h=420
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FF34A853|endRoom=#FF202124
 regions|NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=Cave 1|subtitle=|pos=-64,-32|size=96,64|shape=SquareCorners|corners=15,15,15,15|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
 room|id=2|z=0|name=Cave 2|subtitle=|pos=96,-32|size=96,64|shape=SquareCorners|corners=15,15,15,15|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
@@ -2814,7 +2814,7 @@ connection|id=20|z=0|name=|style=Solid|flow=OneWay|color=#00FFFFFF|texts=,,|door
 counts|rooms=10|connections=9|labels=0|elements=19
 bounds|x=-162|y=-322|w=514|h=548
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FF34A853|endRoom=#FF202124
 regions|Green:#FF008000:#FF191970;NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=Unconnected|subtitle=|pos=-128,-128|size=96,64|shape=SquareCorners|corners=15,15,15,15|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
 room|id=2|z=0|name=Unconnected w/dangling|subtitle=|pos=192,-128|size=96,64|shape=SquareCorners|corners=15,15,15,15|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
@@ -2840,7 +2840,7 @@ connection|id=19|z=0|name=|style=Solid|flow=OneWay|color=#00FFFFFF|texts=,,|door
 counts|rooms=9|connections=8|labels=0|elements=17
 bounds|x=-162|y=-162|w=484|h=388
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FF34A853|endRoom=#FF202124
 regions|NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=Cave|subtitle=|pos=32,0|size=96,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
 room|id=2|z=0|name=NW object placement|subtitle=|pos=-128,-128|size=96,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=NorthNorthWest|objectsCustom=no:0:0|descriptions=|objects=Something
@@ -2864,7 +2864,7 @@ connection|id=17|z=0|name=|style=Solid|flow=TwoWay|color=#00FFFFFF|texts=,,|door
 counts|rooms=2|connections=1|labels=0|elements=3
 bounds|x=-322|y=-226|w=452|h=132
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=no|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FF202124
 regions|NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=Test Room|subtitle=|pos=-288,-192|size=96,64|shape=SquareCorners|corners=15,15,15,15|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=Mr Jones[m]\r\n  Hat\r\n    Hatband\r\n  fishbowl\r\n    goldfish\r\nMrs Jones[f]\r\n  rabbit
 room|id=2|z=0|name=cave|subtitle=|pos=0,-192|size=96,64|shape=SquareCorners|corners=15,15,15,15|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
@@ -2874,7 +2874,7 @@ connection|id=3|z=0|name=|style=Solid|flow=TwoWay|color=#00FFFFFF|texts=,,|door=
 counts|rooms=2|connections=16|labels=0|elements=18
 bounds|x=-130|y=-226|w=228|h=420
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FF34A853|endRoom=#FF202124
 regions|NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=Plain lines|subtitle=Created with alt-numpad-arrows|pos=-96,-192|size=160,96|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
 room|id=10|z=0|name=Formatted lines|subtitle=|pos=-96,32|size=160,128|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=NW=dotted NE=one way to\r\nSW=one way from\r\nSE=red
@@ -2899,7 +2899,7 @@ connection|id=18|z=0|name=|style=Solid|flow=TwoWay|color=#00FFFFFF|texts=,,|door
 counts|rooms=22|connections=0|labels=0|elements=22
 bounds|x=-290|y=-386|w=740|h=740
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FF202124
 regions|NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=Test Room|subtitle=|pos=-32,-224|size=96,64|shape=SquareCorners|corners=15,15,15,15|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=desc|objects=
 room|id=2|z=0|name=Test Room|subtitle=|pos=-128,-224|size=64,64|shape=SquareCorners|corners=15,15,15,15|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=desc|objects=Mr Jones\r\n hat\r\n  hatband\r\n goldfish-bowl\r\n  goldfish\r\nMrs Jones\r\n rabbit
@@ -2928,7 +2928,7 @@ room|id=22|z=0|name=Rounded Edges|subtitle=|pos=-256,160|size=96,160|shape=Round
 counts|rooms=2|connections=1|labels=0|elements=3
 bounds|x=-130|y=-130|w=324|h=132
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FF202124
 regions|NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=Cave|subtitle=|pos=-96,-96|size=96,64|shape=SquareCorners|corners=15,15,15,15|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=Fred[m!]\r\nWilma[f!]\r\nPat[p!]\r\nMice[2]\r\nMess[1]\r\nOven[c]\r\nTable[u]\r\nWindow[s]
 room|id=2|z=0|name=Error Room|subtitle=|pos=64,-96|size=96,64|shape=SquareCorners|corners=15,15,15,15|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=Genders[fm]\r\nGenders[mp]\r\nGenders[fp]\r\nOddperson[pc]\r\nOddperson[ps]\r\nOddperson[pu]\r\nSingplur[12]
@@ -2938,7 +2938,7 @@ connection|id=3|z=0|name=|style=Solid|flow=TwoWay|color=#00FFFFFF|texts=,,|door=
 counts|rooms=3|connections=1|labels=0|elements=4
 bounds|x=-162|y=-226|w=324|h=228
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF000000|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF000000|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FF202124
 regions|NoRegion:#FFFFFFFF:#FF000000;Tèlèviseur:#FFFFFFFF:#FF191970;Téléviseur:#FFFFFFFF:#FF191970
 room|id=1|z=0|name=Accent ague|subtitle=|pos=-128,-96|size=96,64|shape=SquareCorners|corners=15,15,15,15|borderStyle=Solid|region=Téléviseur|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
 room|id=2|z=0|name=Accent grave|subtitle=|pos=32,-96|size=96,64|shape=SquareCorners|corners=15,15,15,15|borderStyle=Solid|region=Tèlèviseur|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
@@ -2949,7 +2949,7 @@ connection|id=3|z=0|name=|style=Solid|flow=TwoWay|color=#00FFFFFF|texts=,,|door=
 counts|rooms=3|connections=1|labels=0|elements=4
 bounds|x=-162|y=-226|w=324|h=228
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF000000|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF000000|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FF202124
 regions|NoRegion:#FFFFFFFF:#FF000000;Téléviseur:#FFFF8000:#FF000000
 room|id=1|z=0|name=No Region|subtitle=|pos=-128,-96|size=96,64|shape=SquareCorners|corners=15,15,15,15|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
 room|id=2|z=0|name=Accented Region|subtitle=|pos=32,-96|size=96,64|shape=SquareCorners|corners=15,15,15,15|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
@@ -2960,7 +2960,7 @@ connection|id=3|z=0|name=|style=Solid|flow=TwoWay|color=#00FFFFFF|texts=,,|door=
 counts|rooms=2|connections=16|labels=0|elements=18
 bounds|x=-418|y=-34|w=420|h=196
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FF34A853|endRoom=#FF202124
 regions|NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=Cave|subtitle=|pos=-384,0|size=128,128|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
 room|id=10|z=0|name=Cave|subtitle=|pos=-160,0|size=128,128|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
@@ -2985,7 +2985,7 @@ connection|id=18|z=0|name=|style=Solid|flow=TwoWay|color=#00FFFFFF|texts=,,|door
 counts|rooms=10|connections=0|labels=0|elements=10
 bounds|x=-546|y=-482|w=484|h=452
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FF34A853|endRoom=#FF202124
 regions|NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=Cave|subtitle=|pos=-224,-192|size=64,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
 room|id=2|z=0|name=Cave|subtitle=|pos=-128,-192|size=0,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
@@ -3102,7 +3102,7 @@ room|id=1|z=0|name=Start Room: room stats should give 1 dead end, this one.|subt
 counts|rooms=25|connections=0|labels=0|elements=25
 bounds|x=-418|y=-162|w=804|h=644
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FF34A853|endRoom=#FF202124
 regions|NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=1|subtitle=|pos=-384,-128|size=96,64|shape=RoundedCorners|corners=1,1,1,1|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
 room|id=2|z=0|name=2|subtitle=|pos=-224,-128|size=96,64|shape=RoundedCorners|corners=2,2,2,2|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
@@ -3134,7 +3134,7 @@ room|id=48|z=0|name=25|subtitle=|pos=256,384|size=96,64|shape=RoundedCorners|cor
 counts|rooms=9|connections=8|labels=0|elements=17
 bounds|x=-322|y=-226|w=612|h=452
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FF34A853|endRoom=#FF202124
 regions|NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=Rounded|subtitle=|pos=-64,-32|size=96,64|shape=RoundedCorners|corners=15,15,15,15|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
 room|id=2|z=0|name=NNE Room|subtitle=|pos=32,-192|size=96,64|shape=RoundedCorners|corners=15,15,15,15|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
@@ -3158,7 +3158,7 @@ connection|id=17|z=0|name=|style=Solid|flow=TwoWay|color=#00FFFFFF|texts=start,m
 counts|rooms=9|connections=8|labels=0|elements=17
 bounds|x=-322|y=-258|w=612|h=516
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FF34A853|endRoom=#FF202124
 regions|NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=Rounded|subtitle=|pos=-64,-32|size=96,64|shape=RoundedCorners|corners=15,15,15,15|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
 room|id=2|z=0|name=Northeast Room|subtitle=|pos=160,-224|size=96,64|shape=RoundedCorners|corners=15,15,15,15|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
@@ -3182,7 +3182,7 @@ connection|id=17|z=0|name=|style=Solid|flow=TwoWay|color=#00FFFFFF|texts=start,m
 counts|rooms=9|connections=16|labels=0|elements=25
 bounds|x=-194|y=-194|w=484|h=388
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FF34A853|endRoom=#FF202124
 regions|NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=Cave|subtitle=|pos=0,-32|size=96,64|shape=SquareCorners|corners=15,15,15,15|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
 room|id=2|z=0|name=Cave|subtitle=|pos=160,-32|size=96,64|shape=SquareCorners|corners=15,15,15,15|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
@@ -3214,7 +3214,7 @@ connection|id=25|z=0|name=|style=Solid|flow=TwoWay|color=#00FFFFFF|texts=,,|door
 counts|rooms=9|connections=8|labels=0|elements=17
 bounds|x=-258|y=-258|w=548|h=580
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FF34A853|endRoom=#FF202124
 regions|NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=Cave|subtitle=|pos=-32,0|size=96,64|shape=SquareCorners|corners=15,15,15,15|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
 room|id=2|z=0|name=Cave|subtitle=|pos=-224,-96|size=96,64|shape=SquareCorners|corners=15,15,15,15|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
@@ -3238,7 +3238,7 @@ connection|id=17|z=0|name=|style=Solid|flow=TwoWay|color=#00FFFFFF|texts=,,|door
 counts|rooms=5|connections=4|labels=0|elements=9
 bounds|x=-194|y=-162|w=484|h=388
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FF34A853|endRoom=#FF202124
 regions|NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=Cave|subtitle=|pos=0,0|size=96,64|shape=SquareCorners|corners=15,15,15,15|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
 room|id=2|z=0|name=Cave|subtitle=|pos=160,0|size=96,64|shape=SquareCorners|corners=15,15,15,15|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
@@ -3254,7 +3254,7 @@ connection|id=9|z=0|name=|style=Solid|flow=TwoWay|color=#00FFFFFF|texts=,,|door=
 counts|rooms=9|connections=0|labels=0|elements=9
 bounds|x=-322|y=-194|w=324|h=324
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FF34A853|endRoom=#FF202124
 regions|NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=X|subtitle=|pos=-288,-160|size=32,32|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
 room|id=2|z=0|name=Cave|subtitle=|pos=-224,-160|size=64,32|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
@@ -3270,7 +3270,7 @@ room|id=9|z=0|name=Cave|subtitle=|pos=-288,0|size=32,96|shape=SquareCorners|corn
 counts|rooms=17|connections=24|labels=0|elements=41
 bounds|x=-434|y=-274|w=964|h=612
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=16|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FF34A853|endRoom=#FF202124
 regions|NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=Cave|subtitle=|pos=0,0|size=96,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
 room|id=2|z=0|name=Cave|subtitle=|pos=32,-256|size=96,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
@@ -3318,7 +3318,7 @@ connection|id=41|z=0|name=|style=Solid|flow=TwoWay|color=#00FFFFFF|texts=,,|door
 counts|rooms=17|connections=24|labels=0|elements=41
 bounds|x=-450|y=-290|w=996|h=644
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FF34A853|endRoom=#FF202124
 regions|NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=Cave|subtitle=|pos=0,0|size=96,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
 room|id=2|z=0|name=Cave|subtitle=|pos=32,-256|size=96,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
@@ -3366,7 +3366,7 @@ connection|id=41|z=0|name=|style=Solid|flow=TwoWay|color=#00FFFFFF|texts=,,|door
 counts|rooms=17|connections=24|labels=0|elements=41
 bounds|x=-466|y=-306|w=1028|h=676
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=48|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FF34A853|endRoom=#FF202124
 regions|NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=Cave|subtitle=|pos=0,0|size=96,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
 room|id=2|z=0|name=Cave|subtitle=|pos=32,-256|size=96,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
@@ -3414,7 +3414,7 @@ connection|id=41|z=0|name=|style=Solid|flow=TwoWay|color=#00FFFFFF|texts=,,|door
 counts|rooms=2|connections=1|labels=0|elements=3
 bounds|x=-98|y=-66|w=324|h=132
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FF8000FF|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FF8000FF|endRoom=#FF202124
 regions|NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=Start (Purple)|subtitle=|pos=-64,-32|size=96,64|shape=SquareCorners|corners=15,15,15,15|borderStyle=Solid|region=NoRegion|flags=start|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
 room|id=2|z=0|name=Ending Room|subtitle=|pos=96,-32|size=96,64|shape=SquareCorners|corners=15,15,15,15|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
@@ -3424,7 +3424,7 @@ connection|id=3|z=0|name=|style=Solid|flow=TwoWay|color=#00FFFFFF|texts=,,|door=
 counts|rooms=1|connections=1|labels=0|elements=2
 bounds|x=-192|y=-192|w=322|h=290
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FF34A853|endRoom=#FF202124
 regions|NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=Cave|subtitle=|pos=0,0|size=96,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
 connection|id=2|z=0|name=|style=Solid|flow=TwoWay|color=#00FFFFFF|texts=,,|door=none|vertices=1:nw:0,0>point:-192,-192|curve=0,0>-32,-32;-32,-32>-192,-192
@@ -3433,7 +3433,7 @@ connection|id=2|z=0|name=|style=Solid|flow=TwoWay|color=#00FFFFFF|texts=,,|door=
 counts|rooms=2|connections=1|labels=0|elements=3
 bounds|x=-34|y=-34|w=196|h=388
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FF34A853|endRoom=#FF202124
 regions|NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=Name|subtitle=Subtitle|pos=0,0|size=128,96|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=WestSouthWest|objectsCustom=no:0:0|descriptions=|objects=Objects
 room|id=2|z=0|name=Ctrl-a, ctrl-c, ctrl-v|subtitle=|pos=0,224|size=128,96|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
@@ -3443,7 +3443,7 @@ connection|id=3|z=0|name=|style=Solid|flow=TwoWay|color=#00FFFFFF|texts=start,mi
 counts|rooms=4|connections=4|labels=0|elements=8
 bounds|x=62|y=-290|w=612|h=516
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=20|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FF34A853|endRoom=#FF202124
 regions|NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=Cave|subtitle=|pos=96,-256|size=128,96|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
 room|id=2|z=0|name=Cave|subtitle=|pos=512,-256|size=128,96|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
@@ -3458,7 +3458,7 @@ connection|id=8|z=0|name=|style=Solid|flow=TwoWay|color=#00FFFFFF|texts=offset,o
 counts|rooms=4|connections=4|labels=0|elements=8
 bounds|x=62|y=-290|w=612|h=516
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FF34A853|endRoom=#FF202124
 regions|NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=Cave|subtitle=|pos=96,-256|size=128,96|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
 room|id=2|z=0|name=Cave|subtitle=|pos=512,-256|size=128,96|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
@@ -3473,7 +3473,7 @@ connection|id=8|z=0|name=|style=Solid|flow=TwoWay|color=#00FFFFFF|texts=offset,o
 counts|rooms=4|connections=4|labels=0|elements=8
 bounds|x=62|y=-290|w=612|h=516
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=50|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FF34A853|endRoom=#FF202124
 regions|NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=Cave|subtitle=|pos=96,-256|size=128,96|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
 room|id=2|z=0|name=Cave|subtitle=|pos=512,-256|size=128,96|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=NoRegion|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
@@ -3488,7 +3488,7 @@ connection|id=8|z=0|name=|style=Solid|flow=TwoWay|color=#00FFFFFF|texts=offset,o
 counts|rooms=2|connections=0|labels=0|elements=2
 bounds|x=-450|y=-130|w=324|h=132
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FF202124
 regions|NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=First|subtitle=|pos=-416,-96|size=96,64|shape=SquareCorners|corners=15,15,15,15|borderStyle=Solid|region=NoRegion|flags=start|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
 room|id=2|z=0|name=Second|subtitle=|pos=-256,-96|size=96,64|shape=SquareCorners|corners=15,15,15,15|borderStyle=Solid|region=NoRegion|flags=start|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
@@ -3497,7 +3497,7 @@ room|id=2|z=0|name=Second|subtitle=|pos=-256,-96|size=96,64|shape=SquareCorners|
 counts|rooms=12|connections=15|labels=0|elements=27
 bounds|x=-98|y=-290|w=484|h=580
 settings|grid=32|snap=yes|origin=yes|lineWidth=2|handDrawn=yes|arrow=12|textOffset=4|stalk=32|darkStripe=24|objectOffset=4
-colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FFADFF2F|endRoom=#FFFF0000
+colors|canvas=#FFFFFFFF|border=#FF191970|line=#FF191970|selectedLine=#FFFFD700|hoverLine=#FFFF8C00|subtitle=#FF191970|smallText=#FF191970|lineText=#FF191970|grid=#FFF5F5F5|startRoom=#FF34A853|endRoom=#FF202124
 regions|Central:#FFFF0000:#FF000000;Diagonal:#FFFFFF00:#FF0080FF;Edge:#FF0000FF:#FFFFFF00;NoRegion:#FFFFFFFF:#FF0000FF
 room|id=1|z=0|name=2 passages down|subtitle=|pos=-64,0|size=96,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=Diagonal|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=South|objectsCustom=no:0:0|descriptions=|objects=
 room|id=2|z=0|name=Edge|subtitle=|pos=-64,-128|size=96,64|shape=SquareCorners|corners=1,1,1,1|borderStyle=Solid|region=Edge|flags=|fill=#00FFFFFF|second=#00FFFFFF@Bottom|border=#00FFFFFF|nameColor=#00FFFFFF|subtitleColor=#00FFFFFF|objectColor=#00FFFFFF|objectsPos=West|objectsCustom=no:0:0|descriptions=|objects=Blue bkgd\r\nYellow text\r\nLeft aligned

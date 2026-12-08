@@ -264,7 +264,7 @@ public class MapThemeViewModelTests
             foreach (var part in new[]
                      {
                          ThemeSampleElement.Objects, ThemeSampleElement.RoomName, ThemeSampleElement.Subtitle,
-                         ThemeSampleElement.Room, ThemeSampleElement.Join, ThemeSampleElement.DarkCorner
+                         ThemeSampleElement.Room, ThemeSampleElement.Join
                      })
             {
                 vm.Designer!.Selected = part;
@@ -409,16 +409,51 @@ public class MapThemeViewModelTests
             {
                 var drawn = sample.PartsOf(part);
                 drawn.Count.ShouldBe(2, $"{part}: the Lighthouse's and the Cellar's");
-                // the middle of the Cellar's name; for the border, its left edge, clear of the name and the dark corner
+                // the middle of the Cellar's name; for the border, its left edge, clear of the name
                 var cellar = drawn[1];
                 var point = part == ThemeSampleElement.Room ? new Point(cellar.X + 4, cellar.Bottom - 6) : cellar.Center;
                 sample.HitTest(point).ShouldBe(part);
             }
+        }
+        finally
+        {
+            dialog.Close();
+        }
+    }
 
-            // Lee, 30 Nov 2026: a key says what the Cellar's marks mean, and clicking it chooses the marks
-            var marks = sample.PartsOf(ThemeSampleElement.DarkCorner);
-            marks.Count.ShouldBe(2, "the dark corner and the key");
-            sample.HitTest(marks[1].Center).ShouldBe(ThemeSampleElement.DarkCorner);
+    /// <summary>
+    ///   Lee, 8 Dec 2026: a Start Room beside the End Room, each with its sign; clicking a room or its sign chooses the
+    ///   sign. The End Room has no glow any more.
+    /// </summary>
+    [AvaloniaTest]
+    public void TheStartAndEndRoomsSigns_AreDrawn_AndClickingOneChoosesIt()
+    {
+        var vm = NewViewModel();
+        vm.SelectedEntry = vm.Themes.First(entry => entry.Name == Classic);
+        UseFluentTheme();
+        var dialog = new MapThemeDialog { DataContext = vm, Width = 1120, Height = 740 };
+        dialog.Show();
+        try
+        {
+            for (var i = 0; i < 3; i++)
+            {
+                Dispatcher.UIThread.RunJobs();
+                dialog.UpdateLayout();
+                dialog.CaptureRenderedFrame()?.Dispose();
+            }
+
+            var sample = dialog.FindControl<MapThemePreview>("Sample")!;
+            var start = sample.PartsOf(ThemeSampleElement.StartRoom);
+            start.Count.ShouldBe(2, "the room and its sign");
+            start[0].Contains(start[1].Center).ShouldBeTrue("the sign is in the room's corner");
+            sample.HitTest(start[1].Center).ShouldBe(ThemeSampleElement.StartRoom);
+            sample.HitTest(start[0].Center).ShouldBe(ThemeSampleElement.StartRoom);
+            sample.PartsOf(ThemeSampleElement.Room).Any(room => room.Intersects(start[1]))
+                .ShouldBeFalse("the Lighthouse has no sign now");
+
+            var end = sample.PartsOf(ThemeSampleElement.EndRoom);
+            end.Count.ShouldBe(2, "the room and its sign");
+            sample.HitTest(end[1].Center).ShouldBe(ThemeSampleElement.EndRoom);
         }
         finally
         {

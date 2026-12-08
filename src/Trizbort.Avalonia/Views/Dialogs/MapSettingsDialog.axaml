@@ -316,14 +316,12 @@
                                     </WrapPanel>
                                 </StackPanel>
 
-                                <StackPanel Orientation="Horizontal" Spacing="4" IsVisible="{Binding IsSizedHere}">
+                                <StackPanel Orientation="Horizontal" Spacing="4">
                                     <TextBlock Text="{Binding SizeCaption}" MinWidth="70" VerticalAlignment="Center" />
                                     <Button Content="−" Width="30" Click="OnMarkSmallerClick" AutomationProperties.Name="{l:T mapSettings.smaller}" />
                                     <TextBlock Text="{Binding MarkSize}" MinWidth="34" TextAlignment="Center" VerticalAlignment="Center" />
                                     <Button Content="+" Width="30" Click="OnMarkLargerClick" AutomationProperties.Name="{l:T mapSettings.larger}" />
                                 </StackPanel>
-                                <TextBlock Classes="hint" TextWrapping="Wrap" IsVisible="{Binding IsThemeSized}"
-                                           Text="{l:T mapSettings.darksCornerIsSizedIn}" />
                                 <StackPanel Orientation="Horizontal" Spacing="6">
                                     <TextBlock Text="{l:T mapSettings.colour}" MinWidth="70" VerticalAlignment="Center" />
                                     <controls:ColorPickerButton SelectedColor="{Binding MarkColor}" NoColorText="Border colour" />
