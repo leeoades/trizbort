@@ -56,9 +56,9 @@ public sealed class MapTheme
   [JsonProperty(Required = Required.Default)]
   public bool ObjectsInside { get; set; }
 
-  /// <summary>The start room's sign (<see cref="BadgeSymbol" />). Optional: older themes have Play.</summary>
+  /// <summary>The start room's sign (<see cref="BadgeSymbol" />). Optional: older themes have a pin.</summary>
   [JsonProperty(Required = Required.Default)]
-  public string StartBadge { get; set; } = nameof(BadgeSymbol.Play);
+  public string StartBadge { get; set; } = nameof(BadgeSymbol.Pin);
 
   /// <summary>The end room's sign. Optional: older themes have Flag (they drew a glow, which is gone).</summary>
   [JsonProperty(Required = Required.Default)]
@@ -286,7 +286,7 @@ public sealed class MapTheme
     Settings.ConnectionArrowSize = ArrowSize;
     Settings.TextOffsetFromConnection = TextOffset;
     Settings.ObjectListOffsetFromRoom = ObjectListOffset;
-    Settings.StartBadge = Settings.ReadBadge(StartBadge, BadgeSymbol.Play);
+    Settings.StartBadge = Settings.ReadBadge(StartBadge, BadgeSymbol.Pin);
     Settings.EndBadge = Settings.ReadBadge(EndBadge, BadgeSymbol.Flag);
     Settings.BadgeSize = Math.Clamp(BadgeSize, Settings.MinBadgeSize, Settings.MaxBadgeSize);
     Settings.ConnectionStalkLength = ConnectionStalkLength;
@@ -490,7 +490,7 @@ public sealed class MapTheme
     colors["grid"] = ColorTranslator.ToHtml(grid);
     colors["selectedLine"] = "Gold";
     colors["hoverLine"] = "DarkOrange";
-    colors["startRoom"] = "GreenYellow";
+    colors["startRoom"] = "#34A853"; // green, for the start pin
     colors["endRoom"] = "Red";
     return new MapTheme {
       Name = name, Colors = colors,

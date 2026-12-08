@@ -6,12 +6,12 @@ The highlights of each release, newest first. Every change is listed in the [cha
 
 ## Coming next
 
-- **Start and end rooms marked alike:** the end room has a sign in its corner, like the start room, instead of a red
-  glow; glows are now for what's happening (selected, under the mouse, where you are). Choose each sign (play, flag,
-  star, dot, square or tick), its colour and size in **Edit > Map Theme**: click the Lighthouse's sign or the End Room.
+- **Start and end rooms marked alike:** the start room has a green pin in its corner and the end room a chequered flag,
+  instead of a red glow; glows are now for what's happening (selected, under the mouse, where you are). Choose each
+  sign, its colour and size in **Edit > Map Theme**: click the Start Room or the End Room.
   See [Changing a theme](settings.md#changing-a-theme).
 
-    ![Map Theme with the start room's sign chosen, and its toolbar.](images/map-theme-signs.png)
+    ![Map Theme with the Start Room chosen, and its sign's toolbar.](images/map-theme-signs.png)
 
 ## 0.19 (6 December 2026)
 

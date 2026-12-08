@@ -122,7 +122,7 @@ public class ThemeDesignerViewModelTests
         var vm = NewDesigner();
         vm.Selected = ThemeSampleElement.StartRoom;
         vm.IsSign.ShouldBeTrue();
-        vm.SignSymbol.ShouldBe((int)BadgeSymbol.Play);
+        vm.SignSymbol.ShouldBe((int)BadgeSymbol.Pin);
 
         vm.SignSymbol = (int)BadgeSymbol.Star;
         vm.SignColor = CoreColor.Purple;
@@ -137,6 +137,6 @@ public class ThemeDesignerViewModelTests
         vm.SignSymbol.ShouldBe((int)BadgeSymbol.Flag);
         vm.SignSymbol = (int)BadgeSymbol.Square;
         vm.Working.EndBadge.ShouldBe("Square");
-        vm.SignSymbols.Count.ShouldBe(6);
+        vm.SignSymbols.Count.ShouldBe(7);
     }
 }

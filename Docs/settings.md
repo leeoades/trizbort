@@ -195,8 +195,8 @@ sample map; **Apply Theme** puts it on your map, as one undo step.
 ### Changing a theme
 
 Your themes and **Custom** can be changed on the sample map. Click a room's name, its subtitle, the
-object list, a join, its label, a room, the start room's sign (in the Lighthouse's corner), **Hover over** (the room
-under the mouse), **Selected Room**, **End Room**, or
+object list, a join, its label, a room, **Hover over** (the room under the mouse), **Selected Room**, **Start Room**,
+**End Room**, or
 the map itself, and a small toolbar appears beside it, off the rooms. A room's name and border are every
 room's, so clicking the Cellar's chooses them too, and both rooms show what you're changing:
 
@@ -210,8 +210,8 @@ room's, so clicking the Cellar's chooses them too, and both rooms show what you'
 - **Join:** thickness, arrow size, how far it goes straight out of a room before turning, and its colour. A join's
   label has its gap from the join.
 - **Room:** the shape, **Hand-drawn** (rooms and joins), its fill and its border colour.
-- **Start and end rooms' signs** (click the Lighthouse's sign, or the End Room): the sign (play, flag, star, dot,
-  square or tick), its colour, and **−** and **+** for the size of every room's signs, so they stay in line.
+- **Start Room, End Room:** the sign in the room's corner (pin, play, chequered flag, star, dot, square or tick), its
+  colour, and **−** and **+** for the size of every room's signs, so they stay in line.
 - **Selected, Under the mouse:** the colours for what you've selected and what's under the mouse (they don't show in
   exports).
 - **The map:** the canvas and grid colours, and **Hand-drawn** for a sketched look.

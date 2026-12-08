@@ -26,7 +26,10 @@ public enum RoomBadgeKind
 /// </summary>
 public enum BadgeSymbol
 {
+  /// <summary>A map pin, as a route's start on a navigation map (the start room's, Lee, 8 Dec 2026).</summary>
+  Pin,
   Play,
+  /// <summary>A chequered flag, as at a finish (the end room's).</summary>
   Flag,
   Star,
   Dot,

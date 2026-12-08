@@ -447,7 +447,7 @@ public static class Settings
   public static bool StartRoomLoaded { get; set; }
 
   /// <summary>The start room's sign (a theme's choice, kept with the map).</summary>
-  public static BadgeSymbol StartBadge { get; set; } = BadgeSymbol.Play;
+  public static BadgeSymbol StartBadge { get; set; } = BadgeSymbol.Pin;
 
   /// <summary>The end room's sign (a theme's choice, kept with the map).</summary>
   public static BadgeSymbol EndBadge { get; set; } = BadgeSymbol.Flag;
@@ -595,7 +595,7 @@ public static class Settings
     DefaultObjectsPosition = defaultSpot.Text != ""
       ? defaultSpot.ToCompassPoint(CompassPoint.South)
       : DefaultObjectsInside ? CompassPoint.SouthSouthWest : ObjectListPlacement.Normalise(DefaultObjectsPosition, false);
-    StartBadge = ReadBadge(element["rooms"]["startBadge"].Text, BadgeSymbol.Play);
+    StartBadge = ReadBadge(element["rooms"]["startBadge"].Text, BadgeSymbol.Pin);
     EndBadge = ReadBadge(element["rooms"]["endBadge"].Text, BadgeSymbol.Flag);
     BadgeSize = Math.Clamp(element["rooms"]["badgeSize"].ToFloat(DefaultBadgeSize), MinBadgeSize, MaxBadgeSize);
     ObjectsGrowRooms = element["rooms"]["objectsGrowRooms"].ToBool(false);
@@ -642,7 +642,7 @@ public static class Settings
     Color[Colors.SmallText] = System.Drawing.Color.MidnightBlue;
     Color[Colors.LineText] = System.Drawing.Color.MidnightBlue;
     Color[Colors.Grid] = Colors.Mix(System.Drawing.Color.White, System.Drawing.Color.Black, 10, 1);
-    Color[Colors.StartRoom] = System.Drawing.Color.GreenYellow;
+    Color[Colors.StartRoom] = System.Drawing.Color.FromArgb(0x34, 0xA8, 0x53); // green, for the start pin
     Color[Colors.EndRoom] = System.Drawing.Color.Red;
 
     if (resetDocumentMetadata)
@@ -689,7 +689,7 @@ public static class Settings
     DefaultObjectsInside = false;
     ObjectsGrowRooms = false;
     ObjectsInColumns = true;
-    StartBadge = BadgeSymbol.Play;
+    StartBadge = BadgeSymbol.Pin;
     EndBadge = BadgeSymbol.Flag;
     BadgeSize = DefaultBadgeSize;
 
@@ -780,7 +780,7 @@ public static class Settings
     scribe.Element("objectsGrowRooms", _objectsGrowRooms);
     scribe.Element("objectsInColumns", _objectsInColumns);
     // newer, written only when not the default
-    if (StartBadge != BadgeSymbol.Play) scribe.Element("startBadge", StartBadge.ToString());
+    if (StartBadge != BadgeSymbol.Pin) scribe.Element("startBadge", StartBadge.ToString());
     if (EndBadge != BadgeSymbol.Flag) scribe.Element("endBadge", EndBadge.ToString());
     if (BadgeSize != DefaultBadgeSize) scribe.Element("badgeSize", BadgeSize);
     scribe.Element("connectionStalkLength", _connectionStalkLength);

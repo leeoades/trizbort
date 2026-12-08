@@ -14,13 +14,14 @@ Recast version numbers start again at 0.9 and follow [semantic versioning](https
 
 ### Changed
 
-- **Start and end rooms marked alike:** the end room shows a sign in its top left corner, like the start room's,
-  instead of a red glow, so glows are for what's happening (selected, under the mouse, where you are) and signs for
-  what a room is. **Map Theme** chooses each sign (play, flag, star, dot, square or tick), its colour (the theme's start
-  and end room colours) and the size of every room's signs: click the Lighthouse's sign or the End Room. Themes and
-  maps keep them; older ones get the play sign and a flag.
+- **Start and end rooms marked alike:** the start room shows a green pin in its top left corner (instead of the green
+  "play" sign) and the end room a chequered flag (instead of a red glow), so glows are for what's happening (selected,
+  under the mouse, where you are) and signs for what a room is. **Map Theme** has a Start Room beside the End Room:
+  click either to choose its sign (pin, play, chequered flag, star, dot, square or tick), its colour (the theme's start
+  and end room colours; the built-in themes' start colour is now green) and the size of every room's signs. Themes and
+  maps keep them; older ones get the pin and the chequered flag.
 
-  ![Map Theme with the start room's sign chosen, and its toolbar.](https://raw.githubusercontent.com/leeoades/trizbort/master/Docs/images/map-theme-signs.png)
+  ![Map Theme with the Start Room chosen, and its sign's toolbar.](https://raw.githubusercontent.com/leeoades/trizbort/master/Docs/images/map-theme-signs.png)
 
 - **Map Theme leaves room properties alone:** its sample no longer shows the Cellar's dark corner and waves or their
   key, and it no longer sizes Dark's corner or makes every mark bolder or fainter. A theme doesn't change a map's dark

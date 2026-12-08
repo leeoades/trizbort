@@ -358,8 +358,8 @@ public class MapThemeViewModelTests
     }
 
     /// <summary>
-    ///   Lee, 8 Dec 2026: the Lighthouse (the start room) and the End Room show their signs; clicking a sign chooses it.
-    ///   The End Room has no glow any more: clicking the room itself chooses its sign too.
+    ///   Lee, 8 Dec 2026: a Start Room beside the End Room, each with its sign; clicking a room or its sign chooses the
+    ///   sign. The End Room has no glow any more.
     /// </summary>
     [AvaloniaTest]
     public void TheStartAndEndRoomsSigns_AreDrawn_AndClickingOneChoosesIt()
@@ -379,10 +379,13 @@ public class MapThemeViewModelTests
             }
 
             var sample = dialog.FindControl<MapThemePreview>("Sample")!;
-            var start = sample.PartsOf(ThemeSampleElement.StartRoom).Single();
-            sample.HitTest(start.Center).ShouldBe(ThemeSampleElement.StartRoom);
-            var lighthouse = sample.PartsOf(ThemeSampleElement.Room)[0];
-            lighthouse.Contains(start.Center).ShouldBeTrue("in the Lighthouse's corner");
+            var start = sample.PartsOf(ThemeSampleElement.StartRoom);
+            start.Count.ShouldBe(2, "the room and its sign");
+            start[0].Contains(start[1].Center).ShouldBeTrue("the sign is in the room's corner");
+            sample.HitTest(start[1].Center).ShouldBe(ThemeSampleElement.StartRoom);
+            sample.HitTest(start[0].Center).ShouldBe(ThemeSampleElement.StartRoom);
+            sample.PartsOf(ThemeSampleElement.Room).Any(room => room.Intersects(start[1]))
+                .ShouldBeFalse("the Lighthouse has no sign now");
 
             var end = sample.PartsOf(ThemeSampleElement.EndRoom);
             end.Count.ShouldBe(2, "the room and its sign");

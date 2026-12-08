@@ -318,7 +318,8 @@ public partial class ThemeDesignerViewModel : ViewModelBase
     /// <summary>The signs to choose from, in <see cref="BadgeSymbol" /> order.</summary>
     public IReadOnlyList<string> SignSymbols { get; } =
     [
-        Strings.Text("mapTheme.sign.play", "Play"), Strings.Text("mapTheme.sign.flag", "Flag"),
+        Strings.Text("mapTheme.sign.pin", "Pin"), Strings.Text("mapTheme.sign.play", "Play"),
+        Strings.Text("mapTheme.sign.flag", "Chequered flag"),
         Strings.Text("mapTheme.sign.star", "Star"), Strings.Text("mapTheme.sign.dot", "Dot"),
         Strings.Text("mapTheme.sign.square", "Square"), Strings.Text("mapTheme.sign.tick", "Tick")
     ];
@@ -327,7 +328,7 @@ public partial class ThemeDesignerViewModel : ViewModelBase
     public int SignSymbol
     {
         get => (int)(IsStartRoom
-            ? Settings.ReadBadge(Working.StartBadge, BadgeSymbol.Play)
+            ? Settings.ReadBadge(Working.StartBadge, BadgeSymbol.Pin)
             : Settings.ReadBadge(Working.EndBadge, BadgeSymbol.Flag));
         set
         {

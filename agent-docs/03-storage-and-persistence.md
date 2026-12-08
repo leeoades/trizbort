@@ -274,9 +274,9 @@ written (always `UnusedDarkCornerSize`, 24) so older versions can read the file,
 
 Start and end rooms (Lee, 8 Dec 2026): both show a sign in the room's top left corner (`RoomBadges`, kinds
 `StartRoom` and `EndRoom`); the end room's red glow is gone, so glows are for what's happening (selected, hover, where
-you are). The sign's symbol (`BadgeSymbol`: Play, Flag, Star, Dot, Square, Tick) and one size for every room's signs
-are theme and map settings: `MapTheme.StartBadge`/`EndBadge`/`BadgeSize` (optional; older themes get Play, Flag, 6)
+you are). The sign's symbol (`BadgeSymbol`: Pin, Play, Flag (chequered), Star, Dot, Square, Tick) and one size for every room's signs
+are theme and map settings: `MapTheme.StartBadge`/`EndBadge`/`BadgeSize` (optional; older themes get Pin, Flag, 6)
 and `Settings.StartBadge`/`EndBadge`/`BadgeSize`, saved in the map's `rooms` settings (`startBadge`, `endBadge`,
-`badgeSize`, written only when not the default). The colours are the theme's `startRoom` and `endRoom`; a light
+`badgeSize`, written only when not the default). The colours are the theme's `startRoom` (green, #34A853, in the built-in themes and new maps) and `endRoom`; a pin stands on its own, the others on a pale disc; a light
 colour is darkened so the sign reads (`RoomDrawingAdapter.DrawSign`, `Readable`). Drawing: `Avalonia\Drawing\RoomPropertyMarks.cs`, from `RoomDrawingAdapter` step 8; Dark with a
 top-right corner keeps the legacy `GetDarknessTriangle`.

@@ -58,7 +58,7 @@ public class StartAndEndSignTests : IsolatedProjectTests
     theme.EndBadge.ShouldBe("Tick");
     theme.BadgeSize.ShouldBe(8);
 
-    Settings.StartBadge = BadgeSymbol.Play;
+    Settings.StartBadge = BadgeSymbol.Pin;
     Settings.EndBadge = BadgeSymbol.Flag;
     Settings.BadgeSize = 6;
     MapTheme.FromJson(theme.ToJson()).Apply(false);
@@ -72,7 +72,7 @@ public class StartAndEndSignTests : IsolatedProjectTests
   public void AnOlderTheme_WithoutSigns_GivesTheUsualOnes()
   {
     var json = MapTheme.Capture("Older").ToJson()
-      .Replace(",\"StartBadge\":\"Play\"", "").Replace(",\"EndBadge\":\"Flag\"", "").Replace(",\"BadgeSize\":6.0", "");
+      .Replace(",\"StartBadge\":\"Pin\"", "").Replace(",\"EndBadge\":\"Flag\"", "").Replace(",\"BadgeSize\":6.0", "");
     json.ShouldNotContain("Badge");
     Settings.StartBadge = BadgeSymbol.Dot;
 
@@ -80,7 +80,7 @@ public class StartAndEndSignTests : IsolatedProjectTests
     older.Validate();
     older.Apply(false);
 
-    Settings.StartBadge.ShouldBe(BadgeSymbol.Play);
+    Settings.StartBadge.ShouldBe(BadgeSymbol.Pin);
     Settings.EndBadge.ShouldBe(BadgeSymbol.Flag);
     Settings.BadgeSize.ShouldBe(Settings.DefaultBadgeSize);
   }

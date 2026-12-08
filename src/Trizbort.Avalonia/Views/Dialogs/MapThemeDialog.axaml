@@ -168,7 +168,7 @@
 
                                                 <!-- the start and end rooms' signs, and the special rooms' colours -->
                                                 <StackPanel Orientation="Horizontal" Spacing="4" IsVisible="{Binding IsSign}">
-                                                    <ComboBox ItemsSource="{Binding SignSymbols}" SelectedIndex="{Binding SignSymbol}" Width="100"
+                                                    <ComboBox ItemsSource="{Binding SignSymbols}" SelectedIndex="{Binding SignSymbol}" Width="150"
                                                               AutomationProperties.Name="{l:T mapTheme.sign}" />
                                                     <controls:ColorPickerButton AllowNoColor="False" SelectedColor="{Binding SignColor}" />
                                                     <TextBlock Classes="caption" Text="{l:T mapTheme.signSize}" />
