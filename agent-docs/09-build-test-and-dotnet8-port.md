@@ -343,15 +343,17 @@ this repository only, never forks): each push builds the next test build of that
   `index` holds `test-builds.json` (`TestBuildIndex`: `feedbackEmail`, and per build pr, title, note, issue, page, build,
   version, base, state, feed, platforms, built), read from `TestBuilds.IndexUrl`.
 - **Words:** the title is the pull request's, or a `Test title: ...` line in its description; the note is the head
-  commit's first line; `Fixes #77` (closes/resolves) in the description links the bug, where feedback is posted.
+  commit's first line; `Fixes #77` (closes/resolves) in the description links the bug, where feedback goes when the
+  build has no page of its own.
 - **Closing:** merged sets the entry's state to `merged` (copies on it are offered the first release newer than its
   base); closed or unlabelled sets `closed` (copies are asked whether to go back to the normal version). Either way
   the `pr-123` release is deleted; entries are dropped 60 days after they end.
 - **In the app:** `UpdateCoordinator` (`OnTestBuild`, `TestBuild`, `ListTestBuildsAsync`, `TryTestBuildAsync`,
   `LeaveTestBuildAsync`, and `CheckAsync` going through `CheckWhileTestingAsync` on a test build);
   `TestVersionsDialog`/`TestVersionsViewModel` (Help > Test Versions), `TestFeedbackDialog`/`TestFeedbackViewModel`
-  (copies the report and opens the bug's page, as GitHub can't be given a comment to fill in; or `mailto:` when the
-  list has `feedbackEmail`), and the update bar's note while on a test build (Send Feedback, Back to the Normal
+  (shows the version and system with Copy, and opens the test version's page, the pull request, else the bug, for the
+  tester to comment on there; or `mailto:` when the list has `feedbackEmail`. Writing the feedback in Recast and
+  pasting it into GitHub was too much, Lee 7 Dec 2026), and the update bar's note while on a test build (Send Feedback, Back to the Normal
   Version, Hide).
 - **Deltas:** releases and test builds are packed without delta packages. If deltas are ever turned on, a copy on a
   test build would be offered a release's delta made from a different version: check that first.

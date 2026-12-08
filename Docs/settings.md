@@ -92,9 +92,10 @@ fixes waiting to be released that run on your computer. Choose one and **Try It*
 
 While you're on a test version, the bar says which one, with:
 
-- **Send Feedback...**: say whether it's fixed, still a problem or something else, in your own words. Recast adds the
-  version and your computer's system. **Post on GitHub** copies it and opens the bug's page for you to paste it into a
-  comment; **Email** opens your email program with it written, when there's an address to send it to.
+- **Send Feedback...**: shows your version, with **Copy**. **Open the Page** opens the test version's page in your web
+  browser: write how it went in the box at the bottom, paste your version in too, then press **Comment** (you'll need
+  to sign in to GitHub). **Email** opens your email program with your version filled in, when there's an address to
+  send it to.
 - **Back to the Normal Version**: downloads the newest release, then **Restart to Go Back**.
 
 **Hide** puts the bar away until Recast next starts; meanwhile **Test build** in the status bar, at the bottom of the

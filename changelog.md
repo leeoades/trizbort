@@ -28,6 +28,9 @@ Recast version numbers start again at 0.9 and follow [semantic versioning](https
   corner any more. Size Dark's corner with **−** and **+** in **Map Settings > Room properties**, like every other mark.
 
   ![Map Theme's sample map, with no room property marks.](https://raw.githubusercontent.com/leeoades/trizbort/master/Docs/images/map-themes.png)
+- **Test versions:** **Send Feedback...** is simpler. It shows your version with **Copy**, and **Open the Page** opens
+  the test version's page in your web browser, to write how it went in a comment there. You no longer write it in
+  Recast first and paste it in.
 
 - **Test versions:** once you hide the bar, **Test build** in the status bar says which test version you're on; click
   it for **Help > Test Versions...**, with **Send Feedback...** and **Back to the Normal Version**.
