@@ -716,6 +716,7 @@ fontPicker.b,B,Font picker,ToggleButton label
 fontPicker.bold,Bold,Font picker,ToggleButton name read out by screen readers
 fontPicker.chooseFont,Choose Font,Font picker,TextBlock text
 fontPicker.cloakroom,Cloakroom,Font picker,TextBlock text
+fontPicker.default,(Default),Font picker,"The first font in the list: the app's own font"
 fontPicker.done,Done,Font picker,Button label
 fontPicker.filterFontFamilies,Filter font families,Font picker,TextBox name read out by screen readers
 fontPicker.font,Font,Font picker,Button name read out by screen readers
@@ -729,6 +730,15 @@ fontPicker.notInstalled, (not installed),Font picker,"After a font's name, when 
 fontPicker.roomNameSample,Room name sample,Font picker,TextBlock name read out by screen readers
 fontPicker.searchFonts,Search fonts,Font picker,TextBox placeholder in an empty box
 fontPicker.size,Size,Font picker,TextBlock text
+fontPicker.symbolSample,AaBb123,Font picker,"Drawn in a symbol font (Wingdings), beside its name, to show its symbols; any letters and digits"
+fonts.inThisMap,In this map,Font picker,"Heading: the fonts the open map (or the theme, in Map Theme) already uses"
+fonts.kind.decorative,Decorative,Font picker,"Heading: display fonts (Impact, Stencil, Old English)"
+fonts.kind.fixedWidth,Fixed width,Font picker,"Heading: monospaced fonts, every letter the same width (Consolas, Courier)"
+fonts.kind.other,Other,Font picker,"Heading: fonts whose kind isn't known"
+fonts.kind.sansSerif,Sans serif,Font picker,"Heading: fonts without serifs (Arial, Segoe UI)"
+fonts.kind.script,Script and handwriting,Font picker,"Heading: fonts like joined-up or hand writing (Segoe Print, Comic Sans)"
+fonts.kind.serif,Serif,Font picker,"Heading: fonts with serifs (Georgia, Times New Roman)"
+fonts.kind.symbol,Symbols,Font picker,"Heading: fonts of symbols, not letters (Wingdings)"
 help.cantOpen,"Unable to open the link:
 
 {0}",Message when Help > Online Help can't open the guide,{0} is the web address
