@@ -4,24 +4,34 @@ using System.Drawing;
 using System.Linq;
 using Trizbort.Domain.Elements;
 using Trizbort.Domain.Enums;
+using Trizbort.Domain.Misc;
 using Trizbort.Util;
 
 namespace Trizbort.Setup;
 
 /// <summary>
-///   A label style ("Title", "Note"), kept in the map (Lee, 24 Nov 2026). It sets only what differs from the style
-///   it's <see cref="BasedOn" />; the rest comes from there, and from its base, up to Default. A null value is "from
-///   the base". A label's own tweaks are a style too, the last link in the chain (with no name or id).
+///   A label or note style ("Title", "Puzzle"), kept in the map and carried by themes (Lee, 4 Dec 2026). Each is for one
+///   <see cref="Kind" /> and sets its whole look itself: there's no "based on" (to make one like another, duplicate it).
+///   A value left null is what Recast has always drawn.
 /// </summary>
 public sealed class LabelStyle
 {
-  /// <summary>The Default label style's id: the top of every chain.</summary>
+  /// <summary>The first label style of a new map ("Label"): also the id the oldest maps' labels have.</summary>
   public const string DefaultId = "default";
+
+  /// <summary>The first note style of a new map ("Note").</summary>
+  public const string NoteId = "note";
 
   public string Id { get; set; }
   public string Name { get; set; }
 
-  /// <summary>The style this one is based on; null for Default (and, for a label's own tweaks, set by the label).</summary>
+  /// <summary>Labels or notes: a style is for one of them.</summary>
+  public LabelKind Kind { get; set; }
+
+  /// <summary>
+  ///   Only in maps saved by Recast 0.16 to 0.18, when a style set what differed from another: read, then flattened
+  ///   (<see cref="LabelStyleSet.Flatten" />) so each style has its whole look. Never written.
+  /// </summary>
   public string BasedOn { get; set; }
 
   public string FontName { get; set; }
@@ -44,12 +54,27 @@ public sealed class LabelStyle
   /// <summary>Where the text sits up and down the label.</summary>
   public LabelVerticalAlign? VerticalAlign { get; set; }
 
-  public bool IsDefault => Id == DefaultId;
+  // notes only: how their Markdown looks
+
+  /// <summary>The size of a top heading (# Heading); smaller ones in proportion. Null: in proportion to the text.</summary>
+  public float? HeadingSize { get; set; }
+
+  /// <summary>The colour of headings. Null: the text colour.</summary>
+  public Color? HeadingColor { get; set; }
+
+  /// <summary>The colour of links to rooms and web pages. Null: Recast's blue.</summary>
+  public Color? LinkColor { get; set; }
+
+  /// <summary>The colour of table lines and lines across (---). Null: the map's border colour.</summary>
+  public Color? RuleColor { get; set; }
+
+  public bool IsNote => Kind == LabelKind.Note;
 
   /// <summary>True when it sets nothing of its own.</summary>
   public bool IsEmpty => FontName == null && FontSize == null && Bold == null && Italic == null && TextColor == null &&
                          BorderStyle == null && BorderColor == null && HasBackground == null &&
-                         BackgroundColor == null && Shape == null && Align == null && VerticalAlign == null;
+                         BackgroundColor == null && Shape == null && Align == null && VerticalAlign == null &&
+                         HeadingSize == null && HeadingColor == null && LinkColor == null && RuleColor == null;
 
   public LabelStyle Clone() => (LabelStyle)MemberwiseClone();
 
@@ -68,6 +93,31 @@ public sealed class LabelStyle
     Shape = other.Shape ?? Shape;
     Align = other.Align ?? Align;
     VerticalAlign = other.VerticalAlign ?? VerticalAlign;
+    HeadingSize = other.HeadingSize ?? HeadingSize;
+    HeadingColor = other.HeadingColor ?? HeadingColor;
+    LinkColor = other.LinkColor ?? LinkColor;
+    RuleColor = other.RuleColor ?? RuleColor;
+  }
+
+  /// <summary>Takes every value from <paramref name="other" />, unset ones too: its look becomes this one's.</summary>
+  public void SetLookFrom(LabelStyle other)
+  {
+    FontName = other.FontName;
+    FontSize = other.FontSize;
+    Bold = other.Bold;
+    Italic = other.Italic;
+    TextColor = other.TextColor;
+    BorderStyle = other.BorderStyle;
+    BorderColor = other.BorderColor;
+    HasBackground = other.HasBackground;
+    BackgroundColor = other.BackgroundColor;
+    Shape = other.Shape;
+    Align = other.Align;
+    VerticalAlign = other.VerticalAlign;
+    HeadingSize = other.HeadingSize;
+    HeadingColor = other.HeadingColor;
+    LinkColor = other.LinkColor;
+    RuleColor = other.RuleColor;
   }
 
   /// <summary>Writes the values it sets as attributes, each name with <paramref name="prefix" /> before it.</summary>
@@ -85,9 +135,13 @@ public sealed class LabelStyle
     if (Shape is { } shape) scribe.Attribute(prefix + "shape", shape.ToString());
     if (Align is { } align) scribe.Attribute(prefix + "align", align.ToString());
     if (VerticalAlign is { } vertical) scribe.Attribute(prefix + "verticalAlign", vertical.ToString());
+    if (HeadingSize is { } headingSize) scribe.Attribute(prefix + "headingSize", headingSize);
+    if (HeadingColor is { } heading) scribe.Attribute(prefix + "headingColor", heading);
+    if (LinkColor is { } link) scribe.Attribute(prefix + "linkColor", link);
+    if (RuleColor is { } rule) scribe.Attribute(prefix + "ruleColor", rule);
   }
 
-  /// <summary>Reads the values written by <see cref="SaveValues" />; anything missing stays from the base.</summary>
+  /// <summary>Reads the values written by <see cref="SaveValues" />; anything missing stays unset.</summary>
   public void LoadValues(XmlElementReader element, string prefix = "")
   {
     string Text(string name) => element.Attribute(prefix + name).Text;
@@ -105,10 +159,14 @@ public sealed class LabelStyle
     if (Enum.TryParse<RoomShape>(Text("shape"), out var shape)) Shape = shape;
     if (Enum.TryParse<LabelAlign>(Text("align"), out var align)) Align = align;
     if (Enum.TryParse<LabelVerticalAlign>(Text("verticalAlign"), out var vertical)) VerticalAlign = vertical;
+    if (Text("headingSize") is { Length: > 0 }) HeadingSize = element.Attribute(prefix + "headingSize").ToFloat();
+    if (Text("headingColor") is { Length: > 0 }) HeadingColor = element.Attribute(prefix + "headingColor").ToColor(Color.Black);
+    if (Text("linkColor") is { Length: > 0 }) LinkColor = element.Attribute(prefix + "linkColor").ToColor(Color.Black);
+    if (Text("ruleColor") is { Length: > 0 }) RuleColor = element.Attribute(prefix + "ruleColor").ToColor(Color.Black);
   }
 }
 
-/// <summary>A label's look, every value worked out along its style's chain.</summary>
+/// <summary>A label's look, every value worked out (from its style, or what Recast has always drawn).</summary>
 public sealed record ResolvedLabelStyle(
   string FontName,
   float FontSize,
@@ -121,28 +179,43 @@ public sealed record ResolvedLabelStyle(
   Color BackgroundColor,
   RoomShape Shape,
   LabelAlign Align = LabelAlign.Usual,
-  LabelVerticalAlign VerticalAlign = LabelVerticalAlign.Usual)
+  LabelVerticalAlign VerticalAlign = LabelVerticalAlign.Usual,
+  float HeadingSize = 0,
+  Color HeadingColor = default,
+  Color LinkColor = default,
+  Color RuleColor = default)
 {
   public FontStyle FontStyle => (Bold ? FontStyle.Bold : FontStyle.Regular) | (Italic ? FontStyle.Italic : FontStyle.Regular);
+
+  /// <summary>The blue of links where a style doesn't say.</summary>
+  public static readonly Color UsualLinkColor = Color.FromArgb(0x1A, 0x5F, 0xB4);
 }
 
-/// <summary>The map's label styles (in <see cref="Settings.LabelStyles" />): finding, resolving, basing and deleting.</summary>
+/// <summary>The map's label and note styles (in <see cref="Settings.LabelStyles" />).</summary>
 public static class LabelStyles
 {
-  /// <summary>A new map's styles: just Default, setting nothing, so labels look as they always have.</summary>
+  /// <summary>A new map's styles: Label and Note, setting nothing, so they look as labels always have.</summary>
   public static List<LabelStyle> Initial() =>
-    new() { new LabelStyle { Id = LabelStyle.DefaultId, Name = new UiText("labelStyle.default").InWords() } };
+    new() {
+      new LabelStyle { Id = LabelStyle.DefaultId, Name = new UiText("labelStyle.label").InWords(), Kind = LabelKind.Label },
+      new LabelStyle { Id = LabelStyle.NoteId, Name = new UiText("labelStyle.note").InWords(), Kind = LabelKind.Note }
+    };
 
   /// <summary>The map's styles.</summary>
   public static LabelStyleSet Current => new(Settings.LabelStyles ??= Initial());
 
-  public static LabelStyle Default => Current.Default;
+  /// <summary>The map's first label style: what new labels take.</summary>
+  public static LabelStyle Default => Current.First(LabelKind.Label);
+
   public static LabelStyle Find(string id) => Current.Find(id);
   public static bool Has(string id) => Current.Has(id);
-  public static ResolvedLabelStyle Resolve(string id, LabelStyle own = null) => Current.Resolve(id, own);
+  public static ResolvedLabelStyle Resolve(string id) => Current.Resolve(id);
 }
 
-/// <summary>A list of label styles (the map's, or a copy being edited in Map Settings), and what's worked out from it.</summary>
+/// <summary>
+///   A list of label and note styles (the map's, or a copy being edited), in order: the first of each kind is what new
+///   labels or notes take.
+/// </summary>
 public sealed class LabelStyleSet
 {
   public LabelStyleSet(List<LabelStyle> styles)
@@ -152,146 +225,227 @@ public sealed class LabelStyleSet
 
   public List<LabelStyle> Styles { get; }
 
-  public LabelStyle Default => Find(LabelStyle.DefaultId);
+  /// <summary>The first label style.</summary>
+  public LabelStyle Default => First(LabelKind.Label);
 
-  /// <summary>The style with this id; Default for an id the list doesn't have.</summary>
-  public LabelStyle Find(string id)
-  {
-    return Styles.FirstOrDefault(style => style.Id == id) ?? Styles.FirstOrDefault(style => style.IsDefault) ??
-           EnsureDefault();
-  }
+  /// <summary>The style with this id; the first label style for an id the list doesn't have.</summary>
+  public LabelStyle Find(string id) => Styles.FirstOrDefault(style => style.Id == id) ?? Default;
+
+  /// <summary>The style with this id when it's for <paramref name="kind" />; otherwise the first style of that kind.</summary>
+  public LabelStyle Find(string id, LabelKind kind) =>
+    Styles.FirstOrDefault(style => style.Id == id && style.Kind == kind) ?? First(kind);
 
   public bool Has(string id) => Styles.Any(style => style.Id == id);
 
-  private LabelStyle EnsureDefault()
+  /// <summary>The styles for labels, or for notes, in order.</summary>
+  public IEnumerable<LabelStyle> OfKind(LabelKind kind) => Styles.Where(style => style.Kind == kind);
+
+  /// <summary>The first style of a kind (what new ones take); one is made if there's none.</summary>
+  public LabelStyle First(LabelKind kind)
   {
-    var created = LabelStyles.Initial()[0];
-    Styles.Insert(0, created);
-    return created;
+    var first = Styles.FirstOrDefault(style => style.Kind == kind);
+    if (first != null) return first;
+    var made = LabelStyles.Initial().First(style => style.Kind == kind);
+    if (Has(made.Id)) made.Id = NewId();
+    Styles.Add(made);
+    return made;
   }
 
-  /// <summary>The chain from <paramref name="own" /> (if any) through style <paramref name="id" /> up to Default.</summary>
-  public IEnumerable<LabelStyle> Chain(string id, LabelStyle own = null)
+  /// <summary>Every value of the style with this id worked out.</summary>
+  public ResolvedLabelStyle Resolve(string id) => Resolve(Find(id));
+
+  /// <summary>Every value of <paramref name="style" />, from what Recast has always drawn where it sets nothing.</summary>
+  public static ResolvedLabelStyle Resolve(LabelStyle style)
   {
-    if (own != null) yield return own;
-    var seen = new HashSet<string>();
-    var style = Find(id);
-    while (style != null && seen.Add(style.Id))
-    {
-      yield return style;
-      if (style.IsDefault || style.BasedOn == null) break;
-      style = Find(style.BasedOn);
-    }
-
-    if (!seen.Contains(LabelStyle.DefaultId)) yield return Default;
-  }
-
-  /// <summary>Every value worked out along the chain, from what Recast has always drawn where nothing sets it.</summary>
-  public ResolvedLabelStyle Resolve(string id, LabelStyle own = null)
-  {
-    var chain = Chain(id, own).ToList();
-    T Pick<T>(Func<LabelStyle, T?> value, T fallback) where T : struct =>
-      chain.Select(value).FirstOrDefault(v => v.HasValue) ?? fallback;
-
     var roomFont = Settings.RoomFontMetadata;
     return new ResolvedLabelStyle(
-      chain.Select(style => style.FontName).FirstOrDefault(name => !string.IsNullOrEmpty(name)) ?? roomFont?.Name ?? "Arial",
-      Pick(style => style.FontSize, roomFont?.Size ?? 13f),
-      Pick(style => style.Bold, roomFont != null && roomFont.Style.HasFlag(FontStyle.Bold)),
-      Pick(style => style.Italic, roomFont != null && roomFont.Style.HasFlag(FontStyle.Italic)),
-      Pick(style => style.TextColor, Color.Black),
-      Pick(style => style.BorderStyle, BorderDashStyle.None),
-      Pick(style => style.BorderColor, Color.Black),
-      Pick(style => style.HasBackground, false),
-      Pick(style => style.BackgroundColor, Color.White),
-      Pick(style => style.Shape, RoomShape.SquareCorners),
-      Pick(style => style.Align, LabelAlign.Usual),
-      Pick(style => style.VerticalAlign, LabelVerticalAlign.Usual));
+      string.IsNullOrEmpty(style.FontName) ? roomFont?.Name ?? "Arial" : style.FontName,
+      style.FontSize ?? roomFont?.Size ?? 13f,
+      style.Bold ?? (roomFont != null && roomFont.Style.HasFlag(FontStyle.Bold)),
+      style.Italic ?? (roomFont != null && roomFont.Style.HasFlag(FontStyle.Italic)),
+      style.TextColor ?? Color.Black,
+      style.BorderStyle ?? BorderDashStyle.None,
+      style.BorderColor ?? Color.Black,
+      style.HasBackground ?? false,
+      style.BackgroundColor ?? Color.White,
+      style.Shape ?? RoomShape.SquareCorners,
+      style.Align ?? LabelAlign.Usual,
+      style.VerticalAlign ?? LabelVerticalAlign.Usual,
+      style.HeadingSize ?? 0,
+      style.HeadingColor ?? Color.Empty,
+      style.LinkColor ?? Color.Empty,
+      style.RuleColor ?? Color.Empty);
   }
 
   /// <summary>
-  ///   Where a value <paramref name="style" /> doesn't set comes from: the first style above it that sets it, or null
-  ///   when nothing does (Recast's own default).
+  ///   Gives each style that was based on another (maps from Recast 0.16 to 0.18) the values it took from there, so it
+  ///   looks the same with no "based on".
   /// </summary>
-  public LabelStyle SourceOf(LabelStyle style, Func<LabelStyle, bool> sets)
+  public void Flatten()
   {
-    if (style.IsDefault) return null;
-    return Chain(style.BasedOn ?? LabelStyle.DefaultId).FirstOrDefault(sets);
-  }
-
-  /// <summary>The styles based on <paramref name="id" />, directly or further down.</summary>
-  public IEnumerable<LabelStyle> Below(string id)
-  {
-    var below = new List<LabelStyle>();
-    var queue = new Queue<string>(new[] { id });
-    while (queue.Count > 0)
+    var byId = Styles.Where(style => style.Id != null).GroupBy(style => style.Id).ToDictionary(g => g.Key, g => g.First());
+    var flat = new Dictionary<LabelStyle, LabelStyle>();
+    foreach (var style in Styles)
     {
-      var parent = queue.Dequeue();
-      foreach (var child in Styles.Where(style => style.BasedOn == parent && !style.IsDefault))
+      var look = style.Clone();
+      var seen = new HashSet<string> { style.Id ?? string.Empty };
+      var parentId = style.Id == LabelStyle.DefaultId ? null : style.BasedOn ?? LabelStyle.DefaultId;
+      while (parentId != null && seen.Add(parentId) && byId.TryGetValue(parentId, out var parent))
       {
-        if (below.Contains(child)) continue;
-        below.Add(child);
-        queue.Enqueue(child.Id);
+        // what the style doesn't set, from the one above it
+        var above = parent.Clone();
+        above.SetFrom(look);
+        look = above;
+        parentId = parent.Id == LabelStyle.DefaultId ? null : parent.BasedOn ?? LabelStyle.DefaultId;
       }
+
+      flat[style] = look;
     }
 
-    return below;
+    foreach (var style in Styles)
+    {
+      style.SetLookFrom(flat[style]);
+      style.BasedOn = null;
+    }
   }
 
-  /// <summary>The styles <paramref name="style" /> could be based on: not itself, nor any below it.</summary>
-  public IEnumerable<LabelStyle> PossibleBases(LabelStyle style)
+  /// <summary><paramref name="name" />, or with a number after it, so no other style of the kind has it.</summary>
+  public string UniqueName(LabelKind kind, string name, LabelStyle except = null)
   {
-    var below = Below(style.Id).Select(s => s.Id).ToHashSet();
-    return Tree().Select(item => item.Style).Where(s => s.Id != style.Id && !below.Contains(s.Id));
-  }
-
-  /// <summary>A new style based on <paramref name="basedOn" />, with a name not yet used.</summary>
-  public LabelStyle Add(string name, string basedOn)
-  {
-    var taken = Styles.Select(style => style.Name).ToHashSet(StringComparer.OrdinalIgnoreCase);
+    var taken = OfKind(kind).Where(style => style != except).Select(style => style.Name)
+      .ToHashSet(StringComparer.CurrentCultureIgnoreCase);
     var unique = name;
     for (var n = 2; taken.Contains(unique); n++) unique = $"{name} {n}";
-    var style = new LabelStyle {
-      Id = Guid.NewGuid().ToString("N")[..8], Name = unique, BasedOn = basedOn ?? LabelStyle.DefaultId
-    };
-    Styles.Add(style);
+    return unique;
+  }
+
+  public static string NewId() => Guid.NewGuid().ToString("N")[..8];
+
+  /// <summary>A new style of <paramref name="kind" /> with a name not yet used, at the end of its kind.</summary>
+  public LabelStyle Add(LabelKind kind, string name)
+  {
+    var style = new LabelStyle { Id = NewId(), Name = UniqueName(kind, name), Kind = kind };
+    var last = Styles.FindLastIndex(s => s.Kind == kind);
+    Styles.Insert(last + 1, style);
     return style;
   }
 
-  /// <summary>
-  ///   Deletes a style (not Default): the styles based on it are based on its base instead, keeping what they set.
-  ///   Returns the base, which its labels should take.
-  /// </summary>
-  public string Delete(LabelStyle style)
+  /// <summary>A copy of <paramref name="style" />, named <paramref name="name" /> (made unique), straight after it.</summary>
+  public LabelStyle Duplicate(LabelStyle style, string name)
   {
-    if (style == null || style.IsDefault) return LabelStyle.DefaultId;
-    var parent = style.BasedOn ?? LabelStyle.DefaultId;
-    foreach (var child in Styles.Where(s => s.BasedOn == style.Id)) child.BasedOn = parent;
-    Styles.Remove(style);
-    return parent;
+    var copy = style.Clone();
+    copy.Id = NewId();
+    copy.Name = UniqueName(style.Kind, name);
+    var at = Styles.IndexOf(style);
+    Styles.Insert(at < 0 ? Styles.Count : at + 1, copy);
+    return copy;
   }
 
-  /// <summary>The styles in tree order (Default first, each followed by those based on it), with their depth.</summary>
-  public IEnumerable<(LabelStyle Style, int Depth)> Tree()
+  /// <summary>
+  ///   Deletes a style, unless it's the last of its kind. Returns false when it can't. Labels in it are the caller's to
+  ///   move first.
+  /// </summary>
+  public bool Delete(LabelStyle style)
   {
-    var tree = new List<(LabelStyle Style, int Depth)>();
-    var placed = new HashSet<string>();
+    if (style == null || OfKind(style.Kind).Count() < 2) return false;
+    return Styles.Remove(style);
+  }
 
-    void Walk(LabelStyle style, int depth)
+  /// <summary>
+  ///   Brings labels from an older map up to date (Lee, 4 Dec 2026): styles flattened; a plain label with more than one
+  ///   line becomes a note (its text escaped, so it reads the same); a note in a style for labels gets a note style
+  ///   (the style itself when only notes use it); and a label that had a look of its own gets a style with that look,
+  ///   named after its own ("Title 2"), shared by labels that looked the same.
+  /// </summary>
+  public void Adopt(IEnumerable<MapLabel> labels)
+  {
+    var all = labels.ToList();
+    Flatten();
+
+    foreach (var label in all.Where(label => !label.Markdown && label.Text.Contains('\n')))
     {
-      if (!placed.Add(style.Id)) return;
-      tree.Add((style, depth));
-      foreach (var child in Styles.Where(s => s.BasedOn == style.Id && !s.IsDefault)
-                 .OrderBy(s => s.Name, StringComparer.CurrentCultureIgnoreCase).ToList())
-        Walk(child, depth + 1);
+      label.Text = LabelMarkdown.Escape(label.Text);
+      label.Markdown = true;
     }
 
-    Walk(Default, 0);
-    // any left out (based on a style that's gone): under Default
-    foreach (var orphan in Styles.Where(s => !placed.Contains(s.Id)).ToList()) Walk(orphan, 1);
-    return tree;
+    // each label in a style for its kind
+    foreach (var group in all.GroupBy(label => label.StyleId).ToList())
+    {
+      var style = Styles.FirstOrDefault(s => s.Id == group.Key);
+      if (style == null)
+      {
+        foreach (var label in group) label.StyleId = First(label.Kind).Id;
+        continue;
+      }
+
+      var wrong = group.Where(label => label.Kind != style.Kind).ToList();
+      if (wrong.Count == 0) continue;
+      var kind = wrong[0].Kind;
+      LabelStyle target;
+      if (wrong.Count == group.Count() && style.Id != LabelStyle.DefaultId && OfKind(style.Kind).Count() > 1)
+      {
+        style.Kind = kind;
+        target = style;
+      }
+      else if (style.IsEmpty)
+      {
+        target = First(kind);
+      }
+      else
+      {
+        target = style.Clone();
+        target.Id = NewId();
+        target.Kind = kind;
+        target.Name = UniqueName(kind, style.Name);
+        Styles.Add(target);
+      }
+
+      foreach (var label in wrong) label.StyleId = target.Id;
+    }
+
+    // a look of its own: a style with it
+    var made = new Dictionary<string, LabelStyle>();
+    foreach (var label in all.Where(label => label.LegacyOwn != null))
+    {
+      var own = label.LegacyOwn;
+      label.LegacyOwn = null;
+      var style = Find(label.StyleId, label.Kind);
+      var look = Resolve(style);
+      if (own.Shape == look.Shape) own.Shape = null;
+      if (own.BorderStyle == look.BorderStyle) own.BorderStyle = null;
+      if (own.HasBackground == look.HasBackground) own.HasBackground = null;
+      if (own.TextColor?.ToArgb() == look.TextColor.ToArgb()) own.TextColor = null;
+      if (own.BorderColor?.ToArgb() == look.BorderColor.ToArgb()) own.BorderColor = null;
+      if (own.BackgroundColor?.ToArgb() == look.BackgroundColor.ToArgb()) own.BackgroundColor = null;
+      if (own.FontName == look.FontName) own.FontName = null;
+      if (own.FontSize == look.FontSize) own.FontSize = null;
+      if (own.Bold == look.Bold) own.Bold = null;
+      if (own.Italic == look.Italic) own.Italic = null;
+      if (own.Align == look.Align) own.Align = null;
+      if (own.VerticalAlign == look.VerticalAlign) own.VerticalAlign = null;
+      if (own.IsEmpty) continue;
+
+      var key = string.Join("|", style.Id, own.FontName, own.FontSize, own.Bold, own.Italic, own.TextColor?.ToArgb(),
+        own.BorderStyle, own.BorderColor?.ToArgb(), own.HasBackground, own.BackgroundColor?.ToArgb(), own.Shape,
+        own.Align, own.VerticalAlign);
+      if (!made.TryGetValue(key, out var styled))
+      {
+        styled = style.Clone();
+        styled.SetFrom(own);
+        styled.Id = NewId();
+        styled.Name = UniqueName(style.Kind, style.Name);
+        Styles.Insert(Styles.IndexOf(style) + 1, styled);
+        made[key] = styled;
+      }
+
+      label.StyleId = styled.Id;
+    }
+
+    // a style of each kind, for new labels and notes
+    First(LabelKind.Label);
+    First(LabelKind.Note);
   }
 
-  /// <summary>A deep copy, to edit without touching the map until OK.</summary>
+  /// <summary>A deep copy, to edit without touching the map.</summary>
   public LabelStyleSet Copy() => new(Styles.Select(style => style.Clone()).ToList());
 }

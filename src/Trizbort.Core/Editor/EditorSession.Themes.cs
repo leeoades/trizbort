@@ -15,14 +15,16 @@ public sealed partial class EditorSession
 
   /// <summary>
   ///   Puts the theme designer's look on the map as one undo step. The map's room properties are the map's own, set in
-  ///   Map Settings: a theme leaves them alone.
+  ///   Map Settings: a theme leaves them alone. <paramref name="customTheme" />, when given, is kept with the map as its
+  ///   own theme (Custom), in the same step, whichever theme is applied (Lee, 7 Dec 2026).
   /// </summary>
-  public void ApplyDesign(MapTheme theme, bool replaceIndividualStyles = false)
+  public void ApplyDesign(MapTheme theme, bool replaceIndividualStyles = false, MapTheme customTheme = null)
   {
     if (theme == null) throw new ArgumentNullException(nameof(theme));
     Execute(new UiText("undo.applyTheme"), () =>
     {
       theme.Apply(replaceIndividualStyles);
+      if (customTheme != null) Settings.CustomTheme = customTheme.ToJson();
       Settings.NotifyThemeApplied();
     });
     RaiseChanged(EditorChange.Model);

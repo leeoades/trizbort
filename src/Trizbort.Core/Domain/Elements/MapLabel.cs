@@ -45,8 +45,8 @@ public class MapLabel : Element, ISizeable
   }
 
   /// <summary>
-  ///   The text is Markdown (<see cref="Trizbort.Domain.Misc.LabelMarkdown" />): headings, bold and italic, lists,
-  ///   tables, and links to rooms, drawn left-aligned. Off, the text is drawn as written, centred. Saved as the
+  ///   A note: the text is Markdown (<see cref="Trizbort.Domain.Misc.LabelMarkdown" />): headings, bold and italic,
+  ///   lists, tables, and links to rooms, drawn left-aligned. Otherwise a label: one line, drawn as written. Saved as the
   ///   optional <c>markdown</c> attribute, which older versions ignore (they show the text as written).
   /// </summary>
   public bool Markdown {
@@ -56,7 +56,10 @@ public class MapLabel : Element, ISizeable
 
   private bool _markdown;
 
-  /// <summary>The label's style (Lee, 24 Nov 2026): its look comes from there, unless the label sets its own.</summary>
+  /// <summary>A label (one line of plain text) or a note (Markdown): which styles it can take (Lee, 4 Dec 2026).</summary>
+  public LabelKind Kind => Markdown ? LabelKind.Note : LabelKind.Label;
+
+  /// <summary>The label's style: its look comes from there.</summary>
   public string StyleId {
     get { return _styleId; }
     set { SetField(ref _styleId, string.IsNullOrEmpty(value) ? LabelStyle.DefaultId : value); }
@@ -65,80 +68,23 @@ public class MapLabel : Element, ISizeable
   private string _styleId = LabelStyle.DefaultId;
 
   /// <summary>
-  ///   This label's own tweaks to its style (null values: from the style). Discouraged: styles are the way. Changed
-  ///   through the look properties below, or replaced whole.
+  ///   A look of its own, read from a map saved before labels lost them (Lee, 4 Dec 2026): turned into a style when
+  ///   the map's styles are loaded (<see cref="LabelStyleSet.Adopt" />), then null.
   /// </summary>
-  public LabelStyle Own {
-    get { return _own; }
-    set {
-      _own = value?.Clone() ?? new LabelStyle();
-      RaiseChanged();
-    }
-  }
+  public LabelStyle LegacyOwn { get; set; }
 
-  private LabelStyle _own = new();
+  /// <summary>Its style: the one it names when that's for its kind, otherwise the first of its kind.</summary>
+  public LabelStyle Style => LabelStyles.Current.Find(StyleId, Kind);
 
-  /// <summary>True when the label sets any of its look itself rather than from its style.</summary>
-  public bool HasOwnLook => !_own.IsEmpty;
+  /// <summary>The look as drawn: its style's.</summary>
+  public ResolvedLabelStyle Look => LabelStyleSet.Resolve(Style);
 
-  /// <summary>The look as drawn: its own tweaks, then its style, and so on up to Default.</summary>
-  public ResolvedLabelStyle Look => LabelStyles.Resolve(StyleId, _own);
-
-  /// <summary>The look its style gives, without its own tweaks.</summary>
-  public ResolvedLabelStyle StyleLook => LabelStyles.Resolve(StyleId);
-
-  /// <summary>Clears the label's own tweaks, so it looks as its style does.</summary>
-  public void ResetToStyle()
-  {
-    if (_own.IsEmpty) return;
-    _own = new LabelStyle();
-    RaiseChanged();
-  }
-
-  // Each look property reads the resolved look; setting one sets the label's own value, or clears it when it's what
-  // the style gives anyway.
-  private void SetOwn<T>(Func<ResolvedLabelStyle, T> fromStyle, T value, Action<T?> set) where T : struct
-  {
-    var same = EqualityComparer<T>.Default.Equals(fromStyle(StyleLook), value);
-    set(same ? null : value);
-    RaiseChanged();
-  }
-
-  private void SetOwnColor(Func<ResolvedLabelStyle, Color> fromStyle, Color value, Action<Color?> set)
-  {
-    set(fromStyle(StyleLook).ToArgb() == value.ToArgb() ? null : value);
-    RaiseChanged();
-  }
-
-  public RoomShape Shape {
-    get { return Look.Shape; }
-    set { SetOwn(look => look.Shape, value, v => _own.Shape = v); }
-  }
-
-  public BorderDashStyle BorderStyle {
-    get { return Look.BorderStyle; }
-    set { SetOwn(look => look.BorderStyle, value, v => _own.BorderStyle = v); }
-  }
-
-  public bool HasBackground {
-    get { return Look.HasBackground; }
-    set { SetOwn(look => look.HasBackground, value, v => _own.HasBackground = v); }
-  }
-
-  public Color TextColor {
-    get { return Look.TextColor; }
-    set { SetOwnColor(look => look.TextColor, value, v => _own.TextColor = v); }
-  }
-
-  public Color BorderColor {
-    get { return Look.BorderColor; }
-    set { SetOwnColor(look => look.BorderColor, value, v => _own.BorderColor = v); }
-  }
-
-  public Color BackgroundColor {
-    get { return Look.BackgroundColor; }
-    set { SetOwnColor(look => look.BackgroundColor, value, v => _own.BackgroundColor = v); }
-  }
+  public RoomShape Shape => Look.Shape;
+  public BorderDashStyle BorderStyle => Look.BorderStyle;
+  public bool HasBackground => Look.HasBackground;
+  public Color TextColor => Look.TextColor;
+  public Color BorderColor => Look.BorderColor;
+  public Color BackgroundColor => Look.BackgroundColor;
 
   public override Vector Position {
     get { return _position; }
@@ -223,7 +169,6 @@ public class MapLabel : Element, ISizeable
     if (Markdown) scribe.Attribute("markdown", Markdown);
     // the style, and the label's own tweaks to it (Recast reads these, not the look above)
     scribe.Attribute("style", StyleId);
-    _own.SaveValues(scribe, "own-");
   }
 
   public void Load(XmlElementReader element)
@@ -238,16 +183,17 @@ public class MapLabel : Element, ISizeable
     if (!string.IsNullOrEmpty(style))
     {
       StyleId = style;
+      // a look of its own, from Recast 0.16 to 0.18: made a style once the map's styles are loaded
       var own = new LabelStyle();
       own.LoadValues(element, "own-");
-      _own = own;
+      LegacyOwn = own.IsEmpty ? null : own;
       return;
     }
 
-    // a map from before styles: the Default style, with everything the label had as its own for now; once the
-    // map's settings (and so its styles) are loaded, what Default gives anyway is dropped (TrimOwnToStyle)
+    // a map from before styles: the first label style, with everything the label had as a look of its own for now;
+    // once the map's styles are loaded, what that style gives anyway is dropped, and the rest made a style (Adopt)
     StyleId = LabelStyle.DefaultId;
-    _own = new LabelStyle {
+    LegacyOwn = new LabelStyle {
       Shape = Enum.TryParse<RoomShape>(element.Attribute("shape").Text, out var shape) ? shape : RoomShape.SquareCorners,
       BorderStyle = Enum.TryParse<BorderDashStyle>(element.Attribute("borderstyle").Text, out var border)
         ? border
@@ -257,23 +203,5 @@ public class MapLabel : Element, ISizeable
       BorderColor = element.Attribute("borderColor").ToColor(Color.Black),
       BackgroundColor = element.Attribute("backgroundColor").ToColor(Color.White)
     };
-  }
-
-  /// <summary>Drops the label's own values that its style gives anyway, so only real tweaks are left.</summary>
-  public void TrimOwnToStyle()
-  {
-    var style = StyleLook;
-    if (_own.Shape == style.Shape) _own.Shape = null;
-    if (_own.BorderStyle == style.BorderStyle) _own.BorderStyle = null;
-    if (_own.HasBackground == style.HasBackground) _own.HasBackground = null;
-    if (_own.TextColor?.ToArgb() == style.TextColor.ToArgb()) _own.TextColor = null;
-    if (_own.BorderColor?.ToArgb() == style.BorderColor.ToArgb()) _own.BorderColor = null;
-    if (_own.BackgroundColor?.ToArgb() == style.BackgroundColor.ToArgb()) _own.BackgroundColor = null;
-    if (_own.FontName == style.FontName) _own.FontName = null;
-    if (_own.FontSize == style.FontSize) _own.FontSize = null;
-    if (_own.Bold == style.Bold) _own.Bold = null;
-    if (_own.Italic == style.Italic) _own.Italic = null;
-    if (_own.Align == style.Align) _own.Align = null;
-    if (_own.VerticalAlign == style.VerticalAlign) _own.VerticalAlign = null;
   }
 }

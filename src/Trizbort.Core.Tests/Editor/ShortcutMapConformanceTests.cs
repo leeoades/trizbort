@@ -87,6 +87,7 @@ public class ShortcutMapConformanceTests
       // Add / rename
       Canvas("project.addRoom", "R"),
       Canvas("project.addLabel", "L"),
+      Canvas("project.addNote", "N"),
       Canvas("room.rename", "F2"),
       Canvas("room.changeRegion", "Shift+F2"),
 

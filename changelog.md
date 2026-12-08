@@ -12,8 +12,28 @@ Recast version numbers start again at 0.9 and follow [semantic versioning](https
 
 ## [Unreleased]
 
+### Added
+
+- **Labels and notes:** a label is now one line of plain text, and a note is written in Markdown, with headings,
+  lists, tables and room links. Press **L** for a label or **N** for a note (or right-click, **Add**). There's no
+  Markdown tick box: a note is Markdown because it's a note.
+- **Label and note styles in Map Theme:** the **Labels** and **Notes** tabs, after Map style, list the theme's
+  styles, each drawn with a sample. Click one and a toolbar beside it changes its font, colours, outline, fill, shape and alignment, and a note's
+  headings, links and table lines. **Duplicate** makes one like it; deleting a style the map uses asks where its labels
+  go. Themes carry their styles: built-in themes have Note, Puzzle and To do, and Label, Title, Subtitle and Small print.
+
+  ![Map Theme's Notes tab: each note style with a sample.](https://raw.githubusercontent.com/leeoades/trizbort/master/Docs/images/map-theme-notes.png)
+
 ### Changed
 
+- **Label styles moved to Map Theme:** Map Settings no longer has a Styles tab, and a label's Style tab opens Map Theme
+  at its style. A style no longer takes values from another ("based on"), and a single label no longer has a look of
+  its own. Maps from older versions look the same: a Markdown label, or a plain one with several lines, becomes a
+  note, and a label with a look of its own gets a style with that look.
+- **A map keeps its own theme:** in Map Theme, a map whose look is none of the themes has its own, **Custom**, now
+  kept with the map: apply another theme and you can still go back to it, with its changes. Export it to use it on
+  another map. Map Theme's **Delete** is now under the list, with Duplicate, Import and Export, and a line beside
+  **Apply Theme** says which changes applying saves.
 - **Start and end rooms marked alike:** the start room shows a green pin in its top left corner (instead of the green
   "play" sign) and the end room a chequered flag (instead of a red glow), so glows are for what's happening (selected,
   under the mouse, where you are) and signs for what a room is. **Map Theme** has a Start Room beside the End Room:

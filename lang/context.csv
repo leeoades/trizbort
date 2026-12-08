@@ -471,6 +471,8 @@ command.nav.selectConnection.west,Select Connection or Room west,"Not on a menu:
 command.project.addBackground,Add _Background,Menu: Project,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 command.project.addLabel,Add _Map Label,Menu: Project,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 command.project.addLabel.context,_Map Label,Right-click menu,"The same as command.project.addLabel, on the right-click menu, where it needs to say more; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.project.addNote,Add _Note,Menu: Project,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+command.project.addNote.context,_Note,Right-click menu,"The same as command.project.addNote, on the right-click menu, where it needs to say more; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 command.project.addRoom,Add _Room,Menu: Project,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 command.project.addRoom.context,_Room,Right-click menu,"The same as command.project.addRoom, on the right-click menu, where it needs to say more; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 command.project.restoreDefaultSettings,_Restore Default Map Settings,Menu: Edit,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
@@ -806,26 +808,18 @@ label.newText,Label,Map: a new label's text,What a new label says until you chan
 labelProperties.aLabelInThisStyle,A label in this style,Label Properties,
 labelProperties.aLineAcross,A line across,Label Properties > Text tab,Button tooltip
 labelProperties.aLinkToARoom,"A link to a room, or an object's room, chosen from a list (Ctrl+K)",Label Properties > Text tab,Button tooltip
+labelProperties.aNoteInThisStyle,A note in this style,Label Properties > Style tab,"A note's sample text, when it has none yet"
 labelProperties.aTableWithTwoHeadings,A table with two headings and a few rows to start from,Label Properties > Text tab,Button tooltip
 labelProperties.addALink,Add a Link,Label Properties > Text tab,TextBlock text
 labelProperties.addLink,Add Link…,Label Properties > Text tab,Button label
 labelProperties.b,B,Label Properties > Text tab,TextBlock text
-labelProperties.background,Background,Label Properties > Style tab,HeaderedContentControl heading
-labelProperties.basedOn,_Based on:,Label Properties > Style tab,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
 labelProperties.bold,Bold,Label Properties > Text tab,Button name read out by screen readers
 labelProperties.boldCtrlB,Bold (Ctrl+B),Label Properties > Text tab,Button tooltip
 labelProperties.bulletedList,Bulleted list,Label Properties > Text tab,Button tooltip
-labelProperties.changedFromItsStyle,(changed from its style),Label Properties > Style tab,TextBlock text
-labelProperties.changesHereAreForThis,Changes here are for this label only.,Label Properties > Style tab,TextBlock text
 labelProperties.closeTheLinkPanel,Close the link panel,Label Properties > Text tab,Button name read out by screen readers
 labelProperties.code,Code,Label Properties > Text tab,Button name read out by screen readers
 labelProperties.codeFixedWidthText,Code: fixed-width text,Label Properties > Text tab,Button tooltip
-labelProperties.colour,Co_lour:,Label Properties > Style tab > Outline group,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
-labelProperties.colour2,Colou_r:,Label Properties > Style tab > Background group,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
-labelProperties.enabled,_Enabled,Label Properties > Style tab > Outline group,"CheckBox label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
-labelProperties.enabled2,E_nabled,Label Properties > Style tab > Background group,"CheckBox label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
-labelProperties.font,_Font:,Label Properties > Style tab,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
-labelProperties.formatTheTextWithMarkdown,"Format the text with Markdown: # Heading, **bold**, *italic*, - lists, --- rules, tables (| Treasure | Room |, then |---|---|, then a row per line), and links: [[Room Name]] goes to a room when clicked on the map ([[Room Name|other text]] to show other words, [[Maze#42]] for a room that shares its name), [text](https://...) opens a web page.",Label Properties > Text tab,CheckBox tooltip
+labelProperties.editStylesInMapTheme,_Edit Styles in Map Theme...,Label Properties > Style tab,"Button: opens Map Theme at the Notes or Labels tab; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 labelProperties.h,H,Label Properties > Text tab,TextBlock text
 labelProperties.heading,Heading,Label Properties > Text tab,Button tooltip
 labelProperties.horizontalRule,Horizontal rule,Label Properties > Text tab,Button name read out by screen readers
@@ -836,35 +830,23 @@ labelProperties.italic,Italic,Label Properties > Text tab,Button name read out b
 labelProperties.italicCtrlI,Italic (Ctrl+I),Label Properties > Text tab,Button tooltip
 labelProperties.labelProperties,Label Properties,Label Properties,Window window title
 labelProperties.labelsInAStyleAll,"Labels in a style all look alike: change the style, and they all change.",Label Properties > Style tab,TextBlock text
-labelProperties.lineStyle,Line st_yle:,Label Properties > Style tab > Outline group,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
-labelProperties.manageStyles,Mana_ge Styles...,Label Properties > Style tab,"Button label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
-labelProperties.markdown,_Markdown,Label Properties > Text tab,"CheckBox label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
-labelProperties.modifyThisLabelsAppearance,_Modify this label's appearance...,Label Properties > Style tab,"Button label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
-labelProperties.noneLitWhereLabelsUsually,"None lit: where labels usually have it, centered (or top left for Markdown)",Label Properties > Style tab,Label tooltip
 labelProperties.numberedList,Numbered list,Label Properties > Text tab,Button tooltip
 labelProperties.objects,O_bjects,Label Properties > Text tab,"RadioButton label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 labelProperties.orClickARoomOn,Or click a room on the map.,Label Properties > Text tab,TextBlock text
-labelProperties.outline,Outline,Label Properties > Style tab,HeaderedContentControl heading
-labelProperties.resetToStyle,_Reset to Style,Label Properties > Style tab,"Button label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 labelProperties.rooms,_Rooms,Label Properties > Text tab,"RadioButton label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 labelProperties.roomsAndObjects,Rooms and objects,Label Properties > Text tab,ListBox name read out by screen readers
-labelProperties.saveAsANewStyle,Sa_ve as a New Style...,Label Properties > Style tab,"Button label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 labelProperties.search,Search,Label Properties > Text tab,TextBox placeholder in an empty box
-labelProperties.shape,_Shape:,Label Properties > Style tab,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
-labelProperties.shapeAppliesToOutlineAnd,Shape applies to outline and background.,Label Properties > Style tab,TextBlock text
 labelProperties.style,Style,Label Properties,TabItem heading
 labelProperties.style2,S_tyle:,Label Properties > Style tab,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
 labelProperties.stylesEachShowingThisLabel,"Styles, each showing this label in it",Label Properties > Style tab,ListBox name read out by screen readers
 labelProperties.text,Text,Label Properties,TabItem heading
-labelProperties.textAlign,Text _Align:,Label Properties > Style tab,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
-labelProperties.textColour,Text Colo_ur:,Label Properties > Style tab,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
-labelProperties.theStyleThisLabelIs,The style this label is based on,Label Properties > Style tab,ComboBox name read out by screen readers
-labelProperties.thisLabelAsItWill,This label as it will look,Label Properties > Style tab,controls:LabelStylePreview name read out by screen readers
-labelProperties.thisLabelsAppearance,This label's appearance,Label Properties > Style tab,TextBlock text
-labelStyle.default,Default,Label styles: the style every map starts with,"Its name, until you rename it"
-labelStyles.from,from ,Label Properties > Styles,
-labelStyles.newStyle,New Style,Label Properties > Styles,
-labelStyles.recastsDefault,Recast's default,Label Properties > Styles,
+labelStyle.label,Label,Label styles: the label style every map starts with,"A style's name, until it's renamed; a label is one line of plain text"
+labelStyle.note,Note,Label styles: the note style every map starts with,"A style's name, until it's renamed; a note is written in Markdown"
+labelStyle.puzzle,Puzzle,Built-in themes: a note style,A style's name: notes about a puzzle
+labelStyle.smallPrint,Small print,Built-in themes: a label style,"A style's name: small, quiet labels"
+labelStyle.subtitle,Subtitle,Built-in themes: a label style,A style's name: the line under a title
+labelStyle.title,Title,Built-in themes: a label style,A style's name: a map's title
+labelStyle.toDo,To do,Built-in themes: a note style,A style's name: notes of things still to try
 loadFromWeb.cantOpen,Could not open {0}: {1},File > Load from Web,"{0} is the web address, {1} why (one of loadFromWeb's reasons, or the system's error)"
 loadFromWeb.empty,Please enter an address.,File > Load from Web,
 loadFromWeb.invalid,Please enter a valid http or https address.,File > Load from Web,
@@ -946,9 +928,7 @@ map.duplicateStartRoomTitle,Duplicate start room warning,Message when a map is o
 map.notAMap,Not a Trizbort map file.,Message when a map can't be opened,
 map.unknownFile,'{0}' is not a known Trizbort file.,Message when a map can't be opened,{0} is the file's path
 map.untitled,Untitled,"The window's title, and elsewhere",A map that hasn't been saved yet
-mapSettings.aNewStyleBasedOn,A new style based on the one selected,Map Settings > Styles tab,Button tooltip
 mapSettings.aRoomIsDrawnTaller,A room is drawn taller when its object list is inside it and doesn't fit; its size stays as you set it,Map Settings > Rooms &amp; Editing tab > Room group,CheckBox tooltip
-mapSettings.aStyleTakesEverythingIt,A style takes everything it doesn't set from the style it's based on. Change a value to set it here; Reset takes it from the base again.,Map Settings > Styles tab,TextBlock text
 mapSettings.abbreviatedNU,"Abbreviated (n, u)",Map Settings > Lines &amp; Grid tab > Join labels group,ComboBoxItem label
 mapSettings.addRegion,_Add Region,Map Settings > Regions tab,"Button label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 mapSettings.advanced,Advanced,Map Settings > Rooms &amp; Editing tab,HeaderedContentControl heading
@@ -957,19 +937,15 @@ mapSettings.alwaysLabelNeSeSw,"Always label N_E, SE, SW, NW",Map Settings > Line
 mapSettings.alwaysLabelUpDown,"Always label _Up, Down",Map Settings > Lines &amp; Grid tab > Join labels group,"CheckBox label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 mapSettings.asWritten,As written,Map Settings > Lines &amp; Grid tab > Join labels group,ComboBoxItem label
 mapSettings.author,_Author:,Map Settings > Map Details tab > Map group,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
-mapSettings.background,_Background:,Map Settings > Styles tab,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
-mapSettings.backgroundColour,Background colo_ur:,Map Settings > Styles tab,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
 mapSettings.backgroundFill,Background Fill:,Map Settings > Regions tab > Region Properties group,Label label; beside the box it names
 mapSettings.badge,Badge,Map Settings > Room properties tab,RadioButton label
 mapSettings.band,Band,Map Settings > Room properties tab,TextBlock text
-mapSettings.basedOn,Based o_n:,Map Settings > Styles tab,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
 mapSettings.bottom,Bottom,Map Settings > Room properties tab,RadioButton label
 mapSettings.colour,Colour,Map Settings > Room properties tab,TextBlock text
 mapSettings.corner,Corner,Map Settings > Room properties tab,RadioButton label
 mapSettings.defaultRoomNameEmpty,The default room name can't be empty. Please put something in there.,Map Settings > Rooms & Editing,Shown under Default Room Text when it is empty
 mapSettings.defaultRoomNameNoLetter,The default room name must contain one letter. Please include a letter.,Map Settings > Rooms & Editing,Shown under Default Room Text when it has no letter
 mapSettings.defaultRoomText,Default Room _Text:,Map Settings > Rooms &amp; Editing tab > Room group,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
-mapSettings.delete,Delete,Map Settings > Styles tab,Button label
 mapSettings.deleteProperty,Delete Propert_y,Map Settings > Room properties tab,"Button label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 mapSettings.deleteRegion,_Delete Region,Map Settings > Regions tab,"Button label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 mapSettings.description,_Description:,Map Settings > Map Details tab > Map group,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
@@ -979,7 +955,6 @@ mapSettings.dots,Dots,Map Settings > Room properties tab,RadioButton label
 mapSettings.dotted,Dotted,Map Settings > Room properties tab,RadioButton label
 mapSettings.edge,Edge,Map Settings > Room properties tab,TextBlock text
 mapSettings.edgeBand,Edge band,Map Settings > Room properties tab,RadioButton label
-mapSettings.font,_Font:,Map Settings > Styles tab,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
 mapSettings.fullWordsNorthUp,"Full words (north, up)",Map Settings > Lines &amp; Grid tab > Join labels group,ComboBoxItem label
 mapSettings.grid,Grid,Map Settings > Lines &amp; Grid tab,HeaderedContentControl heading
 mapSettings.hatch,Hatch,Map Settings > Room properties tab,RadioButton label
@@ -987,12 +962,9 @@ mapSettings.history,_History:,Map Settings > Map Details tab > Map group,"Label 
 mapSettings.horizontalMargins,Hori_zontal margins:,Map Settings > Rooms &amp; Editing tab > Margins group,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
 mapSettings.howDirectionsAreWrittenIn,How directions are written in join labels. Only the drawing changes: the labels themselves are kept as they were written,Map Settings > Lines &amp; Grid tab > Join labels group,ComboBox tooltip
 mapSettings.howItShows,How it shows,Map Settings > Room properties tab,TextBlock text
-mapSettings.itsLabelsAndTheStyles,"Its labels, and the styles based on it, take the style it's based on",Map Settings > Styles tab,Button tooltip
 mapSettings.itsRoomsLoseItWhen,Its rooms lose it when you choose OK,Map Settings > Room properties tab,Button tooltip
 mapSettings.joinLabels,Join labels,Map Settings > Lines &amp; Grid tab,HeaderedContentControl heading
 mapSettings.joinLabelsPreview,Join labels preview,Map Settings > Lines &amp; Grid tab > Join labels group,controls:JoinLabelsPreview name read out by screen readers
-mapSettings.labelStylePreview,Label style preview,Map Settings > Styles tab > Preview group,controls:LabelStylePreview name read out by screen readers
-mapSettings.labelStyles,Label styles,Map Settings > Styles tab,TextBlock text
 mapSettings.larger,Larger,Map Settings > Room properties tab,Button name read out by screen readers
 mapSettings.left,Left,Map Settings > Room properties tab,RadioButton label
 mapSettings.letterOrSymbol,_Letter or symbol,Map Settings > Room properties tab,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
@@ -1011,17 +983,10 @@ mapSettings.name,_Name:,Map Settings > Regions tab > Region Properties group,"La
 mapSettings.name2,_Name,Map Settings > Room properties tab,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 mapSettings.newProperty,+ _New property,Map Settings > Room properties tab,"Button label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 mapSettings.newPropertyName,New property,Map Settings > Room properties,The name a new room property starts with; a number is added after it when it is taken
-mapSettings.newStyle,New St_yle,Map Settings > Styles tab,"Button label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
-mapSettings.noneLitWhereLabelsUsually,"None lit: where labels usually have it, centered (or top left for Markdown)",Map Settings > Styles tab,Label tooltip
-mapSettings.outline,_Outline:,Map Settings > Styles tab,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
-mapSettings.outlineColour,Outline co_lour:,Map Settings > Styles tab,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
-mapSettings.outlineLineStyle,Outline line style,Map Settings > Styles tab,ComboBox name read out by screen readers
 mapSettings.pattern,Pattern,Map Settings > Room properties tab,RadioButton label
 mapSettings.preferredDistanceBetweenRooms,_Preferred Distance Between Rooms:,Map Settings > Lines &amp; Grid tab > Lines group,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
-mapSettings.preview,Preview,Map Settings > Styles tab,HeaderedContentControl heading
 mapSettings.regionProperties,Region Properties,Map Settings > Regions tab,HeaderedContentControl heading
 mapSettings.regions,Regions,Map Settings,TabItem heading
-mapSettings.reset,Reset,Map Settings > Styles tab,Button label
 mapSettings.resizeDragHandleSize,Resize/Drag _Handle Size:,Map Settings > Rooms &amp; Editing tab > Advanced group,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
 mapSettings.restoreDefaults,"Restore default settings?
 
@@ -1034,7 +999,6 @@ mapSettings.roomsEditing,Rooms & Editing,Map Settings,TabItem heading
 mapSettings.roomsGrowToFitObjects,Rooms _grow to fit objects inside them,Map Settings > Rooms &amp; Editing tab > Room group,"CheckBox label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 mapSettings.round,Round,Map Settings > Room properties tab,RadioButton label
 mapSettings.sample,Sample,Map Settings > Regions tab > Region Properties group,TextBlock text
-mapSettings.shape,S_hape:,Map Settings > Styles tab,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
 mapSettings.showOrigin,Show _Origin,Map Settings > Lines &amp; Grid tab > Grid group,"CheckBox label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 mapSettings.showUpAndDownIn,"Show up and down in join labels. The side of a room can't show them, so automap writes them on the join; untick to leave them off the map",Map Settings > Lines &amp; Grid tab > Join labels group,CheckBox tooltip
 mapSettings.size,_Size:,Map Settings > Lines &amp; Grid tab > Grid group,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
@@ -1044,11 +1008,7 @@ mapSettings.snapToElementDistance,S_nap to Element Distance:,Map Settings > Room
 mapSettings.solid,Solid,Map Settings > Room properties tab,RadioButton label
 mapSettings.square,Square,Map Settings > Room properties tab,RadioButton label
 mapSettings.stars,Stars,Map Settings > Room properties tab,RadioButton label
-mapSettings.styles,Styles,Map Settings,TabItem heading
-mapSettings.takeThisFromTheStyle,Take this from the style it's based on again,Map Settings > Styles tab,Button tooltip
-mapSettings.textAlign,Text _Align:,Map Settings > Styles tab,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
 mapSettings.textColour,Text Colour:,Map Settings > Regions tab > Region Properties group,Label label; beside the box it names
-mapSettings.textColour2,_Text colour:,Map Settings > Styles tab,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
 mapSettings.theRoomShapeTheDark,"The room shape, the dark-room corner and where object lists go are in Edit > Map Theme.",Map Settings > Rooms &amp; Editing tab > Room group,TextBlock text
 mapSettings.theseDetailsHelpIdentifyYour,These details help identify your map to others.,Map Settings > Map Details tab > Map group,TextBlock text
 mapSettings.theseSettingsAdjustTheEase,These settings adjust the ease of clicking and dragging.,Map Settings > Rooms &amp; Editing tab > Advanced group,TextBlock text
@@ -1062,16 +1022,22 @@ mapSettings.waves,Waves,Map Settings > Room properties tab,RadioButton label
 mapSettings.wrapTextAtDashes,_Wrap Text at Dashes,Map Settings > Rooms &amp; Editing tab > Margins group,"CheckBox label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 mapSettings.writeTheDirectionAtEach,"Write the direction at each end of a join that leaves a room from its north, east, south or west side, unless the end has a label already",Map Settings > Lines &amp; Grid tab > Join labels group,CheckBox tooltip
 mapSettings.writeTheDirectionAtEach2,"Write the direction at each end of a join that leaves a room from a corner, unless the end has a label already",Map Settings > Lines &amp; Grid tab > Join labels group,CheckBox tooltip
+mapTheme.aCopyOfThisStyle,"A copy of this style, to make one like it",Map Theme > Notes and Labels tabs: toolbar,Tooltip
 mapTheme.addsATrizbortThemeFile,"Adds a .trizbort-theme file to My themes, for every map.",Map Theme,Button tooltip
+mapTheme.align,Align,Map Theme > Notes and Labels tabs: toolbar,"Where the text sits: across, and up and down"
+mapTheme.applyPutsItOnWithChanges,"Apply Theme puts {0} on the map, with your changes.",Map Theme: beside Apply Theme,Shown once the chosen theme is changed; {0} is its name
+mapTheme.applyPutsItOnWithChangesAndSaves,"Apply Theme puts {0} on the map, with your changes, and saves your changes to {1}.",Map Theme: beside Apply Theme,"The chosen theme and others were changed; {0} is the chosen theme, {1} the others' names"
+mapTheme.applyPutsOnAndSaves,Apply Theme puts {0} on the map and saves your changes to {1}.,Map Theme: beside Apply Theme,"Other themes were changed, not the chosen one; {0} is the chosen theme, {1} the changed ones' names"
 mapTheme.applyTheme,_Apply Theme,Map Theme,"Button label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 mapTheme.arrow,Arrow,Map Theme,TextBlock text
+mapTheme.auto,auto,Map Theme > Notes and Labels tabs: toolbar (notes),A heading's size when it's in proportion to the text
 mapTheme.b,B,Map Theme,ToggleButton label
 mapTheme.bold,Bold,Map Theme,ToggleButton tooltip
 mapTheme.border,Border,Map Theme,TextBlock text
 mapTheme.builtInThemesCantBe,Built-in themes can't be changed.,Map Theme,TextBlock text
 mapTheme.canvas,Canvas,Map Theme,TextBlock text
 mapTheme.changeThem,_Change Them,Map Theme: asked on Apply,Button: change rooms and lines with their own styling too; _ marks the access key
-mapTheme.changed,Changed,Map Theme,TextBlock tooltip
+mapTheme.changedSavedWhenYouApply,Changed: saved when you apply,Map Theme: the list of themes,Tooltip of the dot by a changed theme
 mapTheme.colour,Colour,Map Theme,TextBlock text
 mapTheme.copiesTheChosenThemeInto,"Copies the chosen theme into My themes, where you can change it and rename it.",Map Theme,Button tooltip
 mapTheme.copyOf,{0} copy,Map Theme > Duplicate,The name of a duplicated theme; {0} is the theme's name
@@ -1080,12 +1046,17 @@ mapTheme.deleteError,Delete Theme Error,Map Theme > Delete,Window title of the e
 mapTheme.deleteFailed,"Failed to delete theme:
 {0}",Map Theme > Delete,{0} is what went wrong
 mapTheme.deleteQuestion,Delete the theme '{0}'? Maps that use its look keep it; it just leaves this list.,Map Theme > Delete,{0} is the theme's name
+mapTheme.deleteStyle,Delete style,Map Theme > Notes and Labels tabs: toolbar,Button
+mapTheme.deleteStyleTitle,Delete Style,Map Theme > Notes and Labels tabs,Window title: deleting a style in use
+mapTheme.deleteTheChosenStyle,"Takes the chosen style out. If the map has labels or notes in it, you choose which style they move to.",Map Theme > Notes and Labels tabs: the bar above the styles,Tooltip of Delete style
 mapTheme.deleteTitle,Delete Theme,Map Theme > Delete,Window title of the question
+mapTheme.done,Done,Map Theme > Notes and Labels tabs,Button: closes the sample text
 mapTheme.dragTheListRoundThe,"Drag the list round the room, or into it. Gap",Map Theme,TextBlock text
 mapTheme.duplicate,_Duplicate,Map Theme,"Button label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 mapTheme.duplicateError,Duplicate Theme Error,Map Theme > Duplicate,Window title of the error message
 mapTheme.duplicateFailed,"Failed to copy the theme:
 {0}",Map Theme > Duplicate,{0} is what went wrong
+mapTheme.duplicateStyle,Duplicate,Map Theme > Notes and Labels tabs: toolbar,"Button: a copy of this style, to change"
 mapTheme.duplicateToChangeIt,Duplicate to change it,Map Theme,Button label
 mapTheme.ellipse,Ellipse,Map Theme,RadioButton label
 mapTheme.exportError,Export Theme Error,Map Theme > Export,Window title of the error message
@@ -1100,6 +1071,7 @@ mapTheme.group.builtIn,Built-in,Map Theme: the list of themes,Heading over the t
 mapTheme.group.mine,My themes,Map Theme: the list of themes,Heading over the user's own themes
 mapTheme.handDrawn,Hand-_drawn,Map Theme,"CheckBox label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 mapTheme.handDrawn2,_Hand-drawn,Map Theme,"CheckBox label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
+mapTheme.headings,Headings,Map Theme > Notes and Labels tabs: toolbar (notes),A heading's size and colour
 mapTheme.i,I,Map Theme,ToggleButton label
 mapTheme.importError,Import Theme Error,Map Theme > Import,Window title of the error message
 mapTheme.importFailed,"Failed to import theme:
@@ -1108,14 +1080,44 @@ mapTheme.importTheme,_Import Theme...,Map Theme,"Button label; _ marks the acces
 mapTheme.italic,Italic,Map Theme,ToggleButton tooltip
 mapTheme.keepEditing,_Keep Editing,Map Theme: asked on Cancel,Button; _ marks the access key
 mapTheme.keepThem,_Keep Them,Map Theme: asked on Apply,Button: leave rooms and lines with their own styling; _ marks the access key
+mapTheme.labelSample,The Lighthouse Coast,Map Theme > Notes and Labels tabs,"The sample text every label style shows, until it's changed"
+mapTheme.labelStyles,Label styles,Map Theme > Notes and Labels tabs,Heading of the Labels tab
+mapTheme.labels,Labels,Map Theme,Tab: the theme's label styles
+mapTheme.labelsAreOneLine,"Labels are one line of plain text: titles, names, short marks on the map.",Map Theme > Notes and Labels tabs,
+mapTheme.labelsUseThisStyle,"Delete ""{0}""? {1} labels use this style. Move them to:",Map Theme > Notes and Labels tabs: Delete Style,"{0} is the style's name, {1} a number; a list of the other styles follows"
 mapTheme.larger,Larger,Map Theme,Button tooltip
+mapTheme.largerHeadings,Larger headings,Map Theme > Notes and Labels tabs: toolbar (notes),Tooltip
 mapTheme.largerSigns,"Larger signs, in every room",Map Theme: the toolbar for the start or end room's sign,"Tooltip on +: every room's signs get larger, so they stay in line"
+mapTheme.lines,Lines,Map Theme > Notes and Labels tabs: toolbar (notes),The colour of table lines and lines across
+mapTheme.links,Links,Map Theme > Notes and Labels tabs: toolbar (notes),Links' colour
+mapTheme.mapStyle,Map style,Map Theme,"Tab: the sample map, to change rooms, joins and the map"
 mapTheme.mapTheme,Map Theme,Map Theme,Window window title
+mapTheme.moveAndDelete,_Move and Delete,Map Theme > Notes and Labels tabs: Delete Style,"Button; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 mapTheme.myTheme,My theme,Map Theme > Duplicate and Export Theme,The name for a copy of the map's own look
+mapTheme.newLabelStyle,New label style,Map Theme > Notes and Labels tabs,"A new style's name, until it's renamed"
+mapTheme.newLabelsUse,"New labels use ""{0}""",Map Theme > Notes and Labels tabs: status bar,{0} is the first label style's name
+mapTheme.newNoteStyle,New note style,Map Theme > Notes and Labels tabs,"A new style's name, until it's renamed"
+mapTheme.newNotesUse,"New notes use ""{0}""",Map Theme > Notes and Labels tabs: status bar,{0} is the first note style's name
+mapTheme.newStyle,+ New style,Map Theme > Notes and Labels tabs,Button
+mapTheme.notUsedYet,Not used yet,Map Theme > Notes and Labels tabs: status bar,No label or note on the map has this style
 mapTheme.note.builtIn,Built-in themes can't be changed. Duplicate one to make your own copy to change.,Map Theme: under the sample,When a built-in theme is chosen
-mapTheme.note.custom,"This map's own look. Click the sample to change it, or Duplicate to keep it as one of your themes.",Map Theme: under the sample,When Custom (the map's own look) is chosen
+mapTheme.note.customKept,"This map's own theme, kept with the map. Click the sample to change it; Export it to use it on another map.",Map Theme: under the sample,"Shown when Custom is chosen: the map's own theme, kept in the map file"
 mapTheme.note.mine,"Your theme, for every map. Click the sample to change it; changes are kept when you apply.",Map Theme: under the sample,When one of the user's themes is chosen
+mapTheme.noteSample,"## Treasures
+- **Lamp**: in the [[Lighthouse]]
+- Brass key: [[Cellar]]
+
+| Item | Where |
+|---|---|
+| Pearl | not found |",Map Theme > Notes and Labels tabs,"The sample Markdown every note style shows: keep the marks (## heading, - list, **bold**, [[room link]], | table |); translate the words"
+mapTheme.noteStyles,Note styles,Map Theme > Notes and Labels tabs,Heading of the Notes tab
+mapTheme.notes,Notes,Map Theme,Tab: the theme's note styles
+mapTheme.notesAreMarkdown,"Notes are Markdown: headings, lists, tables and room links.",Map Theme > Notes and Labels tabs,
+mapTheme.notesUseThisStyle,"Delete ""{0}""? {1} notes use this style. Move them to:",Map Theme > Notes and Labels tabs: Delete Style,"{0} is the style's name, {1} a number; a list of the other styles follows"
 mapTheme.octagon,Octagon,Map Theme,RadioButton label
+mapTheme.oneLabelUsesThisStyle,"Delete ""{0}""? 1 label uses this style. Move it to:",Map Theme > Notes and Labels tabs: Delete Style,{0} is the style's name; a list of the other styles follows
+mapTheme.oneNoteUsesThisStyle,"Delete ""{0}""? 1 note uses this style. Move it to:",Map Theme > Notes and Labels tabs: Delete Style,{0} is the style's name; a list of the other styles follows
+mapTheme.outline,Outline,Map Theme > Notes and Labels tabs: toolbar,
 mapTheme.redo,Redo,Map Theme,Button label
 mapTheme.removesThisThemeFromMy,Removes this theme from My themes.,Map Theme,Button tooltip
 mapTheme.replaceQuestion,"Some rooms and lines have their own colours or shapes. Change them to the theme's as well, or keep them as they are?",Map Theme: asked on Apply,Asked only when some rooms or lines have their own colours or shapes
@@ -1131,6 +1133,9 @@ mapTheme.sample.objects,lamp|brass key|sword|leaflet,Map Theme: the sample map,"
 mapTheme.sample.selectedRoom,Selected Room,Map Theme: the sample map,A room's name: it shows how a selected room looks
 mapTheme.sample.startRoom,Start Room,Map Theme: the sample map,A room's name: it shows the start room's sign
 mapTheme.sample.subtitle,top of the stairs,Map Theme: the sample map,"A room's subtitle, under its name"
+mapTheme.sampleText,Sample text...,Map Theme > Notes and Labels tabs,"Button: shows the text every style shows, to change it"
+mapTheme.sampleTextShownInEveryLabel,Shown in every label style,Map Theme > Notes and Labels tabs,
+mapTheme.sampleTextShownInEveryNote,Shown in every note style: Markdown,Map Theme > Notes and Labels tabs,
 mapTheme.savesTheChosenThemeTo,Saves the chosen theme to a file to share.,Map Theme,Button tooltip
 mapTheme.sign,Sign,Map Theme: the toolbar for the start or end room's sign,"Read aloud for the list of symbols (Play, Flag...)"
 mapTheme.sign.dot,Dot,Map Theme: the list of signs,A filled circle
@@ -1142,16 +1147,28 @@ mapTheme.sign.star,Star,Map Theme: the list of signs,A five-pointed star
 mapTheme.sign.tick,Tick,Map Theme: the list of signs,A tick (check mark)
 mapTheme.signSize,Size,Map Theme: the toolbar for the start or end room's sign,Before − and + for the size of rooms' signs
 mapTheme.smaller,Smaller,Map Theme,Button tooltip
+mapTheme.smallerHeadings,Smaller headings,Map Theme > Notes and Labels tabs: toolbar (notes),Tooltip
 mapTheme.smallerSigns,"Smaller signs, in every room",Map Theme: the toolbar for the start or end room's sign,"Tooltip on −: every room's signs get smaller, so they stay in line"
 mapTheme.square,Square,Map Theme,RadioButton label
 mapTheme.straightOutOfARoom,Straight out of a room,Map Theme,TextBlock text
+mapTheme.styleCopy,{0} copy,Map Theme > Notes and Labels tabs,A duplicated style's name; {0} is the style's name
+mapTheme.styleName,Style name,Map Theme > Notes and Labels tabs,"The chosen style's name, typed over to rename it (for screen readers)"
+mapTheme.styles,Styles,Map Theme > Notes and Labels tabs,The list of styles (for screen readers)
+mapTheme.tableLinesAndLinesAcross,Table lines and lines across,Map Theme > Notes and Labels tabs: toolbar (notes),Tooltip
+mapTheme.textColour,Text colour,Map Theme > Notes and Labels tabs: toolbar,Tooltip
+mapTheme.theTextEveryStyleShows,The text every style shows,Map Theme > Notes and Labels tabs,Tooltip
 mapTheme.themeName,Theme name,Map Theme,TextBox name read out by screen readers
 mapTheme.themes,_Themes:,Map Theme,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
 mapTheme.thickness,Thickness,Map Theme,TextBlock text
 mapTheme.throwAway,_Throw Away,Map Theme: asked on Cancel,Button; _ marks the access key
 mapTheme.throwAwayQuestion,Throw away the changes you've made to these themes?,Map Theme: asked on Cancel,Asked when themes have changes that have not been applied
+mapTheme.typeToRename,Type to rename it,Map Theme > Notes and Labels tabs,Tooltip
 mapTheme.undo,Undo,Map Theme,Button label
 mapTheme.undoTheLastChangeTo,Undo the last change to this theme (Ctrl+Z),Map Theme,Button tooltip
+mapTheme.usedByLabels,Used by {0} labels,Map Theme > Notes and Labels tabs: status bar,"{0} is a number, more than 1"
+mapTheme.usedByNotes,Used by {0} notes,Map Theme > Notes and Labels tabs: status bar,"{0} is a number, more than 1"
+mapTheme.usedByOneLabel,Used by 1 label,Map Theme > Notes and Labels tabs: status bar,
+mapTheme.usedByOneNote,Used by 1 note,Map Theme > Notes and Labels tabs: status bar,
 mapTheme.whatsUnderTheMouse,What's under the mouse,Map Theme,TextBlock text
 markdown.sampleTable,"| Item | Where |
 |---|---|
@@ -1454,6 +1471,7 @@ statsWindow.saveAs,_Save as...,Map Statistics,"Button label; _ marks the access 
 statsWindow.saveMapStatistics,Save Map Statistics,Map Statistics,
 status.addedBackground,Added background,"Status bar, at the bottom of the main window",
 status.addedLabel,Added label,"Status bar, at the bottom of the main window",
+status.addedNote,Added note,"Status bar, at the bottom of the main window",
 status.addedRoom,Added room,"Status bar, at the bottom of the main window",
 status.backupSaved,Backup saved to {0},"Status bar, at the bottom of the main window",{0} is the backup file's path
 status.cannotExportAnEmptyMap,Cannot export an empty map.,"Status bar, at the bottom of the main window",
@@ -1550,6 +1568,7 @@ theme.error.fontNotInstalled,The theme font '{0}' is not installed on this compu
 theme.error.invalidColour,Invalid theme colour: {0}.,Map Theme: why a theme file can't be imported,{0} is the colour as written in the file
 theme.error.invalidDefaultRoomShape,Invalid default room shape.,Map Theme: why a theme file can't be imported,
 theme.error.invalidThemeFontStyle,Invalid theme font style.,Map Theme: why a theme file can't be imported,
+theme.error.labelStylesNeedNames,Each of the theme's label and note styles needs a name.,Map Theme: why a theme file can't be imported,
 theme.error.missingColour,Missing theme colour: {0}.,Map Theme: why a theme file can't be imported,{0} is the colour's name in the file
 theme.error.range,Theme {0} must be between {1} and {2}.,Map Theme: why a theme file can't be imported,"{0} is what's wrong (theme.field), {1} and {2} numbers"
 theme.error.theFileDoesNotContainATheme,The file does not contain a theme.,Map Theme: why a theme file can't be imported,
@@ -1559,6 +1578,7 @@ theme.error.theThemeNeedsAName,The theme needs a name.,Map Theme: why a theme fi
 theme.error.theThemeNeedsUniquelyNamedRegionsIncludingNoregion,"The theme needs uniquely named regions, including NoRegion.",Map Theme: why a theme file can't be imported,
 theme.error.thisIsNotASupportedTrizbortThemeExpected,This is not a supported Trizbort theme (expected version 1).,Map Theme: why a theme file can't be imported,
 theme.error.unknownColour,Unknown theme colour: {0}.,Map Theme: why a theme file can't be imported,{0} is the colour's name in the file
+theme.error.unknownLabelKind,Unknown kind of label style: {0}.,Map Theme: why a theme file can't be imported,{0} is the kind in the file (it should be Label or Note)
 theme.field.arrowSize,arrow size,Map Theme: why a theme file can't be imported,"What's out of range, inside theme.error.range"
 theme.field.badgeSize,sign size,Map Theme: why a theme file can't be imported,"What's out of range, inside theme.error.range"
 theme.field.connectionStalkLength,connection stalk length,Map Theme: why a theme file can't be imported,"What's out of range, inside theme.error.range"
@@ -1601,6 +1621,7 @@ undo.addAnotherStopFor,Add another stop for {0},Edit menu: Undo / Redo (named af
 undo.addBackground,Add background,Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo"
 undo.addConnection,Add connection,Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo"
 undo.addLabel,Add label,Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo"
+undo.addNote,Add note,Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo"
 undo.addRegion,Add region,Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo"
 undo.addRoom,Add room,Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo"
 undo.addUnexploredConnection,Add unexplored connection,Edit menu: Undo / Redo (named after what they undo),"An undo step's name, after Undo or Redo"

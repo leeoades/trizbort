@@ -406,6 +406,13 @@ public static class Settings
   /// <summary>The map's label styles, Default first (Lee, 24 Nov 2026). See <see cref="Setup.LabelStyles" />.</summary>
   public static List<LabelStyle> LabelStyles { get; set; }
 
+  /// <summary>
+  ///   The map's own theme, Custom in Map Theme, as JSON (<see cref="MapTheme.ToJson" />), or null: kept with the map
+  ///   so a look that's no theme of yours isn't lost when another theme is applied (Lee, 7 Dec 2026). Map Theme keeps it
+  ///   on Apply; to use it on another map, export it and import it there.
+  /// </summary>
+  public static string CustomTheme { get; set; }
+
   public static Font RoomNameFont {
     get { return GetFont(ref _roomNameFont, _roomFontMeta); }
     set { SetFont(ref _roomFontMeta, ref _roomNameFont, value); }
@@ -534,20 +541,25 @@ public static class Settings
     // room properties: older maps have none, so the defaults
     RoomProperties = Setup.RoomProperties.Load(element["roomProperties"]);
 
-    // label styles: older maps have none, so just Default (which sets nothing: labels look as they did)
-    LabelStyles = Setup.LabelStyles.Initial();
+    // label and note styles: older maps have none, so Label and Note (which set nothing: labels look as they did);
+    // maps from Recast 0.16 to 0.18 have styles with no kind (labels) that may be based on others, flattened once the
+    // labels are loaded (LabelStyleSet.Adopt)
+    var loaded = new List<LabelStyle>();
     foreach (var styleElement in element["labelStyles"].Children)
     {
       var style = new LabelStyle {
         Id = styleElement.Attribute("id").Text,
         Name = styleElement.Attribute("name").Text,
+        Kind = Enum.TryParse<LabelKind>(styleElement.Attribute("kind").Text, true, out var styleKind) ? styleKind : LabelKind.Label,
         BasedOn = styleElement.Attribute("basedOn").Text is { Length: > 0 } basedOn ? basedOn : null
       };
-      if (string.IsNullOrEmpty(style.Id)) continue;
+      if (string.IsNullOrEmpty(style.Id) || loaded.Any(other => other.Id == style.Id)) continue;
       style.LoadValues(styleElement);
-      if (style.IsDefault) LabelStyles[0] = style;
-      else LabelStyles.Add(style);
+      loaded.Add(style);
     }
+
+    LabelStyles = loaded.Count > 0 ? loaded : Setup.LabelStyles.Initial();
+    CustomTheme = element["customTheme"].Text is { Length: > 0 } customTheme ? customTheme : null;
 
     var fonts = element["fonts"];
     foreach (var font in fonts.Children)
@@ -633,6 +645,8 @@ public static class Settings
 
   internal static void Reset(bool resetDocumentMetadata)
   {
+    // the map's own theme belongs to the map: none for a new one, and a loaded one brings its own
+    CustomTheme = null;
     Color[Colors.Canvas] = System.Drawing.Color.White;
     Color[Colors.Border] = System.Drawing.Color.MidnightBlue;
     Color[Colors.Line] = System.Drawing.Color.MidnightBlue;
@@ -738,11 +752,13 @@ public static class Settings
       scribe.StartElement("style");
       scribe.Attribute("id", style.Id);
       scribe.Attribute("name", style.Name ?? string.Empty);
-      if (!style.IsDefault && style.BasedOn != null) scribe.Attribute("basedOn", style.BasedOn);
+      scribe.Attribute("kind", style.Kind.ToString());
       style.SaveValues(scribe);
       scribe.EndElement();
     }
     scribe.EndElement();
+
+    if (!string.IsNullOrEmpty(CustomTheme)) scribe.Element("customTheme", CustomTheme);
 
     scribe.StartElement("fonts");
     SaveFont(scribe, _roomFontMeta, "room");

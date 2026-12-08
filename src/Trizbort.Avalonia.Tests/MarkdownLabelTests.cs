@@ -33,13 +33,35 @@ public class MarkdownLabelTests
         renderer.LinkAt(new Point(bounds.Left + 1, bounds.Top + 1)).ShouldBeNull();
     }
 
+    /// <summary>Lee, 5 Dec 2026: aligning a note moved only its first line; lists and tables go across too.</summary>
+    [AvaloniaTest]
+    public void Aligning_MovesListsAndTables_AsWellAsParagraphs()
+    {
+        var bounds = new Rect(0, 0, 400, 300);
+        const string text = "Clues\n- [[Cellar]]\n\n| Item | Room |\n|---|---|\n| Lamp | [[Attic]] |";
+        Rect LinkTo(string room, TextAlignment align) => MarkdownLabelRenderer.Lay(text, bounds,
+            new Typeface(FontFamily.Default), 13, Brushes.Black, Brushes.Blue, new Pen(Brushes.Gray), align)
+            .Links.Single(link => link.Link == "room:" + room).Bounds;
+
+        foreach (var room in new[] { "Cellar", "Attic" })
+        {
+            var left = LinkTo(room, TextAlignment.Left);
+            var centre = LinkTo(room, TextAlignment.Center);
+            var right = LinkTo(room, TextAlignment.Right);
+            centre.Left.ShouldBeGreaterThan(left.Left + 50);
+            right.Left.ShouldBeGreaterThan(centre.Left + 50);
+            right.Right.ShouldBeLessThanOrEqualTo(bounds.Right + 1);
+        }
+    }
+
     /// <summary>Lee, 25 Nov 2026: a new style (a bigger font) doesn't widen a label to unwrap its sentence.</summary>
     [AvaloniaTest]
     public void ANewLook_KeepsTheLabelsWidth_AndItsLines_GrowingTallerIfNeedBe()
     {
         var size = new Trizbort.Domain.Misc.Vector(100, 40);
-        var label = new MapLabel(Project.Current) { Text = "This is a little sticky note" };
-        label.Own = new Trizbort.Setup.LabelStyle { FontSize = 18 };
+        var big = Trizbort.Setup.LabelStyles.Current.Add(Trizbort.Domain.Enums.LabelKind.Label, "Big");
+        big.FontSize = 18;
+        var label = new MapLabel(Project.Current) { Text = "This is a little sticky note", StyleId = big.Id };
 
         MapLabelDrawingAdapter.FitText(label, size).X.ShouldBeGreaterThan(size.X); // typed: widened to fit
         var kept = MapLabelDrawingAdapter.FitText(label, size, keepWidth: true);
@@ -48,13 +70,15 @@ public class MarkdownLabelTests
 
         var roomy = new Trizbort.Domain.Misc.Vector(100, 400);
         MapLabelDrawingAdapter.FitText(label, roomy, keepWidth: true).ShouldBe(roomy);
+        Trizbort.Setup.LabelStyles.Current.Styles.Remove(big);
     }
 
     /// <summary>Lee, 22 Nov 2026: the label grows as its text does.</summary>
     [AvaloniaTest]
     public void ALabel_GrowsToFitItsText_AndItsTables_ButNoSmallerThanItWas()
     {
-        var small = new Trizbort.Domain.Misc.Vector(120, 40);
+        // tall enough for a heading inside a note's wider margin
+        var small = new Trizbort.Domain.Misc.Vector(120, 50);
         var label = new MapLabel(Project.Current) { Markdown = true, Text = "## Treasures" };
         // fits already: as it was
         MapLabelDrawingAdapter.FitText(label, small).ShouldBe(small);
@@ -111,7 +135,7 @@ public class MarkdownLabelTests
         project.Elements.Add(giant);
         project.Elements.Add(new Room(project) { Name = "Hall" });
 
-        var label = new MapLabel(project) { Text = "Find the eggs, then the way out." };
+        var label = new MapLabel(project) { Text = "Find the eggs, then the way out.", Markdown = true };
         var vm = new MapLabelPropertiesViewModel();
         vm.Initialize(label);
         var dialog = new Trizbort.Avalonia.Views.Dialogs.MapLabelPropertiesDialog { DataContext = vm };

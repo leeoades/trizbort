@@ -42,30 +42,18 @@ public class EditorSessionDialogTests
   }
 
   [Test]
-  public void LabelEdit_ChangingAllSevenProperties_IsOneUndoStep()
+  public void LabelEdit_ChangingTextAndStyle_IsOneUndoStep()
   {
-    var label = new MapLabel(_project)
-    {
-      Text = "Before",
-      TextColor = Color.Black,
-      Shape = RoomShape.SquareCorners,
-      BorderStyle = BorderDashStyle.None,
-      BorderColor = Color.Black,
-      HasBackground = false,
-      BackgroundColor = Color.White
-    };
+    var title = LabelStyles.Current.Add(LabelKind.Label, "Title");
+    title.TextColor = Color.Red;
+    var label = new MapLabel(_project) { Text = "Before" };
     _project.Elements.Add(label);
     var labelId = label.Id;
 
     _session.Apply(_labelEditTitle, label, () =>
     {
       label.Text = "After";
-      label.TextColor = Color.Red;
-      label.Shape = RoomShape.RoundedCorners;
-      label.BorderStyle = BorderDashStyle.Dash;
-      label.BorderColor = Color.Blue;
-      label.HasBackground = true;
-      label.BackgroundColor = Color.Yellow;
+      label.StyleId = title.Id;
     });
 
     _session.Undo.UndoTitle.InWords().ShouldBe(_labelEditTitle);
@@ -75,12 +63,8 @@ public class EditorSessionDialogTests
     // Undo restores a new project object, so look the label up again instead of reusing the old reference.
     var restored = _session.Project.Elements.OfType<MapLabel>().Single(l => l.Id == labelId);
     restored.Text.ShouldBe("Before");
-    restored.TextColor.ShouldBe(Color.Black);
-    restored.Shape.ShouldBe(RoomShape.SquareCorners);
-    restored.BorderStyle.ShouldBe(BorderDashStyle.None);
-    restored.BorderColor.ShouldBe(Color.Black);
-    restored.HasBackground.ShouldBeFalse();
-    restored.BackgroundColor.ShouldBe(Color.White);
+    restored.StyleId.ShouldBe(LabelStyle.DefaultId);
+    restored.TextColor.ToArgb().ShouldBe(Color.Black.ToArgb());
 
     // The single step is gone: nothing further to undo, and redo brings back the whole edit.
     _session.Undo.UndoTitle.InWords().ShouldNotBe(_labelEditTitle.InWords());

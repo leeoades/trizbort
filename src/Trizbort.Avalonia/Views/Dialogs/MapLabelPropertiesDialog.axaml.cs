@@ -39,10 +39,10 @@ public partial class MapLabelPropertiesDialog : Window
         return start <= end ? (start, end) : (end, start);
     }
 
-    /// <summary>The edit made in the text, what it selects selected; the toolbar's buttons are Markdown, so Markdown is ticked.</summary>
+    /// <summary>The edit made in the text, what it selects selected (notes only: a label has no Markdown).</summary>
     private void Apply(MarkdownEdit edit)
     {
-        if (ViewModel is { } viewModel) viewModel.Markdown = true;
+        if (ViewModel is not { Markdown: true }) return;
         LabelText.Text = edit.Text;
         LabelText.CaretIndex = edit.SelectionEnd;
         LabelText.SelectionStart = edit.SelectionStart;
@@ -128,7 +128,8 @@ public partial class MapLabelPropertiesDialog : Window
     private void OnTextKeyDown(object? sender, KeyEventArgs e)
     {
         var command = e.KeyModifiers == KeyModifiers.Control || e.KeyModifiers == KeyModifiers.Meta;
-        if (!command) return;
+        // Markdown's shortcuts are for notes
+        if (!command || ViewModel is not { Markdown: true }) return;
         switch (e.Key)
         {
             case Key.B:

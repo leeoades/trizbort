@@ -124,6 +124,70 @@ public class MapThemeViewModelTests
         reopened.Theme.LineWidth.ShouldBe(copy.Theme.LineWidth);
     }
 
+    /// <summary>
+    ///   Apply Theme is the only Save (Lee, 7 Dec 2026): once anything's changed, a line beside it says what applying
+    ///   keeps (your themes' changes, whichever is applied) and drops (Custom's, when another theme is applied).
+    /// </summary>
+    [AvaloniaTest]
+    public void BesideApplyTheme_ALineSaysWhatApplyingDoesWithTheChanges()
+    {
+        MapTheme.BuiltInThemes()[0].Apply(false);
+        Settings.LineWidth = 7;
+        var vm = NewViewModel();
+        var custom = vm.Themes[0];
+        var copy = vm.Duplicate(vm.Themes.First(e => e.Name == "Parchment"));
+        vm.HasChangesNote.ShouldBeFalse("nothing changed yet");
+        var told = 0;
+        vm.PropertyChanged += (_, e) => told += e.PropertyName == nameof(MapThemeViewModel.ChangesNote) ? 1 : 0;
+
+        vm.Designer!.Thicker();
+        told.ShouldBeGreaterThan(0, "it follows the changes");
+        vm.ChangesNote.ShouldBe("Apply Theme puts Parchment copy on the map, with your changes.");
+
+        // another theme chosen: the copy's changes are still saved
+        vm.SelectedEntry = vm.Themes.First(e => e.Name == Classic);
+        vm.ChangesNote.ShouldBe("Apply Theme puts Classic on the map and saves your changes to Parchment copy.");
+
+        // the map's own look changed too
+        vm.SelectedEntry = custom;
+        vm.Designer!.Thicker();
+        vm.ChangesNote.ShouldBe("Apply Theme puts Custom on the map, with your changes, and saves your changes to Parchment copy.");
+        vm.SelectedEntry = copy;
+        vm.ChangesNote.ShouldBe("Apply Theme puts Parchment copy on the map, with your changes, and saves your changes to Custom.");
+        vm.HasChangesNote.ShouldBeTrue();
+    }
+
+    /// <summary>
+    ///   The map keeps its own theme (Lee, 7 Dec 2026): a look that's none of the themes is listed as Custom, kept with
+    ///   the map on Apply whichever theme is applied, and listed again next time though the map now has another theme.
+    /// </summary>
+    [AvaloniaTest]
+    public void TheMapsOwnTheme_IsKeptWithTheMap_WhenAnotherIsApplied()
+    {
+        MapTheme.BuiltInThemes()[0].Apply(false);
+        Settings.LineWidth = 7;
+        var vm = NewViewModel();
+        vm.SelectedEntry!.IsCustom.ShouldBeTrue("the map's look is none of the themes");
+        vm.CustomThemeToKeep!.LineWidth.ShouldBe(7);
+
+        // Classic applied, keeping the map's own theme with it (as Apply does)
+        vm.SelectedEntry = vm.Themes.First(e => e.Name == Classic);
+        var keep = vm.CustomThemeToKeep!;
+        MapTheme.BuiltInThemes()[0].Apply(false);
+        Settings.CustomTheme = keep.ToJson();
+
+        var again = NewViewModel();
+        again.SelectedEntry!.Name.ShouldBe(Classic, "the map's look is Classic now");
+        var custom = again.Themes[0];
+        custom.IsCustom.ShouldBeTrue("still listed, to go back to");
+        custom.Theme.LineWidth.ShouldBe(7);
+        again.CustomThemeToKeep!.LineWidth.ShouldBe(7);
+
+        // a map whose look is a theme, with none kept: no Custom
+        Settings.CustomTheme = null;
+        NewViewModel().Themes.ShouldNotContain(e => e.IsCustom);
+    }
+
     [AvaloniaTest]
     public void SameLook_IgnoresNameAndRestoresIt()
     {

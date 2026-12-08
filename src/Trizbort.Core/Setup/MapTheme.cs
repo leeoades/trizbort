@@ -56,6 +56,20 @@ public sealed class MapTheme
   [JsonProperty(Required = Required.Default)]
   public bool ObjectsInside { get; set; }
 
+  /// <summary>
+  ///   The label and note styles (Lee, 4 Dec 2026), in order: the first of each kind is what new labels and notes take.
+  ///   Optional: themes from before have none, and leave the map's styles as they are.
+  /// </summary>
+  [JsonProperty(Required = Required.Default, NullValueHandling = NullValueHandling.Ignore)]
+  public List<ThemeLabelStyle> LabelStyles { get; set; }
+
+  /// <summary>
+  ///   Styles deleted in the theme designer, and the style their labels go to: done to the map when the theme is
+  ///   applied. Only while designing; never saved in a theme file.
+  /// </summary>
+  [JsonProperty(Required = Required.Default, NullValueHandling = NullValueHandling.Ignore)]
+  public List<LabelStyleMove> LabelStyleMoves { get; set; }
+
   /// <summary>The start room's sign (<see cref="BadgeSymbol" />). Optional: older themes have a pin.</summary>
   [JsonProperty(Required = Required.Default)]
   public string StartBadge { get; set; } = nameof(BadgeSymbol.Pin);
@@ -107,7 +121,8 @@ public sealed class MapTheme
       WrapTextAtDashes = Settings.WrapTextAtDashes,
       HandDrawn = Settings.HandDrawn,
       ObjectsPosition = Settings.DefaultObjectsPosition.ToString(),
-      ObjectsInside = Settings.DefaultObjectsInside
+      ObjectsInside = Settings.DefaultObjectsInside,
+      LabelStyles = Setup.LabelStyles.Current.Styles.Select(ThemeLabelStyle.From).ToList()
     };
   }
 
@@ -212,9 +227,8 @@ public sealed class MapTheme
     if (project.Elements.OfType<Connection>().Any(connection => connection.ConnectionColor != Color.Transparent))
       return true;
 
-    // a label counts when it has colours of its own; a label style's colours are the map's choice, kept by a theme
-    return project.Elements.OfType<MapLabel>().Any(label =>
-      label.Own.TextColor != null || label.Own.BorderColor != null || label.Own.BackgroundColor != null);
+    // labels have no looks of their own: their styles are part of the theme
+    return false;
   }
 
   public void Apply(bool replaceIndividualStyles)
@@ -334,22 +348,76 @@ public sealed class MapTheme
 
       foreach (var connection in Project.Current.Elements.OfType<Connection>())
         connection.ConnectionColor = Color.Transparent;
-      // labels: the theme's colours on the Default label style, and each label's own colours back to its style
-      // (its shape and outline stay, as before styles)
-      var labelDefault = LabelStyles.Default;
+    }
+
+    if (LabelStyles != null)
+      ApplyLabelStyles(Project.Current);
+    else if (replaceIndividualStyles)
+    {
+      // a theme from before label styles: its colours on the first label style
+      var labelDefault = Setup.LabelStyles.Default;
       labelDefault.TextColor = colors["lineText"];
       labelDefault.BorderColor = colors["border"];
       labelDefault.BackgroundColor = regions.Single(region => region.RegionName == Region.DefaultRegion).RColor;
-      foreach (var label in Project.Current.Elements.OfType<MapLabel>())
-      {
-        var own = label.Own;
-        own.TextColor = own.BorderColor = own.BackgroundColor = null;
-        label.Own = own;
-      }
     }
 
     Project.Current.IsDirty = true;
     Settings.NotifyThemeApplied();
+  }
+
+  /// <summary>
+  ///   Puts the theme's label and note styles on the map (Lee, 4 Dec 2026). A map style is the theme's when it has the
+  ///   same id (the same map, or a built-in theme) or, failing that, the same kind and name; its look and name become the
+  ///   theme's. Styles the theme has and the map doesn't are added. The map's other styles stay, after the theme's.
+  ///   Styles deleted in the designer go, their labels moved to the style chosen.
+  /// </summary>
+  private void ApplyLabelStyles(Project project)
+  {
+    var set = Setup.LabelStyles.Current;
+    var ordered = new List<LabelStyle>();
+    var byThemeId = new Dictionary<string, LabelStyle>();
+    foreach (var themed in LabelStyles)
+    {
+      var wanted = themed.ToStyle();
+      var existing = set.Styles.FirstOrDefault(style => style.Id == wanted.Id && style.Kind == wanted.Kind && !ordered.Contains(style)) ??
+                     set.Styles.FirstOrDefault(style => style.Kind == wanted.Kind && !ordered.Contains(style) &&
+                                                        string.Equals(style.Name, wanted.Name, StringComparison.CurrentCultureIgnoreCase));
+      if (existing == null)
+      {
+        if (string.IsNullOrEmpty(wanted.Id) || set.Has(wanted.Id) || ordered.Any(style => style.Id == wanted.Id))
+          wanted.Id = LabelStyleSet.NewId();
+        existing = wanted;
+      }
+      else
+      {
+        existing.Name = wanted.Name;
+        existing.SetLookFrom(wanted);
+      }
+
+      ordered.Add(existing);
+      if (!string.IsNullOrEmpty(themed.Id)) byThemeId[themed.Id] = existing;
+    }
+
+    var others = set.Styles.Where(style => !ordered.Contains(style)).ToList();
+    var labels = project.Elements.OfType<MapLabel>().ToList();
+    foreach (var move in LabelStyleMoves ?? new List<LabelStyleMove>())
+    {
+      var kind = move.LabelKind;
+      var gone = others.FirstOrDefault(style => style.Id == move.FromId && style.Kind == kind) ??
+                 others.FirstOrDefault(style => style.Kind == kind &&
+                                                string.Equals(style.Name, move.FromName, StringComparison.CurrentCultureIgnoreCase));
+      if (gone == null) continue;
+      var to = move.ToId != null && byThemeId.TryGetValue(move.ToId, out var target) && target.Kind == kind
+        ? target
+        : ordered.Concat(others).First(style => style.Kind == kind && style != gone);
+      foreach (var label in labels.Where(label => label.StyleId == gone.Id)) label.StyleId = to.Id;
+      others.Remove(gone);
+    }
+
+    Settings.LabelStyles = ordered.Concat(others).ToList();
+    var applied = Setup.LabelStyles.Current;
+    applied.First(LabelKind.Label);
+    applied.First(LabelKind.Note);
   }
 
   public void Validate()
@@ -401,6 +469,13 @@ public sealed class MapTheme
     ValidateRange(ConnectionStalkLength, 0, 4096, "connectionStalkLength");
     ValidateRange(HorizontalMargin, 0, 4096, "horizontalMargin");
     ValidateRange(VerticalMargin, 0, 4096, "verticalMargin");
+    if (LabelStyles != null)
+      foreach (var style in LabelStyles)
+      {
+        if (style == null || string.IsNullOrWhiteSpace(style.Name))
+          throw new UiTextException(new UiText("theme.error.labelStylesNeedNames"));
+        style.Validate();
+      }
   }
 
   internal static Color ParseColor(string value)
@@ -506,9 +581,63 @@ public sealed class MapTheme
       LineWidth = 2, ArrowSize = 12, TextOffset = 4, DarknessStripeSize = 24,
       ObjectListOffset = 4, ConnectionStalkLength = 32, DefaultRoomShape = shape,
       GridSize = 32, GridVisible = true, ShowOrigin = true, WrapTextAtDashes = true, HandDrawn = handDrawn,
-      ObjectsPosition = nameof(CompassPoint.South)
+      ObjectsPosition = nameof(CompassPoint.South),
+      LabelStyles = BuiltInLabelStyles(canvas, fill, ink, fontName)
     };
   }
+
+  /// <summary>
+  ///   A built-in theme's label and note styles (Lee, 4 Dec 2026): notes Note, Puzzle and To do, labels Label, Title,
+  ///   Subtitle and Small print, in the theme's colours. Their ids are the same in every built-in theme, so changing
+  ///   theme restyles the same styles.
+  /// </summary>
+  private static List<ThemeLabelStyle> BuiltInLabelStyles(Color canvas, Color fill, Color ink, string fontName)
+  {
+    var dark = canvas.GetBrightness() < 0.5f;
+    // a warm accent for puzzles: coral on a dark map, brick on a light one
+    var accent = dark ? Color.FromArgb(255, 154, 138) : Color.FromArgb(178, 54, 40);
+    var quiet = Mix(ink, canvas, 0.45f);
+    string Html(Color color) => ColorTranslator.ToHtml(color);
+    string Name(string key) => new UiText(key).InWords();
+
+    ThemeLabelStyle Note(string id, string key) => new() {
+      Id = id, Name = Name(key), Kind = nameof(LabelKind.Note), Font = fontName, Size = 9, Text = Html(ink),
+      Outline = nameof(BorderDashStyle.Solid), OutlineColor = Html(Mix(ink, canvas, 0.3f)), Background = true,
+      BackgroundColor = Html(Mix(fill, ink, 0.06f)), Shape = nameof(RoomShape.RoundedCorners),
+      Align = nameof(LabelAlign.Usual), VerticalAlign = nameof(LabelVerticalAlign.Usual), RuleColor = Html(Mix(ink, canvas, 0.6f))
+    };
+
+    ThemeLabelStyle Label(string id, string key, float size, bool bold = false, bool italic = false, Color? text = null) => new() {
+      Id = id, Name = Name(key), Kind = nameof(LabelKind.Label), Font = fontName, Size = size, Bold = bold, Italic = italic,
+      Text = Html(text ?? ink), Outline = nameof(BorderDashStyle.None), OutlineColor = Html(ink), Background = false,
+      BackgroundColor = Html(fill), Shape = nameof(RoomShape.SquareCorners), Align = nameof(LabelAlign.Usual),
+      VerticalAlign = nameof(LabelVerticalAlign.Usual)
+    };
+
+    var puzzle = Note("puzzle", "labelStyle.puzzle");
+    puzzle.OutlineColor = puzzle.HeadingColor = Html(accent);
+    puzzle.BackgroundColor = Html(Mix(fill, accent, dark ? 0.18f : 0.08f));
+    puzzle.RuleColor = Html(Mix(accent, canvas, 0.4f));
+
+    var toDo = Note("todo", "labelStyle.toDo");
+    toDo.Text = Html(Mix(ink, canvas, 0.2f));
+    toDo.Outline = nameof(BorderDashStyle.Dot);
+    toDo.OutlineColor = Html(quiet);
+    toDo.Background = false;
+
+    return new List<ThemeLabelStyle> {
+      Note(LabelStyle.NoteId, "labelStyle.note"), puzzle, toDo,
+      Label(LabelStyle.DefaultId, "labelStyle.label", 10),
+      Label("title", "labelStyle.title", 16, bold: true),
+      Label("subtitle", "labelStyle.subtitle", 11, italic: true),
+      Label("small", "labelStyle.smallPrint", 8, text: quiet)
+    };
+  }
+
+  /// <summary><paramref name="a" /> with <paramref name="amount" /> (0 to 1) of <paramref name="b" /> mixed in.</summary>
+  private static Color Mix(Color a, Color b, float amount) => Color.FromArgb(
+    (int)Math.Round(a.R + (b.R - a.R) * amount), (int)Math.Round(a.G + (b.G - a.G) * amount),
+    (int)Math.Round(a.B + (b.B - a.B) * amount));
 }
 
 [JsonObject(ItemRequired = Required.Always)]
@@ -559,4 +688,106 @@ public sealed class ThemeFont
     var original = font.OriginalFontName;
     return string.IsNullOrEmpty(original) ? font.Name : original;
   }
+}
+
+/// <summary>A label or note style in a theme: its whole look, colours written as in the rest of the theme.</summary>
+[JsonObject(ItemRequired = Required.Default)]
+public sealed class ThemeLabelStyle
+{
+  /// <summary>The style's id, so a theme made from a map puts its looks back on the same styles, renamed or not.</summary>
+  public string Id { get; set; }
+
+  public string Name { get; set; }
+
+  /// <summary>"Label" or "Note".</summary>
+  public string Kind { get; set; } = nameof(LabelKind.Label);
+
+  public string Font { get; set; }
+  public float Size { get; set; }
+  public bool Bold { get; set; }
+  public bool Italic { get; set; }
+  public string Text { get; set; }
+  public string Outline { get; set; }
+  public string OutlineColor { get; set; }
+  public bool Background { get; set; }
+  public string BackgroundColor { get; set; }
+  public string Shape { get; set; }
+  public string Align { get; set; }
+  public string VerticalAlign { get; set; }
+
+  // notes: empty for the usual
+
+  public float HeadingSize { get; set; }
+  public string HeadingColor { get; set; }
+  public string LinkColor { get; set; }
+  public string RuleColor { get; set; }
+
+  [JsonIgnore]
+  public LabelKind LabelKind => Enum.TryParse<LabelKind>(Kind, true, out var kind) ? kind : LabelKind.Label;
+
+  /// <summary>A map style as a theme has it: every value worked out.</summary>
+  public static ThemeLabelStyle From(LabelStyle style)
+  {
+    var look = LabelStyleSet.Resolve(style);
+    static string Html(Color color) => color.IsEmpty ? null : ColorTranslator.ToHtml(color);
+    return new ThemeLabelStyle {
+      Id = style.Id, Name = style.Name, Kind = style.Kind.ToString(),
+      Font = look.FontName, Size = look.FontSize, Bold = look.Bold, Italic = look.Italic,
+      Text = ColorTranslator.ToHtml(look.TextColor),
+      Outline = look.BorderStyle.ToString(), OutlineColor = ColorTranslator.ToHtml(look.BorderColor),
+      Background = look.HasBackground, BackgroundColor = ColorTranslator.ToHtml(look.BackgroundColor),
+      Shape = look.Shape.ToString(), Align = look.Align.ToString(), VerticalAlign = look.VerticalAlign.ToString(),
+      HeadingSize = look.HeadingSize, HeadingColor = Html(look.HeadingColor), LinkColor = Html(look.LinkColor),
+      RuleColor = Html(look.RuleColor)
+    };
+  }
+
+  /// <summary>The style, with every value set (notes' Markdown colours left unset when the theme has none).</summary>
+  public LabelStyle ToStyle()
+  {
+    static Color? Optional(string value) => string.IsNullOrWhiteSpace(value) ? null : MapTheme.ParseColor(value);
+    return new LabelStyle {
+      Id = Id, Name = Name, Kind = LabelKind,
+      FontName = string.IsNullOrWhiteSpace(Font) ? null : Font,
+      FontSize = Size > 0 ? Size : null,
+      Bold = Bold, Italic = Italic,
+      TextColor = Optional(Text),
+      BorderStyle = Enum.TryParse<BorderDashStyle>(Outline, true, out var outline) ? outline : BorderDashStyle.None,
+      BorderColor = Optional(OutlineColor),
+      HasBackground = Background,
+      BackgroundColor = Optional(BackgroundColor),
+      Shape = Enum.TryParse<RoomShape>(Shape, true, out var shape) ? shape : RoomShape.SquareCorners,
+      Align = Enum.TryParse<LabelAlign>(Align, true, out var align) ? align : LabelAlign.Usual,
+      VerticalAlign = Enum.TryParse<LabelVerticalAlign>(VerticalAlign, true, out var vertical) ? vertical : LabelVerticalAlign.Usual,
+      HeadingSize = HeadingSize > 0 ? HeadingSize : null,
+      HeadingColor = Optional(HeadingColor),
+      LinkColor = Optional(LinkColor),
+      RuleColor = Optional(RuleColor)
+    };
+  }
+
+  public void Validate()
+  {
+    if (!Enum.TryParse<LabelKind>(Kind, true, out _))
+      throw new UiTextException(new UiText("theme.error.unknownLabelKind", Kind));
+    if (Size != 0) MapTheme.ValidateRange(Size, 2, 256, "fontSize");
+    if (HeadingSize != 0) MapTheme.ValidateRange(HeadingSize, 2, 256, "fontSize");
+    foreach (var color in new[] { Text, OutlineColor, BackgroundColor, HeadingColor, LinkColor, RuleColor })
+      if (!string.IsNullOrWhiteSpace(color)) MapTheme.ParseColor(color);
+  }
+
+  public ThemeLabelStyle Clone() => (ThemeLabelStyle)MemberwiseClone();
+}
+
+/// <summary>A style deleted in the theme designer: its labels go to another style when the theme is applied.</summary>
+[JsonObject(ItemRequired = Required.Default)]
+public sealed class LabelStyleMove
+{
+  public string FromId { get; set; }
+  public string FromName { get; set; }
+  public string Kind { get; set; }
+  public string ToId { get; set; }
+
+  [JsonIgnore]
+  public LabelKind LabelKind => Enum.TryParse<LabelKind>(Kind, true, out var kind) ? kind : LabelKind.Label;
 }

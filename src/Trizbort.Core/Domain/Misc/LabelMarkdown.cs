@@ -189,7 +189,7 @@ public static class LabelMarkdown
     for (var i = 0; i < text.Length; i++)
     {
       var c = text[i];
-      if (c == '\\' && i + 1 < text.Length && "\\`*_[]#|-".IndexOf(text[i + 1]) >= 0)
+      if (c == '\\' && i + 1 < text.Length && "\\`*_[]#|-+.)".IndexOf(text[i + 1]) >= 0)
       {
         plain.Append(text[++i]);
         continue;
@@ -279,6 +279,51 @@ public static class LabelMarkdown
   {
     var hash = target.LastIndexOf('#');
     return hash > 0 && int.TryParse(target.Substring(hash + 1), out _) ? target.Substring(0, hash) : target;
+  }
+
+  /// <summary>
+  ///   Plain text written so that, as Markdown, it reads exactly as it was: the marks that would format it escaped
+  ///   (a plain label with several lines becoming a note, Lee, 4 Dec 2026).
+  /// </summary>
+  public static string Escape(string plain)
+  {
+    if (string.IsNullOrEmpty(plain)) return plain ?? string.Empty;
+    var lines = plain.Replace("\r\n", "\n").Replace('\r', '\n').Split('\n');
+    for (var n = 0; n < lines.Length; n++)
+    {
+      var escaped = new StringBuilder();
+      var line = lines[n];
+      var start = line.Length - line.TrimStart().Length;
+      escaped.Append(line, 0, start);
+      // at the start of a line: a heading, a list, a line across or a table
+      var rest = line.Substring(start);
+      if (rest.Length > 0 && "#-+".IndexOf(rest[0]) >= 0)
+      {
+        escaped.Append('\\').Append(rest[0]);
+        rest = rest.Substring(1);
+      }
+      else
+      {
+        var digits = 0;
+        while (digits < rest.Length && char.IsDigit(rest[digits])) digits++;
+        if (digits > 0 && digits < rest.Length && (rest[digits] == '.' || rest[digits] == ')'))
+        {
+          escaped.Append(rest, 0, digits).Append('\\').Append(rest[digits]);
+          rest = rest.Substring(digits + 1);
+        }
+      }
+
+      // anywhere: bold, italic, code, links and table cells
+      foreach (var c in rest)
+      {
+        if ("\\`*_[]|".IndexOf(c) >= 0) escaped.Append('\\');
+        escaped.Append(c);
+      }
+
+      lines[n] = escaped.ToString();
+    }
+
+    return string.Join("\n", lines);
   }
 
   /// <summary>The text of <paramref name="label" /> without its Markdown, as a plain label would show it.</summary>

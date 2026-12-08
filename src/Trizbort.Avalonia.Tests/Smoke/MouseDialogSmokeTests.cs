@@ -466,32 +466,6 @@ public class MouseDialogSmokeTests
         }
     }
 
-    /// <summary>Smoke step 42 (known gap D003): Label Properties enables Shape with Background alone (no Outline).</summary>
-    [AvaloniaTest]
-    [Ignore("known gap: D003")]
-    public void S5_42_LabelProperties_ShapeEnabledWithBackgroundOnly()
-    {
-        EnsureTheme();
-        var label = new MapLabel(Project.Current) { Text = "Sign" };
-        Project.Current.Elements.Add(label);
-        var vm = new MapLabelPropertiesViewModel();
-        vm.Initialize(label);
-        vm.HasOutline = false;
-        vm.HasBackground = true;
-        var window = ShowDialog(new MapLabelPropertiesDialog { DataContext = vm });
-        try
-        {
-            var shapeLabel = window.GetVisualDescendants().OfType<TextBlock>().First(t => t.Text == "Shape:");
-            var grid = shapeLabel.Parent.ShouldBeOfType<Grid>();
-            var combo = grid.Children.OfType<ComboBox>().First(c => Grid.GetRow(c) == Grid.GetRow(shapeLabel));
-            combo.IsEffectivelyEnabled.ShouldBeTrue();
-        }
-        finally
-        {
-            window.Close();
-        }
-    }
-
     /// <summary>Smoke step 43 (known gap D004): Map Settings exposes handle size, snap-to-element distance and document margins.</summary>
     [AvaloniaTest]
     [Ignore("known gap: D004")]

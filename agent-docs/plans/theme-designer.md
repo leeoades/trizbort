@@ -37,7 +37,21 @@
   grow-to-fit and columns as a Map Settings default and a per-room choice.
 - The sample rooms are "Hover over", "Selected Room" and "End Room".
 
+## Labels and notes (4 Dec 2026)
+Mockups: boards L1–L5 on the same canvas (L2 chosen). Built in 0.19.
+- Two kinds: **labels** (one line of plain text) and **notes** (Markdown). A style is for one kind; the kind is chosen
+  by what's added (Add Label, L; Add Note, N), so there's no Markdown tick box. Labels can't be turned into notes or
+  back: copy the text across.
+- No "based on": each style has its whole look. To make one like another, **Duplicate** it. No Reset either.
+- No looks of a label's own: older maps' own looks become styles ("Title 2").
+- Styles live in the theme too (Labels and Notes tabs after Map style, a floating toolbar by the clicked style, Map Settings' Styles tab gone). The first
+  style of each kind is what new ones take. Built-in themes: Note, Puzzle, To do; Label, Title, Subtitle, Small print.
+- Each tab lists its styles with a sample (editable with **Sample text...**), the toolbar beside the chosen one; type
+  over a style's name to rename it; a status bar says how many of the map's labels or notes use it, and which style new
+  ones take. Notes' styles have heading size and colour, link colour and line colour; no bold or italic (Markdown says).
+- Deleting a style in use asks which style its labels move to (done on Apply). The last of a kind can't be deleted.
+- Applying a theme matches styles by id, then name; map-only styles stay.
+
 ## Still to do
-- Label styles in the theme, edited in Map style.
 - A map key.
 - The Inform export question: when exporting to Inform and the map has custom properties, ask then which to export.

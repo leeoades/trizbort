@@ -100,7 +100,10 @@ public sealed partial class ThemeEntry : ObservableObject
     /// <summary>The look to save to a file or a new theme: no designer notes in it.</summary>
     public MapTheme ToSave()
     {
-        return Theme.Clone();
+        var theme = Theme.Clone();
+        // label styles deleted here are for this map, not the theme
+        theme.LabelStyleMoves = null;
+        return theme;
     }
 }
 
@@ -116,10 +119,64 @@ public partial class MapThemeViewModel : ViewModelBase
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(SelectedTheme), nameof(SelectedNote), nameof(CanApply), nameof(Designer),
-        nameof(IsReadOnly))]
+        nameof(IsReadOnly), nameof(ChangesNote), nameof(HasChangesNote))]
     private ThemeEntry? _selectedEntry;
 
-    partial void OnSelectedEntryChanged(ThemeEntry? value) => value?.EnsureDesigner();
+    public MapThemeViewModel()
+    {
+        // the line by Apply Theme follows each theme's changes
+        Themes.CollectionChanged += (_, e) =>
+        {
+            foreach (var entry in e.NewItems?.OfType<ThemeEntry>() ?? [])
+                entry.PropertyChanged += (_, change) =>
+                {
+                    if (change.PropertyName is nameof(ThemeEntry.IsChanged) or nameof(ThemeEntry.Name)) NotifyChanges();
+                };
+            NotifyChanges();
+        };
+    }
+
+    private void NotifyChanges()
+    {
+        OnPropertyChanged(nameof(ChangesNote));
+        OnPropertyChanged(nameof(HasChangesNote));
+    }
+
+    /// <summary>
+    ///   Beside Apply Theme, once anything's changed: what applying does with the changes, since Apply Theme is the
+    ///   only Save (Lee, 7 Dec 2026). Changes to your themes and to the map's own theme (Custom) are kept whichever theme
+    ///   is applied.
+    /// </summary>
+    public string ChangesNote
+    {
+        get
+        {
+            if (SelectedEntry is not { } selected) return string.Empty;
+            // the other themes changed, yours and the map's own: kept too, whichever is applied
+            var others = Themes.Where(entry => entry is { IsBuiltIn: false, IsChanged: true } && !ReferenceEquals(entry, selected))
+                .Select(entry => entry.Name).ToList();
+            var notes = new List<string>();
+            if (selected.IsChanged && others.Count == 0)
+                notes.Add(Strings.Text("mapTheme.applyPutsItOnWithChanges", "Apply Theme puts {0} on the map, with your changes.", selected.Name));
+            else if (selected.IsChanged)
+                notes.Add(Strings.Text("mapTheme.applyPutsItOnWithChangesAndSaves",
+                    "Apply Theme puts {0} on the map, with your changes, and saves your changes to {1}.", selected.Name,
+                    string.Join(", ", others)));
+            else if (others.Count > 0)
+                notes.Add(Strings.Text("mapTheme.applyPutsOnAndSaves", "Apply Theme puts {0} on the map and saves your changes to {1}.",
+                    selected.Name, string.Join(", ", others)));
+            return string.Join(" ", notes);
+        }
+    }
+
+    public bool HasChangesNote => ChangesNote.Length > 0;
+
+    partial void OnSelectedEntryChanged(ThemeEntry? oldValue, ThemeEntry? newValue)
+    {
+        var designer = newValue?.EnsureDesigner();
+        // the same tab (Map style, Notes or Labels) for the next theme chosen
+        if (designer != null && oldValue?.Designer is { } before) designer.Tab = before.Tab;
+    }
 
     /// <summary>Whether applying also replaces colours and shapes set on single rooms and lines (asked on Apply).</summary>
     public bool ReplaceIndividualStyles { get; set; }
@@ -152,7 +209,7 @@ public partial class MapThemeViewModel : ViewModelBase
     /// <summary>A line about the selected theme.</summary>
     public string SelectedNote => SelectedEntry?.Group switch
     {
-        ThemeGroup.Custom => Strings.Text("mapTheme.note.custom", "This map's own look. Click the sample to change it, or Duplicate to keep it as one of your themes."),
+        ThemeGroup.Custom => Strings.Text("mapTheme.note.customKept", "This map's own theme, kept with the map. Click the sample to change it; Export it to use it on another map."),
         ThemeGroup.BuiltIn => Strings.Text("mapTheme.note.builtIn", "Built-in themes can't be changed. Duplicate one to make your own copy to change."),
         ThemeGroup.Mine => Strings.Text("mapTheme.note.mine", "Your theme, for every map. Click the sample to change it; changes are kept when you apply."),
         _ => string.Empty
@@ -170,13 +227,39 @@ public partial class MapThemeViewModel : ViewModelBase
         foreach (var saved in Library.LoadAll()) Themes.Add(new ThemeEntry(saved.Theme, ThemeGroup.Mine, saved));
         foreach (var theme in MapTheme.BuiltInThemes()) Themes.Add(new ThemeEntry(theme, ThemeGroup.BuiltIn));
         var match = Themes.FirstOrDefault(entry => MapTheme.SameLook(entry.Theme, CurrentTheme));
-        // the map's own look is listed when it matches no theme, and stays listed so you can go back to it
-        if (match == null) Themes.Insert(0, new ThemeEntry(CurrentTheme, ThemeGroup.Custom));
+        // the map's own theme (Custom): its look when that's none of the themes, else the one kept with the map, so a
+        // look that was replaced by a theme can be gone back to (Lee, 7 Dec 2026)
+        var custom = match == null ? CurrentTheme : KeptCustomTheme();
+        if (custom != null)
+        {
+            custom.Name = CustomName;
+            Themes.Insert(0, new ThemeEntry(custom, ThemeGroup.Custom));
+        }
         UpdateHeadings();
         SelectedEntry = match ?? Themes[0];
         HasIndividualStyles = MapTheme.HasIndividualStyles(Project.Current);
         ReplaceIndividualStyles = false;
     }
+
+    /// <summary>The map's own theme as it was kept with the map, or null (none, or it can't be read).</summary>
+    private static MapTheme? KeptCustomTheme()
+    {
+        if (string.IsNullOrEmpty(Settings.CustomTheme)) return null;
+        try
+        {
+            return MapTheme.FromJson(Settings.CustomTheme);
+        }
+        catch (Newtonsoft.Json.JsonException)
+        {
+            return null;
+        }
+    }
+
+    /// <summary>
+    ///   The map's own theme, with its changes, to keep with the map on Apply whichever theme is applied; null when it
+    ///   has none (its look is one of the themes, and none was kept).
+    /// </summary>
+    public MapTheme? CustomThemeToKeep => Themes.FirstOrDefault(entry => entry.IsCustom)?.ToSave();
 
     /// <summary>Adds a theme file to My themes for good (a copy, so the original can go) and selects it.</summary>
     public ThemeEntry ImportTheme(string path)

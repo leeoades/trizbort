@@ -14,6 +14,7 @@ using Trizbort.Avalonia.Views.Dialogs;
 using Trizbort.Domain.Application;
 using Trizbort.Domain.AppSettings;
 using Trizbort.Domain.Elements;
+using Trizbort.Domain.Enums;
 
 namespace Trizbort.Avalonia.Services;
 
@@ -381,7 +382,7 @@ public class DialogService(IServiceScopeFactory serviceScopeFactory, ICommandSer
 
         if (owner == null) return false;
         var dialog = new MapLabelPropertiesDialog { DataContext = viewModel };
-        viewModel.EditStyles = (id, newFrom) => ShowLabelStylesAsync(dialog, id, newFrom);
+        viewModel.EditStyles = (id, kind) => ShowMapThemeAsync(dialog, kind, id);
 
         // Shown beside the map rather than over it, so a room clicked on the map can be chosen for a link (Lee,
         // 22 Nov 2026); it stays in front of the main window, as its owner.
@@ -506,26 +507,6 @@ public class DialogService(IServiceScopeFactory serviceScopeFactory, ICommandSer
         return result;
     }
 
-    /// <summary>
-    ///   Map Settings at the Styles tab, at label style <paramref name="styleId" /> (or at a new style based on it with
-    ///   the look <paramref name="newFrom" />); OK applies it as one undo step and gives the style then selected.
-    /// </summary>
-    public async Task<string?> ShowLabelStylesAsync(Window owner, string styleId, LabelStyle? newFrom = null)
-    {
-        using var scope = _serviceScopeFactory.CreateScope();
-        var viewModel = scope.ServiceProvider.GetRequiredService<MapSettingsViewModel>();
-        viewModel.Initialize();
-        viewModel.SelectedTabIndex = MapSettingsViewModel.StylesTab;
-        viewModel.LabelStyles.Initialize(styleId, newFrom);
-
-        var dialog = new MapSettingsDialog { DataContext = viewModel };
-        if (!await dialog.ShowDialog<bool>(owner)) return null;
-        var selected = viewModel.LabelStyles.SelectedId;
-        _commandService.Session.Execute(new UiText("undo.editMapSettings"), viewModel.ApplyToSettings);
-        _commandService.InvalidateCanvas();
-        return selected ?? styleId;
-    }
-
     public async Task<Trizbort.Editor.NewRegionChoice?> ShowNewRegionAsync(Window owner)
     {
         var scope = _serviceScopeFactory.CreateScope();
@@ -559,20 +540,28 @@ public class DialogService(IServiceScopeFactory serviceScopeFactory, ICommandSer
         });
     }
 
-    public async Task<bool> ShowMapThemeAsync(Window? owner)
+    public Task<bool> ShowMapThemeAsync(Window? owner) => ShowMapThemeAsync(owner, null, null);
+
+    /// <summary>
+    ///   Map Theme, at the Notes or Labels tab with a style chosen when <paramref name="kind" /> is given (from a label's
+    ///   Style tab, Lee, 4 Dec 2026). Apply puts the look on the map as one undo step.
+    /// </summary>
+    public async Task<bool> ShowMapThemeAsync(Window? owner, LabelKind? kind, string? styleId)
     {
         using var scope = _serviceScopeFactory.CreateScope();
         var viewModel = scope.ServiceProvider.GetRequiredService<MapThemeViewModel>();
         viewModel.Initialize();
 
         var dialog = new MapThemeDialog { DataContext = viewModel };
+        if (kind is { } styleKind) dialog.ShowStyle(styleKind, styleId);
         var result = owner != null ? await dialog.ShowDialog<bool>(owner) : false;
         if (result && viewModel.SelectedEntry is { } entry)
         {
-            // keep changes to your themes, then put the chosen look on the map
+            // keep changes to your themes, then put the chosen look on the map, keeping the map's own theme with it
             viewModel.SaveChangedThemes();
             var designer = entry.EnsureDesigner();
-            _commandService.Session.ApplyDesign(designer.Working, viewModel.ReplaceIndividualStyles);
+            _commandService.Session.ApplyDesign(designer.Working, viewModel.ReplaceIndividualStyles, viewModel.CustomThemeToKeep);
+            _commandService.InvalidateCanvas();
         }
         return result;
     }

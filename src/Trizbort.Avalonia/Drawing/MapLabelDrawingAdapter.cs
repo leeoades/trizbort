@@ -48,6 +48,13 @@ public static class MapLabelDrawingAdapter
     ///   Where the text goes in a label of this look: its alignment across, and how far down the spare height it sits
     ///   (0 top, 0.5 middle, 1 bottom). Usual: centred for plain text, top left for Markdown. Lee, 25 Nov 2026.
     /// </summary>
+    /// <summary>
+    ///   How far the text sits in from the label's edge: more for an ellipse, and more for a note, whose lines and
+    ///   tables need room from its outline (Lee, 5 Dec 2026).
+    /// </summary>
+    public static float InsetOf(RoomShape shape, bool markdown) =>
+        shape == RoomShape.Ellipse ? markdown ? 15f : 11.5f : markdown ? 10f : 5f;
+
     public static (TextAlignment Across, double Down) PlaceOf(ResolvedLabelStyle look, bool markdown)
     {
         var across = look.Align switch
@@ -163,10 +170,8 @@ public static class MapLabelDrawingAdapter
         if (!string.IsNullOrEmpty(label.Text))
         {
             var textBounds = bounds;
-            if (label.Shape == RoomShape.Ellipse)
-                textBounds.Inflate(-11.5f, -11.5f);
-            else
-                textBounds.Inflate(-5, -5);
+            var textInset = InsetOf(label.Shape, label.Markdown);
+            textBounds.Inflate(-textInset, -textInset);
 
             if (label.Markdown && textBounds.Width > 0 && textBounds.Height > 0)
             {
@@ -240,8 +245,8 @@ public static class MapLabelDrawingAdapter
     {
         if (string.IsNullOrEmpty(label.Text)) return atLeast;
         var font = FontOf(label);
-        // the text's inset, as drawn: more for an ellipse
-        var inset = label.Shape == RoomShape.Ellipse ? 11.5f : 5f;
+        // the text's inset, as drawn
+        var inset = InsetOf(label.Shape, label.Markdown);
         var width = atLeast.X;
         double natural;
         Func<float, double> heightAt;
@@ -249,9 +254,10 @@ public static class MapLabelDrawingAdapter
         if (label.Markdown)
         {
             var rule = Settings.Color[CoreColors.Border].ToPen(1);
+            var look = label.Look;
             MarkdownLabelRenderer Lay(float across) => MarkdownLabelRenderer.Lay(label.Text,
                 new global::Avalonia.Rect(0, 0, Math.Max(1, across - inset * 2), 100000), font.ToTypeface(), font.Size,
-                Brushes.Black, _linkBrush, rule);
+                Brushes.Black, _linkBrush, rule, headingSize: look.HeadingSize);
             natural = Lay(width).NaturalWidth;
             heightAt = across => Lay(across).Height;
         }
@@ -277,14 +283,21 @@ public static class MapLabelDrawingAdapter
         var font = FontOf(label);
         var textColor = label.TextColor != CoreColor.Transparent ? label.TextColor : Settings.Color[CoreColors.SmallText];
         var (across, down) = PlaceOf(label.Look, true);
+        var look = label.Look;
+        // a note style's colours for headings, links and lines (Lee, 4 Dec 2026)
+        var rule = look.RuleColor.IsEmpty ? Settings.Color[CoreColors.Border] : look.RuleColor;
+        var link = look.LinkColor.IsEmpty ? null : look.LinkColor.ToBrush();
+        var heading = look.HeadingColor.IsEmpty ? null : look.HeadingColor.ToBrush();
+        var headingSize = look.HeadingSize;
         var key = string.Join("\u0001", label.Text, font.Name, (int)font.Style, font.Size, textColor.ToArgb(),
-            textBounds.Left, textBounds.Top, textBounds.Width, textBounds.Height, across, down);
+            textBounds.Left, textBounds.Top, textBounds.Width, textBounds.Height, across, down, rule.ToArgb(),
+            look.LinkColor.ToArgb(), look.HeadingColor.ToArgb(), headingSize);
         if (cache.Markdown == null || cache.MarkdownKey != key)
         {
-            var rule = Settings.Color[CoreColors.Border];
             var area = new global::Avalonia.Rect(textBounds.Left, textBounds.Top, textBounds.Width, textBounds.Height);
             MarkdownLabelRenderer Lay(global::Avalonia.Rect where) => MarkdownLabelRenderer.Lay(label.Text, where,
-                font.ToTypeface(), font.Size, textColor.ToBrush(), _linkBrush, rule.ToPen(1), across);
+                font.ToTypeface(), font.Size, textColor.ToBrush(), link ?? _linkBrush, rule.ToPen(1), across, heading,
+                headingSize);
             cache.Markdown = Lay(area);
             // lower down: laid out again where it goes, so its links are where they're drawn
             var spare = textBounds.Height - cache.Markdown.Height;

@@ -92,6 +92,8 @@ public partial class ThemeDesignerViewModel : ViewModelBase
     public void Initialize(MapTheme? start = null)
     {
         Working = (start ?? MapTheme.Capture("This map")).Clone();
+        // a theme from before label styles shows (and keeps) the map's
+        Styles(Working);
         _original = Working.ToJson();
         _undo.Clear();
         _redo.Clear();
@@ -158,6 +160,7 @@ public partial class ThemeDesignerViewModel : ViewModelBase
 
     private void Refresh()
     {
+        RefreshStyles();
         OnPropertyChanged(string.Empty);
         Changed?.Invoke(this, EventArgs.Empty);
     }

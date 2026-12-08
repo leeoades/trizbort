@@ -20,9 +20,8 @@
             <TabItem Header="{l:T labelProperties.text}">
                 <DockPanel Margin="0,8,0,0">
                     <!-- the toolbar: what's selected made bold or italic, lines made headings or lists, a table, a link -->
-                    <DockPanel DockPanel.Dock="Top" Margin="0,0,0,6">
-                        <CheckBox DockPanel.Dock="Right" x:Name="MarkdownBox" Content="{l:T labelProperties.markdown}" IsChecked="{Binding Markdown}"
-                                  ToolTip.Tip="{l:T labelProperties.formatTheTextWithMarkdown}" />
+                    <!-- a note's text is Markdown, with its toolbar; a label is one line of plain text (Lee, 4 Dec 2026) -->
+                    <DockPanel DockPanel.Dock="Top" Margin="0,0,0,6" IsVisible="{Binding Markdown}">
                         <StackPanel x:Name="Toolbar" Orientation="Horizontal" Spacing="2">
                             <StackPanel.Styles>
                                 <Style Selector="Button.tool">
@@ -73,7 +72,7 @@
 
                     <Grid ColumnDefinitions="*,Auto">
                         <TextBox Grid.Column="0" x:Name="LabelText" Text="{Binding Text}"
-                                 AcceptsReturn="True" AcceptsTab="False" TextWrapping="Wrap" MinHeight="120"
+                                 AcceptsReturn="{Binding Markdown}" AcceptsTab="False" TextWrapping="Wrap" MinHeight="120"
                                  ClearSelectionOnLostFocus="False"
                                  VerticalContentAlignment="Top"
                                  ScrollViewer.VerticalScrollBarVisibility="Auto"
@@ -117,174 +116,28 @@
             </TabItem>
 
             <TabItem Header="{l:T labelProperties.style}">
-                <!-- the look comes from a style (Lee, 24 Nov 2026); just this label can be changed, but it's tucked away -->
-                <ScrollViewer HorizontalScrollBarVisibility="Disabled">
-                <StackPanel Spacing="10" Margin="0,8,8,0">
-                    <!-- each style shows this label's text as it would look in it (Lee, 25 Nov 2026); the styles as they
-                         are, not with this label's changes. Customised, the list gives way to Based on (Lee, 26 Nov 2026) -->
-                    <Grid ColumnDefinitions="Auto,*,Auto" IsVisible="{Binding !OwnLookOpen}">
+                <!-- the look comes from a style, edited in Map Theme with the rest of the map's look (Lee, 4 Dec 2026) -->
+                <DockPanel Margin="0,8,0,0">
+                    <Grid DockPanel.Dock="Top" ColumnDefinitions="Auto,*,Auto" Margin="0,0,0,8">
                         <Label Grid.Column="0" Classes="field-label" Content="{l:T labelProperties.style2}" Target="{Binding #StyleList}" VerticalAlignment="Center" />
-                        <TextBlock Grid.Column="1" Classes="hint" Margin="12,0" TextWrapping="Wrap" VerticalAlignment="Center"
+                        <TextBlock Grid.Column="1" Classes="hint" VerticalAlignment="Center" Margin="8,0" TextWrapping="Wrap"
                                    Text="{l:T labelProperties.labelsInAStyleAll}" />
-                        <Button Grid.Column="2" x:Name="ManageStylesButton" Content="{l:T labelProperties.manageStyles}" Command="{Binding OpenStyleEditorCommand}" />
+                        <Button Grid.Column="2" x:Name="ManageStylesButton" Content="{l:T labelProperties.editStylesInMapTheme}" Command="{Binding OpenStyleEditorCommand}" />
                     </Grid>
                     <ListBox x:Name="StyleList" ItemsSource="{Binding StyleOptions}" SelectedItem="{Binding SelectedStyle}"
-                             MaxHeight="360" IsVisible="{Binding !OwnLookOpen}" AutomationProperties.Name="{l:T labelProperties.stylesEachShowingThisLabel}">
+                             AutomationProperties.Name="{l:T labelProperties.stylesEachShowingThisLabel}">
                         <ListBox.ItemTemplate>
                             <DataTemplate x:DataType="vm:LabelStyleOption">
-                                <Grid ColumnDefinitions="150,*" Margin="0,2">
-                                    <TextBlock Grid.Column="0" Text="{Binding Name}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
-                                               Margin="{Binding Depth, Converter={x:Static conv:DepthToIndentConverter.Instance}}" />
-                                    <controls:LabelStylePreview Grid.Column="1" Look="{Binding Look}" Sample="{Binding Sample}" Height="48" />
+                                <!-- a label's sample grows to fit a big font, as in Map Theme (Lee, 7 Dec 2026) -->
+                                <Grid ColumnDefinitions="140,*" ColumnSpacing="12">
+                                    <TextBlock Grid.Column="0" Text="{Binding Name}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                    <controls:LabelStylePreview Grid.Column="1" Look="{Binding Look}" Sample="{Binding Sample}"
+                                                                Markdown="{Binding Markdown}" MinHeight="{Binding PreviewHeight}" />
                                 </Grid>
                             </DataTemplate>
                         </ListBox.ItemTemplate>
                     </ListBox>
-
-                    <!-- just this label's look: there if wanted, but a style is better (Lee, 25 Nov 2026) -->
-                    <!-- closed for a label as its style has it; open for one already changed (Lee, 26 Nov 2026) -->
-                    <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding !OwnLookOpen}">
-                        <Button x:Name="ModifyOwnLookButton" Content="{l:T labelProperties.modifyThisLabelsAppearance}" Command="{Binding ModifyOwnLookCommand}" />
-                    </StackPanel>
-                    <Border x:Name="OwnLookPanel" IsVisible="{Binding OwnLookOpen}" Padding="12" CornerRadius="4"
-                            BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}" BorderThickness="1">
-                        <StackPanel Spacing="8">
-                            <!-- the changes as a new style, in Manage Styles: OK there and the label takes it (Lee, 26 Nov 2026). At
-                                 the top, by the heading, so they're in view without scrolling (the Mac test, 28 Nov 2026) -->
-                            <DockPanel>
-                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="8">
-                                    <Button x:Name="SaveAsStyleButton" Content="{l:T labelProperties.saveAsANewStyle}" Command="{Binding CreateStyleFromLookCommand}"
-                                            IsEnabled="{Binding HasOwnLook}" />
-                                    <Button x:Name="ResetToStyleButton" Content="{l:T labelProperties.resetToStyle}" Command="{Binding ResetToStyleCommand}"
-                                            IsEnabled="{Binding HasOwnLook}" />
-                                </StackPanel>
-                                <StackPanel Orientation="Horizontal" Spacing="8">
-                                    <TextBlock Text="{l:T labelProperties.thisLabelsAppearance}" FontWeight="SemiBold" VerticalAlignment="Center" />
-                                    <TextBlock Classes="hint" Text="{l:T labelProperties.changedFromItsStyle}" VerticalAlignment="Center" IsVisible="{Binding HasOwnLook}" />
-                                </StackPanel>
-                            </DockPanel>
-                            <!-- the style it starts from: each style's example when open, its name when closed -->
-                            <Grid ColumnDefinitions="Auto,12,*,Auto" ColumnSpacing="0">
-                                <Label Grid.Column="0" Classes="field-label" Content="{l:T labelProperties.basedOn}" Target="{Binding #BasedOnCombo}" VerticalAlignment="Center" />
-                                <ComboBox Grid.Column="2" x:Name="BasedOnCombo" ItemsSource="{Binding StyleOptions}" SelectedItem="{Binding SelectedStyle}"
-                                          MinWidth="220" HorizontalAlignment="Left" MaxDropDownHeight="360"
-                                          AutomationProperties.Name="{l:T labelProperties.theStyleThisLabelIs}">
-                                    <ComboBox.ItemTemplate>
-                                        <DataTemplate x:DataType="vm:LabelStyleOption">
-                                            <Grid ColumnDefinitions="130,320" Margin="0,2">
-                                                <TextBlock Grid.Column="0" Text="{Binding Name}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
-                                                           Margin="{Binding Depth, Converter={x:Static conv:DepthToIndentConverter.Instance}}" />
-                                                <controls:LabelStylePreview Grid.Column="1" Look="{Binding Look}" Sample="{Binding Sample}" Height="44" />
-                                            </Grid>
-                                        </DataTemplate>
-                                    </ComboBox.ItemTemplate>
-                                    <ComboBox.SelectionBoxItemTemplate>
-                                        <DataTemplate x:DataType="vm:LabelStyleOption">
-                                            <TextBlock Text="{Binding Name}" />
-                                        </DataTemplate>
-                                    </ComboBox.SelectionBoxItemTemplate>
-                                </ComboBox>
-                                <Button Grid.Column="3" x:Name="ManageStylesFromOwnButton" Content="{l:T labelProperties.manageStyles}" Command="{Binding OpenStyleEditorCommand}" />
-                            </Grid>
-                            <!-- the label as it will look, with everything below -->
-                            <controls:LabelStylePreview x:Name="OwnLookPreview" Look="{Binding Look}" Sample="{Binding PreviewText}" Height="64"
-                                                        AutomationProperties.Name="{l:T labelProperties.thisLabelAsItWill}" />
-                            <TextBlock Classes="hint" TextWrapping="Wrap"
-                                       Text="{l:T labelProperties.changesHereAreForThis}" />
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto" SharedSizeGroup="Label" />
-                            <ColumnDefinition Width="12" />
-                            <ColumnDefinition Width="*" />
-                        </Grid.ColumnDefinitions>
-                        <Label Grid.Column="0" Classes="field-label" Content="{l:T labelProperties.font}" Target="{Binding #LabelFontButton}" />
-                        <controls:FontPickerButton Grid.Column="2" x:Name="LabelFontButton" SelectedFont="{Binding Font}" HorizontalAlignment="Left" />
-                    </Grid>
-
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto" SharedSizeGroup="Label" />
-                            <ColumnDefinition Width="12" />
-                            <ColumnDefinition Width="*" />
-                        </Grid.ColumnDefinitions>
-                        <Label Grid.Column="0" Classes="field-label" Content="{l:T labelProperties.textColour}" Target="{Binding #TextColorButton}" />
-                        <controls:ColorPickerButton Grid.Column="2" x:Name="TextColorButton"
-                                                    SelectedColor="{Binding TextColor}" HorizontalAlignment="Left" />
-                    </Grid>
-
-                    <!-- Outline -->
-                    <HeaderedContentControl Classes="group" Header="{l:T labelProperties.outline}">
-                        <StackPanel Spacing="8">
-                            <CheckBox Content="{l:T labelProperties.enabled}" IsChecked="{Binding HasOutline}" />
-                            <Grid RowDefinitions="Auto,Auto" RowSpacing="8" Margin="16,0,0,0" IsEnabled="{Binding HasOutline}">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="Auto" SharedSizeGroup="Label" />
-                                    <ColumnDefinition Width="12" />
-                                    <ColumnDefinition Width="*" />
-                                </Grid.ColumnDefinitions>
-                                <Label Grid.Row="0" Grid.Column="0" Classes="field-label" Content="{l:T labelProperties.lineStyle}" Target="{Binding #LineStyleCombo}" />
-                                <ComboBox Grid.Row="0" Grid.Column="2" x:Name="LineStyleCombo" ItemsSource="{Binding AvailableBorderStyles}"
-                                          SelectedItem="{Binding BorderStyle}" HorizontalAlignment="Left" Width="280" />
-
-                                <Label Grid.Row="1" Grid.Column="0" Classes="field-label" Content="{l:T labelProperties.colour}" Target="{Binding #BorderColorButton}" />
-                                <controls:ColorPickerButton Grid.Row="1" Grid.Column="2" x:Name="BorderColorButton"
-                                                            SelectedColor="{Binding BorderColor}" HorizontalAlignment="Left" />
-                            </Grid>
-                        </StackPanel>
-                    </HeaderedContentControl>
-
-                    <!-- Background -->
-                    <HeaderedContentControl Classes="group" Header="{l:T labelProperties.background}">
-                        <StackPanel Spacing="8">
-                            <CheckBox Content="{l:T labelProperties.enabled2}" IsChecked="{Binding HasBackground}" />
-                            <Grid ColumnDefinitions="Auto,12,*" Margin="16,0,0,0" IsEnabled="{Binding HasBackground}">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="Auto" SharedSizeGroup="Label" />
-                                    <ColumnDefinition Width="12" />
-                                    <ColumnDefinition Width="*" />
-                                </Grid.ColumnDefinitions>
-                                <Label Grid.Column="0" Classes="field-label" Content="{l:T labelProperties.colour2}" Target="{Binding #FillColorButton}" />
-                                <controls:ColorPickerButton Grid.Column="2" x:Name="FillColorButton"
-                                                            SelectedColor="{Binding BackgroundColor}" HorizontalAlignment="Left" />
-                            </Grid>
-                        </StackPanel>
-                    </HeaderedContentControl>
-
-                    <!-- Shape: applies to the outline and the fill, so it is enabled when either is on. -->
-                    <Grid ColumnDefinitions="Auto,12,*" IsEnabled="{Binding ShapeEnabled}">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto" SharedSizeGroup="Label" />
-                            <ColumnDefinition Width="12" />
-                            <ColumnDefinition Width="*" />
-                        </Grid.ColumnDefinitions>
-                        <Label Grid.Column="0" Classes="field-label" Content="{l:T labelProperties.shape}" Target="{Binding #ShapeCombo}" />
-                        <ComboBox Grid.Column="2" x:Name="ShapeCombo" ItemsSource="{Binding AvailableShapes}"
-                                  SelectedItem="{Binding Shape}" HorizontalAlignment="Left" Width="280">
-                            <ComboBox.ItemTemplate>
-                                <DataTemplate x:DataType="sys:Object"><TextBlock Text="{Binding ., Converter={x:Static vm:EnumDisplay.Converter}}" /></DataTemplate>
-                            </ComboBox.ItemTemplate>
-                        </ComboBox>
-                    </Grid>
-                    <TextBlock Classes="hint" Text="{l:T labelProperties.shapeAppliesToOutlineAnd}" />
-                    <!-- the usual alignment buttons, a row across and a row up and down (Lee, 26 Nov 2026) -->
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto" SharedSizeGroup="Label" />
-                            <ColumnDefinition Width="12" />
-                            <ColumnDefinition Width="*" />
-                        </Grid.ColumnDefinitions>
-                        <Label Grid.Column="0" Classes="field-label" Content="{l:T labelProperties.textAlign}" Target="{Binding #AlignButtons}" VerticalAlignment="Top"
-                               ToolTip.Tip="{l:T labelProperties.noneLitWhereLabelsUsually}" />
-                        <StackPanel Grid.Column="2" Spacing="4">
-                            <controls:LabelAlignButtons x:Name="AlignButtons" Value="{Binding Align}" />
-                            <controls:LabelVerticalAlignButtons x:Name="VerticalAlignButtons" Value="{Binding VerticalAlign}" />
-                        </StackPanel>
-                    </Grid>
-
-                        </StackPanel>
-                    </Border>
-                </StackPanel>
-                </ScrollViewer>
+                </DockPanel>
             </TabItem>
         </TabControl>
 

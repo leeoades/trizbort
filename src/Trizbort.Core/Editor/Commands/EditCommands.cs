@@ -84,6 +84,18 @@ public static class EditCommands
       ContextTargets = ContextTargets.Any,
       ExecuteAsyncFunc = s => s.AddLabelAsync(s.PointerMapPosition)
     });
+    // Lee, 4 Dec 2026: a note, written in Markdown, rather than a one-line label
+    catalogue.Register(new EditorCommand
+    {
+      Id = "project.addNote",
+      ContextOrder = 41, ContextGroup = "4-add",
+      MenuPath = "project",
+      Group = "1-add",
+      Scope = CommandScope.Canvas,
+      Gestures = new[] { new KeyGesture(InputKey.N, ModifierKeys.None) },
+      ContextTargets = ContextTargets.Any,
+      ExecuteAsyncFunc = s => s.AddNoteAsync(s.PointerMapPosition)
+    });
     // Lee, 24 Nov 2026: a coloured shape behind part of the map
     catalogue.Register(new EditorCommand
     {

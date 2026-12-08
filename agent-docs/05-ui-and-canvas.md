@@ -37,10 +37,12 @@ label colours. Otherwise, application asks whether to replace individual styles 
 preserve them (No, the default), or cancel. Detection uses `MapTheme.HasIndividualStyles`;
 errors are displayed without silently falling back to another font.
 The Avalonia `MapThemeDialog` (Edit > Map Theme) is chooser and designer in one. The left list has `ThemeEntry` rows:
-Custom (the map's look, only when it matched no theme as the dialog opened, and kept for the session), My themes,
+Custom (the map's own theme: its look when that matches no theme, else the one kept with the map in
+`Settings.CustomTheme`, Lee 7 Dec 2026; on Apply `CustomThemeToKeep` is stored there by `EditorSession.ApplyDesign` in
+the same undo step, whichever theme is applied), My themes,
 then Built-in (Lee, 30 Nov 2026; the chosen one is scrolled into view); My themes (`.trizbort-theme` files in `ThemeLibrary.Default`, `<config folder>/Themes`), each with a compact
 `MapThemePreview`. Duplicate copies any entry into My themes (how built-ins are changed); Import copies a file in;
-Export writes the chosen entry. Each entry gets a `ThemeDesignerViewModel` when chosen (`EnsureDesigner`), started
+Export writes the chosen entry; Delete (your themes only) is with them, under the list. Each entry gets a `ThemeDesignerViewModel` when chosen (`EnsureDesigner`), started
 from its theme; built-ins are read-only (`IsEditable` false). The right side
 is the sample (a large `MapThemePreview`, no tabs: clicking uses `HitTest`/`BoundsOf` (`ThemeSampleElement`) to
 choose a part, and a toolbar in an overlay `Canvas` is placed after each `Drawn` at the candidate spot covering least of
@@ -59,7 +61,19 @@ Room properties are edited in Map Settings (tab 5, `RoomMarksViewModel`: sample 
 `BeginDrag`). Apply calls `SaveChangedThemes` then `EditorSession.ApplyDesign(designer.Working, replace)` as one undo
 step; it asks Change/Keep/Cancel for individually styled rooms only when `MapTheme.HasIndividualStyles`. Cancel asks
 before throwing changes away. Map Settings no longer has Colours/Fonts tabs or the line, arrow, stalk, label-gap,
-shape, dark-corner, object position/gap and hand-drawn settings (Regions is tab 3, Styles tab 4, Room properties tab 5).
+shape, dark-corner, object position/gap and hand-drawn settings (Regions is tab 3, Room properties tab 4). Label and
+note styles moved from Map Settings to the designer (Lee, 4 Dec 2026): a `TabStrip` (Map style, Labels, Notes,
+`ThemeDesignerViewModel.Tab`, 0/1/2); the Labels and Notes tabs list `StyleRows` (a `LabelStylePreview` each, on the
+theme's canvas colours). Nothing is chosen until a style is clicked (dashed outline, no list highlight); then
+`PlaceStyleToolbar` floats `StyleToolbar` in the `StylesOverlay` canvas under (or above) it, as `PlaceToolbar` does on
+Map style; a press on the list off any style calls `ClearStyleSelection`. Duplicate and Delete style are on the bar above the
+list, not the toolbar, so they aren't pressed by mistake (Lee, 7 Dec 2026). Apply Theme is the only Save: once
+anything is changed, `MapThemeViewModel.ChangesNote` beside it says what applying keeps (changes to your themes and
+to Custom, whichever is applied). A
+label's row is as tall as its text (`LabelStylePreview.MeasureOverride`; `ThemeStyleRow.Height` is the least). All
+changes go to `MapTheme.LabelStyles` through `Change`. Deleting
+a style records a `LabelStyleMove` in the theme, done to the map's labels on Apply (`ToSave` drops the moves). The
+label's Style tab lists the styles of its kind and opens Map Theme at one (`ShowMapThemeAsync(owner, kind, id)`).
 `MapTheme.Apply` also reshapes rooms that had the old default shape (and default corners), and sets
 `DefaultObjectsPosition/Inside` from `ObjectsPosition/ObjectsInside`. The selection halo uses the SelectedLine colour. There is no Infer button: `LegacyMapFileEngine.Load(path)` runs
 `RoomStyleInference` (`Apply(whileLoading: true)`, not dirty, no undo step) as a file opens.

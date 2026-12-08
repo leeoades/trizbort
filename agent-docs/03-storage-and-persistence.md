@@ -58,10 +58,13 @@ Shape (see `samples\Zork_770614.trizbort` for a real example):
   borderstyle="..." background="..." textColor="..." borderColor="..." backgroundColor="..."
   ZOrder="..." />`, plus `markdown="yes"` when the text is Markdown (`LabelMarkdown`; older
   versions ignore it and show the text as written). The legacy look attributes are the label's
-  resolved look, for older versions; `style="id"` and `own-*` attributes (only the values the label
-  sets itself) are what Recast reads. The styles are `<settings><labelStyles><style id name basedOn
-  .../>`. A label without `style` (an older map) gets Default with its old look as its own values,
-  trimmed to what differs once settings are loaded (`MapLabel.TrimOwnToStyle`). Connections with any endpoint docked to a label use `<labelLine>` with the
+  resolved look, for older versions; `style="id"` is what Recast reads (`own-*` attributes, from 0.16–0.18,
+  are read and made a style). The styles are `<settings><labelStyles><style id name kind="Label|Note"
+  .../>` with their values (notes also `headingSize`, `headingColor`, `linkColor`, `ruleColor`); `basedOn`
+  is read from 0.16–0.18 maps and never written. The map's own theme (Map Theme's Custom, `Settings.CustomTheme`) is
+  `<settings><customTheme>` holding the theme's JSON, as in a `.trizbort-theme` file; written only when the map has
+  one (Lee, 7 Dec 2026), and ignored by older versions. A label without `style` (an older map) gets the first
+  label style, its old look made a style where it differs (`LabelStyleSet.Adopt`, after settings load). Connections with any endpoint docked to a label use `<labelLine>` with the
   same contents as `<line>` and the same two-pass docking resolution. Older readers only
   recognize `<room>` and `<line>`, so they ignore both labels and their lines without leaving
   dangling connectors. Saving through an older version **discards** these unrecognized elements.
@@ -181,8 +184,12 @@ the normal in-memory `Settings` values, which existing map save/load already per
 
 Themes exclude content, default room names, snapping, layout distance, editor handle sizes,
 keyboard modifiers and app-wide preferences. Region palettes merge by name without removing
-map-only regions or changing room membership. `Apply(bool replaceIndividualStyles)` can also
-reset room colour/shape/corner/border overrides and connection/label colours, while preserving
+map-only regions or changing room membership. Label and note styles (optional `LabelStyles`,
+`ThemeLabelStyle`: id, name, kind and every value; absent in older theme files, which then leave the map's
+styles alone) are matched by id, then kind and name; the map's take the theme's look and name, the theme's
+others are added, map-only ones stay after them (`LabelStyleMoves`, designer-only and never saved, delete
+styles and move their labels). `Apply(bool replaceIndividualStyles)` can also
+reset room colour/shape/corner/border overrides and connection colours, while preserving
 geometry, routing, labels, directions, doors and game properties. Capture does not export
 individual element overrides. Applying marks `Project.Current.IsDirty` and emits
 `Settings.Changed` even when only region/default shape values differ.
