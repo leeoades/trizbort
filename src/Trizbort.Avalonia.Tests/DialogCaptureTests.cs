@@ -176,6 +176,9 @@ public class DialogCaptureTests
             themeVm.SelectedEntry = themeVm.Themes.First(entry => entry.Name == "Zork maps");
             themeVm.Designer!.Selected = Trizbort.Avalonia.Controls.ThemeSampleElement.RoomName;
             CaptureDialog(output, files, "MapTheme", new MapThemeDialog { DataContext = themeVm });
+            // the start room's sign chosen, with its toolbar (What's new and the changelog, Lee, 8 Dec 2026)
+            themeVm.Designer!.Selected = Trizbort.Avalonia.Controls.ThemeSampleElement.StartRoom;
+            CaptureDialog(output, files, "MapTheme-signs", new MapThemeDialog { DataContext = themeVm });
             Directory.Delete(themeFolder, true);
 
             // Help > Test Versions, on a test version, with two fixes to try (Lee, 5 Dec 2026)

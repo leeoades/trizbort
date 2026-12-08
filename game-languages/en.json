@@ -37,5 +37,6 @@
   "nonJourneyCommands": [
     "undo", "restore", "load", "restart", "quit", "q", "save", "look", "l", "again", "g", "oops",
     "script", "unscript", "transcript", "yes", "y", "no"
-  ]
+  ],
+  "anywhereCommands": ["restore", "load", "restart"]
 }

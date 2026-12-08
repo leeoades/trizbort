@@ -75,7 +75,7 @@ public class InsideObjectListRenderTests
         Render();
 
         var badge = RoomPropertyMarks.Footprint(Settings.FindRoomProperty("Dangerous")!, room.InnerBounds,
-            Settings.DarknessStripeSize, Settings.MarkProminence)!.Value;
+            Settings.DarknessStripeSize)!.Value;
         var list = room.ObjectListBounds!.Value;
         (list.Bottom <= badge.Top).ShouldBeTrue($"the list ({list}) clears the badge ({badge})");
     }
@@ -92,7 +92,7 @@ public class InsideObjectListRenderTests
         Render();
 
         var badge = RoomPropertyMarks.Footprint(Settings.FindRoomProperty("Dangerous")!, room.InnerBounds,
-            Settings.DarknessStripeSize, Settings.MarkProminence)!.Value;
+            Settings.DarknessStripeSize)!.Value;
         var list = room.ObjectListBounds!.Value;
         (list.Bottom <= badge.Top).ShouldBeTrue($"the list ({list}) clears the badge ({badge})");
     }

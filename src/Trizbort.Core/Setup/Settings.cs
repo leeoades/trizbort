@@ -42,7 +42,6 @@ public static class Settings
   private static bool _showOrigin;
   private static float _gridSize;
   private static float _darknessStripeSize;
-  private static int _markProminence;
   private static float _objectListOffsetFromRoom;
   private static float _connectionStalkLength;
   private static float _preferredDistanceBetweenRooms;
@@ -94,24 +93,7 @@ public static class Settings
     }
   }
 
-  /// <summary>
-  ///   How prominent room property marks are: 0 as designed, up to <see cref="MaxMarkProminence" /> bolder (bigger,
-  ///   heavier), down to −<see cref="MaxMarkProminence" /> fainter (smaller, lighter). From the theme. Lee, 30 Nov 2026.
-  /// </summary>
-  public static int MarkProminence {
-    get { return _markProminence; }
-    set {
-      value = Math.Clamp(value, -MaxMarkProminence, MaxMarkProminence);
-      if (_markProminence != value)
-      {
-        _markProminence = value;
-        RaiseChanged();
-      }
-    }
-  }
-
-  public const int MaxMarkProminence = 3;
-
+  /// <summary>The size of Dark's corner: the map's, set in Map Settings > Room properties (it was the theme's until 0.20).</summary>
   public static float DarknessStripeSize {
     get { return _darknessStripeSize; }
     set {
@@ -464,6 +446,20 @@ public static class Settings
 
   public static bool StartRoomLoaded { get; set; }
 
+  /// <summary>The start room's sign (a theme's choice, kept with the map).</summary>
+  public static BadgeSymbol StartBadge { get; set; } = BadgeSymbol.Pin;
+
+  /// <summary>The end room's sign (a theme's choice, kept with the map).</summary>
+  public static BadgeSymbol EndBadge { get; set; } = BadgeSymbol.Flag;
+
+  public const float DefaultBadgeSize = 6, MinBadgeSize = 4, MaxBadgeSize = 10;
+
+  /// <summary>The radius of the signs in rooms' top left corners: the start and end rooms' and the others.</summary>
+  public static float BadgeSize { get; set; } = DefaultBadgeSize;
+
+  public static BadgeSymbol ReadBadge(string text, BadgeSymbol fallback) =>
+    Enum.TryParse<BadgeSymbol>(text, true, out var symbol) && Enum.IsDefined(symbol) ? symbol : fallback;
+
   public static Font SubtitleFont {
     get { return GetFont(ref _subtitleFont, _subtitleFontMeta); }
     set { SetFont(ref _subtitleFontMeta, ref _subtitleFont, value); }
@@ -591,7 +587,6 @@ public static class Settings
     };
 
     DarknessStripeSize = element["rooms"]["darknessStripeSize"].ToFloat(_darknessStripeSize);
-    MarkProminence = element["rooms"]["markProminence"].ToInt(0);
     ObjectListOffsetFromRoom = element["rooms"]["objectListOffset"].ToFloat(_objectListOffsetFromRoom);
     DefaultObjectsPosition = element["rooms"]["defaultObjectsAt"].ToCompassPoint(CompassPoint.South);
     DefaultObjectsInside = element["rooms"]["defaultObjectsInside"].ToBool(false);
@@ -600,6 +595,9 @@ public static class Settings
     DefaultObjectsPosition = defaultSpot.Text != ""
       ? defaultSpot.ToCompassPoint(CompassPoint.South)
       : DefaultObjectsInside ? CompassPoint.SouthSouthWest : ObjectListPlacement.Normalise(DefaultObjectsPosition, false);
+    StartBadge = ReadBadge(element["rooms"]["startBadge"].Text, BadgeSymbol.Pin);
+    EndBadge = ReadBadge(element["rooms"]["endBadge"].Text, BadgeSymbol.Flag);
+    BadgeSize = Math.Clamp(element["rooms"]["badgeSize"].ToFloat(DefaultBadgeSize), MinBadgeSize, MaxBadgeSize);
     ObjectsGrowRooms = element["rooms"]["objectsGrowRooms"].ToBool(false);
     ObjectsInColumns = element["rooms"]["objectsInColumns"].ToBool(true);
     ConnectionStalkLength = element["rooms"]["connectionStalkLength"].ToFloat(_connectionStalkLength);
@@ -644,8 +642,8 @@ public static class Settings
     Color[Colors.SmallText] = System.Drawing.Color.MidnightBlue;
     Color[Colors.LineText] = System.Drawing.Color.MidnightBlue;
     Color[Colors.Grid] = Colors.Mix(System.Drawing.Color.White, System.Drawing.Color.Black, 10, 1);
-    Color[Colors.StartRoom] = System.Drawing.Color.GreenYellow;
-    Color[Colors.EndRoom] = System.Drawing.Color.Red;
+    Color[Colors.StartRoom] = System.Drawing.Color.FromArgb(0x34, 0xA8, 0x53); // green, for the start pin
+    Color[Colors.EndRoom] = System.Drawing.Color.FromArgb(0x20, 0x21, 0x24); // the chequered flag's dark squares
 
     if (resetDocumentMetadata)
       Project.Current.Title = Project.Current.Author = Project.Current.History = Project.Current.Description = "";
@@ -686,12 +684,14 @@ public static class Settings
     EndRoomLoaded = false;
 
     DarknessStripeSize = 24.0f;
-    MarkProminence = 0;
     ObjectListOffsetFromRoom = 4.0f;
     DefaultObjectsPosition = CompassPoint.South;
     DefaultObjectsInside = false;
     ObjectsGrowRooms = false;
     ObjectsInColumns = true;
+    StartBadge = BadgeSymbol.Pin;
+    EndBadge = BadgeSymbol.Flag;
+    BadgeSize = DefaultBadgeSize;
 
     ConnectionStalkLength = 32.0f;
     PreferredDistanceBetweenRooms = ConnectionStalkLength * 2;
@@ -773,13 +773,16 @@ public static class Settings
 
     scribe.StartElement("rooms");
     scribe.Element("darknessStripeSize", _darknessStripeSize);
-    if (_markProminence != 0) scribe.Element("markProminence", _markProminence);
     scribe.Element("objectListOffset", _objectListOffsetFromRoom);
     scribe.Element("defaultObjectsAt", ObjectListPlacement.OldSide(_defaultObjectsPosition));
     scribe.Element("defaultObjectsInside", _defaultObjectsInside);
     scribe.Element("defaultObjectsSpot", _defaultObjectsPosition);
     scribe.Element("objectsGrowRooms", _objectsGrowRooms);
     scribe.Element("objectsInColumns", _objectsInColumns);
+    // newer, written only when not the default
+    if (StartBadge != BadgeSymbol.Pin) scribe.Element("startBadge", StartBadge.ToString());
+    if (EndBadge != BadgeSymbol.Flag) scribe.Element("endBadge", EndBadge.ToString());
+    if (BadgeSize != DefaultBadgeSize) scribe.Element("badgeSize", BadgeSize);
     scribe.Element("connectionStalkLength", _connectionStalkLength);
     scribe.Element("preferredDistanceBetweenRooms", _preferredDistanceBetweenRooms);
     scribe.Element("defaultRoomName", DefaultRoomName);
