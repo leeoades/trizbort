@@ -357,6 +357,43 @@ public class MapThemeViewModelTests
         }
     }
 
+    /// <summary>
+    ///   Lee, 8 Dec 2026: the Lighthouse (the start room) and the End Room show their signs; clicking a sign chooses it.
+    ///   The End Room has no glow any more: clicking the room itself chooses its sign too.
+    /// </summary>
+    [AvaloniaTest]
+    public void TheStartAndEndRoomsSigns_AreDrawn_AndClickingOneChoosesIt()
+    {
+        var vm = NewViewModel();
+        vm.SelectedEntry = vm.Themes.First(entry => entry.Name == Classic);
+        UseFluentTheme();
+        var dialog = new MapThemeDialog { DataContext = vm, Width = 1120, Height = 740 };
+        dialog.Show();
+        try
+        {
+            for (var i = 0; i < 3; i++)
+            {
+                Dispatcher.UIThread.RunJobs();
+                dialog.UpdateLayout();
+                dialog.CaptureRenderedFrame()?.Dispose();
+            }
+
+            var sample = dialog.FindControl<MapThemePreview>("Sample")!;
+            var start = sample.PartsOf(ThemeSampleElement.StartRoom).Single();
+            sample.HitTest(start.Center).ShouldBe(ThemeSampleElement.StartRoom);
+            var lighthouse = sample.PartsOf(ThemeSampleElement.Room)[0];
+            lighthouse.Contains(start.Center).ShouldBeTrue("in the Lighthouse's corner");
+
+            var end = sample.PartsOf(ThemeSampleElement.EndRoom);
+            end.Count.ShouldBe(2, "the room and its sign");
+            sample.HitTest(end[1].Center).ShouldBe(ThemeSampleElement.EndRoom);
+        }
+        finally
+        {
+            dialog.Close();
+        }
+    }
+
     /// <summary>The app's look, so the dialog's tabs show their pages.</summary>
     private static void UseFluentTheme()
     {
