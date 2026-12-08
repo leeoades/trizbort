@@ -462,7 +462,7 @@ public class DocsCaptureTests
 
     /// <summary>
     ///   The font chooser's list: the map's fonts first, then the installed fonts in groups, each name in its own font
-    ///   (Lee, 8 Dec 2026). The Serif group is open at Georgia, and Script and handwriting too.
+    ///   (Lee, 8 Dec 2026). Segoe Print is chosen, so Script and handwriting is open; the other groups are folded.
     /// </summary>
     [AvaloniaTest]
     public void TheFontChooser_InGroups()
@@ -470,12 +470,11 @@ public class DocsCaptureTests
         var root = Output();
         var fonts = new FontList
         {
-            MapFamilies = new[] { "Georgia", "Segoe UI" }, SelectedFamily = "Georgia", Margin = new Thickness(12)
+            MapFamilies = new[] { "Georgia", "Segoe Print", "Segoe UI" }, SelectedFamily = "Segoe Print",
+            Margin = new Thickness(12)
         };
-        var window = new Window { Width = 340, Height = 480, Content = fonts };
+        var window = new Window { Width = 340, Height = 520, Content = fonts };
         fonts.Reload();
-        if (!fonts.Rows.OfType<FontList.GroupRow>().Any(group => group.Key == nameof(FontKind.Script) && group.IsOpen))
-            fonts.ToggleGroup(nameof(FontKind.Script));
         Capture(window, Path.Combine(root, "font-chooser.png"));
     }
 
