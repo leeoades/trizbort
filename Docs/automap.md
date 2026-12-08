@@ -222,6 +222,9 @@ Automap works things out from the text, and can be wrong. If it gets something w
 
 - **Anything else** that takes you to a new room (`xyzzy`, `enter boat`) joins it from where you were, labelled with
   what you typed. Automap follows joins labelled with a command: type it again and it moves you along the join.
+- **Restoring a saved game** (`restore`, `load`) or `restart` can put you anywhere, so automap joins nothing to the
+  room you were in. It picks up again at the next room the game shows: one already on the map, or a new one on its
+  own. If the game doesn't show a room after restoring, type `look`.
 - **Joins it made:** it remembers each way along a join, from which end, and whether you went that way or it only
   assumed it. The labels are drawn from those. A join you draw yourself, or whose labels or ends you change, is read
   from its labels and sides, so what you write is what counts.

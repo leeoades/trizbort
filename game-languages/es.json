@@ -43,5 +43,6 @@
     "script", "unscript", "transcript", "transcripción", "transcripcion",
     "inventario", "inv", "i", "puntuación", "puntuacion", "puntos", "score",
     "esperar", "wait", "z", "yes", "y", "sí", "si", "no"
-  ]
+  ],
+  "anywhereCommands": ["restore", "restaurar", "load", "cargar", "restart", "reiniciar"]
 }

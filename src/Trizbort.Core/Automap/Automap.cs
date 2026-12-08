@@ -1695,6 +1695,10 @@ public sealed class Automap : IAutomapController
     // a command that isn't a direction may still take the player somewhere ("xyzzy", "enter boat")
     _lastJourneyCommand = _lastMoveDirection == null && IsPossibleJourney(command) ? command.Trim() : null;
 
+    // restoring a saved game (or loading, restarting) puts the player wherever the save was: no way from here, and
+    // the game may not say where ("Ok."), so the next move isn't from here either (Lee, 7 Dec 2026)
+    if (IsAnywhereCommand(command)) LoseTrack(command);
+
     // a join on the map labelled with this command takes the player along it, once the game has replied
     var asked = _askedAbout;
     _askedAbout = null;
@@ -2610,6 +2614,25 @@ public sealed class Automap : IAutomapController
   ///   A command that could take the player to another room without a compass direction. Not the automap commands,
   ///   and not undo/restore/restart and the like, which move the player without a journey.
   /// </summary>
+  private bool IsAnywhereCommand(string command)
+  {
+    var firstWord = FirstWord(command?.Trim());
+    return firstWord != null && _languagePack.AnywhereCommands.Contains(firstWord, StringComparer.OrdinalIgnoreCase);
+  }
+
+  /// <summary>
+  ///   The player could be anywhere now: join nothing to the room they were in, until the game shows a room (which
+  ///   automap finds on the map by name, or adds joined to nothing).
+  /// </summary>
+  private void LoseTrack(string command)
+  {
+    Trace("\"{0}\": the player could be anywhere now; waiting for the game to show a room.", command.Trim());
+    _lastKnownRoom = null;
+    _lastMoveDirection = null;
+    _lastJourneyCommand = null;
+    _doneHere.Clear();
+  }
+
   private bool IsPossibleJourney(string command)
   {
     if (string.IsNullOrWhiteSpace(command)) return false;

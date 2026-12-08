@@ -12,6 +12,12 @@ Recast version numbers start again at 0.9 and follow [semantic versioning](https
 
 ## [Unreleased]
 
+### Fixed
+
+- **Automap and restoring a saved game:** after `restore`, `load` or `restart`, automap no longer joins the room you
+  were in to wherever you end up, including when the game only says "Ok." and you move straight on. It picks up again
+  at the next room the game shows.
+
 ## [0.19.2-beta] - 2026-12-07
 
 ### Changed
