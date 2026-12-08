@@ -149,6 +149,38 @@ public class RenderingParityTests
         Assert.That(rounded[2], Is.EqualTo(new CoreVector(110, 20 + 15)));
     }
 
+    // Lee, 8 Dec 2026: changing the dark corner's size worked on a square room but not an octagon. At the usual size the
+    // corner is as legacy drew it (R5); bigger or smaller, the part beyond the outline grows or shrinks.
+    [TestCase(RoomShape.Octagonal)]
+    [TestCase(RoomShape.Ellipse)]
+    public void DarkCorner_FollowsItsSize_OnEveryShape(RoomShape shape)
+    {
+        var bounds = new CoreRect(10, 20, 100, 60);
+        var usual = RoomDrawingAdapter.GetDarknessTriangle(bounds, shape, null, 24);
+        var bigger = RoomDrawingAdapter.GetDarknessTriangle(bounds, shape, null, 40);
+        var smaller = RoomDrawingAdapter.GetDarknessTriangle(bounds, shape, null, 8);
+
+        Assert.That(bigger[1].X, Is.LessThan(usual[1].X), "reaches further along the top");
+        Assert.That(bigger[2].Y, Is.GreaterThan(usual[2].Y), "and further down the side");
+        Assert.That(smaller[1].X, Is.GreaterThan(usual[1].X));
+        // still beyond the outline, so it shows
+        var (reachX, reachY) = RoomPropertyMarks.CornerReach(100, 60, shape, null);
+        Assert.That(110 - smaller[1].X, Is.GreaterThan(reachX));
+        Assert.That(smaller[2].Y - 20, Is.GreaterThan(reachY));
+    }
+
+    // a corner mark smaller than an octagon's cut corner still shows: it's measured from the outline
+    [Test]
+    public void ACornerMark_OnAnOctagon_ReachesPastItsCutCorner()
+    {
+        var room = new global::Avalonia.Rect(0, 0, 96, 64);
+        var bounds = RoomPropertyMarks.CornerTriangle(room, MarkCorner.BottomLeft, 14, RoomShape.Octagonal).Bounds;
+
+        Assert.That(bounds.Width, Is.EqualTo(96 / 4.0 + 14).Within(0.01));
+        Assert.That(bounds.Height, Is.EqualTo(64 / 4.0 + 14).Within(0.01));
+        Assert.That(RoomPropertyMarks.CornerTriangle(room, MarkCorner.BottomLeft, 14).Bounds.Width, Is.EqualTo(14).Within(0.01));
+    }
+
     // R6: legacy TextBlock.RebuildCachedLayout wraps only between words; a long word stays on one line.
     [Test]
     public void R6_WrapLikeLegacy_BreaksOnlyBetweenWords()

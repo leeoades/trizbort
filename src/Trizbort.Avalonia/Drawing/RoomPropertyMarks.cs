@@ -41,7 +41,7 @@ public static class RoomPropertyMarks
                     break;
                 case PropertyMark.Corner:
                     var s = property.IsDark ? Math.Clamp(darkCornerSize, 2, Math.Min(r.Width, r.Height) / 2) : size;
-                    context.DrawGeometry(brush, null, CornerTriangle(r, property.Corner, s));
+                    context.DrawGeometry(brush, null, CornerTriangle(r, property.Corner, s, shape, corners));
                     break;
                 case PropertyMark.EdgeBand:
                     DrawBand(context, property, r, color, size);
@@ -93,14 +93,42 @@ public static class RoomPropertyMarks
                 yield return property;
     }
 
-    public static Geometry CornerTriangle(Rect r, MarkCorner corner, double size)
+    /// <summary>
+    ///   How far in from a corner of the box the room's outline is, along each side: nothing for a square room, a
+    ///   quarter of each side for an octagon (its cut corners), and where the 45° tangent meets the sides for an
+    ///   ellipse or a rounded corner. A corner mark is measured from there, so it shows at its size on every shape.
+    /// </summary>
+    public static (double X, double Y) CornerReach(double width, double height, RoomShape shape, double? radius)
     {
+        const double tangent = 2 - 1.4142135623730951; // where a 45° tangent to a quarter circle meets its sides
+        return shape switch
+        {
+            RoomShape.Octagonal => (width / 4, height / 4),
+            RoomShape.Ellipse => (width / 2 * tangent, height / 2 * tangent),
+            RoomShape.RoundedCorners when radius is { } r => (r * tangent, r * tangent),
+            _ => (0, 0)
+        };
+    }
+
+    /// <summary>A corner mark of <paramref name="size" />, beyond the room's outline at that corner.</summary>
+    public static Geometry CornerTriangle(Rect r, MarkCorner corner, double size, RoomShape shape = RoomShape.SquareCorners,
+        CornerRadii? corners = null)
+    {
+        var radius = corner switch
+        {
+            MarkCorner.TopLeft => corners?.TopLeft,
+            MarkCorner.BottomLeft => corners?.BottomLeft,
+            MarkCorner.BottomRight => corners?.BottomRight,
+            _ => corners?.TopRight
+        };
+        var (reachX, reachY) = CornerReach(r.Width, r.Height, shape, shape == RoomShape.RoundedCorners ? radius ?? 15 : null);
+        var (dx, dy) = (Math.Min(reachX + size, r.Width), Math.Min(reachY + size, r.Height));
         return corner switch
         {
-            MarkCorner.TopLeft => Polygon(r.TopLeft, r.TopLeft + new Vector(size, 0), r.TopLeft + new Vector(0, size)),
-            MarkCorner.BottomLeft => Polygon(r.BottomLeft, r.BottomLeft + new Vector(size, 0), r.BottomLeft + new Vector(0, -size)),
-            MarkCorner.BottomRight => Polygon(r.BottomRight, r.BottomRight + new Vector(-size, 0), r.BottomRight + new Vector(0, -size)),
-            _ => Polygon(r.TopRight, r.TopRight + new Vector(-size, 0), r.TopRight + new Vector(0, size))
+            MarkCorner.TopLeft => Polygon(r.TopLeft, r.TopLeft + new Vector(dx, 0), r.TopLeft + new Vector(0, dy)),
+            MarkCorner.BottomLeft => Polygon(r.BottomLeft, r.BottomLeft + new Vector(dx, 0), r.BottomLeft + new Vector(0, -dy)),
+            MarkCorner.BottomRight => Polygon(r.BottomRight, r.BottomRight + new Vector(-dx, 0), r.BottomRight + new Vector(0, -dy)),
+            _ => Polygon(r.TopRight, r.TopRight + new Vector(-dx, 0), r.TopRight + new Vector(0, dy))
         };
     }
 
