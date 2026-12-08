@@ -237,12 +237,12 @@ public static class RoomDrawingAdapter
             if (look.IsDark)
             {
                 var dark = Settings.FindRoomProperty(RoomProperty.Dark) ?? RoomProperties.Defaults()[0];
-                RoomPropertyMarks.Draw(context, dark, bounds, geometry, border, look.Shape, corners, Settings.DarknessStripeSize, Settings.MarkProminence);
+                RoomPropertyMarks.Draw(context, dark, bounds, geometry, border, look.Shape, corners, Settings.DarknessStripeSize);
             }
 
             foreach (var name in look.Properties)
                 if (Settings.FindRoomProperty(name) is { } property)
-                    RoomPropertyMarks.Draw(context, property, bounds, geometry, border, look.Shape, corners, Settings.DarknessStripeSize, Settings.MarkProminence);
+                    RoomPropertyMarks.Draw(context, property, bounds, geometry, border, look.Shape, corners, Settings.DarknessStripeSize);
         }
 
         // 8b. Little signs in the top left corner: the start room (green "play"), and automap doesn't map from here
@@ -704,7 +704,7 @@ public static class RoomDrawingAdapter
         var list = new global::Avalonia.Rect(at.X, at.Y, at.Width, at.Height);
         float lift = 0;
         foreach (var mark in RoomPropertyMarks.Of(room))
-            if (RoomPropertyMarks.Footprint(mark, drawn, Settings.DarknessStripeSize, Settings.MarkProminence) is { } footprint &&
+            if (RoomPropertyMarks.Footprint(mark, drawn, Settings.DarknessStripeSize) is { } footprint &&
                 // a mark in the bottom half of the room (one taller than the list starts above it: Lee, 30 Nov 2026)
                 footprint.Intersects(list) && footprint.Center.Y > drawn.Y + drawn.Height / 2)
                 lift = Math.Max(lift, (float)(list.Bottom - footprint.Top + 2));

@@ -12,6 +12,14 @@ Recast version numbers start again at 0.9 and follow [semantic versioning](https
 
 ## [Unreleased]
 
+### Changed
+
+- **Map Theme leaves room properties alone:** its sample no longer shows the Cellar's dark corner and waves or their
+  key, and it no longer sizes Dark's corner or makes every mark bolder or fainter. A theme doesn't change a map's dark
+  corner any more. Size Dark's corner with **−** and **+** in **Map Settings > Room properties**, like every other mark.
+
+  ![Map Theme's sample map, with no room property marks.](https://raw.githubusercontent.com/leeoades/trizbort/master/Docs/images/map-themes.png)
+
 ### Fixed
 
 - **Automap and restoring a saved game:** after `restore`, `load` or `restart`, automap no longer joins the room you

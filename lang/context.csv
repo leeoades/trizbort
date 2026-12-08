@@ -963,7 +963,6 @@ mapSettings.basedOn,Based o_n:,Map Settings > Styles tab,"Label label; _ marks t
 mapSettings.bottom,Bottom,Map Settings > Room properties tab,RadioButton label
 mapSettings.colour,Colour,Map Settings > Room properties tab,TextBlock text
 mapSettings.corner,Corner,Map Settings > Room properties tab,RadioButton label
-mapSettings.darksCornerIsSizedIn,"Dark's corner is sized in Map Theme, with the rest of the map's look.",Map Settings > Room properties tab,TextBlock text
 mapSettings.defaultRoomNameEmpty,The default room name can't be empty. Please put something in there.,Map Settings > Rooms & Editing,Shown under Default Room Text when it is empty
 mapSettings.defaultRoomNameNoLetter,The default room name must contain one letter. Please include a letter.,Map Settings > Rooms & Editing,Shown under Default Room Text when it has no letter
 mapSettings.defaultRoomText,Default Room _Text:,Map Settings > Rooms &amp; Editing tab > Room group,"Label label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; beside the box it names"
@@ -1060,10 +1059,7 @@ mapSettings.waves,Waves,Map Settings > Room properties tab,RadioButton label
 mapSettings.wrapTextAtDashes,_Wrap Text at Dashes,Map Settings > Rooms &amp; Editing tab > Margins group,"CheckBox label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 mapSettings.writeTheDirectionAtEach,"Write the direction at each end of a join that leaves a room from its north, east, south or west side, unless the end has a label already",Map Settings > Lines &amp; Grid tab > Join labels group,CheckBox tooltip
 mapSettings.writeTheDirectionAtEach2,"Write the direction at each end of a join that leaves a room from a corner, unless the end has a label already",Map Settings > Lines &amp; Grid tab > Join labels group,CheckBox tooltip
-mapTheme.aBiggerCornerOnDark,A bigger corner on dark rooms,Map Theme,Button tooltip
-mapTheme.aSmallerCornerOnDark,A smaller corner on dark rooms,Map Theme,Button tooltip
 mapTheme.addsATrizbortThemeFile,"Adds a .trizbort-theme file to My themes, for every map.",Map Theme,Button tooltip
-mapTheme.allMarks,All marks,Map Theme,TextBlock text
 mapTheme.applyTheme,_Apply Theme,Map Theme,"Button label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 mapTheme.arrow,Arrow,Map Theme,TextBlock text
 mapTheme.b,B,Map Theme,ToggleButton label
@@ -1076,7 +1072,6 @@ mapTheme.changed,Changed,Map Theme,TextBlock tooltip
 mapTheme.colour,Colour,Map Theme,TextBlock text
 mapTheme.copiesTheChosenThemeInto,"Copies the chosen theme into My themes, where you can change it and rename it.",Map Theme,Button tooltip
 mapTheme.copyOf,{0} copy,Map Theme > Duplicate,The name of a duplicated theme; {0} is the theme's name
-mapTheme.darkCorner,Dark corner,Map Theme,TextBlock text
 mapTheme.delete,De_lete,Map Theme,"Button label; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 mapTheme.deleteError,Delete Theme Error,Map Theme > Delete,Window title of the error message
 mapTheme.deleteFailed,"Failed to delete theme:
@@ -1090,8 +1085,6 @@ mapTheme.duplicateFailed,"Failed to copy the theme:
 {0}",Map Theme > Duplicate,{0} is what went wrong
 mapTheme.duplicateToChangeIt,Duplicate to change it,Map Theme,Button label
 mapTheme.ellipse,Ellipse,Map Theme,RadioButton label
-mapTheme.everyRoomPropertysMarkBolder,Every room property's mark bolder: bigger and heavier,Map Theme,Button tooltip
-mapTheme.everyRoomPropertysMarkFainter,Every room property's mark fainter: smaller and lighter,Map Theme,Button tooltip
 mapTheme.exportError,Export Theme Error,Map Theme > Export,Window title of the error message
 mapTheme.exportFailed,"Failed to export theme:
 {0}",Map Theme > Export,{0} is what went wrong
@@ -1130,7 +1123,6 @@ mapTheme.sample.cellar,Cellar,Map Theme: the sample map,A room's name
 mapTheme.sample.east,east,Map Theme: the sample map,A join's label: a direction
 mapTheme.sample.endRoom,End Room,Map Theme: the sample map,A room's name: it shows how an end room looks
 mapTheme.sample.hoverOver,Hover over,Map Theme: the sample map,A room's name: it shows how a room looks with the mouse over it
-mapTheme.sample.key,Key:,Map Theme: the sample map,Before the key to the room properties' marks
 mapTheme.sample.lighthouse,Lighthouse,Map Theme: the sample map,A room's name
 mapTheme.sample.objects,lamp|brass key|sword|leaflet,Map Theme: the sample map,"The Lighthouse's objects, separated by | (keep the |s)"
 mapTheme.sample.selectedRoom,Selected Room,Map Theme: the sample map,A room's name: it shows how a selected room looks
@@ -1562,7 +1554,6 @@ theme.field.fontSize,font size,Map Theme: why a theme file can't be imported,"Wh
 theme.field.gridSize,grid size,Map Theme: why a theme file can't be imported,"What's out of range, inside theme.error.range"
 theme.field.horizontalMargin,horizontal margin,Map Theme: why a theme file can't be imported,"What's out of range, inside theme.error.range"
 theme.field.lineWidth,line width,Map Theme: why a theme file can't be imported,"What's out of range, inside theme.error.range"
-theme.field.markProminence,mark prominence,Map Theme: why a theme file can't be imported,"What's out of range, inside theme.error.range"
 theme.field.objectListOffset,object list offset,Map Theme: why a theme file can't be imported,"What's out of range, inside theme.error.range"
 theme.field.textOffset,text offset,Map Theme: why a theme file can't be imported,"What's out of range, inside theme.error.range"
 theme.field.verticalMargin,vertical margin,Map Theme: why a theme file can't be imported,"What's out of range, inside theme.error.range"
