@@ -56,6 +56,18 @@ public sealed class MapTheme
   [JsonProperty(Required = Required.Default)]
   public bool ObjectsInside { get; set; }
 
+  /// <summary>The start room's sign (<see cref="BadgeSymbol" />). Optional: older themes have Play.</summary>
+  [JsonProperty(Required = Required.Default)]
+  public string StartBadge { get; set; } = nameof(BadgeSymbol.Play);
+
+  /// <summary>The end room's sign. Optional: older themes have Flag (they drew a glow, which is gone).</summary>
+  [JsonProperty(Required = Required.Default)]
+  public string EndBadge { get; set; } = nameof(BadgeSymbol.Flag);
+
+  /// <summary>The radius of rooms' signs. Optional: older themes have the usual 6.</summary>
+  [JsonProperty(Required = Required.Default)]
+  public float BadgeSize { get; set; } = Settings.DefaultBadgeSize;
+
   public static MapTheme Capture(string name)
   {
     var colors = new Dictionary<string, string>();
@@ -81,6 +93,9 @@ public sealed class MapTheme
       TextOffset = Settings.TextOffsetFromConnection,
       DarknessStripeSize = UnusedDarkCornerSize,
       ObjectListOffset = Settings.ObjectListOffsetFromRoom,
+      StartBadge = Settings.StartBadge.ToString(),
+      EndBadge = Settings.EndBadge.ToString(),
+      BadgeSize = Settings.BadgeSize,
       ConnectionStalkLength = Settings.ConnectionStalkLength,
       DefaultRoomShape = Settings.DefaultRoomShape,
       GridSize = Settings.GridSize,
@@ -271,6 +286,9 @@ public sealed class MapTheme
     Settings.ConnectionArrowSize = ArrowSize;
     Settings.TextOffsetFromConnection = TextOffset;
     Settings.ObjectListOffsetFromRoom = ObjectListOffset;
+    Settings.StartBadge = Settings.ReadBadge(StartBadge, BadgeSymbol.Play);
+    Settings.EndBadge = Settings.ReadBadge(EndBadge, BadgeSymbol.Flag);
+    Settings.BadgeSize = Math.Clamp(BadgeSize, Settings.MinBadgeSize, Settings.MaxBadgeSize);
     Settings.ConnectionStalkLength = ConnectionStalkLength;
     // rooms that had the map's default shape (and its usual corners) follow the new default; rooms shaped on their own
     // keep theirs unless asked to change (Lee, 29 Nov 2026)
@@ -379,6 +397,7 @@ public sealed class MapTheme
     ValidateRange(TextOffset, 0, 4096, "textOffset");
     ValidateRange(DarknessStripeSize, 0, 4096, "darknessStripeSize");
     ValidateRange(ObjectListOffset, 0, 4096, "objectListOffset");
+    ValidateRange(BadgeSize, Settings.MinBadgeSize, Settings.MaxBadgeSize, "badgeSize");
     ValidateRange(ConnectionStalkLength, 0, 4096, "connectionStalkLength");
     ValidateRange(HorizontalMargin, 0, 4096, "horizontalMargin");
     ValidateRange(VerticalMargin, 0, 4096, "verticalMargin");

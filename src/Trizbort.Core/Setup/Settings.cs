@@ -446,6 +446,20 @@ public static class Settings
 
   public static bool StartRoomLoaded { get; set; }
 
+  /// <summary>The start room's sign (a theme's choice, kept with the map).</summary>
+  public static BadgeSymbol StartBadge { get; set; } = BadgeSymbol.Play;
+
+  /// <summary>The end room's sign (a theme's choice, kept with the map).</summary>
+  public static BadgeSymbol EndBadge { get; set; } = BadgeSymbol.Flag;
+
+  public const float DefaultBadgeSize = 6, MinBadgeSize = 4, MaxBadgeSize = 10;
+
+  /// <summary>The radius of the signs in rooms' top left corners: the start and end rooms' and the others.</summary>
+  public static float BadgeSize { get; set; } = DefaultBadgeSize;
+
+  public static BadgeSymbol ReadBadge(string text, BadgeSymbol fallback) =>
+    Enum.TryParse<BadgeSymbol>(text, true, out var symbol) && Enum.IsDefined(symbol) ? symbol : fallback;
+
   public static Font SubtitleFont {
     get { return GetFont(ref _subtitleFont, _subtitleFontMeta); }
     set { SetFont(ref _subtitleFontMeta, ref _subtitleFont, value); }
@@ -581,6 +595,9 @@ public static class Settings
     DefaultObjectsPosition = defaultSpot.Text != ""
       ? defaultSpot.ToCompassPoint(CompassPoint.South)
       : DefaultObjectsInside ? CompassPoint.SouthSouthWest : ObjectListPlacement.Normalise(DefaultObjectsPosition, false);
+    StartBadge = ReadBadge(element["rooms"]["startBadge"].Text, BadgeSymbol.Play);
+    EndBadge = ReadBadge(element["rooms"]["endBadge"].Text, BadgeSymbol.Flag);
+    BadgeSize = Math.Clamp(element["rooms"]["badgeSize"].ToFloat(DefaultBadgeSize), MinBadgeSize, MaxBadgeSize);
     ObjectsGrowRooms = element["rooms"]["objectsGrowRooms"].ToBool(false);
     ObjectsInColumns = element["rooms"]["objectsInColumns"].ToBool(true);
     ConnectionStalkLength = element["rooms"]["connectionStalkLength"].ToFloat(_connectionStalkLength);
@@ -672,6 +689,9 @@ public static class Settings
     DefaultObjectsInside = false;
     ObjectsGrowRooms = false;
     ObjectsInColumns = true;
+    StartBadge = BadgeSymbol.Play;
+    EndBadge = BadgeSymbol.Flag;
+    BadgeSize = DefaultBadgeSize;
 
     ConnectionStalkLength = 32.0f;
     PreferredDistanceBetweenRooms = ConnectionStalkLength * 2;
@@ -759,6 +779,10 @@ public static class Settings
     scribe.Element("defaultObjectsSpot", _defaultObjectsPosition);
     scribe.Element("objectsGrowRooms", _objectsGrowRooms);
     scribe.Element("objectsInColumns", _objectsInColumns);
+    // newer, written only when not the default
+    if (StartBadge != BadgeSymbol.Play) scribe.Element("startBadge", StartBadge.ToString());
+    if (EndBadge != BadgeSymbol.Flag) scribe.Element("endBadge", EndBadge.ToString());
+    if (BadgeSize != DefaultBadgeSize) scribe.Element("badgeSize", BadgeSize);
     scribe.Element("connectionStalkLength", _connectionStalkLength);
     scribe.Element("preferredDistanceBetweenRooms", _preferredDistanceBetweenRooms);
     scribe.Element("defaultRoomName", DefaultRoomName);

@@ -124,9 +124,10 @@ public static class RoomDrawingAdapter
         var corners = look.Corners;
         var (tl, tr, br, bl) = corners != null ? (corners.TopLeft, corners.TopRight, corners.BottomRight, corners.BottomLeft) : (0f, 0f, 0f, 0f);
 
-        // 1. Draw End / Reference Outer Halo (behind room); the start room, and a moving room's stops, have a sign
-        // instead (8b)
-        if (room.IsEndRoom || room.IsPortal)
+        // 1. A copy of a room has a halo behind it; the start and end rooms, and a moving room's stops, have a sign
+        // instead (8b). Lee, 8 Dec 2026: glows are for what's happening (selected, under the mouse, where you are),
+        // signs for what a room is.
+        if (room.IsPortal)
         {
             var haloBounds = bounds;
             haloBounds.Inflate(5);
@@ -137,9 +138,7 @@ public static class RoomDrawingAdapter
                 cache.CachedHaloGeometry = CreateShapeGeometry(haloBounds, look.Shape, corners, handDrawn, seed);
             }
 
-            var haloBrush = room.IsPortal
-                ? CoreColor.LightBlue.ToBrush()
-                : Settings.Color[CoreColors.EndRoom].ToBrush();
+            var haloBrush = CoreColor.LightBlue.ToBrush();
 
             context.DrawGeometry(haloBrush, null, cache.CachedHaloGeometry);
         }
@@ -245,8 +244,8 @@ public static class RoomDrawingAdapter
                     RoomPropertyMarks.Draw(context, property, bounds, geometry, border, look.Shape, corners, Settings.DarknessStripeSize);
         }
 
-        // 8b. Little signs in the top left corner: the start room (green "play"), and automap doesn't map from here
-        //     (amber "no entry"). Hovering over one explains it (RoomBadge).
+        // 8b. Little signs in the top left corner: the start and end rooms (the theme's signs, in their colours),
+        //     automap doesn't map from here (amber "no entry"), a moving room. Hovering over one explains it (RoomBadge).
         foreach (var badge in RoomBadges.Of(room))
         {
             DrawBadge(context, badge);
@@ -274,9 +273,6 @@ public static class RoomDrawingAdapter
 
     private static readonly IBrush _automapPauseFill = new SolidColorBrush(AvaloniaColor.FromArgb(230, 0xFF, 0xF4, 0xDC));
     private static readonly IPen _automapPausePen = new Pen(new SolidColorBrush(AvaloniaColor.FromRgb(0xE0, 0xA0, 0x30)), 1.6);
-    private static readonly IBrush _startFill = new SolidColorBrush(AvaloniaColor.FromArgb(230, 0xE6, 0xF7, 0xE6));
-    private static readonly IPen _startPen = new Pen(new SolidColorBrush(AvaloniaColor.FromRgb(0x3C, 0xA0, 0x4C)), 1.6);
-    private static readonly IBrush _startMark = new SolidColorBrush(AvaloniaColor.FromRgb(0x3C, 0xA0, 0x4C));
 
     /// <summary>
     ///   The room automap thinks the player is in, while it runs (null otherwise): drawn with a glow, apart from the
@@ -299,21 +295,11 @@ public static class RoomDrawingAdapter
         switch (badge.Kind)
         {
             case RoomBadgeKind.StartRoom:
-            {
-                context.DrawEllipse(_startFill, _startPen, centre, radius, radius);
-                var size = radius * 0.55;
-                var triangle = new StreamGeometry();
-                using (var g = triangle.Open())
-                {
-                    g.BeginFigure(new AvaloniaPoint(centre.X - size * 0.7, centre.Y - size), true);
-                    g.LineTo(new AvaloniaPoint(centre.X + size, centre.Y));
-                    g.LineTo(new AvaloniaPoint(centre.X - size * 0.7, centre.Y + size));
-                    g.EndFigure(true);
-                }
-
-                context.DrawGeometry(_startMark, null, triangle);
+                DrawSign(context, centre, radius, Settings.StartBadge, Settings.Color[CoreColors.StartRoom]);
                 break;
-            }
+            case RoomBadgeKind.EndRoom:
+                DrawSign(context, centre, radius, Settings.EndBadge, Settings.Color[CoreColors.EndRoom]);
+                break;
             case RoomBadgeKind.Moves:
             {
                 // a lift's buttons: a little triangle up, and one down
@@ -347,6 +333,81 @@ public static class RoomDrawingAdapter
             }
         }
     }
+
+    /// <summary>
+    ///   The start or end room's sign: a pale disc ringed in <paramref name="color" /> with <paramref name="symbol" /> on
+    ///   it. A light colour (the start room's usual yellow-green) is darkened so the sign reads on the pale disc.
+    /// </summary>
+    internal static void DrawSign(AvaloniaDrawingContext context, AvaloniaPoint centre, double radius, BadgeSymbol symbol,
+        CoreColor color)
+    {
+        var ink = Readable(color);
+        var inkBrush = new SolidColorBrush(AvaloniaColor.FromRgb(ink.R, ink.G, ink.B));
+        var fill = new SolidColorBrush(AvaloniaColor.FromArgb(235, Mix(ink.R), Mix(ink.G), Mix(ink.B)));
+        context.DrawEllipse(fill, new Pen(inkBrush, Math.Max(1, radius * 0.27)), centre, radius, radius);
+
+        var size = radius * 0.55;
+        var shape = new StreamGeometry();
+        using (var g = shape.Open())
+        {
+            void Polygon(params AvaloniaPoint[] points)
+            {
+                g.BeginFigure(points[0], true);
+                foreach (var point in points.Skip(1)) g.LineTo(point);
+                g.EndFigure(true);
+            }
+
+            AvaloniaPoint At(double x, double y) => new(centre.X + x * size, centre.Y + y * size);
+            switch (symbol)
+            {
+                case BadgeSymbol.Flag:
+                    // a pole, and a flag flying from its top
+                    Polygon(At(-0.75, -1.05), At(-0.45, -1.05), At(-0.45, 1.05), At(-0.75, 1.05));
+                    Polygon(At(-0.45, -1.05), At(0.95, -0.6), At(-0.45, -0.1));
+                    break;
+                case BadgeSymbol.Star:
+                    var points = new AvaloniaPoint[10];
+                    for (var i = 0; i < 10; i++)
+                    {
+                        var angle = -Math.PI / 2 + i * Math.PI / 5;
+                        var reach = i % 2 == 0 ? 1.1 : 0.45;
+                        points[i] = At(Math.Cos(angle) * reach, Math.Sin(angle) * reach);
+                    }
+
+                    Polygon(points);
+                    break;
+                case BadgeSymbol.Dot:
+                    g.BeginFigure(At(0.6, 0), true);
+                    g.ArcTo(At(-0.6, 0), new global::Avalonia.Size(size * 0.6, size * 0.6), 0, false, SweepDirection.Clockwise);
+                    g.ArcTo(At(0.6, 0), new global::Avalonia.Size(size * 0.6, size * 0.6), 0, false, SweepDirection.Clockwise);
+                    g.EndFigure(true);
+                    break;
+                case BadgeSymbol.Square:
+                    Polygon(At(-0.7, -0.7), At(0.7, -0.7), At(0.7, 0.7), At(-0.7, 0.7));
+                    break;
+                case BadgeSymbol.Tick:
+                    Polygon(At(-0.95, 0), At(-0.6, -0.35), At(-0.25, 0.05), At(0.65, -0.95), At(1, -0.6), At(-0.25, 0.75));
+                    break;
+                default:
+                    // play: a triangle pointing right
+                    Polygon(At(-0.7, -1), At(1, 0), At(-0.7, 1));
+                    break;
+            }
+        }
+
+        context.DrawGeometry(inkBrush, null, shape);
+    }
+
+    /// <summary>A colour dark enough to read on a pale disc: light ones are darkened.</summary>
+    internal static CoreColor Readable(CoreColor color)
+    {
+        var lightness = (0.299 * color.R + 0.587 * color.G + 0.114 * color.B) / 255;
+        if (lightness <= 0.6) return color;
+        var scale = 0.6 / lightness;
+        return CoreColor.FromArgb(255, (int)(color.R * scale), (int)(color.G * scale), (int)(color.B * scale));
+    }
+
+    private static byte Mix(byte channel) => (byte)(255 - (255 - channel) * 0.14);
 
     public static CoreVector[]? GetSecondFillPolygon(CoreRect bounds, string? location)
     {

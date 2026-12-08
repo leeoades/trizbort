@@ -1092,7 +1092,6 @@ mapTheme.exportTheme,_Export Theme...,Map Theme,"Button label; _ marks the acces
 mapTheme.fill,Fill,Map Theme,TextBlock text
 mapTheme.font,Font,Map Theme,ComboBox name read out by screen readers
 mapTheme.gapFromTheJoin,Gap from the join,Map Theme,TextBlock text
-mapTheme.glowRoundTheEndRoom,Glow round the end room,Map Theme,TextBlock text
 mapTheme.grid,Grid,Map Theme,TextBlock text
 mapTheme.group.builtIn,Built-in,Map Theme: the list of themes,Heading over the themes that come with Recast
 mapTheme.group.mine,My themes,Map Theme: the list of themes,Heading over the user's own themes

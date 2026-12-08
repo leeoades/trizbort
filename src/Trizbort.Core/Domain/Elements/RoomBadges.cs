@@ -10,11 +10,28 @@ public enum RoomBadgeKind
   /// <summary>The game starts here.</summary>
   StartRoom,
 
+  /// <summary>The game ends here (it had a red glow round it until 0.20).</summary>
+  EndRoom,
+
   /// <summary>Automap doesn't map from here (<see cref="Room.AutomapPause" />).</summary>
   NoAutomap,
 
   /// <summary>The room moves (a lift, a vehicle), or this is it at another of its stops (<see cref="Room.Moves" />).</summary>
   Moves
+}
+
+/// <summary>
+///   What the start and end rooms' signs show (Lee, 8 Dec 2026: the start and end rooms marked the same way, by a sign,
+///   each chosen in the theme).
+/// </summary>
+public enum BadgeSymbol
+{
+  Play,
+  Flag,
+  Star,
+  Dot,
+  Square,
+  Tick
 }
 
 /// <summary>A little round sign in a room's top left corner, at <see cref="Centre" />.</summary>
@@ -33,6 +50,7 @@ public readonly record struct RoomBadge(RoomBadgeKind Kind, Vector Centre, float
   public UiText Title => new(Kind switch
   {
     RoomBadgeKind.StartRoom => "badge.startRoom",
+    RoomBadgeKind.EndRoom => "badge.endRoom",
     RoomBadgeKind.Moves => "badge.movingRoom",
     _ => "badge.automapOff"
   });
@@ -41,6 +59,7 @@ public readonly record struct RoomBadge(RoomBadgeKind Kind, Vector Centre, float
   public UiText Description => new(Kind switch
   {
     RoomBadgeKind.StartRoom => "badge.startRoomText",
+    RoomBadgeKind.EndRoom => "badge.endRoomText",
     RoomBadgeKind.Moves => "badge.movingRoomText",
     _ => "badge.automapOffText"
   });
@@ -54,7 +73,7 @@ public static class RoomBadges
     var badges = new List<RoomBadge>();
     if (room == null) return badges;
     var bounds = room.InnerBounds;
-    var radius = Math.Min(6f, Math.Min(bounds.Width, bounds.Height) / 6);
+    var radius = Math.Min(Setup.Settings.BadgeSize, Math.Min(bounds.Width, bounds.Height) / 6);
     if (radius < 2) return badges;
 
     var x = bounds.Left + radius + 4;
@@ -66,6 +85,7 @@ public static class RoomBadges
     }
 
     if (room.IsStartRoom) Add(RoomBadgeKind.StartRoom);
+    if (room.IsEndRoom) Add(RoomBadgeKind.EndRoom);
     if (room.AutomapPause) Add(RoomBadgeKind.NoAutomap);
     if (room.Moves || room.IsStop) Add(RoomBadgeKind.Moves);
     return badges;

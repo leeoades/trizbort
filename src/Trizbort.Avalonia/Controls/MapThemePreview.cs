@@ -25,6 +25,7 @@ public enum ThemeSampleElement
     Objects,
     Join,
     JoinLabel,
+    StartRoom,
     EndRoom,
     SelectedRoom,
     HoverRoom
@@ -148,7 +149,8 @@ public class MapThemePreview : Control
     {
         foreach (var element in new[]
                  {
-                     ThemeSampleElement.RoomName, ThemeSampleElement.Subtitle, ThemeSampleElement.JoinLabel,
+                     ThemeSampleElement.StartRoom, ThemeSampleElement.RoomName, ThemeSampleElement.Subtitle,
+                     ThemeSampleElement.JoinLabel,
                      ThemeSampleElement.Objects, ThemeSampleElement.Join,
                      ThemeSampleElement.EndRoom, ThemeSampleElement.SelectedRoom, ThemeSampleElement.HoverRoom,
                      ThemeSampleElement.Room
@@ -260,7 +262,10 @@ public class MapThemePreview : Control
             _rooms.Add(ToControl(lighthouse));
             _rooms.Add(ToControl(new Rect(Cellar.X, Cellar.Y, Cellar.Width, Cellar.Height)));
             _also[ThemeSampleElement.Room] = ToControl(new Rect(Cellar.X, Cellar.Y, Cellar.Width, Cellar.Height));
-            // no start room sign: a theme doesn't change it (Lee, 29 Nov 2026)
+            // the Lighthouse is the start room: its sign, which the theme chooses (Lee, 8 Dec 2026)
+            var startSign = DrawSign(context, theme, _lighthouse, theme.StartBadge, BadgeSymbol.Play,
+                Named("startRoom", CoreColor.GreenYellow));
+            if (!Compact) _bounds[ThemeSampleElement.StartRoom] = ToControl(startSign.Inflate(3));
 
             if (!Compact)
             {
@@ -292,10 +297,10 @@ public class MapThemePreview : Control
 
                 _bounds[ThemeSampleElement.Objects] = ToControl(new Rect(listAt.X, listAt.Y, listAt.Width, listAt.Height));
 
-                // an end room, a selected room and one under the mouse, each in its colour and labelled
-                var endColor = Named("endRoom", CoreColor.Red);
-                context.DrawGeometry(endColor.ToBrush(), null, Shape(theme, Inflate(Beach, 5), 7));
+                // an end room with its sign, a selected room and one under the mouse, each labelled
                 DrawRoom(context, theme, Beach, fill, border, lineWidth, 7);
+                var endSign = DrawSign(context, theme, Beach, theme.EndBadge, BadgeSymbol.Flag, Named("endRoom", CoreColor.Red));
+                _also[ThemeSampleElement.EndRoom] = ToControl(endSign.Inflate(3));
                 // the rooms are named for what they show (Lee, 30 Nov 2026)
                 DrawText(context, EndRoom_, theme.RoomFont, roomText, Beach, 0.5);
 
@@ -396,6 +401,17 @@ public class MapThemePreview : Control
             var r = ListBounds(spot, theme.ObjectListOffset, size);
             context.DrawEllipse(dot, ring, new Point(r.X + r.Width / 2, r.Y + r.Height / 2), 3.5, 3.5);
         }
+    }
+
+    /// <summary>A room's sign in its top left corner, as the map draws it (RoomBadges, RoomDrawingAdapter.DrawSign).</summary>
+    private static Rect DrawSign(DrawingContext context, MapTheme theme, CoreRect room, string symbol, BadgeSymbol fallback,
+        CoreColor color)
+    {
+        var radius = Math.Min(Math.Clamp(theme.BadgeSize, Settings.MinBadgeSize, Settings.MaxBadgeSize),
+            Math.Min(room.Width, room.Height) / 6);
+        var centre = new Point(room.X + radius + 4, room.Y + radius + 4);
+        RoomDrawingAdapter.DrawSign(context, centre, radius, Settings.ReadBadge(symbol, fallback), color);
+        return new Rect(centre.X - radius, centre.Y - radius, radius * 2, radius * 2);
     }
 
     private CoreRect ListBounds(ObjectListSpot spot, float gap, Size size) =>
