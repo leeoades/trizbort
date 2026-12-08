@@ -48,6 +48,12 @@ Recast version numbers start again at 0.9 and follow [semantic versioning](https
   corner any more. Size Dark's corner with **−** and **+** in **Map Settings > Room properties**, like every other mark.
 
   ![Map Theme's sample map, with no room property marks.](https://raw.githubusercontent.com/leeoades/trizbort/master/Docs/images/map-themes.png)
+- **Test versions:** **Send Feedback...** is simpler. It shows your version with **Copy**, and **Open the Page** opens
+  the test version's page in your web browser, to write how it went in a comment there. You no longer write it in
+  Recast first and paste it in.
+
+- **Test versions:** once you hide the bar, **Test build** in the status bar says which test version you're on; click
+  it for **Help > Test Versions...**, with **Send Feedback...** and **Back to the Normal Version**.
 
 ### Fixed
 
@@ -57,6 +63,11 @@ Recast version numbers start again at 0.9 and follow [semantic versioning](https
 - **Automap and restoring a saved game:** after `restore`, `load` or `restart`, automap no longer joins the room you
   were in to wherever you end up, including when the game only says "Ok." and you move straight on. It picks up again
   at the next room the game shows.
+- **Test versions:** just after updating to a test version, the bar under the toolbar says so once, with **Send
+  Feedback...** and **Back to the Normal Version**. It no longer covers its own message with the same news, nor shows
+  the first message again when you hide it.
+- **Update bar:** in a narrower window, the bar's message no longer runs on under its buttons. It wraps beside them,
+  or the buttons go on a row of their own underneath when there isn't room.
 
 ## [0.19.2-beta] - 2026-12-07
 

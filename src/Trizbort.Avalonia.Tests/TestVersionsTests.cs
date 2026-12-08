@@ -138,6 +138,40 @@ public class TestVersionsTests
         bar.RestartText.ShouldBe("Restart to Go Back");
     }
 
+    /// <summary>
+    ///   Just updated to a test version: one message saying so, not "Recast is now ..." and then "You're trying ..."
+    ///   coming back under it when that's hidden (Lee, 7 Dec 2026).
+    /// </summary>
+    [AvaloniaTest]
+    public async Task JustUpdatedToATestVersion_TheBarSaysSoOnce()
+    {
+        _updater.CurrentVersion = "0.18.0-beta.pr123.2";
+        _updater.Index.Builds.Add(Fix(123, 2));
+        UpdateCoordinator.JustUpdatedTo = "0.18.0-beta.pr123.2";
+        try
+        {
+            var bar = Bar();
+            await _updates.StartAsync();
+
+            bar.IsVisible.ShouldBeTrue();
+            bar.Message.ShouldBe("Recast is now test build 2 of “Notes: align lists too”. Try it, then say how it went.");
+            bar.ShowWhatsNew.ShouldBeTrue();
+            bar.ShowFeedback.ShouldBeTrue();
+            bar.ShowLeaveTest.ShouldBeTrue();
+
+            bar.ShowTestLabel.ShouldBeFalse("the bar says it");
+            bar.DismissCommand.Execute(null);
+            bar.IsVisible.ShouldBeFalse("nothing is left underneath");
+            // Lee, 8 Dec 2026: hidden, the status bar still says so, and opens Help > Test Versions
+            bar.ShowTestLabel.ShouldBeTrue();
+            bar.TestLabel.ShouldBe("Test build 2");
+        }
+        finally
+        {
+            UpdateCoordinator.JustUpdatedTo = null;
+        }
+    }
+
     [AvaloniaTest]
     public async Task OnATestVersion_ItsNextBuild_IsOffered()
     {
@@ -150,23 +184,19 @@ public class TestVersionsTests
     }
 
     [AvaloniaTest]
-    public void Feedback_SaysHowItWent_WithTheDetails_ForGitHubOrEmail()
+    public void Feedback_ShowsTheVersionToCopy_AndOpensTheTestVersionsPage()
     {
         var vm = new TestFeedbackViewModel(Fix(123, 2), "0.18.0-beta.pr123.2", "lee@example.com");
-        vm.StillAProblem = true;
-        vm.Words = "Tables still sit on the left.";
 
-        vm.Report.ShouldStartWith("**Test version feedback:** still a problem");
-        vm.Report.ShouldContain("Tables still sit on the left.");
-        vm.Report.ShouldContain("Build 2 of #123 (0.18.0-beta.pr123.2)");
-        vm.Page.ShouldBe("https://github.com/leeoades/trizbort/issues/77");
-        vm.CanPost.ShouldBeTrue();
+        vm.Details.ShouldStartWith("Recast 0.18.0-beta.pr123.2 (test build 2 of #123)");
+        vm.Page.ShouldBe("https://github.com/leeoades/trizbort/pull/123");
+        vm.CanOpenPage.ShouldBeTrue();
         vm.MailTo.ShouldStartWith("mailto:lee@example.com?subject=Test%20version%20feedback%3A%20%23123%20build%202&body=");
 
         var noEmail = new TestFeedbackViewModel(null, "0.18.0-beta.pr9.1", null);
         noEmail.CanEmail.ShouldBeFalse();
-        noEmail.CanPost.ShouldBeFalse();
-        noEmail.Report.ShouldContain("Recast 0.18.0-beta.pr9.1");
+        noEmail.CanOpenPage.ShouldBeFalse();
+        noEmail.Details.ShouldStartWith("Recast 0.18.0-beta.pr9.1");
     }
 
     [AvaloniaTest]
@@ -192,6 +222,8 @@ public class TestVersionsTests
         var feedback = new TestFeedbackDialog { DataContext = new TestFeedbackViewModel(Fix(123, 2), "0.18.0-beta.pr123.2", null) };
         feedback.Show();
         feedback.FindControl<Button>("EmailButton")!.IsVisible.ShouldBeFalse();
+        feedback.FindControl<Button>("OpenPageButton")!.IsVisible.ShouldBeTrue();
+        feedback.FindControl<SelectableTextBlock>("DetailsText")!.Text.ShouldStartWith("Recast 0.18.0-beta.pr123.2");
         feedback.Close();
     }
 }
