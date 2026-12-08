@@ -1,0 +1,168 @@
+# Fonts whose kind is known, for the font chooser's groups (Lee, 8 Dec 2026). A font says what kind it is in its
+# OS/2 table, but not every font fills it in, and some get it wrong; these win. One per line: kind, a colon, the
+# family. A family ending in * matches every family starting with it; a whole name wins, then the longest start.
+# Kinds: SansSerif, Serif, Script, FixedWidth, Decorative, Symbol.
+
+Symbol: Wingdings*
+Symbol: Webdings
+Symbol: Symbol
+Symbol: Marlett
+Symbol: MT Extra
+Symbol: Bookshelf Symbol*
+Symbol: Segoe MDL2 Assets
+Symbol: Segoe Fluent Icons
+Symbol: Segoe UI Symbol
+Symbol: Segoe UI Emoji
+Symbol: HoloLens MDL2 Assets
+Symbol: Apple Color Emoji
+Symbol: Noto Color Emoji
+Symbol: Zapf Dingbats
+Symbol: OpenSymbol
+
+SansSerif: Segoe UI*
+SansSerif: Arial*
+SansSerif: Helvetica*
+SansSerif: Verdana*
+SansSerif: Tahoma
+SansSerif: Calibri*
+SansSerif: Candara*
+SansSerif: Corbel*
+SansSerif: Aptos*
+SansSerif: Bahnschrift*
+SansSerif: Trebuchet MS
+SansSerif: Gill Sans*
+SansSerif: Lucida Grande
+SansSerif: Lucida Sans*
+SansSerif: Franklin Gothic*
+SansSerif: Century Gothic
+SansSerif: Futura*
+SansSerif: Avenir*
+SansSerif: Optima
+SansSerif: Geneva
+SansSerif: San Francisco
+SansSerif: SF Pro*
+SansSerif: Ubuntu
+SansSerif: Ubuntu Condensed
+SansSerif: Cantarell
+SansSerif: Open Sans*
+SansSerif: Roboto
+SansSerif: Roboto Condensed
+SansSerif: Inter
+SansSerif: Lato
+SansSerif: Selawik*
+SansSerif: Microsoft Sans Serif
+SansSerif: MS Sans Serif
+
+Serif: Georgia*
+Serif: Times*
+Serif: Cambria
+Serif: Constantia
+Serif: Palatino*
+Serif: Book Antiqua
+Serif: Bookman*
+Serif: Garamond*
+Serif: Baskerville*
+Serif: Big Caslon
+Serif: Didot
+Serif: Bodoni*
+Serif: Hoefler Text
+Serif: Charter
+Serif: Iowan Old Style
+Serif: New York
+Serif: Sylfaen
+Serif: Century
+Serif: Century Schoolbook
+Serif: Goudy*
+Serif: Rockwell*
+Serif: Sitka*
+Serif: MS Serif
+Serif: Perpetua*
+Serif: Californian FB
+Serif: Bell MT
+Serif: Calisto MT
+Serif: Centaur
+
+FixedWidth: Consolas
+FixedWidth: Courier*
+FixedWidth: Lucida Console
+FixedWidth: Lucida Sans Typewriter
+FixedWidth: Cascadia*
+FixedWidth: Menlo
+FixedWidth: Monaco
+FixedWidth: Andale Mono
+FixedWidth: OCR A*
+FixedWidth: Terminal
+FixedWidth: Fixedsys
+FixedWidth: Inconsolata
+FixedWidth: Hack
+
+Script: Segoe Print
+Script: Segoe Script
+Script: Ink Free
+Script: Comic Sans MS
+Script: Comic Neue
+Script: Gabriola
+Script: Mistral
+Script: Kristen ITC
+Script: Monotype Corsiva
+Script: Vivaldi
+Script: Viner Hand ITC
+Script: Tempus Sans ITC
+Script: Pristina
+Script: Papyrus
+Script: Bradley Hand*
+Script: Snell Roundhand
+Script: Apple Chancery
+Script: Zapfino
+Script: Chalkboard*
+Script: Marker Felt
+Script: Noteworthy
+Script: Chilanka
+Script: Blackadder ITC
+Script: Gigi
+Script: Juice ITC
+Script: Rage Italic
+Script: Matura MT Script Capitals
+Script: Informal Roman
+Script: Harlow Solid*
+Script: Magneto
+
+Decorative: Impact
+Decorative: Chiller
+Decorative: Jokerman
+Decorative: Stencil
+Decorative: Algerian
+Decorative: Showcard Gothic
+Decorative: Curlz MT
+Decorative: Old English Text MT
+Decorative: Harrington
+Decorative: Ravie
+Decorative: Snap ITC
+Decorative: Bauhaus 93
+Decorative: Broadway
+Decorative: Castellar
+Decorative: Colonna MT
+Decorative: Cooper Black
+Decorative: Elephant
+Decorative: Engravers MT
+Decorative: Forte
+Decorative: Goudy Stout
+Decorative: Haettenschweiler
+Decorative: Jazz LET
+Decorative: Luminari
+Decorative: Trattatello
+Decorative: Herculanum
+Decorative: Copperplate*
+Decorative: Desdemona
+Decorative: Playbill
+Decorative: Poster Bodoni
+Decorative: Wide Latin
+Decorative: Parchment
+Decorative: Niagara*
+Decorative: Gill Sans Ultra Bold*
+Decorative: Britannic Bold
+Decorative: Berlin Sans FB Demi
+Decorative: Bernard MT Condensed
+Decorative: Agency FB
+Decorative: Onyx
+Decorative: Imprint MT Shadow

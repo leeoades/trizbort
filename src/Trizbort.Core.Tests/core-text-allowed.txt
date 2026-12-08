@@ -321,6 +321,7 @@ Export/PdfMetadata.cs: A Trizbort User
 Extensions/FileExtensions.cs: The pattern must include an index place-holder
 Properties/AssemblyInfo.cs: Trizbort.Core.Tests
 Properties/AssemblyInfo.cs: Trizbort.Tests
+Setup/FontKinds.cs: Trizbort.Setup.FontKinds.txt
 Setup/MapTheme.cs: High contrast
 Setup/MapTheme.cs: Segoe Print
 Setup/MapTheme.cs: Segoe UI

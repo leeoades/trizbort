@@ -89,6 +89,9 @@ public partial class ThemeDesignerViewModel : ViewModelBase
     /// <summary>Fonts to choose from: the ones installed, plus any the theme names that aren't.</summary>
     public IReadOnlyList<string> FontNames { get; private set; } = Array.Empty<string>();
 
+    /// <summary>The fonts the theme uses: the font chooser's first group (Lee, 8 Dec 2026).</summary>
+    public IReadOnlyList<string> ThemeFontNames => FontCatalogue.ThemeFamilies(Working);
+
     public void Initialize(MapTheme? start = null)
     {
         Working = (start ?? MapTheme.Capture("This map")).Clone();

@@ -5,7 +5,6 @@ using System.Linq;
 using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Controls;
-using Avalonia.Controls.Templates;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Media;
@@ -19,8 +18,6 @@ namespace Trizbort.Avalonia.Controls;
 /// </summary>
 public partial class FontPickerButton : UserControl
 {
-    private static string NotInstalledSuffix => Strings.Get("fontPicker.notInstalled", " (not installed)");
-
     public static readonly StyledProperty<FontSpec> SelectedFontProperty =
         AvaloniaProperty.Register<FontPickerButton, FontSpec>(
             nameof(SelectedFont),
@@ -33,20 +30,12 @@ public partial class FontPickerButton : UserControl
     public static readonly StyledProperty<bool> IncludeDefaultEntryProperty =
         AvaloniaProperty.Register<FontPickerButton, bool>(nameof(IncludeDefaultEntry));
 
-    private sealed record FontItem(string Name, string Display);
-
     private string _draftFamily = string.Empty;
     private bool _loading;
 
     public FontPickerButton()
     {
         InitializeComponent();
-        FamilyList.ItemTemplate = new FuncDataTemplate<FontItem>((item, _) => new TextBlock
-        {
-            Text = item?.Display ?? string.Empty,
-            FontFamily = string.IsNullOrEmpty(item?.Name) ? FontFamily.Default : new FontFamily(item!.Name),
-            FontSize = 14
-        });
         UpdateButton();
         UpdateSample();
     }
@@ -89,23 +78,6 @@ public partial class FontPickerButton : UserControl
         }
     }
 
-    private IEnumerable<string> GetFamilyNames()
-    {
-        if (AvailableFamilies != null)
-        {
-            return AvailableFamilies;
-        }
-
-        try
-        {
-            return FontManager.Current.SystemFonts.Select(f => f.Name).Distinct().OrderBy(n => n, StringComparer.CurrentCultureIgnoreCase).ToList();
-        }
-        catch
-        {
-            return new[] { "Arial", "Courier New", "Times New Roman", "Verdana" };
-        }
-    }
-
     private void LoadDraft()
     {
         var font = SelectedFont ?? FontSpec.Default;
@@ -116,53 +88,16 @@ public partial class FontPickerButton : UserControl
             SizeBox.Value = (decimal)Math.Clamp(font.Size, 6, 72);
             BoldToggle.IsChecked = font.Bold;
             ItalicToggle.IsChecked = font.Italic;
-            FilterBox.Text = string.Empty;
-            RebuildList();
+            Fonts.Families = AvailableFamilies;
+            Fonts.IncludeDefaultEntry = IncludeDefaultEntry;
+            Fonts.SelectedFamily = _draftFamily;
+            Fonts.Reload();
         }
         finally
         {
             _loading = false;
         }
         UpdateSample();
-    }
-
-    private void RebuildList()
-    {
-        var names = GetFamilyNames().ToList();
-        var items = new List<FontItem>();
-        if (IncludeDefaultEntry)
-        {
-            items.Add(new FontItem(string.Empty, "(Default)"));
-        }
-
-        var stored = _draftFamily;
-        var missing = !string.IsNullOrEmpty(stored) &&
-                      !names.Any(n => string.Equals(n, stored, StringComparison.OrdinalIgnoreCase));
-        if (missing)
-        {
-            items.Add(new FontItem(stored, stored + NotInstalledSuffix));
-        }
-
-        items.AddRange(names.Select(n => new FontItem(n, n)));
-
-        var filter = FilterBox.Text?.Trim();
-        if (!string.IsNullOrEmpty(filter))
-        {
-            items = items.Where(i => i.Display.Contains(filter, StringComparison.CurrentCultureIgnoreCase)).ToList();
-        }
-
-        var wasLoading = _loading;
-        _loading = true;
-        try
-        {
-            FamilyList.ItemsSource = items;
-            FamilyList.SelectedItem = items.FirstOrDefault(i =>
-                string.Equals(i.Name, _draftFamily, StringComparison.OrdinalIgnoreCase));
-        }
-        finally
-        {
-            _loading = wasLoading;
-        }
     }
 
     private void UpdateButton()
@@ -210,24 +145,11 @@ public partial class FontPickerButton : UserControl
 
     private void OnFlyoutOpened(object? sender, EventArgs e) => LoadDraft();
 
-    private void OnFilterChanged(object? sender, TextChangedEventArgs e)
+    private void OnFamilyPicked(object? sender, EventArgs e)
     {
         if (!_loading)
         {
-            RebuildList();
-        }
-    }
-
-    private void OnFamilySelectionChanged(object? sender, SelectionChangedEventArgs e)
-    {
-        if (_loading)
-        {
-            return;
-        }
-
-        if (FamilyList.SelectedItem is FontItem item)
-        {
-            SelectFamily(item.Name);
+            SelectFamily(Fonts.SelectedFamily ?? string.Empty);
         }
     }
 
