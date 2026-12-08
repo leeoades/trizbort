@@ -460,6 +460,25 @@ public class DocsCaptureTests
         Capture(new MapLabelPropertiesDialog { DataContext = labelVm }, Path.Combine(root, "label-editor.png"));
     }
 
+    /// <summary>
+    ///   The font chooser's list: the map's fonts first, then the installed fonts in groups, each name in its own font
+    ///   (Lee, 8 Dec 2026). The Serif group is open at Georgia, and Script and handwriting too.
+    /// </summary>
+    [AvaloniaTest]
+    public void TheFontChooser_InGroups()
+    {
+        var root = Output();
+        var fonts = new FontList
+        {
+            MapFamilies = new[] { "Georgia", "Segoe UI" }, SelectedFamily = "Georgia", Margin = new Thickness(12)
+        };
+        var window = new Window { Width = 340, Height = 480, Content = fonts };
+        fonts.Reload();
+        if (!fonts.Rows.OfType<FontList.GroupRow>().Any(group => group.Key == nameof(FontKind.Script) && group.IsOpen))
+            fonts.ToggleGroup(nameof(FontKind.Script));
+        Capture(window, Path.Combine(root, "font-chooser.png"));
+    }
+
     /// <summary>Directions: the way from the beach up to the lamp room, glowing on the map.</summary>
     [AvaloniaTest]
     public async Task Directions_GlowOnTheMap()

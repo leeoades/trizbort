@@ -12,6 +12,14 @@ Recast version numbers start again at 0.9 and follow [semantic versioning](https
 
 ## [Unreleased]
 
+### Changed
+
+- **Choosing a font:** the fonts come in groups: the ones the map already uses, then sans serif, serif, script and
+  handwriting, fixed width, decorative and symbols. Click a heading to open or fold it; the search box finds a font in
+  any group. Map Theme's font boxes now show each name in its own font too, as the font buttons do.
+
+  ![The font list: the map's fonts first, then the fonts in groups, each name in its own font.](https://raw.githubusercontent.com/leeoades/trizbort/master/Docs/images/font-chooser.png)
+
 ## [0.20.0-beta] - 2026-12-08
 
 ### Added
