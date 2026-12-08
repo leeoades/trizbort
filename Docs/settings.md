@@ -97,6 +97,10 @@ While you're on a test version, the bar says which one, with:
   comment; **Email** opens your email program with it written, when there's an address to send it to.
 - **Back to the Normal Version**: downloads the newest release, then **Restart to Go Back**.
 
+**Hide** puts the bar away until Recast next starts; meanwhile **Test build** in the status bar, at the bottom of the
+window, says which test version you're on. Click it, or choose **Help > Test Versions...**, for **Send Feedback...**
+and **Back to the Normal Version** at any time.
+
 If the fix is changed after you've tried it, the new build is offered the same way, with a line saying what's changed.
 Once the fix is released you're offered that release and are back on normal updates; if it's dropped, you're asked
 whether to go back to the normal version. Only installed copies can change to a test version.
