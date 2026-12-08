@@ -28,7 +28,10 @@ Settled by the review of December 2026 (a German speaker, with ChatGPT, against 
 | split join | Geteilte Verbindung | |
 | dangling connections | Verbindungen mit freien Enden | |
 | one-way arrow | Pfeil für Einwegverbindung | |
-| label | Beschriftung | Never "Etikett". |
+| label | Beschriftung | Never "Etikett". A label is one line of plain text. |
+| note (Markdown, on the map) | Notiz | Notizstil, Beschriftungsstil; never "Anmerkung", "Hinweis". |
+| Map style (Map Theme's tab) / sample text | Kartenstil / Beispieltext | |
+| heading (in a note) | Überschrift | |
 | canvas | Zeichenfläche | |
 | grid | Raster | |
 | outline | Kontur | Never "Gliederung". |

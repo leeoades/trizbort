@@ -51,5 +51,5 @@ For the full release process, see [agent-docs/09-build-test-and-dotnet8-port.md]
 
 | Tag | Builds | Changelog |
 |---|---|---|
-| `recast-v0.17.2-beta` | Trizbort: Recast for Windows x64, Linux x64 and macOS (Apple Silicon and Intel) | [changelog.md](changelog.md) |
+| `recast-v0.20.0-beta` | Trizbort: Recast for Windows x64, Linux x64 and macOS (Apple Silicon and Intel) | [changelog.md](changelog.md) |
 | `legacy-v2.3.2` | Trizbort 2.x for Windows x64 | [legacy/changelog.md](legacy/changelog.md) |

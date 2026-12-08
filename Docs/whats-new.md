@@ -6,8 +6,13 @@ The highlights of each release, newest first. Every change is listed in the [cha
 
 ## Coming next
 
+## 0.20 (8 December 2026)
+
 - **Labels and notes:** labels are one line of plain text; notes are Markdown, with headings, lists, tables and room
   links. **L** adds a label, **N** a note.
+
+    ![A note being written: a table of treasures, with the Add a Link panel open.](images/label-editor.png)
+
 - **Label and note styles in Map Theme:** change them on the theme's Labels and Notes tabs, each style drawn with a
   sample: click one for its toolbar, as on Map style. Themes carry their styles, and the built-in ones come
   with Puzzle and To do notes and Title, Subtitle and Small print labels.

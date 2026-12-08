@@ -28,7 +28,8 @@ public class AutomapMoveByMoveTests : IsolatedProjectTests
     var clock = Stopwatch.StartNew();
     while (!condition())
     {
-      if (clock.ElapsedMilliseconds > 5000) Assert.Fail("Timed out waiting for automap.");
+      // generous: the macOS (Intel) runner is slow, and 5 seconds timed out there once (8 Dec 2026)
+      if (clock.ElapsedMilliseconds > 20000) Assert.Fail("Timed out waiting for automap.");
       await Task.Delay(10);
     }
   }
