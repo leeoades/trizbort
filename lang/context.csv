@@ -928,6 +928,7 @@ mainWindow.selectedAllElements,Selected all {0} elements,"Main window (status ba
 mainWindow.selectedElements,Selected {0} elements,"Main window (status bar, automap panel, messages)",{0} is how many
 mainWindow.sendFeedback,Send Feedback...,Main window > the update bar under the toolbar,Button label
 mainWindow.somewhereAutomapDoesntKnow,Somewhere automap doesn't know,"Main window (status bar, automap panel, messages)",
+mainWindow.testVersionLabelTip,"You're on a test version. Click for Help > Test Versions: Send Feedback, or go back to the normal version.",Status bar: tooltip on the test version label,Shown only while a test version is running and its bar is hidden
 mainWindow.theGameHasGoneOn,The game has gone on: paused before its next move.,"Main window (status bar, automap panel, messages)",
 mainWindow.theGameHasGoneOn2,"The game has gone on: paused before ""{0}"".","Main window (status bar, automap panel, messages)",{0} is engine.NextCommand
 mainWindow.trackingOnlyFollowingWhereYou,"Tracking only: following where you are, without changing the map.","Main window (status bar, automap panel, messages)",
@@ -1699,7 +1700,9 @@ updateBar.restartToGoBack,Restart to Go Back,"The update bar, under the toolbar"
 updateBar.restartToUpdate,Restart to Update,"The update bar, under the toolbar",
 updateBar.testBuildIsOut,A new {0} is out.,"The update bar, under the toolbar",{0} is “test build 2 of …”
 updateBar.testBuildIsReady,{0} is ready to try.,"The update bar, under the toolbar",{0} is “Test build 2 of …”
+updateBar.testBuildLabel,Test build {0},"Status bar, on a test version once its bar is hidden",A small button; {0} is the test build number. Click it for Help > Test Versions
 updateBar.testBuildOf,test build {0} of “{1}”,"The update bar, under the toolbar","Used in the update bar's messages about test versions; {0} is the build number, {1} what the test version fixes"
+updateBar.testVersionLabel,Test version,"Status bar, on a test version once its bar is hidden","A small button, when the build number isn't known. Click it for Help > Test Versions"
 updateBar.thisCopyOfRecastWasnt,"This copy of Recast wasn't installed, so it can't update itself. To get updates, {0}.","The update bar, under the toolbar",{0} is UpdateDownload.HowToInstall()
 updateBar.thisTestVersionHasFinished,"This test version has finished. Go back to the normal version, Recast {0}?","The update bar, under the toolbar",{0} is the version
 updateBar.whatsChanged, What's changed: {0},"The update bar, under the toolbar","Follows a message about a test version (keep the space before it); {0} is the developer's note, in English"
