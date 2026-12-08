@@ -75,6 +75,14 @@ public sealed partial class UpdateBarViewModel : ObservableObject
     [ObservableProperty] private bool _showFeedback;
     [ObservableProperty] private bool _showLeaveTest;
 
+    /// <summary>
+    ///   On a test version once its bar is hidden: a small label in the status bar saying which, that opens Help > Test
+    ///   Versions (Send Feedback, Back to the Normal Version). Lee, 8 Dec 2026.
+    /// </summary>
+    [ObservableProperty] private bool _showTestLabel;
+
+    [ObservableProperty] private string _testLabel = string.Empty;
+
     /// <summary>Looks for a new version now (Help > Check for Updates), and says what it found.</summary>
     public Task CheckNowAsync() => _updates.CheckAsync(true);
 
@@ -188,6 +196,10 @@ public sealed partial class UpdateBarViewModel : ObservableObject
         RestartTip = Strings.Get("mainWindow.closeRecastInstallTheNew",
             "Close Recast, install the new version and open it again. You're asked about unsaved changes first.");
         Progress = _updates.Progress;
+        ShowTestLabel = _updates.OnTestBuild && _testNoteDismissed;
+        TestLabel = _updates.TestBuild is { } build
+            ? Strings.Text("updateBar.testBuildLabel", "Test build {0}", build.Build)
+            : Strings.Get("updateBar.testVersionLabel", "Test version");
 
         if (OffersLanguageRestart)
         {

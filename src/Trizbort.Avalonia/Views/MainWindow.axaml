@@ -82,6 +82,12 @@
                     <TextBlock Text="{l:T mainWindow.automapRunning}" FontSize="11" FontWeight="SemiBold" Foreground="#4CAF50" />
                 </StackPanel>
 
+                <!-- on a test version once its bar is hidden: which, and the way to Help > Test Versions (Lee, 8 Dec 2026) -->
+                <Button Grid.Column="4" x:Name="TestVersionLabel" Margin="8,0" Padding="6,0" Height="20"
+                        FontSize="11" VerticalAlignment="Center" VerticalContentAlignment="Center"
+                        IsVisible="{Binding Updates.ShowTestLabel, FallbackValue=False}" Content="{Binding Updates.TestLabel}"
+                        Command="{Binding OpenTestVersionsCommand}" ToolTip.Tip="{l:T mainWindow.testVersionLabelTip}" />
+
                 <!-- (no pointer coordinates here: the debug overlay shows them when wanted, View > Debug) -->
 
                 <!-- Zoom Controls -->

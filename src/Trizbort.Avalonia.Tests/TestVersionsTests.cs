@@ -159,8 +159,12 @@ public class TestVersionsTests
             bar.ShowFeedback.ShouldBeTrue();
             bar.ShowLeaveTest.ShouldBeTrue();
 
+            bar.ShowTestLabel.ShouldBeFalse("the bar says it");
             bar.DismissCommand.Execute(null);
             bar.IsVisible.ShouldBeFalse("nothing is left underneath");
+            // Lee, 8 Dec 2026: hidden, the status bar still says so, and opens Help > Test Versions
+            bar.ShowTestLabel.ShouldBeTrue();
+            bar.TestLabel.ShouldBe("Test build 2");
         }
         finally
         {

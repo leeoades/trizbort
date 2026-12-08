@@ -29,6 +29,9 @@ Recast version numbers start again at 0.9 and follow [semantic versioning](https
 
   ![Map Theme's sample map, with no room property marks.](https://raw.githubusercontent.com/leeoades/trizbort/master/Docs/images/map-themes.png)
 
+- **Test versions:** once you hide the bar, **Test build** in the status bar says which test version you're on; click
+  it for **Help > Test Versions...**, with **Send Feedback...** and **Back to the Normal Version**.
+
 ### Fixed
 
 - **Dark corners on octagonal and oval rooms** change with the dark corner's size, as on square rooms; at the usual

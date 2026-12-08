@@ -10,6 +10,10 @@ public partial class MainWindowViewModel
     [ObservableProperty]
     private UpdateBarViewModel? _updates;
 
+    /// <summary>The status bar's test version label: Help > Test Versions (Lee, 8 Dec 2026).</summary>
+    [CommunityToolkit.Mvvm.Input.RelayCommand]
+    private Task OpenTestVersions() => ShowTestVersionsAsync();
+
     /// <summary>Help > Test Versions: fixes waiting to be merged, to try (Lee, 5 Dec 2026).</summary>
     public async Task ShowTestVersionsAsync()
     {
