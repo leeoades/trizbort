@@ -37,7 +37,7 @@ public static class FontKinds
   public static FontKind Classify(string family, bool fixedPitch, ReadOnlySpan<byte> os2)
   {
     if (string.IsNullOrWhiteSpace(family)) return FontKind.Other;
-    return Known(family) ?? ByName(family) ?? (fixedPitch ? FontKind.FixedWidth : null) ?? FromOs2(os2) ?? FontKind.Other;
+    return Known(family) ?? ByName(family) ?? (fixedPitch ? FontKind.FixedWidth : (FontKind?)null) ?? FromOs2(os2) ?? FontKind.Other;
   }
 
   /// <summary>The kind FontKinds.txt gives the family, if it lists it.</summary>
