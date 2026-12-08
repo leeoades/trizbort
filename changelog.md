@@ -46,6 +46,8 @@ Recast version numbers start again at 0.9 and follow [semantic versioning](https
 - **Test versions:** just after updating to a test version, the bar under the toolbar says so once, with **Send
   Feedback...** and **Back to the Normal Version**. It no longer covers its own message with the same news, nor shows
   the first message again when you hide it.
+- **Update bar:** in a narrower window, the bar's message no longer runs on under its buttons. It wraps beside them,
+  or the buttons go on a row of their own underneath when there isn't room.
 
 ## [0.19.2-beta] - 2026-12-07
 
