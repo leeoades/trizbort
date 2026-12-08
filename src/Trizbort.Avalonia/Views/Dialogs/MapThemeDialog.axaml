@@ -166,10 +166,17 @@
                                                                                 SelectedColor="{Binding LineColor}" />
                                                 </Grid>
 
-                                                <!-- the special rooms' colours -->
-                                                <StackPanel Orientation="Horizontal" Spacing="6" IsVisible="{Binding IsEndRoom}">
-                                                    <TextBlock Classes="caption" Text="{l:T mapTheme.glowRoundTheEndRoom}" />
-                                                    <controls:ColorPickerButton AllowNoColor="False" SelectedColor="{Binding EndRoomColor}" />
+                                                <!-- the start and end rooms' signs, and the special rooms' colours -->
+                                                <StackPanel Orientation="Horizontal" Spacing="4" IsVisible="{Binding IsSign}">
+                                                    <ComboBox ItemsSource="{Binding SignSymbols}" SelectedIndex="{Binding SignSymbol}" Width="150"
+                                                              AutomationProperties.Name="{l:T mapTheme.sign}" />
+                                                    <controls:ColorPickerButton AllowNoColor="False" SelectedColor="{Binding SignColor}" />
+                                                    <TextBlock Classes="caption" Text="{l:T mapTheme.signSize}" />
+                                                    <Button Classes="step" Content="−" Tag="signSmaller" Click="OnStepClick"
+                                                            ToolTip.Tip="{l:T mapTheme.smallerSigns}" />
+                                                    <TextBlock Classes="value" Text="{Binding SignSize}" />
+                                                    <Button Classes="step" Content="+" Tag="signLarger" Click="OnStepClick"
+                                                            ToolTip.Tip="{l:T mapTheme.largerSigns}" />
                                                 </StackPanel>
                                                 <StackPanel Orientation="Horizontal" Spacing="6" IsVisible="{Binding IsSelectedRoom}">
                                                     <TextBlock Classes="caption" Text="{l:T mapTheme.roomsLabelsAndJoinsYouve}" />

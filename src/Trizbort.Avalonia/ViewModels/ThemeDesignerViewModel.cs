@@ -1,4 +1,5 @@
 using Avalonia.Media;
+using Trizbort.Avalonia.Localisation;
 using CommunityToolkit.Mvvm.ComponentModel;
 using Trizbort.Avalonia.Controls;
 using Trizbort.Domain.Elements;
@@ -34,6 +35,7 @@ public partial class ThemeDesignerViewModel : ViewModelBase
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(IsText), nameof(IsRoom), nameof(IsJoin), nameof(IsObjects),
         nameof(IsCanvas), nameof(IsJoinLabel), nameof(IsEndRoom), nameof(IsSelectedRoom), nameof(IsHoverRoom),
+        nameof(IsSign), nameof(SignSymbol), nameof(SignColor),
         nameof(ShowToolbar), nameof(SelectedTitle), nameof(FontName), nameof(FontSize), nameof(IsBold), nameof(IsItalic),
         nameof(TextColor))]
     private ThemeSampleElement _selected = ThemeSampleElement.RoomName;
@@ -47,6 +49,10 @@ public partial class ThemeDesignerViewModel : ViewModelBase
     public bool IsCanvas => Selected == ThemeSampleElement.Canvas;
     public bool IsJoinLabel => Selected == ThemeSampleElement.JoinLabel;
     public bool IsEndRoom => Selected == ThemeSampleElement.EndRoom;
+    public bool IsStartRoom => Selected == ThemeSampleElement.StartRoom;
+
+    /// <summary>The start or end room's sign is chosen: its symbol, colour and size (Lee, 8 Dec 2026).</summary>
+    public bool IsSign => IsStartRoom || IsEndRoom;
     public bool IsSelectedRoom => Selected == ThemeSampleElement.SelectedRoom;
     public bool IsHoverRoom => Selected == ThemeSampleElement.HoverRoom;
 
@@ -67,6 +73,7 @@ public partial class ThemeDesignerViewModel : ViewModelBase
         ThemeSampleElement.Room => "Room",
         ThemeSampleElement.Join => "Join",
         ThemeSampleElement.Canvas => "Map",
+        ThemeSampleElement.StartRoom => "Start room",
         ThemeSampleElement.EndRoom => "End room",
         ThemeSampleElement.SelectedRoom => "Selected",
         ThemeSampleElement.HoverRoom => "Under the mouse",
@@ -306,7 +313,48 @@ public partial class ThemeDesignerViewModel : ViewModelBase
     public CoreColor GridColor { get => Named("grid"); set => Change(t => t.SetColor("grid", value)); }
     public CoreColor SelectedLineColor { get => Named("selectedLine"); set => Change(t => t.SetColor("selectedLine", value)); }
     public CoreColor HoverLineColor { get => Named("hoverLine"); set => Change(t => t.SetColor("hoverLine", value)); }
-    public CoreColor EndRoomColor { get => Named("endRoom"); set => Change(t => t.SetColor("endRoom", value)); }
+    // ---- the start and end rooms' signs
+
+    /// <summary>The signs to choose from, in <see cref="BadgeSymbol" /> order.</summary>
+    public IReadOnlyList<string> SignSymbols { get; } =
+    [
+        Strings.Text("mapTheme.sign.pin", "Pin"), Strings.Text("mapTheme.sign.play", "Play"),
+        Strings.Text("mapTheme.sign.flag", "Chequered flag"),
+        Strings.Text("mapTheme.sign.star", "Star"), Strings.Text("mapTheme.sign.dot", "Dot"),
+        Strings.Text("mapTheme.sign.square", "Square"), Strings.Text("mapTheme.sign.tick", "Tick")
+    ];
+
+    /// <summary>The chosen room's sign, as an index into <see cref="SignSymbols" />.</summary>
+    public int SignSymbol
+    {
+        get => (int)(IsStartRoom
+            ? Settings.ReadBadge(Working.StartBadge, BadgeSymbol.Pin)
+            : Settings.ReadBadge(Working.EndBadge, BadgeSymbol.Flag));
+        set
+        {
+            if (value < 0 || value >= SignSymbols.Count || value == SignSymbol) return;
+            var symbol = ((BadgeSymbol)value).ToString();
+            if (IsStartRoom) Change(t => t.StartBadge = symbol);
+            else Change(t => t.EndBadge = symbol);
+        }
+    }
+
+    /// <summary>The chosen room's sign's colour: the theme's start or end room colour.</summary>
+    public CoreColor SignColor
+    {
+        get => Named(IsStartRoom ? "startRoom" : "endRoom");
+        set
+        {
+            var name = IsStartRoom ? "startRoom" : "endRoom";
+            Change(t => t.SetColor(name, value));
+        }
+    }
+
+    /// <summary>The size of rooms' signs, all of them, so they stay in line.</summary>
+    public string SignSize => $"{Working.BadgeSize:0}";
+
+    public void SignLarger() => Change(t => t.BadgeSize = Math.Min(Settings.MaxBadgeSize, t.BadgeSize + 1));
+    public void SignSmaller() => Change(t => t.BadgeSize = Math.Max(Settings.MinBadgeSize, t.BadgeSize - 1));
 
     public bool HandDrawn
     {

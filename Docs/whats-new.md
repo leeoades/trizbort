@@ -6,6 +6,13 @@ The highlights of each release, newest first. Every change is listed in the [cha
 
 ## Coming next
 
+- **Start and end rooms marked alike:** the start room has a green pin in its corner and the end room a chequered flag,
+  instead of a red glow; glows are now for what's happening (selected, under the mouse, where you are). Choose each
+  sign, its colour and size in **Edit > Map Theme**: click the Start Room or the End Room.
+  See [Changing a theme](settings.md#changing-a-theme).
+
+    ![Map Theme with the Start Room chosen, and its sign's toolbar.](images/map-theme-signs.png)
+
 ## 0.19 (6 December 2026)
 
 - **Try a fix before it's released:** **Help > Test Versions...** lists fixes waiting to be released. Try one, say how

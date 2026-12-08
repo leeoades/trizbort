@@ -208,6 +208,8 @@ public partial class MapThemeDialog : Window
         {
             case "smaller": d.Smaller(); break;
             case "larger": d.Larger(); break;
+            case "signSmaller": d.SignSmaller(); break;
+            case "signLarger": d.SignLarger(); break;
             case "objectsCloser": d.ObjectsCloser(); break;
             case "objectsFurther": d.ObjectsFurther(); break;
             case "labelCloser": d.LabelCloser(); break;

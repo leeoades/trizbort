@@ -25,6 +25,7 @@ public enum ThemeSampleElement
     Objects,
     Join,
     JoinLabel,
+    StartRoom,
     EndRoom,
     SelectedRoom,
     HoverRoom
@@ -32,7 +33,7 @@ public enum ThemeSampleElement
 
 /// <summary>
 ///   A sample map drawn in a theme's look, without applying the theme: rooms with a subtitle and objects, a join with
-///   its stalks, arrow and label, a second room, and an end room, a selected room and one under the mouse, each labelled.
+///   its stalks, arrow and label, a second room, the start and end rooms, a selected room and one under the mouse, each labelled.
 ///   <see cref="Compact" /> draws a thumbnail. The Map Theme dialog clicks on its parts (<see cref="HitTest" />) to
 ///   change them and outlines the one chosen (<see cref="Selected" />). Lee, 29 Nov 2026.
 /// </summary>
@@ -58,7 +59,7 @@ public class MapThemePreview : Control
         AvaloniaProperty.Register<MapThemePreview, ThemeSampleElement>(nameof(Selected));
 
     // the sample, in map units; scaled to fit
-    private const double SampleWidth = 470;
+    private const double SampleWidth = 565;
     private const double SampleHeight = 325;
     private const double CompactWidth = 440;
     private const double CompactHeight = 150;
@@ -73,6 +74,7 @@ public class MapThemePreview : Control
     private static string Subtitle_ => Strings.Text("mapTheme.sample.subtitle", "top of the stairs");
     private static string Cellar_ => Strings.Text("mapTheme.sample.cellar", "Cellar");
     private static string East_ => Strings.Text("mapTheme.sample.east", "east");
+    private static string StartRoom_ => Strings.Text("mapTheme.sample.startRoom", "Start Room");
     private static string EndRoom_ => Strings.Text("mapTheme.sample.endRoom", "End Room");
     private static string SelectedRoom_ => Strings.Text("mapTheme.sample.selectedRoom", "Selected Room");
     private static string HoverOver_ => Strings.Text("mapTheme.sample.hoverOver", "Hover over");
@@ -82,10 +84,11 @@ public class MapThemePreview : Control
 
     private static readonly CoreRect Lighthouse = new(40, 50, 130, 70);
     private static readonly CoreRect Cellar = new(300, 100, 130, 70);
-    // under the mouse, selected, then the end room (Lee, 30 Nov 2026)
+    // under the mouse, selected, then the start and end rooms side by side (Lee, 30 Nov and 8 Dec 2026)
     private static readonly CoreRect Jetty = new(40, 205, 110, 50);
-    private static readonly CoreRect Pier = new(185, 205, 110, 50);
-    private static readonly CoreRect Beach = new(330, 205, 110, 50);
+    private static readonly CoreRect Pier = new(165, 205, 110, 50);
+    private static readonly CoreRect StartRoom = new(290, 205, 110, 50);
+    private static readonly CoreRect Beach = new(415, 205, 110, 50);
 
     private readonly Dictionary<ThemeSampleElement, Rect> _bounds = new();
     private readonly Dictionary<ThemeSampleElement, Rect> _also = new();
@@ -148,7 +151,8 @@ public class MapThemePreview : Control
     {
         foreach (var element in new[]
                  {
-                     ThemeSampleElement.RoomName, ThemeSampleElement.Subtitle, ThemeSampleElement.JoinLabel,
+                     ThemeSampleElement.StartRoom, ThemeSampleElement.RoomName, ThemeSampleElement.Subtitle,
+                     ThemeSampleElement.JoinLabel,
                      ThemeSampleElement.Objects, ThemeSampleElement.Join,
                      ThemeSampleElement.EndRoom, ThemeSampleElement.SelectedRoom, ThemeSampleElement.HoverRoom,
                      ThemeSampleElement.Room
@@ -260,7 +264,6 @@ public class MapThemePreview : Control
             _rooms.Add(ToControl(lighthouse));
             _rooms.Add(ToControl(new Rect(Cellar.X, Cellar.Y, Cellar.Width, Cellar.Height)));
             _also[ThemeSampleElement.Room] = ToControl(new Rect(Cellar.X, Cellar.Y, Cellar.Width, Cellar.Height));
-            // no start room sign: a theme doesn't change it (Lee, 29 Nov 2026)
 
             if (!Compact)
             {
@@ -292,10 +295,15 @@ public class MapThemePreview : Control
 
                 _bounds[ThemeSampleElement.Objects] = ToControl(new Rect(listAt.X, listAt.Y, listAt.Width, listAt.Height));
 
-                // an end room, a selected room and one under the mouse, each in its colour and labelled
-                var endColor = Named("endRoom", CoreColor.Red);
-                context.DrawGeometry(endColor.ToBrush(), null, Shape(theme, Inflate(Beach, 5), 7));
+                // the start and end rooms with their signs, a selected room and one under the mouse, each labelled
+                DrawRoom(context, theme, StartRoom, fill, border, lineWidth, 6);
+                var startSign = DrawSign(context, theme, StartRoom, theme.StartBadge, BadgeSymbol.Pin,
+                    Named("startRoom", CoreColor.Green));
+                _also[ThemeSampleElement.StartRoom] = ToControl(startSign.Inflate(3));
+                DrawText(context, StartRoom_, theme.RoomFont, roomText, StartRoom, 0.5);
                 DrawRoom(context, theme, Beach, fill, border, lineWidth, 7);
+                var endSign = DrawSign(context, theme, Beach, theme.EndBadge, BadgeSymbol.Flag, Named("endRoom", CoreColor.Black));
+                _also[ThemeSampleElement.EndRoom] = ToControl(endSign.Inflate(3));
                 // the rooms are named for what they show (Lee, 30 Nov 2026)
                 DrawText(context, EndRoom_, theme.RoomFont, roomText, Beach, 0.5);
 
@@ -311,7 +319,8 @@ public class MapThemePreview : Control
 
                 foreach (var (element, room) in new[]
                          {
-                             (ThemeSampleElement.EndRoom, Beach), (ThemeSampleElement.SelectedRoom, Pier), (ThemeSampleElement.HoverRoom, Jetty)
+                             (ThemeSampleElement.StartRoom, StartRoom), (ThemeSampleElement.EndRoom, Beach),
+                             (ThemeSampleElement.SelectedRoom, Pier), (ThemeSampleElement.HoverRoom, Jetty)
                          })
                 {
                     var r = ToControl(new Rect(room.X - 8, room.Y - 8, room.Width + 16, room.Height + 30));
@@ -396,6 +405,17 @@ public class MapThemePreview : Control
             var r = ListBounds(spot, theme.ObjectListOffset, size);
             context.DrawEllipse(dot, ring, new Point(r.X + r.Width / 2, r.Y + r.Height / 2), 3.5, 3.5);
         }
+    }
+
+    /// <summary>A room's sign in its top left corner, as the map draws it (RoomBadges, RoomDrawingAdapter.DrawSign).</summary>
+    private static Rect DrawSign(DrawingContext context, MapTheme theme, CoreRect room, string symbol, BadgeSymbol fallback,
+        CoreColor color)
+    {
+        var radius = Math.Min(Math.Clamp(theme.BadgeSize, Settings.MinBadgeSize, Settings.MaxBadgeSize),
+            Math.Min(room.Width, room.Height) / 6);
+        var centre = new Point(room.X + radius + 4, room.Y + radius + 4);
+        RoomDrawingAdapter.DrawSign(context, centre, radius, Settings.ReadBadge(symbol, fallback), color);
+        return new Rect(centre.X - radius, centre.Y - radius, radius * 2, radius * 2);
     }
 
     private CoreRect ListBounds(ObjectListSpot spot, float gap, Size size) =>

@@ -114,4 +114,29 @@ public class ThemeDesignerViewModelTests
 
         vm.CanUndo.ShouldBeFalse();
     }
+
+    /// <summary>Lee, 8 Dec 2026: click the start or end room's sign and choose its symbol, colour and size.</summary>
+    [AvaloniaTest]
+    public void TheStartAndEndRoomsSigns_AreChosenInTheToolbar()
+    {
+        var vm = NewDesigner();
+        vm.Selected = ThemeSampleElement.StartRoom;
+        vm.IsSign.ShouldBeTrue();
+        vm.SignSymbol.ShouldBe((int)BadgeSymbol.Pin);
+
+        vm.SignSymbol = (int)BadgeSymbol.Star;
+        vm.SignColor = CoreColor.Purple;
+        vm.SignLarger();
+
+        vm.Working.StartBadge.ShouldBe("Star");
+        vm.Working.ColorOf("startRoom", CoreColor.Black).ToArgb().ShouldBe(CoreColor.Purple.ToArgb());
+        vm.Working.BadgeSize.ShouldBe(Settings.DefaultBadgeSize + 1);
+        vm.Working.EndBadge.ShouldBe("Flag", "the end room's sign is its own");
+
+        vm.Selected = ThemeSampleElement.EndRoom;
+        vm.SignSymbol.ShouldBe((int)BadgeSymbol.Flag);
+        vm.SignSymbol = (int)BadgeSymbol.Square;
+        vm.Working.EndBadge.ShouldBe("Square");
+        vm.SignSymbols.Count.ShouldBe(7);
+    }
 }
