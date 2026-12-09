@@ -16,6 +16,12 @@ public class ApplicationSettings
   /// </summary>
   public string Language { get; set; } = "en-GB";
 
+  /// <summary>
+  ///   Which set of colours the colour picker suggests (Lee, 9 Dec 2026): the one last shown, so every colour button
+  ///   offers the same set until you choose another. See <see cref="Setup.ColourSuggestions" />.
+  /// </summary>
+  public int ColourSuggestionSet { get; set; }
+
   /// <summary>How Recast updates itself: tell me, download and ask, or update for me.</summary>
   public UpdateMode Updates { get; set; } = UpdateMode.DownloadAndAsk;
 

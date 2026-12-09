@@ -42,4 +42,36 @@ public class ColorPickerButtonTests
         picker.ApplyColorViewColor(global::Avalonia.Media.Color.FromRgb(10, 20, 30));
         picker.SelectedColor.ToArgb().ShouldBe(Color.FromArgb(255, 10, 20, 30).ToArgb());
     }
+
+    /// <summary>Suggestions (Lee, 9 Dec 2026): a set of colours that go together, and pale versions for fills.</summary>
+    [AvaloniaTest]
+    public void TheFlyout_SuggestsASet_WithPaleVersions()
+    {
+        var picker = new ColorPickerButton();
+        picker.ShowSwatches();
+
+        picker.SuggestedColours.Count.ShouldBe(8);
+        picker.PaleColours.Count.ShouldBe(8);
+        picker.SuggestedColours.ShouldBe(Trizbort.Setup.ColourSuggestions.Set(picker.SuggestionSet));
+        picker.PaleColours[0].GetBrightness().ShouldBeGreaterThanOrEqualTo(picker.SuggestedColours[0].GetBrightness());
+    }
+
+    [AvaloniaTest]
+    public void AnotherSet_IsOfferedByEveryColourButton()
+    {
+        var first = new ColorPickerButton();
+        first.ShowSwatches();
+        var set = first.SuggestionSet;
+
+        first.ShowAnotherSet(1);
+        first.SuggestionSet.ShouldBe(Trizbort.Setup.ColourSuggestions.Wrap(set + 1));
+
+        var second = new ColorPickerButton();
+        second.ShowSwatches();
+        second.SuggestionSet.ShouldBe(first.SuggestionSet);
+        second.SuggestedColours.ShouldBe(first.SuggestedColours);
+
+        first.ShowAnotherSet(-1);
+        first.SuggestionSet.ShouldBe(set);
+    }
 }
