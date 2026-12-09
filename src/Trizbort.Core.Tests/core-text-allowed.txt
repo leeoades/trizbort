@@ -21,11 +21,9 @@ Automap/Automap.cs: ^\s*(Here begins a transcript of interaction with|Start of a
 Automap/Automap.cs: ^\s*(Here begins a transcript of interaction with|Start of a transcript of)\b|\bRelease \d+ / Serial number \d+
 Automap/Automap.cs: after stripping suffixes from the line, it didn't end with a letter or a number
 Automap/Automap.cs: after stripping suffixes from the line, it was blank
-Automap/Automap.cs: all directions
 Automap/Automap.cs: all words longer than {0} letters, such as \"{1}\", must start with a capital or non letter
 Automap/Automap.cs: at least one word must not be all caps
 Automap/Automap.cs: continue transcript {_settings.ContinueTranscript}, single step {_settings.SingleStep}
-Automap/Automap.cs: every direction
 Automap/Automap.cs: https://github.com/leeoades/trizbort/issues
 Automap/Automap.cs: not a room name because 
 Automap/Automap.cs: nowhere known
@@ -321,11 +319,9 @@ Export/PdfMetadata.cs: A Trizbort User
 Extensions/FileExtensions.cs: The pattern must include an index place-holder
 Properties/AssemblyInfo.cs: Trizbort.Core.Tests
 Properties/AssemblyInfo.cs: Trizbort.Tests
-Setup/MapTheme.cs: High contrast
 Setup/MapTheme.cs: Segoe Print
 Setup/MapTheme.cs: Segoe UI
 Setup/MapTheme.cs: trizbort-theme
-Setup/RoomProperties.cs: Light source
 Setup/ThemeLibrary.cs: .trizbort-theme
 UiText.cs: , Args ?? System.Array.Empty<object>())})
 UiText.cs: {Key}({string.Join(

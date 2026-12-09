@@ -12,6 +12,13 @@ Recast version numbers start again at 0.9 and follow [semantic versioning](https
 
 ## [Unreleased]
 
+### Changed
+
+- **Built-in themes and room properties in your language:** Classic, Parchment, Dark, High contrast and Sketch are
+  named in the language Recast is set to, and so are a new map's room properties (Underwater, Light source,
+  Dangerous). Dark is shown in your language everywhere. A map's properties keep their names once it's made, so maps
+  you already have don't change.
+
 ## [0.20.0-beta] - 2026-12-08
 
 ### Added
