@@ -50,6 +50,7 @@ Settled by the review of December 2026 (a German speaker, with ChatGPT, against 
 | solid (line) | Durchgezogen | |
 | drag handle | Anfasser | |
 | legend (map theme sample) | Legende | |
+| map key (the box on the map explaining its signs and colours) | Legende | Never "Schlüssel". |
 | token | Token | |
 | sign (a room's little badge: start, end, moving room) | Symbol | Never "Schild", "Zeichen". |
 | tidy (the map) | aufräumen: „Karte aufräumen“ | |

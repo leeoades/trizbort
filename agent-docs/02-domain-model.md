@@ -116,6 +116,17 @@ a plain drag inside boxes rooms), and the canvas's context menu uses it when sel
 carrying the rooms on it. `EditorSession.AddBackgroundAsync` (Add Background, B) draws it round the selected
 rooms and labels with a grid square to spare, or centred on the pointer; drawn by
 `Avalonia\Drawing\BackgroundDrawingAdapter.cs`, edited in `BackgroundPropertiesDialog`.
+
+## `MapKey : Element, IMoveable`
+
+`Domain\Elements\MapKey.cs` (Lee, 9 Dec 2026) is the map key: one per map, `Depth.High`, picked up anywhere on it
+and moved by dragging; no ports, no dialog, not copied. `MapKey.EntriesFor(project)` lists what it explains, in order:
+the start and end rooms' signs (if any room is one), each of `Settings.RoomProperties` some room has (Dark through
+`Room.IsDark`, named by `RoomProperty.DisplayName`), and the regions rooms are in when there's more than one.
+`EditorSession.ToggleMapKey` (Project > Map Key, `project.toggleMapKey`, ticked by `HasMapKey`) adds it in the view's
+top left, selected, or removes it, each one undo step. Its size isn't saved: `Avalonia\Drawing\MapKeyDrawingAdapter`
+measures it as it draws (`MapKey.Fit`, which isn't a change to the map), in the map's border colour on its canvas
+colour, with the room and object fonts.
 `Connection.GetSourceRoom`/`GetTargetRoom` deliberately return null for label endpoints;
 `Connection.IsDangling` tests actual endpoint docking, not whether the endpoints are rooms.
 Deleting a label invokes the same project-level connection cleanup as deleting a room.

@@ -6,6 +6,11 @@ The highlights of each release, newest first. Every change is listed in the [cha
 
 ## Coming next
 
+- **Map key:** **Project > Map Key** adds a box explaining the map's signs, marks and colours, listing only what the
+  map uses. See [Map key](map.md#map-key).
+
+    ![The map key beside the shore: the start and end signs, and the room properties' marks.](images/map-key.png)
+
 ## 0.20 (8 December 2026)
 
 - **Labels and notes:** labels are one line of plain text; notes are Markdown, with headings, lists, tables and room

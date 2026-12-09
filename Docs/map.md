@@ -212,6 +212,18 @@ whatever regions the rooms are in.
 
 ![Background Properties.](images/background-properties.png)
 
+## Map key
+
+The map key is a box on the map saying what its signs, marks and colours mean: the start and end rooms' signs, each
+room property your rooms have (Dark, Underwater, ...) with its mark, and the regions when rooms are in more than one.
+It lists only what the map uses, and keeps up as you change the map.
+
+![The map key beside the shore: the start and end signs, and the marks of Dark, Underwater, Light source and Dangerous.](images/map-key.png)
+
+- **Show it** with **Project > Map Key**; choose it again to take it away. It appears in the top left of the view.
+- **Move it** by dragging it anywhere. It's saved with the map, and shows in exported pictures and PDFs.
+- It uses the map's own colours and fonts, so it suits the theme.
+
 ## Selecting
 
 - **Click** something to select it. **Shift+click** adds to what's selected, and **Ctrl+click** (**Cmd+click** on a
