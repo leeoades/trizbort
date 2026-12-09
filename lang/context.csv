@@ -324,34 +324,18 @@ cli.saved,Saved map to {0},Command line (written to the console),{0} is the file
 cli.smartSaved,Smart saved {0},Command line (written to the console),{0} is a file's path
 cli.stepFailed,Command line step '{0}' failed: {1},Command line (written to the console),"{0} is the step (as typed), {1} the system's error"
 cli.transcriptNotFound,Transcript file not found: {0},Command line (written to the console),{0} is a file's path
-colourPicker.black,Black,Colour picker,Button tooltip
-colourPicker.blue,Blue,Colour picker,Button tooltip
 colourPicker.chooseColour,Choose Colour,Colour picker,TextBlock text
 colourPicker.clearColour,Clear colour,Colour picker,Button tooltip
-colourPicker.darkred,DarkRed,Colour picker,Button tooltip
-colourPicker.deepskyblue,DeepSkyBlue,Colour picker,Button tooltip
 colourPicker.defaultTransparent,Default / Transparent,Colour picker,Button label
-colourPicker.forestgreen,ForestGreen,Colour picker,Button tooltip
-colourPicker.gold,Gold,Colour picker,Button tooltip
-colourPicker.gray,Gray,Colour picker,Button tooltip
-colourPicker.green,Green,Colour picker,Button tooltip
-colourPicker.lightblue,LightBlue,Colour picker,Button tooltip
-colourPicker.lightgray,LightGray,Colour picker,Button tooltip
-colourPicker.lightgreen,LightGreen,Colour picker,Button tooltip
-colourPicker.lightyellow,LightYellow,Colour picker,Button tooltip
-colourPicker.magenta,Magenta,Colour picker,Button tooltip
-colourPicker.midnightblue,MidnightBlue,Colour picker,Button tooltip
+colourPicker.exactColour,Exact Colour...,Colour picker,Button: shows the hex box and the full colour wheel (for an exact colour)
+colourPicker.inThisMap,In this map,Colour picker,"Heading over the colours the open map already uses, most used first"
 colourPicker.mixed,Mixed,Colour picker,
-colourPicker.more,More...,Colour picker,ToggleButton label
 colourPicker.named,Colour: {0},Colour picker,Read out by screen readers; {0} is the colour
-colourPicker.orange,Orange,Colour picker,Button tooltip
-colourPicker.purple,Purple,Colour picker,Button tooltip
-colourPicker.red,Red,Colour picker,Button tooltip
+colourPicker.nextSet,More colours,Colour picker,"Tooltip of the › button: shows the next set of suggested colours"
+colourPicker.previousSet,Previous colours,Colour picker,"Tooltip of the ‹ button: shows the previous set of suggested colours"
 colourPicker.rrggbb,#RRGGBB,Colour picker,TextBox placeholder in an empty box
-colourPicker.saddlebrown,SaddleBrown,Colour picker,Button tooltip
 colourPicker.set,Set,Colour picker,Button label
-colourPicker.tan,Tan,Colour picker,Button tooltip
-colourPicker.white,White,Colour picker,Button tooltip
+colourPicker.suggestions,Suggestions,Colour picker,"Heading over a set of colours that go together (and pale versions of them for fills), to pick from"
 command.automap.back,P_revious Move,Menu: Project > Automap,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"
 command.automap.currentRoom,_Center on Current Room,Menu: Project > Automap,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours; moves the map so the room is in the middle"
 command.automap.imHere,_I'm Here,Menu: Project > Automap,"Menu item; _ marks the access key (Alt + the letter after it): keep one, before a letter of yours"

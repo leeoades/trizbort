@@ -12,6 +12,14 @@ Recast version numbers start again at 0.9 and follow [semantic versioning](https
 
 ## [Unreleased]
 
+### Changed
+
+- **Choosing a colour:** the colour picker shows the colours your map already uses, then a set of colours that go
+  together, with pale versions for fills; **‹** and **›** show other sets. The hex code and colour wheel are under
+  **Exact Colour...**. The 20 fixed colours have gone.
+
+  ![The colour picker: the map's colours, then a set of colours that go together and their pale versions.](https://raw.githubusercontent.com/leeoades/trizbort/master/Docs/images/colour-picker.png)
+
 ## [0.20.0-beta] - 2026-12-08
 
 ### Added

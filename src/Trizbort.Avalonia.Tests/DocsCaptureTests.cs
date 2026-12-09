@@ -427,6 +427,32 @@ public class DocsCaptureTests
         }
     }
 
+    /// <summary>
+    ///   The colour picker (Lee, 9 Dec 2026): The Lighthouse's own colours, then a set of colours that go together and
+    ///   their pale versions. The flyout's panel is drawn in a window of its own, as a flyout can't be captured.
+    /// </summary>
+    [AvaloniaTest]
+    public async Task TheColourPicker_SuggestsColours()
+    {
+        var root = Output();
+        var project = await LighthouseAsync();
+        Called(project, "Beach").RoomFillColor = System.Drawing.Color.FromArgb(0xE8, 0xD5, 0xA6);
+        Called(project, "Rock Pools").RoomFillColor = System.Drawing.Color.FromArgb(0xE8, 0xD5, 0xA6);
+        Called(project, "Sea Cave").RoomFillColor = System.Drawing.Color.FromArgb(0x6F, 0xB7, 0xD6);
+
+        var picker = new ColorPickerButton();
+        picker.ShowSwatches();
+        while (picker.SuggestionSet != 0) picker.ShowAnotherSet(1);
+        var panel = picker.FlyoutPanel;
+        ((Flyout)picker.PickerButton.Flyout!).Content = null;
+        var window = new Window
+        {
+            Width = 372, SizeToContent = SizeToContent.Height,
+            Content = new Border { Padding = new Thickness(16), Child = panel }
+        };
+        Capture(window, Path.Combine(root, "colour-picker.png"));
+    }
+
     /// <summary>Room Properties for the Lighthouse Base: its name, description and the oil can.</summary>
     [AvaloniaTest]
     public async Task TheRoomAndJoinDialogs_ForTheLighthouse()

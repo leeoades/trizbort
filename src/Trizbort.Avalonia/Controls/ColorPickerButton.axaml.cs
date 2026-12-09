@@ -1,12 +1,21 @@
 using Trizbort.Avalonia.Localisation;
+using System;
 using System.Drawing;
 using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using Avalonia.Layout;
+using Avalonia.Media;
+using System.Collections.Generic;
+using System.Linq;
+using Trizbort.Domain.AppSettings;
+using Trizbort.Setup;
 using Trizbort.Avalonia.Converters;
 using AvaloniaColor = global::Avalonia.Media.Color;
+using Color = System.Drawing.Color;
+using Brushes = Avalonia.Media.Brushes;
 
 namespace Trizbort.Avalonia.Controls;
 
@@ -57,7 +66,22 @@ public partial class ColorPickerButton : UserControl
             PickerButton.Flyout.Opened += (_, _) =>
             {
                 _colorAtOpen = SelectedColor;
+                ShowSwatches();
                 OkButton.Focus(); // keyboard focus inside the flyout so Enter = OK and Esc = Cancel stay in it
+            };
+            // the set of suggestions shown is kept for next time
+            PickerButton.Flyout.Closed += (_, _) =>
+            {
+                try
+                {
+                    if (!_setChanged) return;
+                    _setChanged = false;
+                    ApplicationSettingsController.SaveSettings();
+                }
+                catch (Exception)
+                {
+                    // not saved: it's only which colours to suggest
+                }
             };
         }
         UpdateVisuals();
@@ -153,28 +177,104 @@ public partial class ColorPickerButton : UserControl
         PickerButton.Flyout?.Hide();
     }
 
-    private void OnPaletteColorClick(object? sender, RoutedEventArgs e)
+    // the set of suggestions shown: the one last shown anywhere, so every colour button offers the same set
+    private int _set = -1;
+    private bool _setChanged;
+
+    /// <summary>The colours the open map uses, as the flyout shows them (tests).</summary>
+    internal IReadOnlyList<Color> InMapColours { get; private set; } = new List<Color>();
+
+    /// <summary>The suggested set shown, and its pale versions (tests).</summary>
+    internal IReadOnlyList<Color> SuggestedColours { get; private set; } = new List<Color>();
+
+    internal IReadOnlyList<Color> PaleColours { get; private set; } = new List<Color>();
+
+    internal int SuggestionSet => _set;
+
+    /// <summary>Fills the flyout's swatches: the map's colours and the suggested set.</summary>
+    internal void ShowSwatches()
     {
-        if (sender is Button { Tag: string colorName })
+        _set = ColourSuggestions.Wrap(SavedSet());
+        InMapColours = ColourSuggestions.UsedIn(Trizbort.Domain.Application.Project.Current);
+        Fill(InMapSwatches, InMapColours);
+        InMapPanel.IsVisible = InMapColours.Count > 0;
+        ShowSet();
+    }
+
+    private void ShowSet()
+    {
+        SuggestedColours = ColourSuggestions.Set(_set);
+        PaleColours = SuggestedColours.Select(c => ColourSuggestions.Pale(c)).ToList();
+        Fill(SuggestedSwatches, SuggestedColours);
+        Fill(PaleSwatches, PaleColours);
+        SetDots.Children.Clear();
+        for (var index = 0; index < ColourSuggestions.Sets.Count; index++)
+            SetDots.Children.Add(new Border
+            {
+                Width = 6, Height = 6, CornerRadius = new CornerRadius(3), VerticalAlignment = VerticalAlignment.Center,
+                Background = index != _set ? Brushes.LightGray
+                    : this.TryFindResource("SystemControlHighlightAccentBrush", out var accent) && accent is IBrush brush
+                        ? brush
+                        : Brushes.SteelBlue
+            });
+    }
+
+    /// <summary>The next set of suggestions (or the previous, with -1), remembered for every colour button.</summary>
+    internal void ShowAnotherSet(int step)
+    {
+        if (_set < 0) _set = ColourSuggestions.Wrap(SavedSet());
+        _set = ColourSuggestions.Wrap(_set + step);
+        _setChanged = true;
+        ShowSet();
+        try
         {
-            try
-            {
-                var color = Color.FromName(colorName);
-                if (color.IsKnownColor)
-                {
-                    SelectedColor = color;
-                }
-                else
-                {
-                    SelectedColor = ColorTranslator.FromHtml(colorName);
-                }
-            }
-            catch
-            {
-                // Fallback
-            }
+            ApplicationSettingsController.AppSettings.ColourSuggestionSet = _set;
         }
-        PickerButton.Flyout?.Hide();
+        catch (Exception)
+        {
+            // no settings yet (tests): just this button remembers
+        }
+    }
+
+    private static int SavedSet()
+    {
+        try
+        {
+            return ApplicationSettingsController.AppSettings?.ColourSuggestionSet ?? 0;
+        }
+        catch (Exception)
+        {
+            return 0;
+        }
+    }
+
+    private void OnPreviousSetClick(object? sender, RoutedEventArgs e) => ShowAnotherSet(-1);
+
+    private void OnNextSetClick(object? sender, RoutedEventArgs e) => ShowAnotherSet(1);
+
+    private void Fill(WrapPanel panel, IEnumerable<Color> colours)
+    {
+        panel.Children.Clear();
+        foreach (var colour in colours) panel.Children.Add(Swatch(colour));
+    }
+
+    private Button Swatch(Color colour)
+    {
+        var name = CoreColorToNameOrHexConverter.Instance.Convert(colour, typeof(string), null,
+            System.Globalization.CultureInfo.CurrentCulture) as string ?? string.Empty;
+        var swatch = new Button
+        {
+            Width = 24, Height = 24, Margin = new Thickness(2), Padding = new Thickness(0),
+            Background = new SolidColorBrush(AvaloniaColor.FromRgb(colour.R, colour.G, colour.B)), Tag = colour
+        };
+        ToolTip.SetTip(swatch, name);
+        AutomationProperties.SetName(swatch, Strings.Text("colourPicker.named", "Colour: {0}", name));
+        swatch.Click += (_, _) =>
+        {
+            SelectedColor = colour;
+            PickerButton.Flyout?.Hide();
+        };
+        return swatch;
     }
 
     private void OnHexSetClick(object? sender, RoutedEventArgs e)
