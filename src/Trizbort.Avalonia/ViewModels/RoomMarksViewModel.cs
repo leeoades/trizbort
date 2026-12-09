@@ -82,7 +82,7 @@ public partial class RoomMarksViewModel : ObservableObject
 
     public string PropertyName
     {
-        get => SelectedProperty?.Name ?? string.Empty;
+        get => SelectedProperty?.DisplayName ?? string.Empty;
         set
         {
             if (SelectedProperty is not { } property || property.IsDark || value == property.Name) return;
