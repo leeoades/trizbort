@@ -6,6 +6,7 @@ using Trizbort.Domain.Application;
 using Trizbort.Domain.Elements;
 using Trizbort.Domain.Misc;
 using CoreColors = Trizbort.Domain.Misc.Colors;
+using Region = Trizbort.Domain.Misc.Region;
 
 namespace Trizbort.Setup;
 
