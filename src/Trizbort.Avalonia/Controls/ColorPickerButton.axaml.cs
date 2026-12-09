@@ -14,6 +14,7 @@ using Trizbort.Domain.AppSettings;
 using Trizbort.Setup;
 using Trizbort.Avalonia.Converters;
 using AvaloniaColor = global::Avalonia.Media.Color;
+using Color = System.Drawing.Color;
 
 namespace Trizbort.Avalonia.Controls;
 
