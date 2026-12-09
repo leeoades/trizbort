@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 20px; background: #e9e9e9; font-family: Inter, "Segoe UI", sans-serif; font-size: 13px; color: #1b1b1b; }
+  .shot { background: #fff; display: inline-block; margin: 0 20px 20px 0; vertical-align: top; position: relative; }
+  .pad { padding: 18px; }
+  .caption { font-size: 11px; color: #6b6b6b; }
+  .flyout { width: 372px; background: #fbfbfb; border: 1px solid #cfcfcf; border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,.18); padding: 16px; }
+  .title { font-weight: 600; font-size: 12px; margin-bottom: 8px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; height: 30px; padding: 0 14px; background: #f3f3f3; border: 1px solid #d0d0d0; border-radius: 4px; font-size: 13px; color: #1b1b1b; white-space: nowrap; }
+  .btn.small { height: 26px; padding: 0 10px; font-size: 12px; }
+  .btn.accent { background: #005fb8; border-color: #005fb8; color: #fff; }
+  .btn.wide { width: 100%; }
+  .btn.hover { background: #e9e9e9; }
+  .section { display: flex; align-items: baseline; justify-content: space-between; margin: 12px 0 4px; }
+  .section .name { font-size: 11px; font-weight: 600; color: #444; text-transform: none; }
+  .section .name em { font-style: normal; font-weight: 400; color: #6b6b6b; }
+  .section .link { font-size: 11px; color: #005fb8; }
+  .row { display: flex; flex-wrap: wrap; gap: 4px; }
+  .sw { width: 24px; height: 24px; border-radius: 3px; border: 1px solid rgba(0,0,0,.18); position: relative; flex: none; }
+  .sw.big { width: 30px; height: 30px; }
+  .sw.sel { outline: 2px solid #005fb8; outline-offset: 2px; }
+  .sw.add { border: 1px dashed #8a8a8a; background: #fff; color: #555; display: flex; align-items: center; justify-content: center; font-size: 16px; line-height: 1; }
+  .sw .link-mark { position: absolute; right: -5px; bottom: -5px; width: 13px; height: 13px; border-radius: 50%; background: #005fb8; color: #fff; font-size: 8px; display: flex; align-items: center; justify-content: center; border: 1px solid #fff; }
+  .named { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px 8px; }
+  .named .item { display: flex; align-items: center; gap: 7px; font-size: 11.5px; color: #333; white-space: nowrap; padding: 3px; }
+  .named .item .sw { width: 22px; height: 22px; }
+  .named .item.sel .sw { outline: 2px solid #005fb8; outline-offset: 2px; }
+  .shades { display: grid; grid-template-columns: repeat(8, 24px); gap: 4px; }
+  .shades .sw { width: 24px; height: 14px; border-radius: 2px; }
+  .hex { display: flex; gap: 6px; margin-top: 12px; }
+  .textbox { height: 30px; border: 1px solid #d0d0d0; border-bottom: 2px solid #8a8a8a; border-radius: 4px; padding: 0 9px; display: flex; align-items: center; background: #fff; font-size: 13px; flex: 1; }
+  .textbox.focus { border-bottom-color: #005fb8; }
+  .textbox .dim { color: #8a8a8a; }
+  .footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+  .tooltip { position: absolute; background: #fff; border: 1px solid #cfcfcf; border-radius: 4px; box-shadow: 0 2px 8px rgba(0,0,0,.15); padding: 5px 8px; font-size: 12px; white-space: nowrap; }
+  .tooltip .hexv { color: #6b6b6b; margin-left: 6px; font-family: monospace; }
+  .menu { position: absolute; background: #fff; border: 1px solid #cfcfcf; border-radius: 6px; box-shadow: 0 6px 16px rgba(0,0,0,.18); padding: 4px; font-size: 12.5px; min-width: 150px; }
+  .menu div { padding: 6px 10px; border-radius: 4px; }
+  .menu div.hl { background: #f0f0f0; }
+  .menu hr { border: 0; border-top: 1px solid #e3e3e3; margin: 4px 0; }
+  .inline-panel { background: #fff; border: 1px solid #d7d7d7; border-radius: 6px; padding: 10px; margin-top: 8px; }
+  .muted { color: #6b6b6b; font-size: 11px; }
+  /* dialog */
+  .dialog { width: 720px; background: #fff; padding: 14px 18px 18px; }
+  .tabs { display: flex; gap: 20px; font-size: 13.5px; color: #8a8a8a; padding: 4px 8px 10px; }
+  .tabs .on { color: #1b1b1b; border-bottom: 2px solid #005fb8; padding-bottom: 2px; }
+  .group-title { font-weight: 600; font-size: 13.5px; margin: 10px 0 6px; }
+  .group { border: 1px solid #e0e0e0; border-radius: 4px; padding: 12px 14px; }
+  .field { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .field label { width: 120px; }
+  .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 10px; }
+  .card { display: flex; align-items: center; gap: 10px; border: 1px solid #e3e3e3; border-radius: 4px; padding: 5px 8px; height: 38px; background: #fff; }
+  .card.sel { border-color: #005fb8; background: #f2f7fc; }
+  .card .grip { color: #b0b0b0; font-size: 12px; letter-spacing: -2px; cursor: grab; }
+  .card .nm { flex: 1; }
+  .card .hx { font-family: monospace; font-size: 11.5px; color: #6b6b6b; }
+  .card .x { color: #8a8a8a; font-size: 13px; }
+  .card.addcard { border-style: dashed; color: #555; justify-content: center; }
+  .strip { display: flex; height: 18px; border-radius: 3px; overflow: hidden; border: 1px solid rgba(0,0,0,.15); }
+  .strip span { flex: 1; }
+  .pal-list .pal { display: grid; grid-template-columns: 150px 1fr; align-items: center; gap: 12px; padding: 7px 10px; border-radius: 4px; }
+  .pal-list .pal.sel { background: #e8f1fa; outline: 1px solid #9cc3ea; }
+  .pal-list .pal .pn { font-weight: 500; }
+  .pal-list .pal .pd { font-size: 11px; color: #6b6b6b; grid-column: 2; margin-top: -4px; }
+  .pal-list .hdr { font-size: 11px; font-weight: 600; color: #6b6b6b; padding: 10px 10px 2px; text-transform: uppercase; letter-spacing: .04em; }
+  .split { display: grid; grid-template-columns: 1fr 230px; gap: 16px; }
+  .preview { border: 1px solid #e0e0e0; border-radius: 4px; padding: 10px; background: #fff; }
+  .room { position: absolute; width: 74px; height: 38px; border: 1.6px solid #1d2a50; border-radius: 6px; font-size: 10px; display: flex; align-items: center; justify-content: center; text-align: center; line-height: 1.1; }
+  .bg { position: absolute; border-radius: 10px; }
+  svg.joins { position: absolute; left: 0; top: 0; }
+  .colbtn { display: inline-flex; align-items: center; gap: 8px; height: 30px; min-width: 150px; padding: 0 10px 0 4px; border: 1px solid #d0d0d0; border-radius: 4px; background: #f3f3f3; font-size: 12.5px; position: relative; }
+  .colbtn .sw { width: 22px; height: 22px; }
+  .colbtn .chev { margin-left: auto; color: #6b6b6b; font-size: 10px; }
+  .badge { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; color: #005fb8; }
+  h3 { margin: 0 0 4px; font-size: 13px; }
+</style>
+</head>
+<body>
+
+<!-- 1: the colour picker with the map's palette, In this map and Recent -->
+<div class="shot pad" id="picker">
+  <div class="flyout">
+    <div class="title">Choose a colour</div>
+    <div class="btn wide">Default / Transparent</div>
+
+    <div class="section"><span class="name">Palette <em>· Sea and shore</em></span><span class="link">Edit...</span></div>
+    <div class="named">
+      <div class="item"><span class="sw" style="background:#1F4E79"></span>Deep water</div>
+      <div class="item sel"><span class="sw" style="background:#6FB7D6"></span>Shallows</div>
+      <div class="item"><span class="sw" style="background:#E8D5A6"></span>Sand</div>
+      <div class="item"><span class="sw" style="background:#7D7A73"></span>Rock</div>
+      <div class="item"><span class="sw" style="background:#4F7A4A"></span>Seaweed</div>
+      <div class="item"><span class="sw" style="background:#E07A5F"></span>Coral</div>
+      <div class="item"><span class="sw" style="background:#F4F7F6"></span>Foam</div>
+      <div class="item"><span class="sw add">+</span><span style="color:#005fb8">Add</span></div>
+    </div>
+
+    <div class="section"><span class="name">In this map</span></div>
+    <div class="row">
+      <span class="sw" style="background:#1D2A50"></span><span class="sw" style="background:#FFFFFF"></span>
+      <span class="sw" style="background:#F4ECD8"></span><span class="sw" style="background:#6FB7D6"></span>
+      <span class="sw" style="background:#E8D5A6"></span><span class="sw" style="background:#34A853"></span>
+      <span class="sw" style="background:#202124"></span><span class="sw" style="background:#C0392B"></span>
+      <span class="sw" style="background:#9C8466"></span><span class="sw" style="background:#2E86C1"></span>
+      <span class="sw" style="background:#F2D16B"></span>
+    </div>
+
+    <div class="section"><span class="name">Recent</span></div>
+    <div class="row">
+      <span class="sw" style="background:#6FB7D6"></span><span class="sw" style="background:#E07A5F"></span>
+      <span class="sw" style="background:#3B7EA1"></span><span class="sw" style="background:#8E3B5F"></span>
+      <span class="sw" style="background:#C9A227"></span><span class="sw" style="background:#5E7F3A"></span>
+    </div>
+
+    <div class="section"><span class="name">Standard</span></div>
+    <div class="row">
+      <span class="sw" style="background:black"></span><span class="sw" style="background:white"></span><span class="sw" style="background:gray"></span><span class="sw" style="background:lightgray"></span><span class="sw" style="background:darkred"></span><span class="sw" style="background:red"></span><span class="sw" style="background:orange"></span><span class="sw" style="background:gold"></span><span class="sw" style="background:lightyellow"></span><span class="sw" style="background:green"></span>
+      <span class="sw" style="background:forestgreen"></span><span class="sw" style="background:lightgreen"></span><span class="sw" style="background:midnightblue"></span><span class="sw" style="background:blue"></span><span class="sw" style="background:deepskyblue"></span><span class="sw" style="background:lightblue"></span><span class="sw" style="background:purple"></span><span class="sw" style="background:magenta"></span><span class="sw" style="background:saddlebrown"></span><span class="sw" style="background:tan"></span>
+    </div>
+
+    <div class="hex"><div class="textbox"><span>6FB7D6</span></div><div class="btn">Set</div></div>
+    <div class="btn wide" style="margin-top:8px">More...</div>
+    <div class="footer"><div class="btn accent">OK</div><div class="btn">Cancel</div></div>
+  </div>
+</div>
+
+<!-- 2: adding a colour to the palette -->
+<div class="shot pad" id="add">
+  <div class="flyout">
+    <div class="title">Choose a colour</div>
+    <div class="btn wide">Default / Transparent</div>
+    <div class="section"><span class="name">Palette <em>· Sea and shore</em></span><span class="link">Edit...</span></div>
+    <div class="named">
+      <div class="item"><span class="sw" style="background:#1F4E79"></span>Deep water</div>
+      <div class="item"><span class="sw" style="background:#6FB7D6"></span>Shallows</div>
+      <div class="item"><span class="sw" style="background:#E8D5A6"></span>Sand</div>
+      <div class="item"><span class="sw" style="background:#7D7A73"></span>Rock</div>
+      <div class="item"><span class="sw" style="background:#4F7A4A"></span>Seaweed</div>
+      <div class="item"><span class="sw" style="background:#E07A5F"></span>Coral</div>
+      <div class="item"><span class="sw" style="background:#F4F7F6"></span>Foam</div>
+      <div class="item"><span class="sw add" style="border-color:#005fb8;color:#005fb8">+</span><span style="color:#005fb8">Add</span></div>
+    </div>
+    <div class="inline-panel">
+      <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px">
+        <span class="sw big" style="background:#B5523B"></span>
+        <div><div style="font-weight:600; font-size:12px">Add to the palette</div><div class="muted">The colour you're on: #B5523B</div></div>
+      </div>
+      <div class="field" style="margin-bottom:8px"><label style="width:44px">Name</label><div class="textbox focus"><span>Brick red</span></div></div>
+      <div class="muted" style="margin:-2px 0 8px 56px">Suggested from the nearest named colour.</div>
+      <div style="display:flex; justify-content:flex-end; gap:8px"><div class="btn small accent">Add</div><div class="btn small">Cancel</div></div>
+    </div>
+    <div class="footer"><div class="btn accent">OK</div><div class="btn">Cancel</div></div>
+  </div>
+</div>
+
+<!-- 3: right-click a palette colour -->
+<div class="shot pad" id="swatch-menu" style="width:440px; height:280px">
+  <div class="flyout" style="width:372px">
+    <div class="section" style="margin-top:0"><span class="name">Palette <em>· Sea and shore</em></span><span class="link">Edit...</span></div>
+    <div class="named">
+      <div class="item"><span class="sw" style="background:#1F4E79"></span>Deep water</div>
+      <div class="item"><span class="sw" style="background:#6FB7D6"></span>Shallows</div>
+      <div class="item sel"><span class="sw" style="background:#E8D5A6"></span>Sand</div>
+      <div class="item"><span class="sw" style="background:#7D7A73"></span>Rock</div>
+    </div>
+  </div>
+  <div class="menu" style="left:262px; top:78px">
+    <div class="hl">Rename...</div>
+    <div>Change colour...</div>
+    <div>Lighter and darker</div>
+    <hr>
+    <div>Remove from palette</div>
+  </div>
+</div>
+
+<!-- 4: shades: lighter and darker versions of each palette colour (Office style) -->
+<div class="shot pad" id="shades">
+  <div class="flyout" style="width:300px">
+    <div class="section" style="margin-top:0"><span class="name">Palette <em>· Sea and shore</em></span><span class="link">Names</span></div>
+    <div class="shades" style="margin-bottom:6px">
+      <span class="sw" style="height:24px;background:#1F4E79"></span><span class="sw" style="height:24px;background:#6FB7D6"></span><span class="sw" style="height:24px;background:#E8D5A6"></span><span class="sw" style="height:24px;background:#7D7A73"></span><span class="sw" style="height:24px;background:#4F7A4A"></span><span class="sw" style="height:24px;background:#E07A5F"></span><span class="sw" style="height:24px;background:#F4F7F6"></span><span class="sw" style="height:24px;background:#9C8466"></span>
+    </div>
+    <div class="shades">
+      <span class="sw" style="background:#D2DCE4"></span><span class="sw" style="background:#E2F1F7"></span><span class="sw" style="background:#FAF7ED"></span><span class="sw" style="background:#E5E4E3"></span><span class="sw" style="background:#DCE4DB"></span><span class="sw" style="background:#F9E4DF"></span><span class="sw" style="background:#FDFDFD"></span><span class="sw" style="background:#EBE6E0"></span>
+      <span class="sw" style="background:#A5B8C9"></span><span class="sw" style="background:#C5E2EF"></span><span class="sw" style="background:#F6EEDB"></span><span class="sw" style="background:#CBCAC7"></span><span class="sw" style="background:#B9CAB7"></span><span class="sw" style="background:#F3CABF"></span><span class="sw" style="background:#FBFCFC"></span><span class="sw" style="background:#D7CEC2"></span>
+      <span class="sw" style="background:#7995AF"></span><span class="sw" style="background:#A9D4E6"></span><span class="sw" style="background:#F1E6CA"></span><span class="sw" style="background:#B1AFAB"></span><span class="sw" style="background:#95AF92"></span><span class="sw" style="background:#ECAF9F"></span><span class="sw" style="background:#F8FAFA"></span><span class="sw" style="background:#C4B5A3"></span>
+      <span class="sw" style="background:#173B5B"></span><span class="sw" style="background:#5389A0"></span><span class="sw" style="background:#AEA07D"></span><span class="sw" style="background:#5E5C56"></span><span class="sw" style="background:#3B5C38"></span><span class="sw" style="background:#A85C47"></span><span class="sw sel" style="background:#B7B9B9"></span><span class="sw" style="background:#75634D"></span>
+      <span class="sw" style="background:#10273D"></span><span class="sw" style="background:#385C6B"></span><span class="sw" style="background:#746B53"></span><span class="sw" style="background:#3F3D3A"></span><span class="sw" style="background:#283D25"></span><span class="sw" style="background:#703D30"></span><span class="sw" style="background:#7A7B7B"></span><span class="sw" style="background:#4E4233"></span>
+    </div>
+    <div style="margin-top:10px; font-size:12px">Foam, 25% darker <span class="hexv" style="font-family:monospace;color:#6b6b6b">#B7B9B9</span></div>
+    <div class="muted" style="margin-top:6px; line-height:1.4">The palette, then each colour 80, 60 and 40% lighter, and 25 and 50% darker: a region's fill and its text from one colour.</div>
+  </div>
+</div>
+
+<!-- 5: Map Settings > Palette -->
+<div class="shot" id="settings">
+  <div class="dialog">
+    <div class="tabs"><span>Map Details</span><span>Lines &amp; Grid</span><span>Rooms &amp; Editing</span><span>Regions</span><span>Room properties</span><span class="on">Palette</span></div>
+    <div class="group-title">Palette</div>
+    <div class="group">
+      <div class="field"><label>Name:</label><div class="textbox"><span>Sea and shore</span></div><div class="btn">Start from...</div></div>
+      <div class="muted" style="margin:-4px 0 10px">The palette's colours come first in every colour picker. Drag to put them in order.</div>
+      <div class="cards">
+        <div class="card"><span class="grip">⋮⋮</span><span class="sw" style="background:#1F4E79"></span><span class="nm">Deep water</span><span class="hx">#1F4E79</span><span class="x">✕</span></div>
+        <div class="card"><span class="grip">⋮⋮</span><span class="sw" style="background:#6FB7D6"></span><span class="nm">Shallows</span><span class="hx">#6FB7D6</span><span class="x">✕</span></div>
+        <div class="card sel"><span class="grip">⋮⋮</span><span class="sw" style="background:#E8D5A6"></span><span class="nm"><span class="textbox focus" style="height:26px; display:inline-flex; width:120px">Sand</span></span><span class="hx">#E8D5A6</span><span class="x">✕</span></div>
+        <div class="card"><span class="grip">⋮⋮</span><span class="sw" style="background:#7D7A73"></span><span class="nm">Rock</span><span class="hx">#7D7A73</span><span class="x">✕</span></div>
+        <div class="card"><span class="grip">⋮⋮</span><span class="sw" style="background:#4F7A4A"></span><span class="nm">Seaweed</span><span class="hx">#4F7A4A</span><span class="x">✕</span></div>
+        <div class="card"><span class="grip">⋮⋮</span><span class="sw" style="background:#E07A5F"></span><span class="nm">Coral</span><span class="hx">#E07A5F</span><span class="x">✕</span></div>
+        <div class="card"><span class="grip">⋮⋮</span><span class="sw" style="background:#F4F7F6"></span><span class="nm">Foam</span><span class="hx">#F4F7F6</span><span class="x">✕</span></div>
+        <div class="card"><span class="grip">⋮⋮</span><span class="sw" style="background:#9C8466"></span><span class="nm">Driftwood</span><span class="hx">#9C8466</span><span class="x">✕</span></div>
+        <div class="card addcard">+ Add a colour</div>
+      </div>
+    </div>
+    <div class="group-title">Keep and share</div>
+    <div class="group" style="display:flex; gap:8px; align-items:center">
+      <div class="btn">Save as My Palette...</div><div class="btn">Import...</div><div class="btn">Export...</div>
+      <span class="muted" style="margin-left:6px">My palettes can start any map.</span>
+    </div>
+    <div class="footer"><div class="btn" style="width:80px; background:#dedede">OK</div><div class="btn" style="width:80px; background:#dedede">Cancel</div></div>
+  </div>
+</div>
+
+<!-- 6: Start from a palette -->
+<div class="shot" id="gallery">
+  <div class="dialog" style="width:760px">
+    <h3 style="font-size:15px; margin:4px 0 12px">Start from a palette</h3>
+    <div class="split">
+      <div class="pal-list" style="border:1px solid #e0e0e0; border-radius:4px; padding:4px 4px 8px; height:470px; overflow:hidden">
+        <div class="hdr">My palettes</div>
+        <div class="pal"><span class="pn">Zork colours</span><div class="strip"><span style="background:#3A3A40"></span><span style="background:#7F1D1D"></span><span style="background:#C9A227"></span><span style="background:#3B7EA1"></span><span style="background:#5E7F3A"></span><span style="background:#E8DFC8"></span></div></div>
+        <div class="hdr">For kinds of game</div>
+        <div class="pal"><span class="pn">Dungeon</span><div class="strip"><span style="background:#8A8D91"></span><span style="background:#4A4E54"></span><span style="background:#E8A33D"></span><span style="background:#5E7F3A"></span><span style="background:#3B7EA1"></span><span style="background:#9E2A2B"></span><span style="background:#C9A227"></span><span style="background:#E8DFC8"></span></div></div>
+        <div class="pal"><span class="pn">Forest</span><div class="strip"><span style="background:#2F5D3A"></span><span style="background:#7FB069"></span><span style="background:#6B4F3A"></span><span style="background:#C8B08A"></span><span style="background:#5B9BC8"></span><span style="background:#8E3B5F"></span><span style="background:#F2D16B"></span><span style="background:#D9E2DC"></span></div></div>
+        <div class="pal sel"><span class="pn">Sea and shore</span><div class="strip"><span style="background:#1F4E79"></span><span style="background:#6FB7D6"></span><span style="background:#E8D5A6"></span><span style="background:#7D7A73"></span><span style="background:#4F7A4A"></span><span style="background:#E07A5F"></span><span style="background:#F4F7F6"></span><span style="background:#9C8466"></span></div></div>
+        <div class="pal"><span class="pn">Castle</span><div class="strip"><span style="background:#6E6E73"></span><span style="background:#A4262C"></span><span style="background:#2B4C8C"></span><span style="background:#C8A13B"></span><span style="background:#3D6B4F"></span><span style="background:#7A5534"></span><span style="background:#F3E3B5"></span><span style="background:#3A3A40"></span></div></div>
+        <div class="pal"><span class="pn">Town</span><div class="strip"><span style="background:#B5523B"></span><span style="background:#5A6470"></span><span style="background:#EFE6D4"></span><span style="background:#6FA05A"></span><span style="background:#E3A33A"></span><span style="background:#4F8FB0"></span><span style="background:#7B5B3E"></span><span style="background:#F5D76E"></span></div></div>
+        <div class="pal"><span class="pn">Space station</span><div class="strip"><span style="background:#9AA5B1"></span><span style="background:#3E4A59"></span><span style="background:#F2A900"></span><span style="background:#D7263D"></span><span style="background:#2EC4B6"></span><span style="background:#7BD389"></span><span style="background:#14161F"></span><span style="background:#E8F1F8"></span></div></div>
+        <div class="pal"><span class="pn">Haunted house</span><div class="strip"><span style="background:#2E2A33"></span><span style="background:#A89F91"></span><span style="background:#E9C46A"></span><span style="background:#7F1D1D"></span><span style="background:#D8E2E9"></span><span style="background:#5B6B3A"></span><span style="background:#5B2A4E"></span><span style="background:#9DB4C0"></span></div></div>
+        <div class="pal"><span class="pn">Parchment inks</span><div class="strip"><span style="background:#704214"></span><span style="background:#2F2A25"></span><span style="background:#C08A2E"></span><span style="background:#4F8A73"></span><span style="background:#A63D2F"></span><span style="background:#2E4A7D"></span><span style="background:#B8A88A"></span><span style="background:#F3E9D2"></span></div></div>
+        <div class="hdr">Well known</div>
+        <div class="pal"><span class="pn">Colour-blind safe</span><div class="strip"><span style="background:#E69F00"></span><span style="background:#56B4E9"></span><span style="background:#009E73"></span><span style="background:#F0E442"></span><span style="background:#0072B2"></span><span style="background:#D55E00"></span><span style="background:#CC79A7"></span><span style="background:#000000"></span></div></div>
+        <div class="pal"><span class="pn">Pastel</span><div class="strip"><span style="background:#FBB4AE"></span><span style="background:#B3CDE3"></span><span style="background:#CCEBC5"></span><span style="background:#DECBE4"></span><span style="background:#FED9A6"></span><span style="background:#FFFFCC"></span><span style="background:#E5D8BD"></span><span style="background:#FDDAEC"></span></div></div>
+      </div>
+      <div>
+        <div class="preview" style="position:relative; height:250px; overflow:hidden; background:#FFFFFF">
+          <div class="bg" style="left:10px; top:118px; width:208px; height:120px; background:#E8D5A6; opacity:.55"></div>
+          <div class="bg" style="left:10px; top:8px; width:96px; height:100px; background:#6FB7D6; opacity:.45"></div>
+          <svg class="joins" width="230" height="250"><g stroke="#1d2a50" stroke-width="1.6"><line x1="57" y1="54" x2="57" y2="140"/><line x1="94" y1="160" x2="132" y2="160"/><line x1="169" y1="140" x2="169" y2="70"/><line x1="94" y1="200" x2="132" y2="200"/></g></svg>
+          <div class="room" style="left:20px; top:36px; background:#6FB7D6">Sea Cave</div>
+          <div class="room" style="left:20px; top:140px; background:#E8D5A6">Beach</div>
+          <div class="room" style="left:132px; top:140px; background:#E8D5A6">Rock Pools</div>
+          <div class="room" style="left:132px; top:32px; background:#7D7A73; color:#fff">Cliffs</div>
+          <div class="room" style="left:20px; top:190px; background:#F4F7F6; width:74px; height:38px">Jetty</div>
+          <div class="room" style="left:132px; top:190px; background:#E07A5F">Wreck</div>
+        </div>
+        <div style="margin-top:10px; font-weight:600">Sea and shore</div>
+        <div class="muted" style="margin-top:2px; line-height:1.45">8 colours for coasts, harbours and islands: Deep water, Shallows, Sand, Rock, Seaweed, Coral, Foam, Driftwood.</div>
+        <label style="display:flex; align-items:center; gap:8px; margin-top:12px; font-size:12.5px"><span style="width:18px;height:18px;border-radius:3px;background:#005fb8;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:11px">✓</span>Keep my palette's own colours too</label>
+      </div>
+    </div>
+    <div class="footer"><div class="btn accent" style="width:96px">Use It</div><div class="btn" style="width:80px">Cancel</div></div>
+  </div>
+</div>
+
+<!-- 7: linked colours (stage 3) -->
+<div class="shot pad" id="linked" style="width:560px">
+  <div style="display:grid; grid-template-columns: 140px 1fr; gap:12px 14px; align-items:center">
+    <div>Fill colour:</div>
+    <div style="display:flex; align-items:center; gap:10px"><span class="colbtn"><span class="sw" style="background:#6FB7D6"><span class="link-mark">⛓</span></span>Shallows<span class="chev">▼</span></span><span class="badge">⛓ From the palette</span></div>
+    <div>Border colour:</div>
+    <div style="display:flex; align-items:center; gap:10px"><span class="colbtn"><span class="sw" style="background:#1D2A50"></span>#1D2A50<span class="chev">▼</span></span><span class="muted">A colour of its own</span></div>
+  </div>
+  <div class="flyout" style="width:372px; margin:16px 0 0 154px">
+    <div class="section" style="margin-top:0"><span class="name">Palette <em>· Sea and shore</em></span><span class="link">Edit...</span></div>
+    <div class="named">
+      <div class="item"><span class="sw" style="background:#1F4E79"></span>Deep water</div>
+      <div class="item sel"><span class="sw" style="background:#6FB7D6"><span class="link-mark">⛓</span></span>Shallows</div>
+      <div class="item"><span class="sw" style="background:#E8D5A6"></span>Sand</div>
+      <div class="item"><span class="sw" style="background:#7D7A73"></span>Rock</div>
+    </div>
+    <div class="inline-panel" style="display:flex; align-items:center; gap:10px">
+      <div class="muted" style="flex:1; font-size:11.5px; color:#444">Linked to <b>Shallows</b>: change it in the palette and every room using it changes.</div>
+      <div class="btn small">Unlink</div>
+    </div>
+  </div>
+</div>
+
+<!-- 8: deleting a palette colour that's in use (stage 3) -->
+<div class="shot" id="remove">
+  <div class="dialog" style="width:460px; padding:20px">
+    <h3 style="font-size:15px; margin-bottom:10px">Remove Shallows from the palette?</h3>
+    <div style="display:flex; gap:12px; align-items:flex-start">
+      <span class="sw big" style="background:#6FB7D6"></span>
+      <div style="line-height:1.5">12 rooms and 1 region use Shallows.</div>
+    </div>
+    <div style="margin:14px 0 0 0; display:grid; gap:10px">
+      <label style="display:flex; gap:8px; align-items:center"><span style="width:18px;height:18px;border-radius:50%;border:5px solid #005fb8"></span>Keep their colour (no longer linked)</label>
+      <label style="display:flex; gap:8px; align-items:center"><span style="width:18px;height:18px;border-radius:50%;border:1px solid #8a8a8a"></span>Use another palette colour: <span class="colbtn" style="min-width:120px"><span class="sw" style="background:#1F4E79"></span>Deep water<span class="chev">▼</span></span></label>
+    </div>
+    <div class="footer" style="margin-top:20px"><div class="btn accent" style="width:90px">Remove</div><div class="btn" style="width:80px">Cancel</div></div>
+  </div>
+</div>
+
+</body>
+</html>

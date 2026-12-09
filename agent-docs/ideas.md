@@ -25,3 +25,5 @@ take it off this list in the same PR.
 - Separate install id for betas (e.g. `TrizbortRecastBeta`), so a beta can be installed beside the stable version,
   optionally with its own settings folder.
 - Joins on a room drawn taller for its objects: meet the drawn edge, and let a click on the grown part select the room.
+- Colours: a palette for each map, with ready-made palettes, and the picker remembering colours. Plan in
+  [`plans/colour-palettes.md`](plans/colour-palettes.md), with questions for Lee.
