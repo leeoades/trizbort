@@ -736,7 +736,7 @@ public class DocsCaptureTests
         var root = Output();
         var project = await LighthouseAsync();
         var service = new CommandService();
-        service.SetViewportSize(760, 560);
+        service.SetViewportSize(640, 420);
         var session = service.Session;
 
         foreach (var room in project.Elements.OfType<Room>()) room.IsStartRoom = room.IsEndRoom = false;
@@ -748,19 +748,21 @@ public class DocsCaptureTests
         Called(project, "Lamp Room").SetProperty(properties[1].Name, true);
         Called(project, "Rock Pools").SetProperty(properties[2].Name, true);
 
-        var rooms = Trizbort.Domain.Misc.Rect.Empty;
-        foreach (var room in project.Elements.OfType<Room>()) rooms = room.UnionBoundsWith(rooms, false);
+        // beside the shore: the key, and the rooms with the start sign and the marks near it
+        var dunes = Called(project, "Dunes");
+        var cave = Called(project, "Sea Cave");
         session.ToggleMapKey();
-        session.MapKey!.Position = new CoreVector(rooms.Left - 7 * Settings.GridSize, rooms.Top);
+        var key = session.MapKey!;
+        key.Position = new CoreVector(dunes.X - 6 * Settings.GridSize, cave.Y - Settings.GridSize);
         session.ClearSelection();
 
         var canvas = new MapCanvasControl { CommandService = service };
-        var window = new Window { Width = 760, Height = 560, Content = canvas };
+        var window = new Window { Width = 640, Height = 420, Content = canvas };
         try
         {
             window.Show();
             Settle(window);
-            session.Viewport.FitToMap(project.Elements);
+            session.Viewport.FitToMap(new Element[] { key, dunes, cave, Called(project, "Beach"), Called(project, "Rock Pools") });
             Save(window, Path.Combine(root, "map-key.png"));
         }
         finally
