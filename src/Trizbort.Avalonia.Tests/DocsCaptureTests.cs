@@ -727,6 +727,49 @@ public class DocsCaptureTests
     }
 
     /// <summary>
+    ///   The map key on The Lighthouse (Lee, 9 Dec 2026): the start and end signs, and the room properties its rooms
+    ///   have, each with its mark.
+    /// </summary>
+    [AvaloniaTest]
+    public async Task TheMapKey_SaysWhatTheMarksMean()
+    {
+        var root = Output();
+        var project = await LighthouseAsync();
+        var service = new CommandService();
+        service.SetViewportSize(760, 560);
+        var session = service.Session;
+
+        foreach (var room in project.Elements.OfType<Room>()) room.IsStartRoom = room.IsEndRoom = false;
+        Called(project, "Beach").IsStartRoom = true;
+        Called(project, "Lamp Room").IsEndRoom = true;
+        Called(project, "Cellar").IsDark = true;
+        var properties = Settings.RoomProperties.Where(p => !p.IsDark).ToList();
+        Called(project, "Sea Cave").SetProperty(properties[0].Name, true);
+        Called(project, "Lamp Room").SetProperty(properties[1].Name, true);
+        Called(project, "Rock Pools").SetProperty(properties[2].Name, true);
+
+        var rooms = Trizbort.Domain.Misc.Rect.Empty;
+        foreach (var room in project.Elements.OfType<Room>()) rooms = room.UnionBoundsWith(rooms, false);
+        session.ToggleMapKey();
+        session.MapKey!.Position = new CoreVector(rooms.Left - 7 * Settings.GridSize, rooms.Top);
+        session.ClearSelection();
+
+        var canvas = new MapCanvasControl { CommandService = service };
+        var window = new Window { Width = 760, Height = 560, Content = canvas };
+        try
+        {
+            window.Show();
+            Settle(window);
+            session.Viewport.FitToMap(project.Elements);
+            Save(window, Path.Combine(root, "map-key.png"));
+        }
+        finally
+        {
+            window.Close();
+        }
+    }
+
+    /// <summary>
     ///   Backgrounds behind The Lighthouse: the shore, the lighthouse itself and the keeper's cottage, each set apart
     ///   in its own colour; and a background's properties. Lee, 24 Nov 2026.
     /// </summary>
