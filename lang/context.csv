@@ -1304,9 +1304,13 @@ roomProperties.unlockDescription,Unlock description,Room Properties > Descriptio
 roomProperties.unlockName,Unlock name,Room Properties,Button name read out by screen readers
 roomProperties.unlockTitle,Unlock automapped room,Room Properties,The question's title
 roomProperties.yes,Yes,Room Properties > Objects,A choice for growing the room or columns
+roomProperty.dangerous,Dangerous,Map Settings > Room properties,"A room property a new map starts with (a red !): a room that can kill you. It's the map's own name after that"
+roomProperty.dark,Dark,Map Settings > Room properties,"The built-in room property: a room with no light (its corner is shaded). Its name can't be changed"
 roomProperty.error.noName,A property needs a name.,Map Settings > Room properties,Shown when a property's name is empty
 roomProperty.error.separator,A property's name can't have '{0}' in it.,Map Settings > Room properties,{0} is the character a name can't have
 roomProperty.error.taken,There's a property with that name already.,Map Settings > Room properties,Shown when another property has the name
+roomProperty.lightSource,Light source,Map Settings > Room properties,"A room property a new map starts with (a yellow *): a room with a lamp or other light. It's the map's own name after that"
+roomProperty.underwater,Underwater,Map Settings > Room properties,"A room property a new map starts with (blue waves): a room under water. It's the map's own name after that"
 roomsProperties.aLiftACarA,"A lift, a car, a train: the room takes you with it. Automap shows it at each stop as a copy with its name, and works out which stop you're at from the way you go out",Properties of several rooms,CheckBox tooltip
 roomsProperties.anythingShownAsMixedStays,Anything shown as mixed stays as each room has it unless you change it.,Properties of several rooms,
 roomsProperties.automaticAtTheMapsDefault,"Automatic: at the map's default spot, or out of the way of joins and other rooms.",Properties of several rooms,
@@ -1562,6 +1566,11 @@ testVersions.tryIt,Try It,Help > Test Versions,Button label
 testVersions.youCanAlwaysGoBack,You can always go back to the normal version.,Help > Test Versions,TextBlock text
 testVersions.youreTrying,You're trying build {0} of “{1}”.,Help > Test Versions,"{0} is the build number, {1} what it fixes"
 testVersions.youreTryingVersion,You're trying a test version ({0}).,Help > Test Versions,{0} is the version
+theme.builtIn.classic,Classic,Map Theme,"A built-in theme's name: the usual look, black on white"
+theme.builtIn.dark,Dark,Map Theme,"A built-in theme's name: light lines and text on a dark background (dark mode)"
+theme.builtIn.highContrast,High contrast,Map Theme,"A built-in theme's name: strong black and white, easy to read"
+theme.builtIn.parchment,Parchment,Map Theme,"A built-in theme's name: brown ink on old yellowed paper"
+theme.builtIn.sketch,Sketch,Map Theme,"A built-in theme's name: hand-drawn lines and a handwriting font"
 theme.error.emptyThemeColour,Empty theme colour.,Map Theme: why a theme file can't be imported,
 theme.error.emptyThemeFontName,Empty theme font name.,Map Theme: why a theme file can't be imported,
 theme.error.fontNotInstalled,The theme font '{0}' is not installed on this computer.,Map Theme: why a theme file can't be imported,{0} is the font's name

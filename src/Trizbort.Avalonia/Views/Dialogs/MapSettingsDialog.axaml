@@ -245,7 +245,7 @@
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate x:DataType="vm:PropertyTile">
                                         <Button Tag="{Binding Index}" Click="OnPropertyTileClick" Padding="0" Background="Transparent"
-                                                BorderThickness="0" AutomationProperties.Name="{Binding Property.Name}">
+                                                BorderThickness="0" AutomationProperties.Name="{Binding Property.DisplayName}">
                                             <controls:RoomPropertySample Width="150" Height="90" Property="{Binding Property}"
                                                                          Look="{Binding Look}" IsChosen="{Binding IsChosen}" />
                                         </Button>
