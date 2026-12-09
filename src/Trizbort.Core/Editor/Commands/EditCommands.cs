@@ -108,6 +108,16 @@ public static class EditCommands
       ContextTargets = ContextTargets.Any,
       ExecuteAsyncFunc = s => s.AddBackgroundAsync(s.PointerMapPosition)
     });
+    // Lee, 9 Dec 2026: a box saying what the map's signs, marks and colours mean
+    catalogue.Register(new EditorCommand
+    {
+      Id = "project.toggleMapKey",
+      MenuPath = "project",
+      Group = "1-add",
+      Scope = CommandScope.Canvas,
+      IsCheckedFunc = s => s.HasMapKey,
+      ExecuteAsyncFunc = s => Run(s.ToggleMapKey)
+    });
   }
 
   private static Task Run(System.Action action)

@@ -497,11 +497,15 @@ public sealed class MapTheme
       throw new UiTextException(new UiText("theme.error.range", new UiText("theme.field." + name), min, max));
   }
 
+  /// <remarks>
+  ///   Their names are in the app's language (Lee, 9 Dec 2026): a theme is matched by its look, never its name, so a
+  ///   built-in theme is found in any language.
+  /// </remarks>
   public static IReadOnlyList<MapTheme> BuiltInThemes()
   {
     return new[] {
       CreateBuiltIn(
-        "Classic",
+        new UiText("theme.builtIn.classic").InWords(),
         Color.White,
         Color.White,
         Color.MidnightBlue,
@@ -509,7 +513,7 @@ public sealed class MapTheme
         RoomShape.SquareCorners,
         "Arial"),
       CreateBuiltIn(
-        "Parchment",
+        new UiText("theme.builtIn.parchment").InWords(),
         Color.FromArgb(245, 233, 205),
         Color.FromArgb(255, 248, 226),
         Color.FromArgb(83, 57, 35),
@@ -517,7 +521,7 @@ public sealed class MapTheme
         RoomShape.RoundedCorners,
         "Georgia"),
       CreateBuiltIn(
-        "Dark",
+        new UiText("theme.builtIn.dark").InWords(),
         Color.FromArgb(30, 33, 39),
         Color.FromArgb(48, 53, 62),
         Color.FromArgb(225, 230, 238),
@@ -525,7 +529,7 @@ public sealed class MapTheme
         RoomShape.RoundedCorners,
         "Segoe UI"),
       CreateBuiltIn(
-        "High contrast",
+        new UiText("theme.builtIn.highContrast").InWords(),
         Color.White,
         Color.White,
         Color.Black,
@@ -533,7 +537,7 @@ public sealed class MapTheme
         RoomShape.SquareCorners,
         "Arial"),
       CreateBuiltIn(
-        "Sketch",
+        new UiText("theme.builtIn.sketch").InWords(),
         Color.White,
         Color.White,
         Color.FromArgb(60, 60, 60),

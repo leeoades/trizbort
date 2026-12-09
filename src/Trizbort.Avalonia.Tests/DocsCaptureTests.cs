@@ -727,6 +727,51 @@ public class DocsCaptureTests
     }
 
     /// <summary>
+    ///   The map key on The Lighthouse (Lee, 9 Dec 2026): the start and end signs, and the room properties its rooms
+    ///   have, each with its mark.
+    /// </summary>
+    [AvaloniaTest]
+    public async Task TheMapKey_SaysWhatTheMarksMean()
+    {
+        var root = Output();
+        var project = await LighthouseAsync();
+        var service = new CommandService();
+        service.SetViewportSize(640, 420);
+        var session = service.Session;
+
+        foreach (var room in project.Elements.OfType<Room>()) room.IsStartRoom = room.IsEndRoom = false;
+        Called(project, "Beach").IsStartRoom = true;
+        Called(project, "Lamp Room").IsEndRoom = true;
+        Called(project, "Cellar").IsDark = true;
+        var properties = Settings.RoomProperties.Where(p => !p.IsDark).ToList();
+        Called(project, "Sea Cave").SetProperty(properties[0].Name, true);
+        Called(project, "Lamp Room").SetProperty(properties[1].Name, true);
+        Called(project, "Rock Pools").SetProperty(properties[2].Name, true);
+
+        // beside the shore: the key, and the rooms with the start sign and the marks near it
+        var dunes = Called(project, "Dunes");
+        var cave = Called(project, "Sea Cave");
+        session.ToggleMapKey();
+        var key = session.MapKey!;
+        key.Position = new CoreVector(dunes.X - 6 * Settings.GridSize, cave.Y - Settings.GridSize);
+        session.ClearSelection();
+
+        var canvas = new MapCanvasControl { CommandService = service };
+        var window = new Window { Width = 640, Height = 420, Content = canvas };
+        try
+        {
+            window.Show();
+            Settle(window);
+            session.Viewport.FitToMap(new Element[] { key, dunes, cave, Called(project, "Beach"), Called(project, "Rock Pools") });
+            Save(window, Path.Combine(root, "map-key.png"));
+        }
+        finally
+        {
+            window.Close();
+        }
+    }
+
+    /// <summary>
     ///   Backgrounds behind The Lighthouse: the shore, the lighthouse itself and the keeper's cottage, each set apart
     ///   in its own colour; and a background's properties. Lee, 24 Nov 2026.
     /// </summary>

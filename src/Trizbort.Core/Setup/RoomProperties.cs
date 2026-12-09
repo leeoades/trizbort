@@ -92,6 +92,9 @@ public sealed class RoomProperty
   [JsonIgnore]
   public bool IsDark => string.Equals(Name, Dark, StringComparison.OrdinalIgnoreCase);
 
+  /// <summary>The name to show: Dark in the app's language (its name in the file stays "Dark"), any other as it is.</summary>
+  public string DisplayName => IsDark ? new UiText("roomProperty.dark").InWords() : Name;
+
   public RoomProperty Clone() => (RoomProperty)MemberwiseClone();
 
   /// <summary>The mark's colour, or <paramref name="border" /> when it has none of its own.</summary>
@@ -165,21 +168,25 @@ public static class RoomProperties
   /// <summary>Characters a property's name can't have, as they separate names in a room's list in the file.</summary>
   public const char Separator = '|';
 
-  /// <summary>The properties a new map starts with, marked in the usual ways.</summary>
+  /// <summary>
+  ///   The properties a new map starts with, marked in the usual ways, named in the app's language (Lee, 9 Dec 2026):
+  ///   they're the map's own names after that, kept as they are. Dark's name is <see cref="RoomProperty.Dark" /> in every
+  ///   language; <see cref="RoomProperty.DisplayName" /> words it.
+  /// </summary>
   public static List<RoomProperty> Defaults()
   {
     return new List<RoomProperty> {
       new() { Name = RoomProperty.Dark, Mark = PropertyMark.Corner, Corner = MarkCorner.TopRight, Size = 24 },
       new() {
-        Name = "Underwater", Mark = PropertyMark.EdgeBand, Edge = MarkEdge.Bottom, Band = EdgeBandStyle.Waves, Size = 10,
+        Name = new UiText("roomProperty.underwater").InWords(), Mark = PropertyMark.EdgeBand, Edge = MarkEdge.Bottom, Band = EdgeBandStyle.Waves, Size = 10,
         Color = "#2F7FD8"
       },
       new() {
-        Name = "Light source", Mark = PropertyMark.Badge, BadgeText = "*", Corner = MarkCorner.BottomLeft, Size = 14,
+        Name = new UiText("roomProperty.lightSource").InWords(), Mark = PropertyMark.Badge, BadgeText = "*", Corner = MarkCorner.BottomLeft, Size = 14,
         Color = "#E0A100"
       },
       new() {
-        Name = "Dangerous", Mark = PropertyMark.Badge, BadgeText = "!", Corner = MarkCorner.BottomRight, Size = 14,
+        Name = new UiText("roomProperty.dangerous").InWords(), Mark = PropertyMark.Badge, BadgeText = "!", Corner = MarkCorner.BottomRight, Size = 14,
         Color = "#B3261E"
       }
     };

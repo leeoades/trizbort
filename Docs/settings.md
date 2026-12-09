@@ -163,12 +163,15 @@ Dark's corner too. Rename a property and its rooms follow;
 delete one and its rooms lose it (on **OK**). Dark can't be renamed or deleted. Tick properties for a room in its
 **Room Properties**, for one room or several. A theme never changes a map's properties or their marks.
 
+A new map's properties are named in Recast's language, and keep those names after that, as you may rename them: a map
+made in English keeps Underwater in German. Dark is always shown in your language.
+
 ## Themes
 
 A theme is the whole look of a map: its colours, fonts, lines, room shape, and its label and note styles. Room
 properties' marks belong to the map, in [Map Settings](#room-properties), so a theme leaves them alone. Choose
 **Edit > Map Theme...**. On the left are **My themes**, then the **Built-in** themes (Classic, Parchment, Dark, High
-contrast and Sketch), with the one your map uses chosen and in view. A map whose look is none of these has its own
+contrast and Sketch, named in your language), with the one your map uses chosen and in view. A map whose look is none of these has its own
 theme, listed first as **Custom**. It's kept with the map: apply another theme and Custom is still there to go back to,
 with any changes you made to it. To use it on another map, **Export Theme...** it and import it there. On the right
 is the chosen theme on a sample map; **Apply Theme** puts it on your map, as one undo step.

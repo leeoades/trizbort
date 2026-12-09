@@ -72,6 +72,8 @@ Shape (see `samples\Zork_770614.trizbort` for a real example):
 - Backgrounds use `<background id="..." x="..." y="..." w="..." h="..." shape="..." fillColor="..."
   borderstyle="..." borderColor="..." handDrawn="..." ZOrder="..." />`. Older readers skip the element, so
   they open the map without its backgrounds (and lose them if they save it). Clipboard: `CopyObject.Backgrounds`.
+- The map key uses `<key id="..." x="..." y="..." ZOrder="..." />` (Lee, 9 Dec 2026): only where it is, as it's sized
+  to what it lists. One per map (a second is ignored on load). Older readers skip it.
 
 ### Save/load call chain
 

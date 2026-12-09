@@ -1707,6 +1707,10 @@ public class MapCanvasControl : Control
                 {
                     if (drawRoomsAndLabels) background.DrawBackground(context, selected, hover);
                 }
+                else if (element is MapKey mapKey)
+                {
+                    if (drawRoomsAndLabels) mapKey.DrawMapKey(context, selected, hover);
+                }
                 else if (element is Connection conn)
                 {
                     if (drawConnections) conn.DrawConnection(context, selected, hover, spatialLines, spatialVersion);

@@ -140,6 +140,17 @@ public class LegacyMapFileEngine : MapFileEngine
         background.Load(element);
         _project.Elements.Add(background);
       }
+      else if (element.HasName("key"))
+      {
+        // the map key (Lee, 9 Dec 2026): one per map; older versions skip it
+        if (!_project.Elements.OfType<MapKey>().Any())
+        {
+          var key = new MapKey(_project, _project.Elements.Count + 1);
+          key.Id = element.Attribute("id").ToInt(key.Id);
+          key.Load(element);
+          _project.Elements.Add(key);
+        }
+      }
       else if (element.HasName("line") || element.HasName("labelLine"))
       {
         // Changed the constructor used for elements when loading a file for a significant speed increase
@@ -224,6 +235,13 @@ public class LegacyMapFileEngine : MapFileEngine
       scribe.StartElement("background");
       scribe.Attribute("id", background.Id);
       background.Save(scribe);
+      scribe.EndElement();
+    }
+    else if (element is MapKey key)
+    {
+      scribe.StartElement("key");
+      scribe.Attribute("id", key.Id);
+      key.Save(scribe);
       scribe.EndElement();
     }
     else if (element.GetType() == typeof(Connection))

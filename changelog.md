@@ -12,6 +12,21 @@ Recast version numbers start again at 0.9 and follow [semantic versioning](https
 
 ## [Unreleased]
 
+### Added
+
+- **Map key:** **Project > Map Key** puts a box on the map saying what its signs, marks and colours mean: the start
+  and end rooms' signs, the room properties your rooms have, and the regions. It lists only what the map uses, can be
+  dragged anywhere, and shows in exported pictures and PDFs.
+
+  ![The map key beside the shore: the start and end signs, and the room properties' marks.](https://raw.githubusercontent.com/leeoades/trizbort/master/Docs/images/map-key.png)
+
+### Changed
+
+- **Built-in themes and room properties in your language:** Classic, Parchment, Dark, High contrast and Sketch are
+  named in the language Recast is set to, and so are a new map's room properties (Underwater, Light source,
+  Dangerous). Dark is shown in your language everywhere. A map's properties keep their names once it's made, so maps
+  you already have don't change.
+
 ## [0.20.0-beta] - 2026-12-08
 
 ### Added
