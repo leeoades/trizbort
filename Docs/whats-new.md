@@ -6,6 +6,11 @@ The highlights of each release, newest first. Every change is listed in the [cha
 
 ## Coming next
 
+- **Colours that go together:** the colour picker shows your map's own colours, then sets of colours that suit each
+  other, with pale versions for fills. See [Choosing a colour](settings.md#choosing-a-colour).
+
+    ![The colour picker: the map's colours, then a set of colours that go together and their pale versions.](images/colour-picker.png)
+
 ## 0.20 (8 December 2026)
 
 - **Labels and notes:** labels are one line of plain text; notes are Markdown, with headings, lists, tables and room

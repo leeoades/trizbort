@@ -266,7 +266,7 @@ describe WinForms only.
 | `App.axaml(.cs)`, `Program.cs` | Startup and the DI container (`Microsoft.Extensions.DependencyInjection`). |
 | `Views/` | `MainWindow` (menu, toolbar, canvas, minimap, `AutomapBar` overlay), `AboutDialog`, `Views/Dialogs/*` (Room, Connection, MapLabel, MapSettings, MapTheme, AppSettings, AutomapSettings). |
 | `ViewModels/` | `MainWindowViewModel` + one VM per dialog. Dialog VMs expose `Initialize(model)` and `ApplyTo(model)`. |
-| `Controls/` | `MapCanvasControl`, `MinimapControl`, `MinimapTransform` (pure helper), `AutomapBar`, `ColorPickerButton`. |
+| `Controls/` | `MapCanvasControl`, `MinimapControl`, `MinimapTransform` (pure helper), `AutomapBar`, `ColorPickerButton` (its flyout: the map's colours from Core's `ColourSuggestions.UsedIn`, then a set from `ColourSuggestions.Sets` with pale versions, ‹ › to change set, remembered in `ApplicationSettings.ColourSuggestionSet`; the hex box and `ColorView` under Exact Colour). |
 | `Services/` | `IDialogService`/`DialogService`, `IStorageService`/`StorageService`, `ICommandService`/`CommandService`, `AvaloniaAutomapCanvas`. |
 | `Drawing/`, `Converters/` | Avalonia adapters for Core's drawing abstractions; dialog value converters. |
 

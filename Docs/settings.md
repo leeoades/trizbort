@@ -163,6 +163,19 @@ Dark's corner too. Rename a property and its rooms follow;
 delete one and its rooms lose it (on **OK**). Dark can't be renamed or deleted. Tick properties for a room in its
 **Room Properties**, for one room or several. A theme never changes a map's properties or their marks.
 
+## Choosing a colour
+
+Every colour button opens the same picker:
+
+- **In this map:** the colours your map already uses, the most used first. Pick one to match something you've
+  already coloured.
+- **Suggestions:** eight colours that go together, with a pale version of each under it for fills. **‹** and **›**
+  show another set; every colour button then offers that set, until you choose another.
+- **Exact Colour...** for a hex code or the full colour wheel, if you need one.
+- **Default / Transparent** takes the colour away.
+
+![The colour picker: the map's colours, then a set of colours that go together and their pale versions.](images/colour-picker.png)
+
 ## Themes
 
 A theme is the whole look of a map: its colours, fonts, lines, room shape, and its label and note styles. Room
