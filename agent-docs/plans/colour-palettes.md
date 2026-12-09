@@ -6,6 +6,9 @@
 
 Not built yet. This is the design to agree before building. Questions for Lee are at the end.
 
+The pictures are mockups, not the app: they're drawn from [`palette-mockups.html`](images/colour-palettes/palette-mockups.html)
+by `images/colour-palettes/shoot.py` (Playwright), so they can be changed and drawn again.
+
 ## What we have now
 
 - **`ColorPickerButton`** is used about 34 times, in Map Theme, Map Settings, Room Properties (one room and several),
@@ -83,15 +86,24 @@ Top to bottom, the flyout would show:
 
 | Section | What it is |
 |---|---|
-| **Palette: Sea and shore** (the map's palette's name) | Its colours as named swatches (tooltip: the name and hex). **+** adds the colour being chosen, asking for a name (suggested from the nearest named colour: "Steel blue"). Right-click a swatch: Rename, Remove. |
+| **Palette · Sea and shore** (the map's palette's name) | Its colours, each with its name beside it, in three columns (tooltip: the hex). **+ Add** keeps the colour being chosen, asking for a name (suggested from the nearest named colour). **Edit...** opens Map Settings > Palette. Right-click a colour: Rename, Change colour, Lighter and darker, Remove from palette. |
 | **In this map** | Every distinct colour the map uses (theme, regions, rooms, joins, labels, backgrounds, marks), most used first, up to two rows. |
 | **Recent** | The last 10 picked, anywhere. Kept in app settings. |
 | **Standard** | Today's 20 named colours, unchanged. |
 | hex box, **More**, OK / Cancel | Unchanged. |
 
+![The colour picker: the map's palette with names, then In this map, Recent and Standard.](images/colour-palettes/palette-picker.png)
+
+**+ Add** opens a small panel in the flyout, so there's no second window. Right-clicking a palette colour gives a
+short menu:
+
+![Adding the colour you're on to the palette, with a suggested name.](images/colour-palettes/palette-add.png) ![Right-clicking a palette colour.](images/colour-palettes/palette-swatch-menu.png)
+
 Each swatch row could also offer lighter and darker shades on hover, or a row of them under the palette, as Office
 does: a palette colour at 80/60/40% lighter and 25/50% darker. That's useful for a region's fill and its text, or a
 background behind rooms of the same colour. *Question 3.*
+
+![Shades: each palette colour lighter and darker, Office style.](images/colour-palettes/palette-shades.png)
 
 ### The map's palette
 
@@ -101,6 +113,12 @@ background behind rooms of the same colour. *Question 3.*
   - **Start from...**, listing the ready-made palettes, each shown as a strip of its colours;
   - **Save as my palette** (kept for every map, like My themes) and **Import / Export** (a small `.trizbort-palette`
     JSON file).
+
+  ![Map Settings > Palette: the palette's name, its colours (named, with their hex codes, dragged into order), Start from..., and Save, Import and Export.](images/colour-palettes/palette-settings.png)
+
+  **Start from...** lists the palettes, each as a strip of its colours, with a sample map in them:
+
+  ![Start from a palette: My palettes, For kinds of game, Well known; a sample of the shore in Sea and shore.](images/colour-palettes/palette-gallery.png)
 - **In the file:** written with the map settings:
 
   ```xml
@@ -163,6 +181,10 @@ muted set made for dark backgrounds (to design), High contrast the Strong set, a
   another.
 - **The cost:** every coloured property (about 30) gains a reference alongside it, along with its saving, loading,
   copying and undo. That's the reason to do it last.
+
+![A linked colour: the fill button shows Shallows with a link mark; the picker offers Unlink.](images/colour-palettes/palette-linked.png)
+
+![Removing a palette colour that rooms use: keep their colour, or use another palette colour.](images/colour-palettes/palette-remove.png)
 
 ## Stages and size
 
